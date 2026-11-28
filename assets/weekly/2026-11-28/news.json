@@ -1,0 +1,160 @@
+{
+ "generated_at": "2026-11-28 15:01 UTC",
+ "reads": {
+  "count": 17,
+  "first": "2026-11-21 21:52 UTC"
+ },
+ "headlines": {
+  "from": "2026-11-21",
+  "to": "2026-11-28",
+  "world": {
+   "items": [
+    {
+     "title": "Traders start to move US copper to China as Trump tariff fears ease",
+     "url": "https://www.ft.com/content/b84dbcb1-f216-422e-89c7-f203e0ab2757?syn-25a6b1a6=1",
+     "publisher": "Financial Times",
+     "date": "2026-11-23",
+     "theme": "Trade & tariffs",
+     "also": [
+      "BBC News",
+      "CNBC",
+      "Bloomberg"
+     ],
+     "days": 5
+    },
+    {
+     "title": "Nvidia value climbs by almost $1tn and tech stocks rally after Jensen Huang returns",
+     "url": "https://www.bbc.co.uk/news/articles/cq62pn6j42jko?at_medium=RSS&at_campaign=rss",
+     "publisher": "BBC News",
+     "date": "2026-11-23",
+     "theme": "Markets",
+     "also": [
+      "CNBC",
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 4
+    },
+    {
+     "title": "Spain’s Pablo Hernández de Cos set to lead European Central Bank",
+     "url": "https://www.cnbc.com/2026/11/26/pablo-hernandez-de-cos-ecb-president.html",
+     "publisher": "CNBC",
+     "date": "2026-11-27",
+     "theme": "Central banks",
+     "also": [
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 2
+    },
+    {
+     "title": "Yemen's Houthis claim attacks on Saudi oil refinery as Trump warns of new strikes next year",
+     "url": "https://www.cnbc.com/2026/11/23/trump-iran-war-hormuz-saudi-.html",
+     "publisher": "CNBC",
+     "date": "2026-11-23",
+     "theme": "Energy & commodities",
+     "also": [
+      "Bloomberg"
+     ],
+     "days": 3
+    },
+    {
+     "title": "Australia Recession Risk Is ‘High and Rising,’ AMP’s Oliver Says",
+     "url": "https://www.bloomberg.com/news/articles/2026-11-23/australia-recession-risk-is-high-and-rising-amp-s-oliver-says",
+     "publisher": "Bloomberg",
+     "date": "2026-11-23",
+     "theme": "Growth & jobs",
+     "also": [
+      "CNBC"
+     ],
+     "days": 2
+    }
+   ],
+   "publishers": [
+    "BBC News",
+    "CNBC",
+    "Financial Times",
+    "Bloomberg"
+   ],
+   "unavailable": [
+    "The Guardian"
+   ]
+  },
+  "india": {
+   "items": [
+    {
+     "title": "Gold, silver and platinum prices rise as demand for precious metals strengthens; key levels to watch",
+     "url": "https://www.livemint.com/market/commodities/gold-silver-and-platinum-prices-rise-as-demand-for-precious-metals-strengthens-key-levels-to-watch-11795876887313.html",
+     "publisher": "Mint",
+     "date": "2026-11-28",
+     "theme": "Energy & commodities",
+     "also": [
+      "Business Standard",
+      "BusinessLine"
+     ],
+     "days": 6
+    },
+    {
+     "title": "US proposes extra tariffs of up to 25% on Indian goods, 17% after trade deal",
+     "url": "https://www.livemint.com/economy/new-us-tariffs-on-india-impact-trade-deal-11795623444552.html",
+     "publisher": "Mint",
+     "date": "2026-11-25",
+     "theme": "Trade & tariffs",
+     "also": [
+      "Business Standard",
+      "BusinessLine"
+     ],
+     "days": 4
+    },
+    {
+     "title": "RBI urges banks to expedite MSME lending, reduce reliance on collateral",
+     "url": "https://www.business-standard.com/economy/news/rbi-urges-banks-to-expedite-msme-lending-reduce-reliance-on-collateral-126112701194_1.html",
+     "publisher": "Business Standard",
+     "date": "2026-11-27",
+     "theme": "Central banks",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 1
+    },
+    {
+     "title": "Upside risks to inflation likely in coming months on festive, wedding demand: FinMin report",
+     "url": "https://www.thehindubusinessline.com/economy/upside-risks-to-inflation-likely-in-coming-months-on-festive-wedding-demand-finmin-report/article71754064.ece",
+     "publisher": "BusinessLine",
+     "date": "2026-11-28",
+     "theme": "Inflation",
+     "also": [
+      "Mint",
+      "Business Standard"
+     ],
+     "days": 1
+    },
+    {
+     "title": "India's private sector activity hits five-month high in November: Flash PMI",
+     "url": "https://www.business-standard.com/economy/news/india-private-sector-activity-five-month-high-november-2026-flash-pmi-126112300435_1.html",
+     "publisher": "Business Standard",
+     "date": "2026-11-23",
+     "theme": "Growth & jobs",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 1
+    }
+   ],
+   "publishers": [
+    "Mint",
+    "Business Standard",
+    "BusinessLine"
+   ],
+   "unavailable": [
+    "The Indian Express"
+   ]
+  }
+ },
+ "problems": [
+  "The Guardian feed (https://www.theguardian.com/business/economics/rss): HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/economics/rss",
+  "The Indian Express feed (https://indianexpress.com/section/business/economy/feed/): HTTPError: 403 Client Error: Forbidden for url: https://indianexpress.com/section/business/economy/feed/"
+ ]
+}
