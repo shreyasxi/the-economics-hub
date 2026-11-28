@@ -1,7 +1,7 @@
 {
   "audit_only": true,
-  "cutoff": "2026-11-21",
-  "generated_at": "2026-11-21T15:53:37.476117+00:00",
+  "cutoff": "2026-11-28",
+  "generated_at": "2026-11-28T16:36:26.200896+00:00",
   "start_month": "2016-10",
   "expected_months": 122,
   "validated_months": 122,
@@ -4020,11 +4020,11 @@
       "month": "2026-11",
       "status": "validated",
       "source": {
-        "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_20112026.csv",
-        "observation_date": "2026-11-20",
-        "retrieved_at": "2026-11-21T08:52:58.502996+00:00",
-        "sha256": "2fc89d675e654691a26f32c15a6cded2a3cd630ae400a9178b7501aeadd2bdfc",
-        "bytes": 17725,
+        "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_27112026.csv",
+        "observation_date": "2026-11-27",
+        "retrieved_at": "2026-11-28T16:36:25.700662+00:00",
+        "sha256": "aad854b283950a876f6efa9ef779fb8d4a66b3d345ce190d19bbd871c2f81428",
+        "bytes": 17906,
         "content_type": "text/csv",
         "exact_target_names": [
           "Nifty 50",
@@ -4045,30 +4045,30 @@
       },
       "attempts": [
         {
-          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_21112026.csv",
-          "requested_date": "2026-11-21",
-          "retrieved_at": "2026-11-21T15:53:36.466769+00:00",
+          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_28112026.csv",
+          "requested_date": "2026-11-28",
+          "retrieved_at": "2026-11-28T16:36:25.097267+00:00",
           "http_status": 404,
           "content_type": "text/html;charset=UTF-8",
-          "sha256": "c2bc91522b920f4d6176132906caf11c888146feb16d3408880ce137de257e59",
+          "sha256": "3ef78647cbb0224965b424a1763aabe3eb1e9fdb75befe2931e82a910432ed6a",
           "outcome": "archive_not_found"
         },
         {
-          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_20112026.csv",
-          "requested_date": "2026-11-20",
-          "retrieved_at": "2026-11-21T15:53:36.923785+00:00",
+          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_27112026.csv",
+          "requested_date": "2026-11-27",
+          "retrieved_at": "2026-11-28T16:36:25.700662+00:00",
           "http_status": 200,
           "content_type": "text/csv",
-          "sha256": "2fc89d675e654691a26f32c15a6cded2a3cd630ae400a9178b7501aeadd2bdfc",
+          "sha256": "aad854b283950a876f6efa9ef779fb8d4a66b3d345ce190d19bbd871c2f81428",
           "outcome": "validated_csv"
         }
       ]
     }
   ],
   "outputs": {
-    "monthly.csv": "1c6e75d0c47468373a8d583781d90a514e4fcee572a06a763438b3e52537a14e",
-    "extracted.csv": "79d7c253949620cadb0bdf1f0cb5c70f0f420f6e0447d91a2d7b087e21b6b68f",
+    "monthly.csv": "868347f6eaa2c3e9bc672f99e78cbd0a1323333379208bcfc564b6196f45d000",
+    "extracted.csv": "ec4f0d1c90227498956d8c76dbc65413759c24e03f4ad7e4bde5f5372c8e0469",
     "coverage.csv": "762275d4828c19a2f4bf3e7c8e1fbea920c9d89550ac93fc532d02e8d169d144",
-    "metric_details.json": "67c2690550e782bbf125c00fa5950535589168679bb91726358789b3d6b3f112"
+    "metric_details.json": "3330f304e9c9754fe154de998dfe0333476da668b01e9000dca279b3e8f5ea44"
   }
 }
