@@ -87,7 +87,7 @@ CELL_SOURCES = {
         "mfg_pmi": "manual",
         "cpi_yoy": "OECD Prices (NBS CPI)",
         "unemployment": "manual",
-        "policy_rate": "PBoC open market operations notices (7-day reverse repo)",
+        "policy_rate": "PBoC open market operations notices (overnight reverse repo; 7-day history through 1 Nov 2026)",
         "ten_year": "manual",
         "fx_ytd": "Yahoo Finance CNY=X",
     },
@@ -152,7 +152,7 @@ OECD_CLI_COUNTRIES = {
 # about a week behind, and India's rate further; for these banks, whose own
 # announcements the page already reads, moves after BIS's last day are
 # carried on from those (BIS area -> scoreboard country). China is left to
-# BIS, which records the loan prime rate rather than the 7-day reverse repo.
+# BIS, which records the loan prime rate rather than the PBoC's open-market policy rate.
 RATE_CYCLE_START = "2000-01"
 BIS_EXTENDED_AREAS = {"US": "US", "XM": "EA", "GB": "UK", "JP": "JP", "IN": "IN"}
 # The GDP-weighted rate cycle sizes each bank's move in basis points and
@@ -248,11 +248,11 @@ CENTRAL_BANKS = [
     },
     {
         "id": "pboc", "country": "CN", "name": "People's Bank of China", "short": "PBoC",
-        "rate_label": "7-day reverse repo rate", "meeting_label": "China loan prime rate",
-        # The PBoC has no meeting calendar: it moves the 7-day reverse repo
-        # rate, its main policy rate, when it chooses. The loan prime rate,
-        # which follows it, is fixed on the 20th of each month (moved to the
-        # next working day when the 20th is a holiday) and stays on the calendar.
+        "rate_label": "Overnight reverse repo rate", "meeting_label": "China loan prime rate",
+        # The PBoC has no meeting calendar: it sets its overnight reverse repo
+        # rate in open-market operations. The loan prime rate, which follows
+        # market funding costs, is fixed on the 20th of each month (moved to
+        # the next working day when the 20th is a holiday) and stays on the calendar.
         "meetings": None,
     },
     {

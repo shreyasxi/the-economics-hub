@@ -60,13 +60,17 @@ from config.world_settings import (
     SCOREBOARD_COLUMNS,
 )
 
-from data.paths import PROJECT_ROOT as REPO_ROOT, INDIA_DB as INDIA_DB_PATH, DBIE_WORKBOOK as DBIE_INPUT, PBOC_LEDGER as PBOC_PATH, GDP_PPP_CSV
+from data.paths import (PROJECT_ROOT as REPO_ROOT, INDIA_DB as INDIA_DB_PATH,
+                        DBIE_WORKBOOK as DBIE_INPUT, PBOC_LEDGER as PBOC_PATH,
+                        PBOC_OVERNIGHT_LEDGER as PBOC_OVERNIGHT_PATH, GDP_PPP_CSV)
 
 PROJECT_ROOT = REPO_ROOT
 INDIA_DB = INDIA_DB_PATH
 DBIE_WORKBOOK = DBIE_INPUT
 PBOC_LEDGER = PBOC_PATH
+PBOC_OVERNIGHT_LEDGER = PBOC_OVERNIGHT_PATH
 GDP_LEDGER = GDP_PPP_CSV
+PBOC_POLICY_RATE_CUTOVER = date(2026, 11, 2)
 HEADERS = {"User-Agent": "Mozilla/5.0 (EconomicsHub data pipeline; +https://github.com/shreyasxi/the-economics-hub)"}
 
 
@@ -248,23 +252,23 @@ def parse_boj_decisions(page: str) -> list[str]:
     return out
 
 
-def parse_pboc_omo(text: str) -> float | None:
+def parse_pboc_omo(text: str, tenor: str = "7天") -> float | None:
     """
-    The 7-day reverse repo rate in a PBoC open market operations notice
-    (Chinese), or None when that day had no 7-day operation: none at all, or
-    only a 14-day one. The rate sits in the table after the 期限 (maturity)
-    header, in either layout: '7天 1.40% 80亿元 80亿元' (rate first, since 2025)
-    or '7天 1820亿元 1.50%' (volume first).
+    A requested reverse repo rate in a PBoC open market operations notice
+    (Chinese), or None when that tenor had no operation. The rate sits in the
+    table after the 期限 (maturity) header, in either layout: '7天 1.40% ...'
+    (rate first, since 2025) or '7天 1820亿元 1.50%' (volume first).
     """
     table = text.find("期限")
     if table < 0:
         return None
-    m = re.search(r"(?<!\d)7天\s[^%]{0,30}?(?<![\d.])(\d+(?:\.\d+)?)%", text[table:])
+    m = re.search(rf"(?<![\w]){re.escape(tenor)}\s[^%]{{0,30}}?(?<![\d.])(\d+(?:\.\d+)?)%",
+                  text[table:])
     if not m:
         return None
     rate = float(m.group(1))
     if not 0 < rate < 10:
-        raise ValueError(f"PBoC notice: implausible 7-day reverse repo rate {rate}%")
+        raise ValueError(f"PBoC notice: implausible {tenor} reverse repo rate {rate}%")
     return rate
 
 
@@ -598,6 +602,11 @@ def read_pboc_ledger(path: Path = PBOC_LEDGER) -> pd.Series:
     return s
 
 
+def read_pboc_overnight_ledger(path: Path = PBOC_OVERNIGHT_LEDGER) -> pd.Series:
+    """The overnight reverse repo rate history since the PBoC anchor switch."""
+    return read_pboc_ledger(path)
+
+
 def record_pboc_moves(moves: list[dict], path: Path = PBOC_LEDGER) -> None:
     """Append changes found by fetch_pboc_reverse_repo to the ledger, so later runs start from them."""
     with path.open("a", newline="") as fh:
@@ -606,20 +615,24 @@ def record_pboc_moves(moves: list[dict], path: Path = PBOC_LEDGER) -> None:
             writer.writerow([m["date"], f"{m['rate']:.2f}", m["url"]])
 
 
-def fetch_pboc_reverse_repo(ledger: pd.Series, max_pages: int = 5) -> tuple[dict, list[dict]]:
+def fetch_pboc_reverse_repo(ledger: pd.Series, max_pages: int = 5, *, tenor: str = "7天",
+                            start_date: date | None = None) -> tuple[dict, list[dict]]:
     """
-    The PBoC's 7-day reverse repo rate from its daily open market operations
-    notices. The Chinese list is used: it is posted at 09:20 Beijing time,
-    hours before the English translation, which also misses some notices.
+    A PBoC reverse repo rate from its open market operations notices. The
+    Chinese list is used: it is posted at 09:20 Beijing time, hours before
+    the English translation, which also misses some notices.
 
     Returns (latest, moves). latest = {'date', 'rate', 'url'} of the newest
-    notice with a 7-day operation. moves = changes since the ledger's last
-    rate, oldest first, each dated by the first 7-day operation at the new
-    rate. The walk back through the list stops at the ledger's rate, so on
+    notice with the requested tenor. moves = changes since the ledger's last
+    rate, oldest first, each dated by the first operation at the new rate.
+    The walk back through the list stops at the ledger's rate, so on
     an ordinary day it reads one notice; a change further back than
     `max_pages` pages (20 notices each) means the ledger is far out of date.
+    `start_date` prevents crossing into an older rate regime when the tenor
+    changes, as it did for China's policy anchor on 2 November 2026.
     """
     known, known_date = float(ledger.iloc[-1]), ledger.index[-1]
+    ledger_name = PBOC_OVERNIGHT_LEDGER.name if tenor == "隔夜" else PBOC_LEDGER.name
     def page_text(url: str) -> str:
         return _get(url).content.decode("utf-8", errors="replace")   # the pages declare no charset
 
@@ -637,11 +650,14 @@ def fetch_pboc_reverse_repo(ledger: pd.Series, max_pages: int = 5) -> tuple[dict
         if not notices:
             raise ValueError("PBoC notices: no open market operations notices on the list page")
         for when, href in notices:
+            if start_date and date.fromisoformat(when) < start_date:
+                raise ValueError(f"PBoC notices: reached {when} without finding the {tenor} ledger's "
+                                 f"{known:.2f}% from {start_date} onward")
             if pd.Timestamp(when) < known_date:
                 raise ValueError(f"PBoC notices: reached {when} without finding the ledger's "
-                                 f"{known:.2f}% — check {PBOC_LEDGER.name}")
+                                 f"{known:.2f}% — check {ledger_name}")
             url = requests.compat.urljoin(PBOC_OMO_LIST, href)
-            rate = parse_pboc_omo(html_text(page_text(url)))
+            rate = parse_pboc_omo(html_text(page_text(url)), tenor=tenor)
             if rate is None:
                 continue
             seen.append((when, rate, url))
@@ -650,8 +666,8 @@ def fetch_pboc_reverse_repo(ledger: pd.Series, max_pages: int = 5) -> tuple[dict
                 moves = [{"date": newer[0], "rate": newer[1], "url": newer[2]}
                          for newer, older in zip(seen, seen[1:]) if abs(newer[1] - older[1]) > 1e-9]
                 return latest, moves[::-1]
-    raise ValueError(f"PBoC 7-day reverse repo: the ledger's {known:.2f}% is not in the last {max_pages} pages "
-                     f"of notices — add the change to {PBOC_LEDGER.name} by hand")
+    raise ValueError(f"PBoC {tenor} reverse repo: the ledger's {known:.2f}% is not in the last {max_pages} pages "
+                     f"of notices — add the change to {ledger_name} by hand")
 
 
 def fetch_eurostat(dataset: str, params: dict) -> pd.Series:
@@ -872,19 +888,35 @@ def _cell(country: str, column: str, series: pd.Series | None, today: date, *,
     return cell
 
 
-def _pboc_series() -> pd.Series:
-    """The ledger of 7-day reverse repo changes plus today's notice; a new change is written to the ledger."""
-    ledger = read_pboc_ledger()
-    latest, moves = fetch_pboc_reverse_repo(ledger)
-    if moves:
-        record_pboc_moves(moves)
-        for m in moves:
-            print(f"   PBoC 7-day reverse repo moved to {m['rate']:.2f}% on {m['date']}: added to {PBOC_LEDGER.name}")
+def _pboc_series(today: date | None = None) -> pd.Series:
+    """Seven-day history through Nov 1, followed by the current overnight policy rate."""
+    today = today or date.today()
+    if today < PBOC_POLICY_RATE_CUTOVER:
         ledger = read_pboc_ledger()
+        latest, moves = fetch_pboc_reverse_repo(ledger)
+        if moves:
+            record_pboc_moves(moves)
+            ledger = read_pboc_ledger()
+        when = pd.Timestamp(latest["date"])
+        if when > ledger.index[-1]:
+            ledger = pd.concat([ledger, pd.Series([latest["rate"]], index=[when])])
+        return ledger
+
+    historical = read_pboc_ledger()
+    historical = historical[historical.index < pd.Timestamp(PBOC_POLICY_RATE_CUTOVER)]
+    overnight = read_pboc_overnight_ledger()
+    latest, moves = fetch_pboc_reverse_repo(
+        overnight, tenor="隔夜", start_date=PBOC_POLICY_RATE_CUTOVER)
+    if moves:
+        record_pboc_moves(moves, path=PBOC_OVERNIGHT_LEDGER)
+        for m in moves:
+            print(f"   PBoC overnight reverse repo moved to {m['rate']:.2f}% on {m['date']}: "
+                  f"added to {PBOC_OVERNIGHT_LEDGER.name}")
+        overnight = read_pboc_overnight_ledger()
     when = pd.Timestamp(latest["date"])
-    if when > ledger.index[-1]:
-        ledger = pd.concat([ledger, pd.Series([latest["rate"]], index=[when])])
-    return ledger
+    if when > overnight.index[-1]:
+        overnight = pd.concat([overnight, pd.Series([latest["rate"]], index=[when])])
+    return pd.concat([historical, overnight]).sort_index()
 
 
 def _policy_rates(fred_series, sentinel_db: Path, today: date, c: _Collector) -> dict:
@@ -892,8 +924,9 @@ def _policy_rates(fred_series, sentinel_db: Path, today: date, c: _Collector) ->
     Every policy rate the page shows, and the global rate cycle. Each rate is
     an official daily series with the bank's own latest announcement applied
     on top (apply_fomc_decision, apply_decision), so a decision appears the
-    day it is announced. China is the PBoC's 7-day reverse repo rate, which it
-    names its main policy rate (BIS carries the 1-year loan prime rate).
+    day it is announced. China's policy rate is the overnight reverse repo
+    from 2 November 2026; the historical series before then is the 7-day
+    reverse repo (BIS carries the 1-year loan prime rate).
     """
     fed_lo = c.run("FRED DFEDTARL", fred_series, "DFEDTARL", "2015-01-01")
     fed_hi = c.run("FRED DFEDTARU", fred_series, "DFEDTARU", "2015-01-01")
@@ -916,17 +949,21 @@ def _policy_rates(fred_series, sentinel_db: Path, today: date, c: _Collector) ->
                                                                  date(2015, 1, 1)),
                         c.run("Bank of England Bank Rate table", fetch_boe_decision))
     boj = with_decision("BoJ statement", bis.get("JP"), c.run("BoJ statement", fetch_boj_decision, today))
-    pboc = c.run("PBoC 7-day reverse repo", _pboc_series)
+    pboc = c.run("PBoC overnight reverse repo", _pboc_series, today)
     rbi = c.run("RBI Sentinel database", read_rbi_repo, sentinel_db)
     rbi_history = c.run("RBI Sentinel repo history", read_rbi_repo_history, sentinel_db)
 
     def bank(bid: str, s: pd.Series | None, display: str | None = None) -> dict:
         if s is None or s.empty:
             return {"id": bid, "status": "unavailable"}
+        move_series = s
+        if bid == "pboc" and today >= PBOC_POLICY_RATE_CUTOVER:
+            # The tenor switch changed the rate measure; don't report the level gap as a cut.
+            move_series = s[s.index >= pd.Timestamp(PBOC_POLICY_RATE_CUTOVER)]
         out = {"id": bid, "status": "ok", "rate": float(s.iloc[-1]),
                "display": display or f"{s.iloc[-1]:.2f}",
                "as_of": s.index[-1].strftime("%Y-%m-%d"),
-               "last_move": last_move(s)}
+               "last_move": last_move(move_series)}
         if (today - s.index[-1].date()).days > SCOREBOARD_COLUMNS["policy_rate"]["max_age"]:
             c.problems.append(f"{bid} policy rate: latest observation {out['as_of']} is stale")
         return out

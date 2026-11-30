@@ -341,6 +341,12 @@ Youth unemployment is structurally higher than overall unemployment; compare the
 **Practical takeaway:** Coordinated spikes across Wheat, Corn, and Soybeans (the staple grains) — as opposed to moves in coffee, sugar, or cocoa — are direct food inflation indicators with significant second-order macro effects, particularly in import-dependent economies including India, MENA, and sub-Saharan Africa. Wheat is the most geopolitically sensitive: the Russia-Ukraine conflict created the most violent 12-week Wheat move in modern commodity history. For India-watchers, Soybean prices track edible oil import costs while Sugar moves impact domestic sugar mills and ethanol blending economics — both are politically sensitive price points for the Indian government.
 """,
 
+    "agri_trend_12m": """\
+**How to read this chart:** The same six agricultural and soft-commodity futures as the weekly chart, indexed to 100 at each series' first available close in the trailing year. A value of 110 means that series' quoted futures price is 10% above its starting close; 90 means it is 10% below. This puts differently priced contracts on a comparable scale.
+
+These are price paths from Yahoo Finance continuous futures tickers, not total returns an investor could have earned. Contract rolls and futures-curve effects can influence the path, and the lines do not measure local retail food prices. Read the chart alongside the weekly bars to distinguish a one-week move from a longer-running price trend.
+""",
+
     # ── WEEKLY: INDIA VOLATILITY ────────────────────────────────────────────
 
     "india_vix_vs_us": """\
@@ -491,7 +497,7 @@ Core PCE is the complication. At 3.3% in July 2026 it was up from 2.9% a year ea
 
 **GDP weighted switch:** Bars instead show the GDP (PPP)-weighted average monthly rate move in basis points. The black line averages net weighted moves over six months; the dashed line averages basis-point moves with each bank weighted equally. That dashed line still measures the size of rate moves, not a count of banks. GDP weights use each year's World Bank data, or the latest published year when unavailable; separately represented euro-area members are excluded from the aggregate's weight. Monthly moves are capped at 200 basis points before weighting so extreme moves do not dominate.
 
-**Coverage and interpretation:** The latest month is faded while it is ongoing or incompletely reported, and is excluded from the trend averages. BIS policy-rate data are supplemented with recent official central-bank announcements where available. China uses the BIS one-year loan prime rate; the central-bank strip uses the PBoC seven-day reverse repo rate. The chart and the strip therefore describe different Chinese rates.
+**Coverage and interpretation:** The latest month is faded while it is ongoing or incompletely reported, and is excluded from the trend averages. BIS policy-rate data are supplemented with recent official central-bank announcements where available. China uses the BIS one-year loan prime rate; the central-bank strip uses the PBoC's main open-market policy rate: the seven-day reverse repo through 1 November 2026 and the overnight reverse repo from 2 November. The change in tenor is a series break, not a 15-basis-point policy cut.
 
 **Practical takeaway:** The default view answers how widespread tightening or easing is. The weighted view answers how large those moves are after accounting for the economies involved. A broad wave among smaller economies can appear strong in the count view and modest in the weighted view; neither is a forecast of the next policy decision.
 """,

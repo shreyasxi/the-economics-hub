@@ -3,7 +3,7 @@
 > The single reference for how this project is built, run and changed. It is written so that an assistant
 > with **no access to the code** — a future Claude session, or any chatbot the owner uploads this file to —
 > can help change a chart, correct a figure or publish a change. Sections 1–12 describe the project as it is;
-> section 13 keeps the dated history of decisions. Latest update: 30 Oct 2026; §0.3 records the reviewed trip changes and local sync. The earlier operating sections were refreshed against the working tree on 9 Oct 2026, including the completed local chart/data directory migration, shared path registry, processing modules, dataset/input/cache grouping, Weekly commentary/market matrix, official India activity and external sources, CPI items, monetary charts and the standalone daily workflow. Publication was authorized by the owner; live workflow verification remains pending and must be checked against GitHub history. Older dated history is background; current code and the operating sections below take precedence.
+> section 13 keeps the dated history of decisions. Latest update: 30 Nov 2026; §0.3 records the reviewed trip changes and local sync. The earlier operating sections were refreshed against the working tree on 9 Oct 2026, including the completed local chart/data directory migration, shared path registry, processing modules, dataset/input/cache grouping, Weekly commentary/market matrix, official India activity and external sources, CPI items, monetary charts and the standalone daily workflow. Publication was authorized by the owner; live workflow verification remains pending and must be checked against GitHub history. Older dated history is background; current code and the operating sections below take precedence.
 >
 > Companion file: `docs/project_reminders.md`, the owner's short monthly checklist (release dates, source
 > URLs, the Analysis page how-to). Upload it as well when the task is monthly data entry.
@@ -315,7 +315,7 @@ the World page stays global rather than India-first.
 
 | Page | URL | Built by | Refreshed | Published files |
 |---|---|---|---|---|
-| Weekly Markets | `/` (default) | `generate_weekly.py`, `generate_market_matrix.py`, `generate_news.py`, `generate_signals.py` | `weekly.yml`, Saturday 06:00 UTC | 40 charts + `market_matrix.json` + `news.json` + `signals.json`; six cards rendered by app |
+| Weekly Markets | `/` (default) | `generate_weekly.py`, `generate_market_matrix.py`, `generate_news.py`, `generate_signals.py` | `weekly.yml`, Saturday 06:00 UTC | 41 charts + `market_matrix.json` + `news.json` + `signals.json`; six cards rendered by app |
 | World | `/world` | `generate_macro.py` | `macro.yml`, Saturday 10:00 UTC; rates only: `rates.yml`, weekdays 06:30 and 21:00 UTC; yields retry: `global_yields.yml`, Monday 12:17 UTC | 22 charts + `world_snapshot.json` |
 | India | `/india` | `generate_india.py`, `generate_soe.py`; targeted `charts.india_charts.india_monetary` | Saturday 08:00 UTC; monetary-only daily 15:10 UTC (local implementation, deployment pending); manual runs | core + optional charts and provenance sidecars + `soe.json`; daily job replaces only two monetary PNGs |
 | RBI Sentinel | `/rbi-sentinel` | `generate_rbi_sentinel.py --auto` | `rbi_sentinel.yml`, weekday evenings + MPC decision days | 5 charts + 1 research chart |
@@ -364,7 +364,7 @@ in the newest existing `assets/india/YYYY-MM/`. It neither creates an edition no
 
 ```
 app.py                      the whole website: masthead, navigation, every page, the footer, all custom CSS
-generate_weekly.py          Weekly Markets: 40 charts (every chart in one function, generate_with_live_data)
+generate_weekly.py          Weekly Markets: 41 charts (every chart in one function, generate_with_live_data)
 generate_market_matrix.py   Weekly same-edition market_matrix.json; explicit return methods and provenance
 generate_news.py            Weekly Markets: "The Week in Headlines" (news.json); --collect feeds the week-long pool
 generate_signals.py         Analysis page "Signal or noise" board: writes signals.json into a weekly edition
@@ -431,7 +431,8 @@ data/
     rbi_wss_reserves.csv, rbi_reer.csv, india_external_vulnerability.csv  official external stores
   stores/world/
     world_manual.csv        manually entered World figures
-    pboc_reverse_repo.csv   sourced PBoC rate ledger, maintained by rates.yml
+    pboc_reverse_repo.csv   sourced 7-day PBoC rate history through 1 Nov 2026
+    pboc_overnight_repo.csv sourced overnight PBoC policy rate from 2 Nov 2026; maintained by rates.yml
     gdp_ppp.csv             GDP weights used by the World rate cycle
   stores/rbi_sentinel/
     rbi_sentinel.db         RBI documents, scores, composites and decisions
@@ -489,7 +490,7 @@ draws them instead — the snapshot table (00), the trend lines (02, 04, 08) and
 
 | File | Caption | Section | What it shows | Data |
 |---|---|---|---|---|
-| `00_summary_table` | (Market Snapshot table) | top of page | Latest levels and weekly changes across assets, US real wage growth | Yahoo Finance + FRED (DGS2/10/30; CES0500000003 and CPIAUCSL for real wages) |
+| `00_summary_table` | (Market Snapshot table) | top of page | Latest levels and weekly changes across assets, including US IG/HY credit spreads in basis points, plus US real wage growth | Yahoo Finance + FRED (DGS2/10/30; BAMLC0A0CM; BAMLH0A0HYM2; CES0500000003 and CPIAUCSL for real wages) |
 | `01_equities_weekly` | Equities Weekly | Equities | Week's % change, nine indices | Yahoo: ^GSPC ^DJI ^IXIC ^FTSE ^STOXX50E ^NSEI 000001.SS ^HSI ^N225 |
 | `02_equities_trend` | Equities Trend | Equities | 12 months, indexed to 100 | Yahoo: S&P 500, FTSE 100, Euro Stoxx 50, Nifty 50, Nikkei 225 |
 | `10_sector_rotation` | Sector Rotation | Equities | S&P 500 sectors, week's return | Yahoo: SPDR sector ETFs (`SECTOR_ETFS`) |
@@ -501,6 +502,7 @@ draws them instead — the snapshot table (00), the trend lines (02, 04, 08) and
 | `08_commodities_trend` | Commodities Trend | Commodities | 12 months, indexed | Yahoo: Brent, gold, silver, copper |
 | `23_crude_oil_curve` | Crude Oil Curve | Commodities | WTI futures curve today and a month ago; backwardation band | Yahoo: `CL<month><yy>.NYM` contracts, up to 15 |
 | `24_agri_weekly` | Agri Weekly | Commodities | Week's % change | Yahoo: ZW=F ZC=F ZS=F KC=F CC=F SB=F |
+| `24a_agri_trend_12m` | Agricultural Commodities — Trailing 12 Months | Commodities | Six agricultural and soft-commodity futures, indexed to 100 at each series' first available close | Yahoo continuous futures: ZW=F ZC=F ZS=F KC=F SB=F CC=F |
 | `23d_commodity_cycle` | Commodity Cycle | Commodities | S&P GSCI deflated by US CPI since 1984, average = 100 | Yahoo ^SPGSCI + FRED CPIAUCSL |
 | `23c_commodities_breadth` | Commodities Breadth | Commodities | Share of 13 futures above their 200-day average, since 2008 | Yahoo (13 futures) |
 | `23b_gold_real_rates` | Gold vs Real Rates | Commodities | Gold against the 10-year TIPS yield, quarterly path | Yahoo GC=F + FRED DFII10 |
@@ -1121,12 +1123,12 @@ it should be reflected"), even when it takes effect later:
   (`fetch_boj_decision`, PyMuPDF): "The Bank will encourage the uncollateralized overnight call rate to remain at around
   X percent" (a dissent says "would", never read) and "…will be effective from <date>". Missed the 18 Sep 2026 hike
   (1.00 → 1.25% from 24 Sep) for a week before this.
-- PBoC: the **7-day reverse repo rate** (owner's call, 24 Sep 2026; the PBoC calls it its main policy rate; BIS carries
-  the 1-year LPR). `data/stores/world/pboc_reverse_repo.csv` holds every change since Oct 2019, each dated by the first 7-day
-  operation at the new rate and linked to the notice (verified by hand against the PBoC archive; the English archive
-  lacks notice No.194 of 27 Sep 2024, which was 14-day only, so the Sep 2024 cut is dated 29 Sep). Each run reads the
-  newest notices on the **Chinese** open market operations list (posted 09:20 Beijing, hours before the English
-  translation); a new rate is walked back to its first operation and appended to the CSV. Pages declare no charset:
+- PBoC: the **overnight reverse repo rate** is the main policy rate from 2 Nov 2026; before then the series uses the
+  **7-day reverse repo rate**. The tenor switch is recorded as a series break and is not counted as a 15 bp policy cut.
+  `data/stores/world/pboc_reverse_repo.csv` holds every 7-day rate change since Oct 2019. The separate
+  `pboc_overnight_repo.csv` starts at 1.25% on 2 Nov 2026 and records overnight rate changes. Each run reads the newest
+  notices on the **Chinese** open market operations list (posted 09:20 Beijing, hours before the English translation);
+  a new rate is walked back to its first operation and appended to the relevant CSV. Pages declare no charset:
   decoded as UTF-8. Figures are split across spans, so `html_text` drops inline tags without a space.
 - RBI: live from the Sentinel brief.
 `apply_decision` adds the announced rate on its effective day when the daily series does not reach it, and raises
@@ -1156,7 +1158,7 @@ and retry (RBI Sentinel also pushes on weekdays).
 | Euro area | manual | Eurostat prc_hicp_minr | Eurostat une_rt_m (EA21/EA20, latest wins) | FRED ECBDFR + ECB table | Bundesbank Bund | EURUSD |
 | UK | manual | OECD | OECD | BoE IUDBEDR + Bank Rate page | BoE IUDMNPY | GBPUSD |
 | Japan | manual | OECD national CPI | OECD | BIS + BoJ statement | MoF JGB CSV | JPY |
-| China | manual | OECD | **manual** | PBoC notices (7-day reverse repo) | **manual** | CNY |
+| China | manual | OECD | **manual** | PBoC notices (overnight reverse repo; 7-day history before 2 Nov 2026) | **manual** | CNY |
 | India | India DB | India DB | India DB | Sentinel DB | DBIE workbook (FBIL) | INR |
 
 **Freshness rule:** an automatic cell that fails or is older than its limit (`SCOREBOARD_COLUMNS[...]["max_age"]`, days from
@@ -1657,7 +1659,7 @@ Portfolio Lab also runs `portfolio_refresh.yml` on Wednesday/Saturday at 10:45 U
 |---|---|---|---|
 | `weekly.yml` ("Weekly Markets Generator") | Sat 06:00 | `generate_weekly.py --mode dashboard`, `generate_market_matrix.py` (required), restores the headline pool, then `generate_news.py` (optional: `continue-on-error`, 8 min limit), then `generate_signals.py` (optional, 10 min limit), keeps the last 4 weeks | `assets/weekly/` (charts + `market_matrix.json` + `news.json` + `signals.json`), showcase |
 | `headlines.yml` ("Headline Collector") | every 4 h at :41 | `generate_news.py --collect` into the headline pool (Actions cache only; previous copy deleted) | nothing |
-| `rates.yml` ("Central Bank Rates") | Mon–Fri 06:30 and 21:00 | `generate_macro.py --rates-only` (strip, policy-rate cells, rate cycle chart into the newest `assets/macro/` edition; writes nothing when no rate changed) | `assets/macro/`, `data/stores/world/pboc_reverse_repo.csv` |
+| `rates.yml` ("Central Bank Rates") | Mon–Fri 06:30 and 21:00 | `generate_macro.py --rates-only` (strip, policy-rate cells, rate cycle chart into the newest `assets/macro/` edition; writes nothing when no rate changed) | `assets/macro/`, both PBoC rate ledgers |
 | `macro.yml` ("World Generator") | Sat 10:00 | `generate_macro.py --mode dashboard` (fails on stale/failed sources), copies PNGs + `world_snapshot.json`, keeps the last 4 months | `assets/macro/`, showcase |
 | `india.yml` ("India Dashboard Generator") | Sat 08:00 + manual (`skip_fetch` option) | GVA/General IIP/industry IIP/monthly PLFS tests and updates, RBI transmission, NSE updates, CPI tests/update/bridge/items, REER/vulnerability, generation, RBI briefing, copy/prune; see §0.1; keeps the last 4 months | `india_macro.db`, `rbi_transmission.csv`, NSE stores, CPI/main/contributions/items, WSS/REER/external CSVs, MoSPI activity CSVs/raw archives, GVA/IIP archives, `assets/india/` and showcase |
 | `rbi_monetary_conditions.yml` ("RBI Monetary Conditions Daily") | Daily 15:10, including weekends + manual; 20:40 IST | `python -m data.fetchers.rbi_money_market --refresh-recent --overlap 10`, then targeted `python -m charts.india_charts.india_monetary --refresh-current` only on data change | only `data/stores/india/rbi_money_market.csv` and the two current-edition monetary PNGs, only when changed; local implementation, deployment pending |

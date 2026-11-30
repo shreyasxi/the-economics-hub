@@ -152,6 +152,7 @@ class SummaryTable:
                 display_names = {
                     "crypto": "CRYPTO ASSETS",
                     "volatility": "VOLATILITY & SENTIMENT",
+                    "yields": "YIELDS & CREDIT",
                 }
                 label = display_names.get(cur_cat, cur_cat.upper())
                 ax.text(cx["name"], y, label, fontsize=9, fontweight="bold", 

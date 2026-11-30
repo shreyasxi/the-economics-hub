@@ -262,6 +262,30 @@ INDICATORS = {
         "change_type": "abs",
         "color_key": "us",
     },
+    "us_ig_oas": {
+        "name": "US IG Credit Spread (OAS)",
+        "source": "fred",
+        "series": "BAMLC0A0CM",
+        "category": "yields",
+        "region": "US",
+        "unit": "%",
+        "change_type": "abs",
+        "summary_level_scale": 100,
+        "summary_level_unit": "bps",
+        "color_key": "us",
+    },
+    "us_hy_oas": {
+        "name": "US HY Credit Spread (OAS)",
+        "source": "fred",
+        "series": "BAMLH0A0HYM2",
+        "category": "yields",
+        "region": "US",
+        "unit": "%",
+        "change_type": "abs",
+        "summary_level_scale": 100,
+        "summary_level_unit": "bps",
+        "color_key": "us",
+    },
     # ── FIXED: German Bund — now FRED source (monthly series) ──
     # Works for trend charts. Will be auto-skipped for weekly bar (not enough data).
     "de_10y": {

@@ -71,6 +71,7 @@ CPI_METADATA_WORKBOOK = INPUTS_DIR / "mospi/CPI Metadata.xlsx"
 
 WORLD_MANUAL_CSV = WORLD_STORE_DIR / "world_manual.csv"
 PBOC_LEDGER = WORLD_STORE_DIR / "pboc_reverse_repo.csv"
+PBOC_OVERNIGHT_LEDGER = WORLD_STORE_DIR / "pboc_overnight_repo.csv"
 GDP_PPP_CSV = WORLD_STORE_DIR / "gdp_ppp.csv"
 BDTI_IMAGE = WORLD_STORE_DIR / "bdti_raw_chart.png"
 

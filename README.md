@@ -75,7 +75,7 @@ source ~/.bashrc
 ```
 economics_hub/
 ├── app.py                       # Streamlit dashboard: 6 tabs, ending with Portfolio Lab and Research & About
-├── generate_weekly.py           # Weekly global dashboard (40 charts, every Saturday via CI)
+├── generate_weekly.py           # Weekly global dashboard (41 charts, every Saturday via CI)
 ├── generate_news.py             # Weekly page: The Week in Headlines (collects every 4 hours, ranks with the weekly charts)
 ├── generate_macro.py            # World page: central banks, six-economy scoreboard, 22 charts (Saturdays via CI)
 ├── generate_india.py            # India charts, Saturdays via CI + manual
@@ -136,7 +136,7 @@ economics_hub/
 ## Usage
 
 ### 1. Weekly Global Dashboard
-Generates 40 charts (Equities, Commodities, Yields, FX, Cross-Asset, Crypto) — runs automatically every Saturday via GitHub Actions. Commodities covers the WTI futures curve (contango vs backwardation), gold against real interest rates and a 13-market breadth measure.
+Generates 41 charts (Equities, Commodities, Yields, FX, Cross-Asset, Crypto) — runs automatically every Saturday via GitHub Actions. Commodities covers the WTI futures curve (contango vs backwardation), a trailing-12-month agricultural futures trend, gold against real interest rates and a 13-market breadth measure.
 
 The same run adds **The Week in Headlines**: the week's top World and India stories from publisher RSS feeds, one per theme (central banks, inflation, trade, energy, growth, markets, public finances), ranked by how many outlets covered each, then by how many days each stayed in the news. Headlines are the publishers' own and link to the original. Some feeds hold only hours of stories, so a separate workflow collects every feed every 4 hours into a pool of the week's headlines. The pool lives in GitHub's Actions cache, never in the repository, and keeps 8 days at most. If the feeds fail, the charts still publish without the strip; if the pool is missing, the feeds are read once instead.
 ```bash

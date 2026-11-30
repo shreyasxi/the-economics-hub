@@ -2643,7 +2643,7 @@ def _central_bank_strip_html(snapshot: dict, brief: dict | None) -> str:
                 if b.get("last_move"):
                     move = _move_phrase(b["last_move"]["bps"], date.fromisoformat(b["last_move"]["date"]))
             if bank["id"] == "pboc":
-                nxt = "No fixed meeting dates"   # the 7-day reverse repo moves when the PBoC chooses
+                nxt = "No fixed meeting dates"   # the overnight reverse repo rate is set in daily operations
             else:
                 d = _next_meeting(bank["meetings"])
                 nxt = f"Next: {_fmt_day(d)}" if d else "Next date not yet published"
