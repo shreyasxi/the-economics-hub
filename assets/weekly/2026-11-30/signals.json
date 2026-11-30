@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30 11:43",
+ "generated_at": "2026-11-30 15:29",
  "week": {
   "from": "2026-11-20",
   "to": "2026-11-27"
@@ -359,20 +359,6 @@
    "last_price": "2026-11-25"
   },
   {
-   "id": "em_corp",
-   "name": "EM corporate spread",
-   "group": "Credit",
-   "measure": "bp",
-   "fmt": "spread",
-   "level": 2.02,
-   "move": 4.0,
-   "typical": 6.8613,
-   "multiple": 0.583,
-   "since": "2026-11-20",
-   "history_from": "2023-12-08",
-   "last_price": "2026-11-26"
-  },
-  {
    "id": "cocoa",
    "name": "Cocoa",
    "group": "Commodities",
@@ -412,6 +398,34 @@
    "multiple": 0.551,
    "since": "2026-11-06",
    "history_from": "2016-12-09",
+   "last_price": "2026-11-27"
+  },
+  {
+   "id": "us_hy",
+   "name": "US high-yield spread",
+   "group": "Credit",
+   "measure": "bp",
+   "fmt": "spread",
+   "level": 3.68,
+   "move": -8.0,
+   "typical": 16.7781,
+   "multiple": -0.477,
+   "since": "2026-11-13",
+   "history_from": "2023-12-08",
+   "last_price": "2026-11-27"
+  },
+  {
+   "id": "em_corp",
+   "name": "EM corporate spread",
+   "group": "Credit",
+   "measure": "bp",
+   "fmt": "spread",
+   "level": 1.95,
+   "move": -3.0,
+   "typical": 6.8613,
+   "multiple": -0.437,
+   "since": "2026-11-13",
+   "history_from": "2023-12-08",
    "last_price": "2026-11-27"
   },
   {
@@ -560,13 +574,13 @@
    "group": "Credit",
    "measure": "bp",
    "fmt": "spread",
-   "level": 0.99,
-   "move": 1.0,
+   "level": 0.97,
+   "move": -1.0,
    "typical": 3.8075,
-   "multiple": 0.263,
-   "since": "2026-11-20",
+   "multiple": -0.263,
+   "since": "2026-11-13",
    "history_from": "2023-12-08",
-   "last_price": "2026-11-26"
+   "last_price": "2026-11-27"
   },
   {
    "id": "dxy",
@@ -679,20 +693,6 @@
    "since": "2026-11-20",
    "history_from": "2016-12-09",
    "last_price": "2026-11-27"
-  },
-  {
-   "id": "us_hy",
-   "name": "US high-yield spread",
-   "group": "Credit",
-   "measure": "bp",
-   "fmt": "spread",
-   "level": 3.77,
-   "move": 1.0,
-   "typical": 16.7781,
-   "multiple": 0.06,
-   "since": "2026-11-20",
-   "history_from": "2023-12-08",
-   "last_price": "2026-11-26"
   },
   {
    "id": "usdzar",
