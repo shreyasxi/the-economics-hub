@@ -36,6 +36,7 @@ from charts.templates.change_bars import render_change_bars
 from charts.templates.trend_line import TrendLineChart
 from charts.templates.yield_curve import YieldCurveChart
 from charts.templates.summary_table import SummaryTable
+from charts.templates.agri_small_multiples import render_agri_small_multiples
 
 
 # ---------------------------------------------------------------------------
@@ -362,12 +363,12 @@ WEEKLY_TITLES: dict[str, dict[str, tuple[str, str]]] = {
     "agri_trend_12m": {
         "dashboard": (
             "Agricultural Commodities — Trailing 12 Months",
-            "Agricultural futures prices indexed to 100 at the start of the period",
+            "Wheat, corn, soybeans, coffee, sugar and cocoa  ·  indexed to 100 at first close  ·  individual vertical scales",
         ),
         "newsletter": (
             # ── EDIT for each Substack issue ──────────────────────────────
             "Agricultural Commodities Over the Past Year",
-            "Agricultural futures prices indexed to 100 at the start of the period",
+            "Wheat, corn, soybeans, coffee, sugar and cocoa  ·  indexed to 100 at first close  ·  individual vertical scales",
         ),
     },
     "eth_btc_ratio": {
@@ -2296,17 +2297,7 @@ def generate_with_live_data(output_dir, mode="dashboard"):
         # Give the same tracked crop and soft commodity set a longer view.
         # These are price indices from Yahoo's continuous futures tickers, not
         # investable total returns; contract rolls can affect the path.
-        agri_trend = TrendLineChart()
-        agri_trend_colors = {
-            "Wheat": "#1F5596",
-            "Corn": "#C8620A",
-            "Soybeans": "#0B8F82",
-            "Coffee": "#9B1C31",
-            "Sugar": "#6C4BA4",
-            "Cocoa": "#697B2D",
-        }
-        agri_trend_count = 0
-        agri_trend_names = []
+        agri_trend_series = {}
         for ticker, name in AGRI_TICKERS.items():
             try:
                 series = yf_fetcher.get_close_series(ticker, period="1y").dropna()
@@ -2314,25 +2305,22 @@ def generate_with_live_data(output_dir, mode="dashboard"):
                         or not all(math.isfinite(float(v)) for v in series.values)
                         or float(series.iloc[0]) <= 0):
                     continue
-                agri_trend.add_series(
-                    name, series.index.to_pydatetime().tolist(), series.values.tolist(),
-                    color=agri_trend_colors[name], linewidth=2.1,
+                agri_trend_series[name] = (
+                    series.index.to_pydatetime().tolist(), series.values.tolist(),
                 )
-                agri_trend_count += 1
-                agri_trend_names.append(name)
             except Exception as e:
                 print(f"   ⚠ Agricultural trend failed for {name}: {e}")
 
-        if agri_trend_count >= 4:
-            _t, _ = WEEKLY_TITLES["agri_trend_12m"][mode]
-            agri_trend.render(
-                title=_t, subtitle=f"{', '.join(agri_trend_names)}  ·  indexed to 100 at first close",
+        if len(agri_trend_series) >= 4:
+            _t, _s = WEEKLY_TITLES["agri_trend_12m"][mode]
+            agri_trend_fig = render_agri_small_multiples(
+                agri_trend_series, title=_t, subtitle=_s,
                 source="Yahoo Finance (CBOT · ICE continuous futures)",
-                normalize=True, ylabel="Indexed (first close = 100)",
+                date_text=date_label,
             )
-            agri_trend.save(output_dir / "24a_agri_trend_12m.png")
+            EconStyle.save_chart(agri_trend_fig, output_dir / "24a_agri_trend_12m.png")
         else:
-            _flag_skipped("Agricultural Commodities — 12-Month Trend", agri_trend_count, len(AGRI_TICKERS))
+            _flag_skipped("Agricultural Commodities — 12-Month Trend", len(agri_trend_series), len(AGRI_TICKERS))
     except Exception as e:
         print(f"   ⚠ Agricultural commodities failed: {e}")
 
@@ -2772,6 +2760,13 @@ def generate_with_live_data(output_dir, mode="dashboard"):
         "btc", "eth",                                              # Crypto Assets
         "vix", "india_vix", "move_index",                          # Volatility
     ]
+    summary_display_names = {
+        "us_2y": "2-Year",
+        "us_10y": "10-Year",
+        "us_30y": "30-Year",
+        "us_ig_oas": "IG Credit Spread (OAS)",
+        "us_hy_oas": "HY Credit Spread (OAS)",
+    }
     
     for ind_id in row_ids:
         if ind_id in weekly_data:
@@ -2809,11 +2804,14 @@ def generate_with_live_data(output_dir, mode="dashboard"):
             else:
                 weekly_str = EconStyle.format_change_label(w["change"], "abs")
 
-            level_scale = ind.get("summary_level_scale", 1)
-            level_unit = ind.get("summary_level_unit", "")
-            level_text = (f"{w['level'] * level_scale:,.0f} {level_unit}".strip()
-                          if level_unit else f"{w['level']:,.2f}")
-            table.add_row(ind["name"], level_text,
+            if ind_id in ("us_ig_oas", "us_hy_oas"):
+                level_text = f"{w['level']:.2f}%"
+            else:
+                level_scale = ind.get("summary_level_scale", 1)
+                level_unit = ind.get("summary_level_unit", "")
+                level_text = (f"{w['level'] * level_scale:,.0f} {level_unit}".strip()
+                              if level_unit else f"{w['level']:,.2f}")
+            table.add_row(summary_display_names.get(ind_id, ind["name"]), level_text,
                           weekly_str,
                           ytd_change=ytd_str,
                           category=ind.get("category", "misc"))

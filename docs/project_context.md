@@ -502,7 +502,7 @@ draws them instead — the snapshot table (00), the trend lines (02, 04, 08) and
 | `08_commodities_trend` | Commodities Trend | Commodities | 12 months, indexed | Yahoo: Brent, gold, silver, copper |
 | `23_crude_oil_curve` | Crude Oil Curve | Commodities | WTI futures curve today and a month ago; backwardation band | Yahoo: `CL<month><yy>.NYM` contracts, up to 15 |
 | `24_agri_weekly` | Agri Weekly | Commodities | Week's % change | Yahoo: ZW=F ZC=F ZS=F KC=F CC=F SB=F |
-| `24a_agri_trend_12m` | Agricultural Commodities — Trailing 12 Months | Commodities | Six agricultural and soft-commodity futures, indexed to 100 at each series' first available close | Yahoo continuous futures: ZW=F ZC=F ZS=F KC=F SB=F CC=F |
+| `24a_agri_trend_12m` | Agricultural Commodities — Trailing 12 Months | Commodities | Compact six-panel view grouped into grains/oilseeds and soft commodities; each future is independently scaled and indexed to 100 at its first close | Yahoo continuous futures: ZW=F ZC=F ZS=F KC=F SB=F CC=F |
 | `23d_commodity_cycle` | Commodity Cycle | Commodities | S&P GSCI deflated by US CPI since 1984, average = 100 | Yahoo ^SPGSCI + FRED CPIAUCSL |
 | `23c_commodities_breadth` | Commodities Breadth | Commodities | Share of 13 futures above their 200-day average, since 2008 | Yahoo (13 futures) |
 | `23b_gold_real_rates` | Gold vs Real Rates | Commodities | Gold against the 10-year TIPS yield, quarterly path | Yahoo GC=F + FRED DFII10 |

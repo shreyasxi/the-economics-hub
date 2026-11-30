@@ -270,8 +270,6 @@ INDICATORS = {
         "region": "US",
         "unit": "%",
         "change_type": "abs",
-        "summary_level_scale": 100,
-        "summary_level_unit": "bps",
         "color_key": "us",
     },
     "us_hy_oas": {
@@ -282,8 +280,6 @@ INDICATORS = {
         "region": "US",
         "unit": "%",
         "change_type": "abs",
-        "summary_level_scale": 100,
-        "summary_level_unit": "bps",
         "color_key": "us",
     },
     # ── FIXED: German Bund — now FRED source (monthly series) ──

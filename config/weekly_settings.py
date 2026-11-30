@@ -38,7 +38,7 @@ WEEKLY_SECTIONS: list[tuple[str, list[str]]] = [
     ]),
     ("Commodities", [
         "commodities_weekly", "commodities_trend",
-        "crude_oil_curve", "agri_weekly", "agri_trend_12m",
+        "agri_weekly", "agri_trend_12m", "crude_oil_curve",
         "commodity_cycle", "commodities_breadth",
         "gold_real_rates",
     ]),
