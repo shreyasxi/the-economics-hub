@@ -2755,13 +2755,14 @@ def generate_with_live_data(output_dir, mode="dashboard"):
         "sp500", "ftse100", "eurostoxx50", "nifty50", "nikkei225", # Equities
         "brent", "gold", "silver", "copper", "natgas",             # Commodities
         "dxy", "eurusd", "gbpusd", "usdinr", "usdjpy",             # FX
-        "us_2y", "us_10y", "us_30y", "de_10y",                     # Government yields
+        "us_2y", "us_5y", "us_10y", "us_30y", "de_10y",          # Government yields
         "us_ig_oas", "us_hy_oas",                                   # Corporate credit spreads
         "btc", "eth",                                              # Crypto Assets
         "vix", "india_vix", "move_index",                          # Volatility
     ]
     summary_display_names = {
         "us_2y": "2-Year",
+        "us_5y": "5-Year",
         "us_10y": "10-Year",
         "us_30y": "30-Year",
         "us_ig_oas": "IG Credit Spread (OAS)",
@@ -2804,7 +2805,8 @@ def generate_with_live_data(output_dir, mode="dashboard"):
             else:
                 weekly_str = EconStyle.format_change_label(w["change"], "abs")
 
-            if ind_id in ("us_ig_oas", "us_hy_oas"):
+            if ind_id in ("us_2y", "us_5y", "us_10y", "us_30y", "de_10y",
+                          "us_ig_oas", "us_hy_oas"):
                 level_text = f"{w['level']:.2f}%"
             else:
                 level_scale = ind.get("summary_level_scale", 1)
