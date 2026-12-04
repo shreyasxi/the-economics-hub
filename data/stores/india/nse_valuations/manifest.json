@@ -1,10 +1,10 @@
 {
   "audit_only": true,
-  "cutoff": "2026-11-28",
-  "generated_at": "2026-11-28T16:36:26.200896+00:00",
+  "cutoff": "2026-12-04",
+  "generated_at": "2026-12-04T07:33:20.863588+00:00",
   "start_month": "2016-10",
-  "expected_months": 122,
-  "validated_months": 122,
+  "expected_months": 123,
+  "validated_months": 123,
   "partial_month_note": "Current month is latest available as of cutoff, not a completed month-end.",
   "full_10_year_definition": "120 complete monthly observations October 2016\u2013September 2026; evaluated separately for each metric",
   "provisional_metric_choices": {
@@ -4020,11 +4020,11 @@
       "month": "2026-11",
       "status": "validated",
       "source": {
-        "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_27112026.csv",
-        "observation_date": "2026-11-27",
-        "retrieved_at": "2026-11-28T16:36:25.700662+00:00",
-        "sha256": "aad854b283950a876f6efa9ef779fb8d4a66b3d345ce190d19bbd871c2f81428",
-        "bytes": 17906,
+        "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_30112026.csv",
+        "observation_date": "2026-11-30",
+        "retrieved_at": "2026-12-04T07:33:20.296542+00:00",
+        "sha256": "b19acde22e87e18978b88b4cab8b0ed7f543411881f9f00f106558fe41829bc1",
+        "bytes": 17904,
         "content_type": "text/csv",
         "exact_target_names": [
           "Nifty 50",
@@ -4045,30 +4045,69 @@
       },
       "attempts": [
         {
-          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_28112026.csv",
-          "requested_date": "2026-11-28",
-          "retrieved_at": "2026-11-28T16:36:25.097267+00:00",
+          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_30112026.csv",
+          "requested_date": "2026-11-30",
+          "retrieved_at": "2026-12-04T07:33:20.296542+00:00",
+          "http_status": 200,
+          "content_type": "text/csv",
+          "sha256": "b19acde22e87e18978b88b4cab8b0ed7f543411881f9f00f106558fe41829bc1",
+          "outcome": "validated_csv"
+        }
+      ]
+    },
+    {
+      "month": "2026-12",
+      "status": "validated",
+      "source": {
+        "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_03122026.csv",
+        "observation_date": "2026-12-03",
+        "retrieved_at": "2026-12-04T07:33:19.948834+00:00",
+        "sha256": "a48edf69f13444590f7c8268b75f73a3903ddbdb7854c6cf6bababa60950448c",
+        "bytes": 17740,
+        "content_type": "text/csv",
+        "exact_target_names": [
+          "Nifty 50",
+          "Nifty Auto",
+          "Nifty Bank",
+          "Nifty Financial Services",
+          "Nifty FMCG",
+          "Nifty IT",
+          "Nifty Metal",
+          "Nifty Pharma",
+          "Nifty PSU Bank",
+          "Nifty Realty",
+          "Nifty Consumer Durables",
+          "Nifty Private Bank",
+          "Nifty Oil & Gas",
+          "Nifty Healthcare Index"
+        ]
+      },
+      "attempts": [
+        {
+          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv",
+          "requested_date": "2026-12-04",
+          "retrieved_at": "2026-12-04T07:33:19.491463+00:00",
           "http_status": 404,
           "content_type": "text/html;charset=UTF-8",
-          "sha256": "3ef78647cbb0224965b424a1763aabe3eb1e9fdb75befe2931e82a910432ed6a",
+          "sha256": "13227e3bec00a1bd9bf275dce9f67b18916929be7303fe0c756f8708c4014705",
           "outcome": "archive_not_found"
         },
         {
-          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_27112026.csv",
-          "requested_date": "2026-11-27",
-          "retrieved_at": "2026-11-28T16:36:25.700662+00:00",
+          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_03122026.csv",
+          "requested_date": "2026-12-03",
+          "retrieved_at": "2026-12-04T07:33:19.948834+00:00",
           "http_status": 200,
           "content_type": "text/csv",
-          "sha256": "aad854b283950a876f6efa9ef779fb8d4a66b3d345ce190d19bbd871c2f81428",
+          "sha256": "a48edf69f13444590f7c8268b75f73a3903ddbdb7854c6cf6bababa60950448c",
           "outcome": "validated_csv"
         }
       ]
     }
   ],
   "outputs": {
-    "monthly.csv": "868347f6eaa2c3e9bc672f99e78cbd0a1323333379208bcfc564b6196f45d000",
-    "extracted.csv": "ec4f0d1c90227498956d8c76dbc65413759c24e03f4ad7e4bde5f5372c8e0469",
-    "coverage.csv": "762275d4828c19a2f4bf3e7c8e1fbea920c9d89550ac93fc532d02e8d169d144",
-    "metric_details.json": "3330f304e9c9754fe154de998dfe0333476da668b01e9000dca279b3e8f5ea44"
+    "monthly.csv": "34bd755c1e5bdf96ab6d67434a8ed67a33225db621400cdf7de84235c182eaac",
+    "extracted.csv": "782a58ac6f917d83d682b70d19dfb90c0a3b479cd56ba95b5767afe6d9d3384e",
+    "coverage.csv": "31f5b89b6034170d54383c9fddeecebcdc4360db4ac0b66c8acdd2fffd3d0809",
+    "metric_details.json": "12b10741138c04926632f4d65b92bd5ef04b1e924e427c461ec2550e9a0c9249"
   }
 }
