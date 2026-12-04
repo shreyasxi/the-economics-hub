@@ -2,15 +2,15 @@
   "schema_version": 1,
   "title": "India Equity Market Performance Matrix",
   "requested_as_of": "2026-12-04",
-  "as_of": "2026-12-03",
-  "generated_at": "2026-12-04T11:53:27.666118+00:00",
-  "source_fetched_at": "2026-12-04T11:51:47.868873+00:00",
+  "as_of": "2026-12-04",
+  "generated_at": "2026-12-04T12:06:07.495936+00:00",
+  "source_fetched_at": "2026-12-04T12:04:23.503536+00:00",
   "source_url": "https://www.niftyindices.com/reports/historical-data",
   "return_method": "official NSE gross total-return index",
   "currency": "INR",
   "methodology_note": "Returns use official NSE gross total-return indices. Some newer indices include official NSE back-cast history prior to launch.",
   "relative_unit": "percentage points",
-  "relative_anchor": "2025-12-03",
+  "relative_anchor": "2025-12-04",
   "off_high_definition": "Latest gross TRI / highest observed gross TRI within the trailing five calendar years \u2212 1.",
   "groups": [
     {
@@ -27,38 +27,38 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 39004.75,
+          "latest_date": "2026-12-04",
+          "latest_level": 39081.35,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -0.911629017671145,
-            "1M": 7.761859820551398,
-            "YTD": -0.8359275987039116,
-            "1Y": -0.28780082894206416,
-            "3Y": 9.387580547680475,
-            "5Y": 9.591812897869524
+            "1W": 0.3580718049011944,
+            "1M": 7.296043663698382,
+            "YTD": -0.6411829087382248,
+            "1Y": -0.2753815011098615,
+            "3Y": 8.733212419200619,
+            "5Y": 9.62930998016136
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 39363.6
+              "date": "2026-11-27",
+              "level": 38941.91
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 36195.32
+              "date": "2026-11-04",
+              "level": 36423.85
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 39333.55
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 39117.33
+              "date": "2025-12-04",
+              "level": 39189.27
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 29783.34
+              "date": "2023-12-04",
+              "level": 30398.91
             },
             "5Y": {
               "date": "2021-12-03",
@@ -276,14 +276,14 @@
               "value": 98.78951989481234
             },
             {
-              "date": "2026-12-03",
-              "value": 98.94893512201074
+              "date": "2026-12-04",
+              "value": 99.1432573117529
             }
           ],
-          "off_5y_high": -1.9196759619565018,
+          "off_5y_high": -1.727059605709791,
           "high_5y_date": "2026-11-30",
           "high_5y_level": 39768.17,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -296,11 +296,11 @@
               "level": 33509.23
             },
             {
-              "date": "2026-12-03",
-              "level": 39004.75
+              "date": "2026-12-04",
+              "level": 39081.35
             }
           ],
-          "source_sha256": "e7fbd086cd32fe7d34710c57bb9486d4f1354b7fcc396751fbdd64d2320a5f82"
+          "source_sha256": "e2e5892d96ab78186013f7208dc093fbedd79b1a10fc0ea3f4b15ec3709a1bc2"
         },
         {
           "id": "nifty-next-50",
@@ -312,45 +312,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 106451.61,
+          "latest_date": "2026-12-04",
+          "latest_level": 106484.62,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 0.8987100325828168,
-            "1M": 5.474640594033708,
-            "YTD": 6.797280758631463,
-            "1Y": 8.301860647677039,
-            "3Y": 15.745874637606239,
-            "5Y": 12.602990933565339
+            "1W": 1.068922635703906,
+            "1M": 3.754294611022546,
+            "YTD": 6.8303979490416555,
+            "1Y": 8.08272029399497,
+            "3Y": 15.051404744010766,
+            "5Y": 12.602654799368862
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 105503.44
+              "date": "2026-11-27",
+              "level": 105358.42
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 100926.26
+              "date": "2026-11-04",
+              "level": 102631.53
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 99676.33
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 98291.58
+              "date": "2025-12-04",
+              "level": 98521.41
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 68587.42
+              "date": "2023-12-04",
+              "level": 69914.85
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 58808.2
             }
           },
-          "vs_nifty50_1y": 8.589661476619103,
+          "vs_nifty50_1y": 8.358101795104833,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -561,14 +561,14 @@
               "value": 106.70765290485961
             },
             {
-              "date": "2026-12-03",
-              "value": 107.81484243066177
+              "date": "2026-12-04",
+              "value": 107.84827516078803
             }
           ],
-          "off_5y_high": -3.8097103826020384,
+          "off_5y_high": -3.7798823559496486,
           "high_5y_date": "2024-09-27",
           "high_5y_level": 110667.73,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -581,11 +581,11 @@
               "level": 96518.4
             },
             {
-              "date": "2026-12-03",
-              "level": 106451.61
+              "date": "2026-12-04",
+              "level": 106484.62
             }
           ],
-          "source_sha256": "709f24495ac4da8a2816a9d332f23e78401512cf4bc01959aa4823a3dd80a6fa"
+          "source_sha256": "c732b4f04170c9cc88545b49a3ff191a2705207e1c92dff4c47feeb2a0ed49dc"
         },
         {
           "id": "nifty-500",
@@ -597,45 +597,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 38722.88,
+          "latest_date": "2026-12-04",
+          "latest_level": 38750.28,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -0.15463020381432102,
-            "1M": 6.836827711941651,
-            "YTD": 1.6320280853078684,
-            "1Y": 2.2976963860055877,
-            "3Y": 10.915425056460837,
-            "5Y": 11.209207291058366
+            "1W": 0.4881484485779186,
+            "1M": 5.741460586008107,
+            "YTD": 1.7039420950493378,
+            "1Y": 2.2630990166187415,
+            "3Y": 10.290634778258333,
+            "5Y": 11.218466807235083
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 38782.85
+              "date": "2026-11-27",
+              "level": 38562.04
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 36244.88
+              "date": "2026-11-04",
+              "level": 36646.25
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 38101.06
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 37853.13
+              "date": "2025-12-04",
+              "level": 37892.73
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 28360.55
+              "date": "2023-12-04",
+              "level": 28882.17
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 22766.46
             }
           },
-          "vs_nifty50_1y": 2.585497214947652,
+          "vs_nifty50_1y": 2.538480517728603,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -846,14 +846,14 @@
               "value": 101.36421764290718
             },
             {
-              "date": "2026-12-03",
-              "value": 101.78700183082059
+              "date": "2026-12-04",
+              "value": 101.85902549874417
             }
           ],
-          "off_5y_high": -1.3963148085761712,
+          "off_5y_high": -1.3265436300314626,
           "high_5y_date": "2026-11-30",
           "high_5y_level": 39271.23,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -866,11 +866,11 @@
               "level": 33387.37
             },
             {
-              "date": "2026-12-03",
-              "level": 38722.88
+              "date": "2026-12-04",
+              "level": 38750.28
             }
           ],
-          "source_sha256": "bd168decf40c0cb7948b06c981a790d314bbe1a44493d2249832e0f403afb68e"
+          "source_sha256": "12a456a2f01b97cfb61cd61803b56cf320296900f6e1647a11f8a1a5cf66619d"
         }
       ]
     },
@@ -888,45 +888,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 29086.58,
+          "latest_date": "2026-12-04",
+          "latest_level": 29062.21,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 0.3323187389963067,
-            "1M": 5.635704635588423,
-            "YTD": 2.6620806251511198,
-            "1Y": 3.343000894986692,
-            "3Y": 12.794041693709879,
-            "5Y": 15.505588228930911
+            "1W": 0.23639642722015353,
+            "1M": 3.8871426738145143,
+            "YTD": 2.576065875227429,
+            "1Y": 3.30020111083702,
+            "3Y": 12.329724132557551,
+            "5Y": 15.477123161861117
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 28990.24
+              "date": "2026-11-27",
+              "level": 28993.67
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 27534.8
+              "date": "2026-11-04",
+              "level": 27974.79
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 28332.35
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 28145.67
+              "date": "2025-12-04",
+              "level": 28133.74
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 20254.06
+              "date": "2023-12-04",
+              "level": 20502.65
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 14148.83
             }
           },
-          "vs_nifty50_1y": 3.630801723928756,
+          "vs_nifty50_1y": 3.5755826119468814,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -1137,14 +1137,14 @@
               "value": 102.65211851189908
             },
             {
-              "date": "2026-12-03",
-              "value": 102.9810664626394
+              "date": "2026-12-04",
+              "value": 102.89478445252702
             }
           ],
-          "off_5y_high": -3.305711218753915,
+          "off_5y_high": -3.386725893480169,
           "high_5y_date": "2026-08-31",
           "high_5y_level": 30080.97,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -1157,11 +1157,11 @@
               "level": 24464.18
             },
             {
-              "date": "2026-12-03",
-              "level": 29086.58
+              "date": "2026-12-04",
+              "level": 29062.21
             }
           ],
-          "source_sha256": "0c8ac34f591b3d02a7a1b84ef1432ee9cd7c548bd5c413c4bd4e53c2c55ad1b0"
+          "source_sha256": "f08eee8d4c0928db07c32fe1571bdb0d0d53607d60240229395fb6ea0cd3c41e"
         },
         {
           "id": "niftysmallcap250",
@@ -1173,45 +1173,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 23085.82,
+          "latest_date": "2026-12-04",
+          "latest_level": 23027.82,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 1.7804442116605257,
-            "1M": 5.873051324019651,
-            "YTD": 8.8301819193219,
-            "1Y": 9.241601093276275,
-            "3Y": 11.277935396859085,
-            "5Y": 14.451671918058985
+            "1W": 0.9861886230459804,
+            "1M": 3.563171194929926,
+            "YTD": 8.556760808383657,
+            "1Y": 9.226816275245376,
+            "3Y": 10.758279082768695,
+            "5Y": 14.385677436146604
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 22681.98
+              "date": "2026-11-27",
+              "level": 22802.94
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 21805.19
+              "date": "2026-11-04",
+              "level": 22235.53
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 21212.7
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 21132.81
+              "date": "2025-12-04",
+              "level": 21082.57
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 16742.96
+              "date": "2023-12-04",
+              "level": 16947.04
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 11756.41
             }
           },
-          "vs_nifty50_1y": 9.529401922218339,
+          "vs_nifty50_1y": 9.502197776355239,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -1422,14 +1422,14 @@
               "value": 108.73719462735846
             },
             {
-              "date": "2026-12-03",
-              "value": 110.08612496775261
+              "date": "2026-12-04",
+              "value": 109.80954846979284
             }
           ],
-          "off_5y_high": -2.4320746806597127,
+          "off_5y_high": -2.6772008953023674,
           "high_5y_date": "2026-09-08",
           "high_5y_level": 23661.28,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -1442,11 +1442,11 @@
               "level": 19864.0
             },
             {
-              "date": "2026-12-03",
-              "level": 23085.82
+              "date": "2026-12-04",
+              "level": 23027.82
             }
           ],
-          "source_sha256": "c108725a325585e5b121364ebe04e6980cbb14e6a316240ecef9d29fd98db836"
+          "source_sha256": "aa970e6c808fe2023d563b2f9b7553f3440e1e25748f0cd737b243e704857337"
         },
         {
           "id": "nifty-microcap-250",
@@ -1458,45 +1458,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 31482.93,
+          "latest_date": "2026-12-04",
+          "latest_level": 31487.58,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 1.5542351723003334,
-            "1M": 3.342191661573346,
-            "YTD": 11.918017372695333,
-            "1Y": 10.539493475687078,
-            "3Y": 12.446294098257326,
-            "5Y": 20.628142320558073
+            "1W": 0.7346291103543345,
+            "1M": 1.1533459948034785,
+            "YTD": 11.934547561619402,
+            "1Y": 11.157678465207166,
+            "3Y": 12.033828635636358,
+            "5Y": 20.619321714059847
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 31001.1
+              "date": "2026-11-27",
+              "level": 31257.95
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 30464.74
+              "date": "2026-11-04",
+              "level": 31128.56
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 28130.35
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 28481.16
+              "date": "2025-12-04",
+              "level": 28326.95
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 22127.17
+              "date": "2023-12-04",
+              "level": 22390.2
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 12327.86
             }
           },
-          "vs_nifty50_1y": 10.827294304629142,
+          "vs_nifty50_1y": 11.433059966317028,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -1707,14 +1707,14 @@
               "value": 111.5940466419449
             },
             {
-              "date": "2026-12-03",
-              "value": 112.39724802314568
+              "date": "2026-12-04",
+              "value": 112.41384899399903
             }
           ],
-          "off_5y_high": -6.233548467799821,
+          "off_5y_high": -6.219699248568167,
           "high_5y_date": "2026-09-23",
           "high_5y_level": 33575.9,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -1727,11 +1727,11 @@
               "level": 25715.6
             },
             {
-              "date": "2026-12-03",
-              "level": 31482.93
+              "date": "2026-12-04",
+              "level": 31487.58
             }
           ],
-          "source_sha256": "9ca6288efd1ae5d91495c4c8941ee4ed38c235ddac7294288d08a4eef7cebea6"
+          "source_sha256": "ffaa12882096dbc7b5aaadafe349a0dfc97f860dfafb3e57be676574ed605356"
         }
       ]
     },
@@ -1749,45 +1749,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 88820.84,
+          "latest_date": "2026-12-04",
+          "latest_level": 90004.27,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -0.4085877887417322,
-            "1M": 13.928068483435752,
-            "YTD": 6.897109075541308,
-            "1Y": 7.31790774831107,
-            "3Y": 13.033850739356833,
-            "5Y": 12.714047867777767
+            "1W": 1.7097501912335167,
+            "1M": 14.674652230577356,
+            "YTD": 8.321383443958318,
+            "1Y": 8.857008468310635,
+            "3Y": 12.225226353607276,
+            "5Y": 13.005289552652965
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 89185.24
+              "date": "2026-11-27",
+              "level": 88491.29
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 77962.21
+              "date": "2026-11-04",
+              "level": 78486.63
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 83090.03
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 82764.23
+              "date": "2025-12-04",
+              "level": 82681.19
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 61455.61
+              "date": "2023-12-04",
+              "level": 63673.3
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 48827.02
             }
           },
-          "vs_nifty50_1y": 7.605708577253134,
+          "vs_nifty50_1y": 9.132389969420498,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -1998,14 +1998,14 @@
               "value": 106.15247106490644
             },
             {
-              "date": "2026-12-03",
-              "value": 106.54779298686555
+              "date": "2026-12-04",
+              "value": 107.96741314193778
             }
           ],
-          "off_5y_high": -2.332979373452526,
+          "off_5y_high": -1.0316847423718412,
           "high_5y_date": "2026-11-30",
           "high_5y_level": 90942.51,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -2018,11 +2018,11 @@
               "level": 66878.49
             },
             {
-              "date": "2026-12-03",
-              "level": 88820.84
+              "date": "2026-12-04",
+              "level": 90004.27
             }
           ],
-          "source_sha256": "1528c5f18bbd38134cf8580de94d405332d620ff2c3a71475c881e3dac46e250"
+          "source_sha256": "15cdce1a5456f5948ca14786a398d9451c1887451f6394b2dd5c5f1b3fa09a8b"
         },
         {
           "id": "nifty-financial-services-ex-bank",
@@ -2034,45 +2034,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 43289.94,
+          "latest_date": "2026-12-04",
+          "latest_level": 43008.45,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -1.0350979545853511,
-            "1M": 9.151409023346947,
-            "YTD": 1.637208896097242,
-            "1Y": 2.7819301091403625,
-            "3Y": 14.620653351155788,
-            "5Y": 12.820347582407688
+            "1W": -0.6303878650567141,
+            "1M": 6.949240672812307,
+            "YTD": 0.9763196009824116,
+            "1Y": 1.774503964521279,
+            "3Y": 13.76477612672662,
+            "5Y": 12.66586449393996
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 43742.72
+              "date": "2026-11-27",
+              "level": 43281.29
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 39660.45
+              "date": "2026-11-04",
+              "level": 40213.89
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 42592.61
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 42118.24
+              "date": "2025-12-04",
+              "level": 42258.57
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 28723.23
+              "date": "2023-12-04",
+              "level": 29207.34
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 23685.67
             }
           },
-          "vs_nifty50_1y": 3.0697309380824267,
+          "vs_nifty50_1y": 2.0498854656311405,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -2283,14 +2283,14 @@
               "value": 100.92868882429977
             },
             {
-              "date": "2026-12-03",
-              "value": 100.94885996888281
+              "date": "2026-12-04",
+              "value": 100.29244661759054
             }
           ],
-          "off_5y_high": -2.719301537549512,
+          "off_5y_high": -3.3518629088564733,
           "high_5y_date": "2026-08-03",
           "high_5y_level": 44500.03,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -2303,11 +2303,11 @@
               "level": 30412.9
             },
             {
-              "date": "2026-12-03",
-              "level": 43289.94
+              "date": "2026-12-04",
+              "level": 43008.45
             }
           ],
-          "source_sha256": "39bcd989ecf3a8f28000caffb35814af0e72a033ee04371c6b88ca7cb303c024"
+          "source_sha256": "da9676a51affc31a5e639b9cf05d57eb82281a12708440a1c55ccc7e5adc6d4d"
         },
         {
           "id": "nifty-psu-bank",
@@ -2319,45 +2319,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 12923.52,
+          "latest_date": "2026-12-04",
+          "latest_level": 13174.55,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -1.2182314318690768,
-            "1M": 14.229953330504873,
-            "YTD": 11.13880224659387,
-            "1Y": 14.908316224778417,
-            "3Y": 23.207704083232983,
-            "5Y": 30.363087264995524
+            "1W": 1.1050953336582126,
+            "1M": 15.590461509035647,
+            "YTD": 13.29759284915124,
+            "1Y": 17.09066637752208,
+            "3Y": 22.493913348808505,
+            "5Y": 30.84644140220054
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 13082.9
+              "date": "2026-11-27",
+              "level": 13030.55
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 11313.6
+              "date": "2026-11-04",
+              "level": 11397.61
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 11628.27
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 11246.81
+              "date": "2025-12-04",
+              "level": 11251.58
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 6900.95
+              "date": "2023-12-04",
+              "level": 7166.91
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 3433.1
             }
           },
-          "vs_nifty50_1y": 15.196117053720481,
+          "vs_nifty50_1y": 17.366047878631942,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -2568,14 +2568,14 @@
               "value": 114.0830100534145
             },
             {
-              "date": "2026-12-03",
-              "value": 113.1459579285221
+              "date": "2026-12-04",
+              "value": 115.34373607401163
             }
           ],
-          "off_5y_high": -4.728443125029025,
+          "off_5y_high": -2.877862252145802,
           "high_5y_date": "2026-11-20",
           "high_5y_level": 13564.93,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -2588,11 +2588,11 @@
               "level": 9902.66
             },
             {
-              "date": "2026-12-03",
-              "level": 12923.52
+              "date": "2026-12-04",
+              "level": 13174.55
             }
           ],
-          "source_sha256": "acbb867f1c9f745d41d3ff1aedf44bf199977c4adcb89ce653b2791080e317e0"
+          "source_sha256": "4c48d94cb5c4f72a1278ca0c73ac6de955e2e1b5321049e01184b496c6023933"
         },
         {
           "id": "nifty-it",
@@ -2604,45 +2604,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 46789.42,
+          "latest_date": "2026-12-04",
+          "latest_level": 47697.66,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -3.2647267272184477,
-            "1M": -0.7822164921127417,
-            "YTD": -13.31134747962449,
-            "1Y": -13.176594019743437,
-            "3Y": 1.7140389105193776,
-            "5Y": -0.10098653683946468
+            "1W": 0.5061163184636674,
+            "1M": 2.6885482227120283,
+            "YTD": -11.628614465086018,
+            "1Y": -12.725613983469742,
+            "3Y": 2.3011562873592295,
+            "5Y": 0.2837663759012399
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 48368.52
+              "date": "2026-11-27",
+              "level": 47457.47
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 47158.3
+              "date": "2026-11-04",
+              "level": 46448.86
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 53974.1
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 53890.33
+              "date": "2025-12-04",
+              "level": 54652.53
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 44458.98
+              "date": "2023-12-04",
+              "level": 44550.1
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 47026.36
             }
           },
-          "vs_nifty50_1y": -12.888793190801373,
+          "vs_nifty50_1y": -12.45023248235988,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -2853,14 +2853,14 @@
               "value": 86.06441936969776
             },
             {
-              "date": "2026-12-03",
-              "value": 84.85290650649779
+              "date": "2026-12-04",
+              "value": 86.5000054405188
             }
           ],
-          "off_5y_high": -26.847914318912647,
+          "off_5y_high": -25.427942660811496,
           "high_5y_date": "2024-12-13",
           "high_5y_level": 63961.84,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -2873,11 +2873,11 @@
               "level": 46032.34
             },
             {
-              "date": "2026-12-03",
-              "level": 46789.42
+              "date": "2026-12-04",
+              "level": 47697.66
             }
           ],
-          "source_sha256": "408abce9697a3fe862c78c5c152e0b825386e1ea0d6e7eac000bd61b29677bde"
+          "source_sha256": "55d886a93306e0200866e032aedc90ac7ab253f1982099e95383e85b138d2b07"
         },
         {
           "id": "nifty-auto",
@@ -2889,45 +2889,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 37660.8,
+          "latest_date": "2026-12-04",
+          "latest_level": 37426.72,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -1.7276619795636439,
-            "1M": 7.378049667137998,
-            "YTD": 0.842955294530956,
-            "1Y": 2.834131468705614,
-            "3Y": 18.195204684767763,
-            "5Y": 22.248150952390834
+            "1W": -0.8716536947151465,
+            "1M": 5.491209892633631,
+            "YTD": 0.21616778668875902,
+            "1Y": 1.8672213287230122,
+            "3Y": 17.543565846149043,
+            "5Y": 22.082444018570555
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 38322.89
+              "date": "2026-11-27",
+              "level": 37755.82
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 35073.09
+              "date": "2026-11-04",
+              "level": 35478.52
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 37345.99
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 36622.86
+              "date": "2025-12-04",
+              "level": 36740.69
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 22784.67
+              "date": "2023-12-04",
+              "level": 23042.9
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 13795.51
             }
           },
-          "vs_nifty50_1y": 3.121932297647678,
+          "vs_nifty50_1y": 2.1426028298328736,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -3138,14 +3138,14 @@
               "value": 102.00380233170414
             },
             {
-              "date": "2026-12-03",
-              "value": 101.74708955742038
+              "date": "2026-12-04",
+              "value": 101.11468241992992
             }
           ],
-          "off_5y_high": -5.102461210888032,
+          "off_5y_high": -5.692295093326949,
           "high_5y_date": "2026-08-07",
           "high_5y_level": 39685.75,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -3158,11 +3158,11 @@
               "level": 30969.36
             },
             {
-              "date": "2026-12-03",
-              "level": 37660.8
+              "date": "2026-12-04",
+              "level": 37426.72
             }
           ],
-          "source_sha256": "f03e76b61532f1c3bd4a23adee590ca6242be106db02c6b56ab685b17bbcbad9"
+          "source_sha256": "323abea67b0b3003e8d3c5487af2048095a045a7154b7704d123e529d47e3774"
         },
         {
           "id": "nifty-pharma",
@@ -3174,45 +3174,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 37467.56,
+          "latest_date": "2026-12-04",
+          "latest_level": 37404.56,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 2.7499678456944343,
-            "1M": 9.84197790587158,
-            "YTD": 32.33421032090398,
-            "1Y": 31.270014112357902,
-            "3Y": 23.26739289978248,
-            "5Y": 18.185106999984836
+            "1W": 2.9923335135020546,
+            "1M": 9.19604723466989,
+            "YTD": 32.111696358152805,
+            "1Y": 30.757834550677863,
+            "3Y": 23.317749019884925,
+            "5Y": 18.1345479105256
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 36464.79
+              "date": "2026-11-27",
+              "level": 36317.81
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 34110.42
+              "date": "2026-11-04",
+              "level": 34254.5
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 28312.83
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 28542.36
+              "date": "2025-12-04",
+              "level": 28605.98
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 19977.96
+              "date": "2023-12-04",
+              "level": 19942.77
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 16251.42
             }
           },
-          "vs_nifty50_1y": 31.557814941299966,
+          "vs_nifty50_1y": 31.033216051787726,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -3423,14 +3423,14 @@
               "value": 127.02390096015152
             },
             {
-              "date": "2026-12-03",
-              "value": 131.04522631344057
+              "date": "2026-12-04",
+              "value": 130.82487971873982
             }
           ],
-          "off_5y_high": 0.0,
+          "off_5y_high": -0.16814545703003336,
           "high_5y_date": "2026-12-03",
           "high_5y_level": 37467.56,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -3443,11 +3443,11 @@
               "level": 23800.79
             },
             {
-              "date": "2026-12-03",
-              "level": 37467.56
+              "date": "2026-12-04",
+              "level": 37404.56
             }
           ],
-          "source_sha256": "100fa6cc40714bdc08b864acab7f0c29a8680372882ca0a47f7ed070d1e7a637"
+          "source_sha256": "a81b2941d95900aac754789f1247810d51eee7d307d3b93b4d79d14cad3e6ad6"
         },
         {
           "id": "nifty-fmcg",
@@ -3459,45 +3459,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 81190.8,
+          "latest_date": "2026-12-04",
+          "latest_level": 81871.12,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -1.7562812620133705,
-            "1M": 7.312198893713195,
-            "YTD": -11.171785662551947,
-            "1Y": -10.320556393664916,
-            "3Y": -1.6751822639519465,
-            "5Y": 7.168461077041477
+            "1W": -0.004775570769255388,
+            "1M": 6.5888506228533705,
+            "YTD": -10.427469671355261,
+            "1Y": -9.995338774361507,
+            "3Y": -1.6389730373648215,
+            "5Y": 7.343319657050551
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 82642.23
+              "date": "2026-11-27",
+              "level": 81875.03
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 75658.5
+              "date": "2026-11-04",
+              "level": 76810.21
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 91402.04
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 90534.46
+              "date": "2025-12-04",
+              "level": 90963.2
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 85420.59
+              "date": "2023-12-04",
+              "level": 86033.28
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 57437.09
             }
           },
-          "vs_nifty50_1y": -10.032755564722851,
+          "vs_nifty50_1y": -9.719957273251644,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -3708,14 +3708,14 @@
               "value": 90.0194793835952
             },
             {
-              "date": "2026-12-03",
-              "value": 89.26718618286432
+              "date": "2026-12-04",
+              "value": 90.01518043965112
             }
           ],
-          "off_5y_high": -24.01041362486691,
+          "off_5y_high": -23.373676021558033,
           "high_5y_date": "2024-09-23",
           "high_5y_level": 106844.64,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -3728,11 +3728,11 @@
               "level": 87785.01
             },
             {
-              "date": "2026-12-03",
-              "level": 81190.8
+              "date": "2026-12-04",
+              "level": 81871.12
             }
           ],
-          "source_sha256": "b05fc01ff85961c673589f212475cf0fa276123325044fd2e64c15e190e1c955"
+          "source_sha256": "bfc9452036e751cf2a95a0ade965e834a1b59d8af1773414eae8efa4a2875193"
         },
         {
           "id": "nifty-metal",
@@ -3744,45 +3744,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 18084.91,
+          "latest_date": "2026-12-04",
+          "latest_level": 18050.38,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 0.9413800320937638,
-            "1M": -2.609549319879012,
-            "YTD": 7.139298368879743,
-            "1Y": 16.558400335143332,
-            "3Y": 19.588680659605217,
-            "5Y": 18.47636695745023
+            "1W": -0.6465270499960374,
+            "1M": -5.440340135199129,
+            "YTD": 6.934734454949432,
+            "1Y": 16.264965175994405,
+            "3Y": 18.908775421658184,
+            "5Y": 18.42011918268962
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 17916.25
+              "date": "2026-11-27",
+              "level": 18167.84
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 18569.49
+              "date": "2026-11-04",
+              "level": 19088.88
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 16879.81
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 15515.75
+              "date": "2025-12-04",
+              "level": 15525.21
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 10562.52
+              "date": "2023-12-04",
+              "level": 10734.78
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 7748.33
             }
           },
-          "vs_nifty50_1y": 16.846201164085397,
+          "vs_nifty50_1y": 16.540346677104267,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -3993,14 +3993,14 @@
               "value": 116.24181427890474
             },
             {
-              "date": "2026-12-03",
-              "value": 115.71120999913624
+              "date": "2026-12-04",
+              "value": 115.49027950618549
             }
           ],
-          "off_5y_high": -13.094179755864788,
+          "off_5y_high": -13.260111351489535,
           "high_5y_date": "2026-05-27",
           "high_5y_level": 20809.78,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -4013,11 +4013,11 @@
               "level": 14679.99
             },
             {
-              "date": "2026-12-03",
-              "level": 18084.91
+              "date": "2026-12-04",
+              "level": 18050.38
             }
           ],
-          "source_sha256": "e2294edca090b8cd9be49f3f5cc8db161b31684a743fac3b9251886747190000"
+          "source_sha256": "828e092a403c775bd4cfea85e3a2f17a9e2063a4e7f53eab6f7e0474e4df9647"
         },
         {
           "id": "nifty-realty",
@@ -4029,45 +4029,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 1063.27,
+          "latest_date": "2026-12-04",
+          "latest_level": 1064.4,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -1.9557760401298308,
-            "1M": 13.358636203716534,
-            "YTD": 9.154090955754036,
-            "1Y": 8.239593619252172,
-            "3Y": 10.04410757263603,
-            "5Y": 14.363435503791532
+            "1W": -0.42937726264978826,
+            "1M": 10.338250386142423,
+            "YTD": 9.270095472744089,
+            "1Y": 7.775336418221768,
+            "3Y": 9.36591408508336,
+            "5Y": 14.379320759401137
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 1084.48
+              "date": "2026-11-27",
+              "level": 1068.99
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 937.97
+              "date": "2026-11-04",
+              "level": 964.67
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 974.1
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 982.33
+              "date": "2025-12-04",
+              "level": 987.61
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 797.42
+              "date": "2023-12-04",
+              "level": 813.64
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 543.56
             }
           },
-          "vs_nifty50_1y": 8.527394448194237,
+          "vs_nifty50_1y": 8.050717919331628,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -4278,14 +4278,14 @@
               "value": 107.86982845610495
             },
             {
-              "date": "2026-12-03",
-              "value": 107.29263370332998
+              "date": "2026-12-04",
+              "value": 107.40665993945511
             }
           ],
-          "off_5y_high": -16.207355803708644,
+          "off_5y_high": -16.11830439819375,
           "high_5y_date": "2024-06-18",
           "high_5y_level": 1268.93,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -4298,11 +4298,11 @@
               "level": 1104.2
             },
             {
-              "date": "2026-12-03",
-              "level": 1063.27
+              "date": "2026-12-04",
+              "level": 1064.4
             }
           ],
-          "source_sha256": "4615382530e2eea6f4cb2e3a2e60a8e2b58ed42c955af8891c60ad7984c373ce"
+          "source_sha256": "d078329b7b4f8751be057bb82f5baaba3b45f4b9428be78bf091d97bd9e077bf"
         },
         {
           "id": "nifty-energy",
@@ -4314,45 +4314,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 66076.43,
+          "latest_date": "2026-12-04",
+          "latest_level": 65670.29,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 1.021259641722061,
-            "1M": 2.819856196919379,
-            "YTD": 6.683670026113719,
-            "1Y": 7.354209396210409,
-            "3Y": 9.397223171014147,
-            "5Y": 11.479010638400112
+            "1W": 0.2516584882110484,
+            "1M": 0.015671641791037416,
+            "YTD": 6.027936873696049,
+            "1Y": 7.056957408082121,
+            "3Y": 8.257918820295163,
+            "5Y": 11.335065085556328
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 65408.44
+              "date": "2026-11-27",
+              "level": 65505.44
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 64264.27
+              "date": "2026-11-04",
+              "level": 65660.0
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 61936.78
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 61549.92
+              "date": "2025-12-04",
+              "level": 61341.45
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 50441.43
+              "date": "2023-12-04",
+              "level": 51756.67
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 38380.74
             }
           },
-          "vs_nifty50_1y": 7.6420102251524735,
+          "vs_nifty50_1y": 7.332338909191982,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -4563,14 +4563,14 @@
               "value": 106.83182528135617
             },
             {
-              "date": "2026-12-03",
-              "value": 107.76304418344125
+              "date": "2026-12-04",
+              "value": 107.10067663778749
             }
           ],
-          "off_5y_high": -14.320759536674332,
+          "off_5y_high": -14.84738857401451,
           "high_5y_date": "2024-08-01",
           "high_5y_level": 77120.7,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -4583,11 +4583,11 @@
               "level": 69584.29
             },
             {
-              "date": "2026-12-03",
-              "level": 66076.43
+              "date": "2026-12-04",
+              "level": 65670.29
             }
           ],
-          "source_sha256": "489f221dcfe7bdc0b1378fec5d751b27e0ec8175c22b8079620c68ed04c7abdb"
+          "source_sha256": "b08d281b8cad6bb6d02a1f5a0c60cf837e88ec9a014c4a9d0755d5ec9c87fc78"
         },
         {
           "id": "nifty-consumer-durables-index",
@@ -4599,45 +4599,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 44643.41,
+          "latest_date": "2026-12-04",
+          "latest_level": 44109.15,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 0.08036754308016203,
-            "1M": 6.670507212492494,
-            "YTD": 4.303255372761039,
-            "1Y": 3.8105852665337947,
-            "3Y": 9.152152522160794,
-            "5Y": 6.626843803438631
+            "1W": -1.3715455338627947,
+            "1M": 3.2916505672837104,
+            "YTD": 3.0550295491635238,
+            "1Y": 3.20884856857262,
+            "3Y": 8.636280729630341,
+            "5Y": 6.366776162526988
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 44607.56
+              "date": "2026-11-27",
+              "level": 44722.54
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 41851.69
+              "date": "2026-11-04",
+              "level": 42703.5
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 42801.55
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 43004.68
+              "date": "2025-12-04",
+              "level": 42737.76
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 34310.43
+              "date": "2023-12-04",
+              "level": 34401.66
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 32392.44
             }
           },
-          "vs_nifty50_1y": 4.098386095475859,
+          "vs_nifty50_1y": 3.4842300696824813,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -4848,14 +4848,14 @@
               "value": 104.71960763285779
             },
             {
-              "date": "2026-12-03",
-              "value": 104.53432158801357
+              "date": "2026-12-04",
+              "value": 103.2833305312907
             }
           ],
-          "off_5y_high": -13.103037638264903,
+          "off_5y_high": -14.142957552791612,
           "high_5y_date": "2024-09-23",
           "high_5y_level": 51375.11,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -4868,11 +4868,11 @@
               "level": 41045.99
             },
             {
-              "date": "2026-12-03",
-              "level": 44643.41
+              "date": "2026-12-04",
+              "level": 44109.15
             }
           ],
-          "source_sha256": "493f2f79f7b0718d7b424a869b3e70f37ea6337445cb368cb4b7f7d5ca5e6f36"
+          "source_sha256": "cea4d8d8e2fb7ecb6379911c7157c5f1c38c2e9e21c6f3d6278a08e7e4888702"
         },
         {
           "id": "nifty-capital-goods",
@@ -4884,45 +4884,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 20207.91,
+          "latest_date": "2026-12-04",
+          "latest_level": 20045.46,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 4.686893720675189,
-            "1M": 3.790091207078805,
-            "YTD": 9.574945139081304,
-            "1Y": 8.790550340079651,
-            "3Y": 15.535908387457088,
-            "5Y": 24.279154100736267
+            "1W": 2.4141493306575335,
+            "1M": -0.006285317498333498,
+            "YTD": 8.694079684027134,
+            "1Y": 8.43859578892474,
+            "3Y": 14.59299799586653,
+            "5Y": 24.064015471677802
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 19303.19
+              "date": "2026-11-27",
+              "level": 19572.94
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 19469.98
+              "date": "2026-11-04",
+              "level": 20046.72
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 18442.09
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 18575.06
+              "date": "2025-12-04",
+              "level": 18485.54
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 13091.34
+              "date": "2023-12-04",
+              "level": 13319.91
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 6817.02
             }
           },
-          "vs_nifty50_1y": 9.078351169021715,
+          "vs_nifty50_1y": 8.713977290034602,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -5133,14 +5133,14 @@
               "value": 106.52514067424586
             },
             {
-              "date": "2026-12-03",
-              "value": 109.98094591218792
+              "date": "2026-12-04",
+              "value": 109.09681664481516
             }
           ],
-          "off_5y_high": -9.17981021515959,
+          "off_5y_high": -9.909907480564451,
           "high_5y_date": "2026-06-22",
           "high_5y_level": 22250.46,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -5153,11 +5153,11 @@
               "level": 19493.88
             },
             {
-              "date": "2026-12-03",
-              "level": 20207.91
+              "date": "2026-12-04",
+              "level": 20045.46
             }
           ],
-          "source_sha256": "f4f04a5f4722af20999f6c02ee4c5369361cada944a39b53aef2fd0e196feff5"
+          "source_sha256": "3932ef206218a7949139353457e43531a13416a7e65f193485dccbebc2dad256"
         },
         {
           "id": "nifty-chemicals",
@@ -5169,45 +5169,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 42370.48,
+          "latest_date": "2026-12-04",
+          "latest_level": 42125.2,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 3.0368409072781155,
-            "1M": 7.068351641131776,
-            "YTD": 1.502274133048176,
-            "1Y": 4.074378563622827,
-            "3Y": 7.140654276623826,
-            "5Y": 6.869989998069892
+            "1W": 1.0581245188516553,
+            "1M": 4.805062265729143,
+            "YTD": 0.9146839570729481,
+            "1Y": 2.9830094120523176,
+            "3Y": 6.813312176476782,
+            "5Y": 6.74213867782627
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 41121.68
+              "date": "2026-11-27",
+              "level": 41684.13
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 39573.3
+              "date": "2026-11-04",
+              "level": 40193.86
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 41743.38
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 40711.73
+              "date": "2025-12-04",
+              "level": 40905.0
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 34436.26
+              "date": "2023-12-04",
+              "level": 34565.77
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 30395.15
             }
           },
-          "vs_nifty50_1y": 4.362179392564891,
+          "vs_nifty50_1y": 3.258390913162179,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -5418,14 +5418,14 @@
               "value": 101.72917583370977
             },
             {
-              "date": "2026-12-03",
-              "value": 103.40419747464284
+              "date": "2026-12-04",
+              "value": 102.80559718603197
             }
           ],
-          "off_5y_high": -7.1388730420649305,
+          "off_5y_high": -7.676440169466902,
           "high_5y_date": "2025-06-30",
           "high_5y_level": 45627.79,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -5438,11 +5438,11 @@
               "level": 36666.13
             },
             {
-              "date": "2026-12-03",
-              "level": 42370.48
+              "date": "2026-12-04",
+              "level": 42125.2
             }
           ],
-          "source_sha256": "9c854aa34ea53431e4a9f93ef2e1758b9263177d2b0eb1f9aa9bab2779163c23"
+          "source_sha256": "e6b8d37d61e0e28874ef1c0068c16bee8ed9e6b8f91418b41231822f41abd568"
         }
       ]
     },
@@ -5460,45 +5460,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 38549.02,
+          "latest_date": "2026-12-04",
+          "latest_level": 38374.85,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 1.9144811337091117,
-            "1M": 4.254446815358093,
-            "YTD": -1.0407288721719254,
-            "1Y": -2.506296786470219,
-            "3Y": 6.947184904142456,
-            "5Y": 9.317894639331792
+            "1W": 0.9115603683582219,
+            "1M": 2.10237256243766,
+            "YTD": -1.4878410491438343,
+            "1Y": -3.1907201982661837,
+            "3Y": 6.125880402524553,
+            "5Y": 9.21364773969131
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 37824.87
+              "date": "2026-11-27",
+              "level": 38028.2
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 36975.9
+              "date": "2026-11-04",
+              "level": 37584.68
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 38954.43
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 39540.01
+              "date": "2025-12-04",
+              "level": 39639.64
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 31501.09
+              "date": "2023-12-04",
+              "level": 32104.44
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 24693.55
             }
           },
-          "vs_nifty50_1y": -2.218495957528155,
+          "vs_nifty50_1y": -2.915338697156322,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -5709,14 +5709,14 @@
               "value": 95.15506906763386
             },
             {
-              "date": "2026-12-03",
-              "value": 96.45827729394499
+              "date": "2026-12-04",
+              "value": 96.02246496573831
             }
           ],
-          "off_5y_high": -18.537371587437413,
+          "off_5y_high": -18.905431423734566,
           "high_5y_date": "2024-09-27",
           "high_5y_level": 47321.11,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -5729,11 +5729,11 @@
               "level": 42849.6
             },
             {
-              "date": "2026-12-03",
-              "level": 38549.02
+              "date": "2026-12-04",
+              "level": 38374.85
             }
           ],
-          "source_sha256": "aa06b9187dd2499cee192e90489baafa5a87f425c795a94371efdfe58380b439"
+          "source_sha256": "427f3c7d17c4467e90e779f88518f811e2ea896a72752fac4727cfc0dda6630a"
         },
         {
           "id": "nifty200-value30",
@@ -5745,45 +5745,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 25833.7,
+          "latest_date": "2026-12-04",
+          "latest_level": 25952.82,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -1.300107473105938,
-            "1M": 3.7107306564836184,
-            "YTD": 0.7968954476606172,
-            "1Y": 6.316641583154414,
-            "3Y": 18.105458413833908,
-            "5Y": 24.56501904957049
+            "1W": -0.7270807752774222,
+            "1M": 2.605744585713543,
+            "YTD": 1.2616730902641038,
+            "1Y": 6.662189670385943,
+            "3Y": 17.261658383076917,
+            "5Y": 24.66464615092965
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 26173.99
+              "date": "2026-11-27",
+              "level": 26142.9
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 24909.38
+              "date": "2026-11-04",
+              "level": 25293.73
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 25629.46
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 24298.83
+              "date": "2025-12-04",
+              "level": 24331.79
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 15665.04
+              "date": "2023-12-04",
+              "level": 16094.19
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 8615.32
             }
           },
-          "vs_nifty50_1y": 6.604442412096478,
+          "vs_nifty50_1y": 6.937571171495804,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -5994,14 +5994,14 @@
               "value": 106.75447275714909
             },
             {
-              "date": "2026-12-03",
-              "value": 105.49185525960631
+              "date": "2026-12-04",
+              "value": 105.97828150898307
             }
           ],
-          "off_5y_high": -9.128003526017913,
+          "off_5y_high": -8.70898990350234,
           "high_5y_date": "2026-02-26",
           "high_5y_level": 28428.67,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -6014,11 +6014,11 @@
               "level": 22258.79
             },
             {
-              "date": "2026-12-03",
-              "level": 25833.7
+              "date": "2026-12-04",
+              "level": 25952.82
             }
           ],
-          "source_sha256": "374685559e3c40c2512e326dcbf86324d04c0d56e506c72ef4d126e8d9c2adc2"
+          "source_sha256": "48731b4015bc7b6494abe8b91a0c58b513e82e743cdcf4b9c43e6ab83175c8e0"
         },
         {
           "id": "nifty100-quality-30",
@@ -6030,45 +6030,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 7587.71,
+          "latest_date": "2026-12-04",
+          "latest_level": 7622.68,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -0.042682404705596255,
-            "1M": 5.186176111788843,
-            "YTD": 1.1883551596297837,
-            "1Y": 1.7404339821746273,
-            "3Y": 9.008946843473664,
-            "5Y": 10.302606931284043
+            "1W": 1.175989636425423,
+            "1M": 5.181761106089988,
+            "YTD": 1.6547088789907516,
+            "1Y": 1.522028661232766,
+            "3Y": 8.854431826123378,
+            "5Y": 10.398124810504527
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 7590.95
+              "date": "2026-11-27",
+              "level": 7534.08
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 7213.6
+              "date": "2026-11-04",
+              "level": 7247.15
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 7498.6
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 7457.91
+              "date": "2025-12-04",
+              "level": 7508.4
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 5854.55
+              "date": "2023-12-04",
+              "level": 5909.41
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 4647.41
             }
           },
-          "vs_nifty50_1y": 2.0282348111166915,
+          "vs_nifty50_1y": 1.7974101623426275,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -6279,14 +6279,14 @@
               "value": 100.00769894471362
             },
             {
-              "date": "2026-12-03",
-              "value": 100.71958584987057
+              "date": "2026-12-04",
+              "value": 101.18377911993097
             }
           ],
-          "off_5y_high": -4.558187391589275,
+          "off_5y_high": -4.11831815740451,
           "high_5y_date": "2024-09-27",
           "high_5y_level": 7950.09,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -6299,11 +6299,11 @@
               "level": 6801.95
             },
             {
-              "date": "2026-12-03",
-              "level": 7587.71
+              "date": "2026-12-04",
+              "level": 7622.68
             }
           ],
-          "source_sha256": "fee1378b96c06b9e9db4ac005fa1c2db7e804cd43892669550185d7018c606f5"
+          "source_sha256": "bfa0ab2f24c462fd54dfa4219f2687d13c8c7fdac9b95aed6bff1641774542a5"
         },
         {
           "id": "nifty-100-low-volatility",
@@ -6315,45 +6315,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 29124.58,
+          "latest_date": "2026-12-04",
+          "latest_level": 29077.81,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -1.1927940434594997,
-            "1M": 5.724947817406312,
-            "YTD": -1.2947602944694991,
-            "1Y": -0.5975495961386468,
-            "3Y": 10.046126745885587,
-            "5Y": 11.156295759931734
+            "1W": -0.37724510687981994,
+            "1M": 4.92218827590265,
+            "YTD": -1.4532670973496753,
+            "1Y": -1.1504533381741955,
+            "3Y": 9.537067826212088,
+            "5Y": 11.114154466805658
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 29476.17
+              "date": "2026-11-27",
+              "level": 29187.92
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 27547.5
+              "date": "2026-11-04",
+              "level": 27713.69
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 29506.62
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 29299.66
+              "date": "2025-12-04",
+              "level": 29416.23
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 21841.34
+              "date": "2023-12-04",
+              "level": 22123.37
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 17164.09
             }
           },
-          "vs_nifty50_1y": -0.3097487671965826,
+          "vs_nifty50_1y": -0.875071837064334,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -6564,14 +6564,14 @@
               "value": 98.81257348418193
             },
             {
-              "date": "2026-12-03",
-              "value": 98.59814270581582
+              "date": "2026-12-04",
+              "value": 98.43980788573081
             }
           ],
-          "off_5y_high": -2.5236448415772994,
+          "off_5y_high": -2.6801782278358943,
           "high_5y_date": "2024-09-27",
           "high_5y_level": 29878.61,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -6584,11 +6584,11 @@
               "level": 24874.76
             },
             {
-              "date": "2026-12-03",
-              "level": 29124.58
+              "date": "2026-12-04",
+              "level": 29077.81
             }
           ],
-          "source_sha256": "936c2e4035e728aa5a4435cc9f03747e12db5c13f4ab5259ba1ce2d10a2b5e18"
+          "source_sha256": "33f181839126c6f4796f2b7b7036faaba08c2f7986293617e7429c5c714ade9b"
         },
         {
           "id": "nifty-alpha-50",
@@ -6600,45 +6600,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 68044.35,
+          "latest_date": "2026-12-04",
+          "latest_level": 67832.22,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 4.724361216848849,
-            "1M": 5.746070558455552,
-            "YTD": 11.097205799804666,
-            "1Y": 8.863156688928541,
-            "3Y": 12.515097070325677,
-            "5Y": 11.693456801437652
+            "1W": 3.136067036401591,
+            "1M": 3.5584435689074656,
+            "YTD": 10.750857421631999,
+            "1Y": 9.364842103328419,
+            "3Y": 11.713873353229932,
+            "5Y": 11.617000610170013
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 64974.71
+              "date": "2026-11-27",
+              "level": 65769.64
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 64346.93
+              "date": "2026-11-04",
+              "level": 65501.39
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 61247.58
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 62504.48
+              "date": "2025-12-04",
+              "level": 62023.79
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 47735.8
+              "date": "2023-12-04",
+              "level": 48649.88
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 39145.9
             }
           },
-          "vs_nifty50_1y": 9.150957517870605,
+          "vs_nifty50_1y": 9.64022360443828,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -6849,14 +6849,14 @@
               "value": 105.95058265084751
             },
             {
-              "date": "2026-12-03",
-              "value": 109.61499148540568
+              "date": "2026-12-04",
+              "value": 109.27326394823618
             }
           ],
-          "off_5y_high": -8.750794557582287,
+          "off_5y_high": -9.03526628742467,
           "high_5y_date": "2024-09-24",
           "high_5y_level": 74569.8,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -6869,11 +6869,11 @@
               "level": 63905.47
             },
             {
-              "date": "2026-12-03",
-              "level": 68044.35
+              "date": "2026-12-04",
+              "level": 67832.22
             }
           ],
-          "source_sha256": "923a7953aa5ce0ba309afcebccfa5122b0e40d8db2b79f9e0369f7842d3babe4"
+          "source_sha256": "b767bec9258ccc3056e38b1475504c242ce8e8b01087d413a908baac3d159220"
         },
         {
           "id": "nifty-alpha-low-volatility-30",
@@ -6885,45 +6885,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 35592.88,
+          "latest_date": "2026-12-04",
+          "latest_level": 35406.45,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -0.9196826791332491,
-            "1M": 4.416804963489351,
-            "YTD": 0.1441125709941371,
-            "1Y": 0.6348615739387276,
-            "3Y": 8.302716203683701,
-            "5Y": 10.750164029886022
+            "1W": -0.7649794461172199,
+            "1M": 3.0748556851001974,
+            "YTD": -0.38042680054900524,
+            "1Y": -0.4302933734089409,
+            "3Y": 7.616965418734245,
+            "5Y": 10.627766547749973
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 35923.26
+              "date": "2026-11-27",
+              "level": 35679.39
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 34087.31
+              "date": "2026-11-04",
+              "level": 34350.23
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 35541.66
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 35368.34
+              "date": "2025-12-04",
+              "level": 35559.46
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 28004.75
+              "date": "2023-12-04",
+              "level": 28406.54
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 21363.46
             }
           },
-          "vs_nifty50_1y": 0.9226624028807917,
+          "vs_nifty50_1y": -0.15491187229907943,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -7134,14 +7134,14 @@
               "value": 99.80377369890633
             },
             {
-              "date": "2026-12-03",
-              "value": 99.56178457121405
+              "date": "2026-12-04",
+              "value": 99.04029534366036
             }
           ],
-          "off_5y_high": -12.945150833129926,
+          "off_5y_high": -13.401130667585015,
           "high_5y_date": "2024-09-27",
           "high_5y_level": 40885.58,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -7154,11 +7154,11 @@
               "level": 34908.66
             },
             {
-              "date": "2026-12-03",
-              "level": 35592.88
+              "date": "2026-12-04",
+              "level": 35406.45
             }
           ],
-          "source_sha256": "200db34732b50efd2ce6f4a9b578ddddfa70bc2b4f657180f1caffd12c851839"
+          "source_sha256": "f41af8f620ac66f9975d6ecd17eb0ac34401976f45121724651ffa847d535bbf"
         },
         {
           "id": "nifty50-equal-weight",
@@ -7170,45 +7170,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 58781.57,
+          "latest_date": "2026-12-04",
+          "latest_level": 58692.32,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -0.9517844547320631,
-            "1M": 5.791850105699048,
-            "YTD": 2.6775629839629556,
-            "1Y": 4.01895649724191,
-            "3Y": 12.000224094308898,
-            "5Y": 13.405839587101841
+            "1W": -0.11162752385168728,
+            "1M": 4.726065356902098,
+            "YTD": 2.52166424739777,
+            "1Y": 3.5259338176347077,
+            "3Y": 11.319708731082434,
+            "5Y": 13.363589024643986
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 59346.42
+              "date": "2026-11-27",
+              "level": 58757.91
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 55563.42
+              "date": "2026-11-04",
+              "level": 56043.66
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 57248.7
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 56510.44
+              "date": "2025-12-04",
+              "level": 56693.35
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 41810.11
+              "date": "2023-12-04",
+              "level": 42543.5
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 31340.18
             }
           },
-          "vs_nifty50_1y": 4.306757326183974,
+          "vs_nifty50_1y": 3.801315318744569,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -7419,14 +7419,14 @@
               "value": 103.02597851421646
             },
             {
-              "date": "2026-12-03",
-              "value": 103.06746390148851
+              "date": "2026-12-04",
+              "value": 102.91097316547709
             }
           ],
-          "off_5y_high": -1.4185422442464013,
+          "off_5y_high": -1.5682217288995215,
           "high_5y_date": "2026-11-30",
           "high_5y_level": 59627.41,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -7439,11 +7439,11 @@
               "level": 48742.71
             },
             {
-              "date": "2026-12-03",
-              "level": 58781.57
+              "date": "2026-12-04",
+              "level": 58692.32
             }
           ],
-          "source_sha256": "7fb7a3a27cc0fca8c447e79fb10bbafdc2684c91c47d0235f49e06282330cc15"
+          "source_sha256": "f97a2a9f08125bb6973c46f6cb72ecba4593e252e7701c5d90fb7a0625a8b7c4"
         },
         {
           "id": "nifty500-equal-weight",
@@ -7455,45 +7455,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 19198.02,
+          "latest_date": "2026-12-04",
+          "latest_level": 19163.41,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 0.7837267891350308,
-            "1M": 5.322286519331931,
-            "YTD": 3.2608514412560075,
-            "1Y": 4.072867194204277,
-            "3Y": 11.020736484014915,
-            "5Y": 13.634197575600936
+            "1W": 0.5053217433626189,
+            "1M": 3.259198590407131,
+            "YTD": 3.0746938026879667,
+            "1Y": 3.9333621503652605,
+            "3Y": 10.488674884077032,
+            "5Y": 13.585266564846176
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 19048.73
+              "date": "2026-11-27",
+              "level": 19067.06
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 18227.88
+              "date": "2026-11-04",
+              "level": 18558.55
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 18591.77
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 18446.71
+              "date": "2025-12-04",
+              "level": 18438.17
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 14020.53
+              "date": "2023-12-04",
+              "level": 14206.59
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 10133.26
             }
           },
-          "vs_nifty50_1y": 4.360668023146341,
+          "vs_nifty50_1y": 4.208743651475122,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -7704,14 +7704,14 @@
               "value": 103.63247898088619
             },
             {
-              "date": "2026-12-03",
-              "value": 104.34426724018451
+              "date": "2026-12-04",
+              "value": 104.15615643036232
             }
           ],
-          "off_5y_high": -3.467677947028458,
+          "off_5y_high": -3.64170545956638,
           "high_5y_date": "2026-08-10",
           "high_5y_level": 19887.66,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -7724,11 +7724,11 @@
               "level": 17064.09
             },
             {
-              "date": "2026-12-03",
-              "level": 19198.02
+              "date": "2026-12-04",
+              "level": 19163.41
             }
           ],
-          "source_sha256": "7fa8aa8973512d9644651d824dfcc7d5d9374998cc8af1dd2e9416feb19a0553"
+          "source_sha256": "63d5ddc21c3952a79c46aaf5f7de8ea05c38e9e68b00b87cac6b55f275150a32"
         },
         {
           "id": "nifty-dividend-opportunities-50",
@@ -7740,45 +7740,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 9376.24,
+          "latest_date": "2026-12-04",
+          "latest_level": 9450.11,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -2.070708653193376,
-            "1M": 3.3214983878468107,
-            "YTD": -6.32116152392067,
-            "1Y": -3.856608919901361,
-            "3Y": 7.955096999309452,
-            "5Y": 12.357000243052152
+            "1W": -0.19432835789369163,
+            "1M": 3.5128228439734954,
+            "YTD": -5.583119857087471,
+            "1Y": -3.5804400149780147,
+            "3Y": 7.693177047727762,
+            "5Y": 12.52623544411431
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 9574.5
+              "date": "2026-11-27",
+              "level": 9468.51
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 9074.82
+              "date": "2026-11-04",
+              "level": 9129.41
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 10008.92
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 9752.35
+              "date": "2025-12-04",
+              "level": 9801.03
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 7448.94
+              "date": "2023-12-04",
+              "level": 7565.72
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 5236.76
             }
           },
-          "vs_nifty50_1y": -3.5688080909592967,
+          "vs_nifty50_1y": -3.305058513868153,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -7989,14 +7989,14 @@
               "value": 96.05942215273924
             },
             {
-              "date": "2026-12-03",
-              "value": 95.12332947479591
+              "date": "2026-12-04",
+              "value": 95.87275145506766
             }
           ],
-          "off_5y_high": -11.912132346378645,
+          "off_5y_high": -11.218138721687609,
           "high_5y_date": "2024-09-27",
           "high_5y_level": 10644.19,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -8009,11 +8009,11 @@
               "level": 9131.82
             },
             {
-              "date": "2026-12-03",
-              "level": 9376.24
+              "date": "2026-12-04",
+              "level": 9450.11
             }
           ],
-          "source_sha256": "9354f2107bca3b074aa39a7645bf464785b77a85cdddcefce4e67721d8464cf7"
+          "source_sha256": "4c489a0a4039ecc56cb8d2d69a4aca74379bc208b72dd8969f425202d0abb30c"
         }
       ]
     },
@@ -8031,45 +8031,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 12513.25,
+          "latest_date": "2026-12-04",
+          "latest_level": 12457.99,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -1.4367125747795528,
-            "1M": 2.6865541811951,
-            "YTD": -0.786445763072019,
-            "1Y": 0.32800581125915773,
-            "3Y": 13.377343641263062,
-            "5Y": 14.701000227925487
+            "1W": -1.1407154884960358,
+            "1M": 1.224559772752376,
+            "YTD": -1.2245846164580465,
+            "1Y": -0.02752495301499014,
+            "3Y": 12.282676679974468,
+            "5Y": 14.590952769332976
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 12695.65
+              "date": "2026-11-27",
+              "level": 12601.74
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 12185.87
+              "date": "2026-11-04",
+              "level": 12307.28
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 12612.44
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 12472.34
+              "date": "2025-12-04",
+              "level": 12461.42
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 8579.37
+              "date": "2023-12-04",
+              "level": 8799.85
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 6303.4
             }
           },
-          "vs_nifty50_1y": 0.6158066402012219,
+          "vs_nifty50_1y": 0.24785654809487134,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -8280,14 +8280,14 @@
               "value": 100.70781424690945
             },
             {
-              "date": "2026-12-03",
-              "value": 100.0006393264057
+              "date": "2026-12-04",
+              "value": 99.55902461166914
             }
           ],
-          "off_5y_high": -2.305872616835569,
+          "off_5y_high": -2.7373015005543233,
           "high_5y_date": "2026-11-20",
           "high_5y_level": 12808.6,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -8300,11 +8300,11 @@
               "level": 11270.0
             },
             {
-              "date": "2026-12-03",
-              "level": 12513.25
+              "date": "2026-12-04",
+              "level": 12457.99
             }
           ],
-          "source_sha256": "54bac11103ca4408548d230fc4e6aeb6cf1a933fa6c53d1b117883b215481b46"
+          "source_sha256": "70cfc9487ca0b00ba529c01ceaa364f427715e0124027ebfb2a7823750d8bc98"
         },
         {
           "id": "nifty-india-defence",
@@ -8316,45 +8316,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 10815.43,
+          "latest_date": "2026-12-04",
+          "latest_level": 10725.81,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 8.974551448754786,
-            "1M": 9.08501333376368,
-            "YTD": 26.565979621522494,
-            "1Y": 25.558168908784438,
-            "3Y": 39.08689737331355,
-            "5Y": 48.234333677311604
+            "1W": 4.586337424162346,
+            "1M": 5.553204638676101,
+            "YTD": 25.51721474636903,
+            "1Y": 23.794294235372604,
+            "3Y": 38.07488675153687,
+            "5Y": 47.95607300650322
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 9924.73
+              "date": "2026-11-27",
+              "level": 10255.46
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 9914.68
+              "date": "2026-11-04",
+              "level": 10161.52
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 8545.29
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 8613.88
+              "date": "2025-12-04",
+              "level": 8664.22
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 4011.46
+              "date": "2023-12-04",
+              "level": 4073.71
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 1511.53
             }
           },
-          "vs_nifty50_1y": 25.845969737726502,
+          "vs_nifty50_1y": 24.069675736482466,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -8565,14 +8565,14 @@
               "value": 119.19963736110464
             },
             {
-              "date": "2026-12-03",
-              "value": 125.70819191966154
+              "date": "2026-12-04",
+              "value": 124.6665349388628
             }
           ],
-          "off_5y_high": -2.378917211767495,
+          "off_5y_high": -3.187835714266374,
           "high_5y_date": "2026-09-08",
           "high_5y_level": 11078.99,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -8585,11 +8585,11 @@
               "level": 7306.29
             },
             {
-              "date": "2026-12-03",
-              "level": 10815.43
+              "date": "2026-12-04",
+              "level": 10725.81
             }
           ],
-          "source_sha256": "aa3cf0c34bbd93b5f598a27660b06bb1b14761744db0a2539a42c6b02a84d74d"
+          "source_sha256": "d0f81b391b0074b920c8b9d4ff27cb8e730c0576cdec04cbc86723dd3a9889ff"
         },
         {
           "id": "nifty-india-manufacturing",
@@ -8601,45 +8601,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 21241.76,
+          "latest_date": "2026-12-04",
+          "latest_level": 21133.9,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 1.0959722970490304,
-            "1M": 5.24611379709794,
-            "YTD": 5.7465816914267664,
-            "1Y": 7.339134758575172,
-            "3Y": 16.805018191636066,
-            "5Y": 16.949742119240273
+            "1W": 0.5150385648739819,
+            "1M": 3.1209683872768457,
+            "YTD": 5.209628712895942,
+            "1Y": 6.728459777916496,
+            "3Y": 16.216247842827137,
+            "5Y": 16.820769072171405
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 21011.48
+              "date": "2026-11-27",
+              "level": 21025.61
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 20182.94
+              "date": "2026-11-04",
+              "level": 20494.28
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 20087.42
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 19789.39
+              "date": "2025-12-04",
+              "level": 19801.56
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 13316.51
+              "date": "2023-12-04",
+              "level": 13462.77
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 9710.48
             }
           },
-          "vs_nifty50_1y": 7.626935587517236,
+          "vs_nifty50_1y": 7.003841279026357,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -8850,14 +8850,14 @@
               "value": 105.99508983484907
             },
             {
-              "date": "2026-12-03",
-              "value": 107.08475328184548
+              "date": "2026-12-04",
+              "value": 106.54100542437135
             }
           ],
-          "off_5y_high": -2.9084819143179064,
+          "off_5y_high": -3.401486784946395,
           "high_5y_date": "2026-08-07",
           "high_5y_level": 21878.08,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -8870,11 +8870,11 @@
               "level": 17896.01
             },
             {
-              "date": "2026-12-03",
-              "level": 21241.76
+              "date": "2026-12-04",
+              "level": 21133.9
             }
           ],
-          "source_sha256": "2b1507da4ddab55e972b5869db5bbd13df40658e914904898ae80ba22b70e981"
+          "source_sha256": "754befcddac7482377a1411f605e024bebdd6f6e58748da62721342b81da04c4"
         },
         {
           "id": "nifty-india-consumption",
@@ -8886,45 +8886,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 15623.63,
+          "latest_date": "2026-12-04",
+          "latest_level": 15588.39,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -0.994702356057442,
-            "1M": 7.0185677228356225,
-            "YTD": 0.511188439138266,
-            "1Y": 0.21950798651135806,
-            "3Y": 11.638659499460946,
-            "5Y": 12.895358984858142
+            "1W": -0.36279613810030753,
+            "1M": 5.6398103301873,
+            "YTD": 0.28447964735331954,
+            "1Y": -0.20447711411987202,
+            "3Y": 11.137410638235057,
+            "5Y": 12.836914209444128
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 15780.6
+              "date": "2026-11-27",
+              "level": 15645.15
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 14598.99
+              "date": "2026-11-04",
+              "level": 14756.17
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 15544.17
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 15589.41
+              "date": "2025-12-04",
+              "level": 15620.33
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 11221.31
+              "date": "2023-12-04",
+              "level": 11355.05
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 8519.96
             }
           },
-          "vs_nifty50_1y": 0.5073088154534222,
+          "vs_nifty50_1y": 0.07090438698998947,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -9135,14 +9135,14 @@
               "value": 99.94442261807798
             },
             {
-              "date": "2026-12-03",
-              "value": 99.8069484503812
+              "date": "2026-12-04",
+              "value": 99.58182811257294
             }
           ],
-          "off_5y_high": -4.236049263457009,
+          "off_5y_high": -4.452050386368633,
           "high_5y_date": "2024-09-26",
           "high_5y_level": 16314.73,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -9155,11 +9155,11 @@
               "level": 13217.07
             },
             {
-              "date": "2026-12-03",
-              "level": 15623.63
+              "date": "2026-12-04",
+              "level": 15588.39
             }
           ],
-          "source_sha256": "e1f619253c61ee3310cf07f21002643efac0cab60d16412b7e288f6564f4c9d5"
+          "source_sha256": "16c2300934ba04b3e2c0f190d0a39798e2e385be6ea5d8a3013983cfa43f9855"
         },
         {
           "id": "nifty-housing",
@@ -9171,45 +9171,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 15971.42,
+          "latest_date": "2026-12-04",
+          "latest_level": 15912.3,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -0.6093591896120243,
-            "1M": 5.664069736055177,
-            "YTD": 3.574661807239843,
-            "1Y": 4.5695515563240585,
-            "3Y": 10.07599146280429,
-            "5Y": 10.713898946928357
+            "1W": -0.34245674510772206,
+            "1M": 4.088769457403685,
+            "YTD": 3.1912685957380393,
+            "1Y": 4.178996988346206,
+            "3Y": 9.016444432522741,
+            "5Y": 10.625684073323338
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 16069.34
+              "date": "2026-11-27",
+              "level": 15966.98
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 15115.28
+              "date": "2026-11-04",
+              "level": 15287.24
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 15420.2
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 15273.49
+              "date": "2025-12-04",
+              "level": 15274.0
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 11967.65
+              "date": "2023-12-04",
+              "level": 12280.93
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 9602.03
             }
           },
-          "vs_nifty50_1y": 4.857352385266123,
+          "vs_nifty50_1y": 4.454378489456068,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -9420,14 +9420,14 @@
               "value": 104.06422570240346
             },
             {
-              "date": "2026-12-03",
-              "value": 104.09316324488917
+              "date": "2026-12-04",
+              "value": 103.70785074224145
             }
           ],
-          "off_5y_high": -2.256648649707227,
+          "off_5y_high": -2.6184566124199504,
           "high_5y_date": "2026-11-20",
           "high_5y_level": 16340.16,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -9440,11 +9440,11 @@
               "level": 14455.52
             },
             {
-              "date": "2026-12-03",
-              "level": 15971.42
+              "date": "2026-12-04",
+              "level": 15912.3
             }
           ],
-          "source_sha256": "1572b418a17aa71da8e51fa66dbf74de94b01f3717e18342065c85947f90d425"
+          "source_sha256": "1bab243c93d59654bee91c352a90965bda2f226578021d4aae49e0170b947e0c"
         },
         {
           "id": "nifty-india-digital",
@@ -9456,45 +9456,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 11577.39,
+          "latest_date": "2026-12-04",
+          "latest_level": 11656.42,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": -0.927961471286165,
-            "1M": 1.4557538293283656,
-            "YTD": -5.494088375601214,
-            "1Y": -6.469896794781171,
-            "3Y": 9.970546886371157,
-            "5Y": 6.2946281212659105
+            "1W": 0.8103629595804573,
+            "1M": 2.5416318451726427,
+            "YTD": -4.8489686901041935,
+            "1Y": -6.552474955426435,
+            "3Y": 10.129234395402097,
+            "5Y": 6.435736151404359
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 11685.83
+              "date": "2026-11-27",
+              "level": 11562.72
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 11411.27
+              "date": "2026-11-04",
+              "level": 11367.5
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 12250.44
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 12378.25
+              "date": "2025-12-04",
+              "level": 12473.76
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 8700.16
+              "date": "2023-12-04",
+              "level": 8726.27
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 8532.42
             }
           },
-          "vs_nifty50_1y": -6.182095965839107,
+          "vs_nifty50_1y": -6.2770934543165735,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -9705,14 +9705,14 @@
               "value": 92.2849273347343
             },
             {
-              "date": "2026-12-03",
-              "value": 92.40201223205953
+              "date": "2026-12-04",
+              "value": 93.03277020313072
             }
           ],
-          "off_5y_high": -10.79431759605064,
+          "off_5y_high": -10.185378527712775,
           "high_5y_date": "2024-12-16",
           "high_5y_level": 12978.31,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -9725,11 +9725,11 @@
               "level": 9745.59
             },
             {
-              "date": "2026-12-03",
-              "level": 11577.39
+              "date": "2026-12-04",
+              "level": 11656.42
             }
           ],
-          "source_sha256": "0565aadb8ff91d9828ac19c24f8157a854aac808c31f040f221c60a5d0431473"
+          "source_sha256": "31301d17cae613cc4cb26c988cfeb80084b423be4e1fb8a7c508149df6774da8"
         },
         {
           "id": "nifty-capital-markets",
@@ -9741,45 +9741,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 6661.0,
+          "latest_date": "2026-12-04",
+          "latest_level": 6721.05,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 1.179029617005245,
-            "1M": 10.92903273080934,
-            "YTD": 30.765274271377695,
-            "1Y": 30.64575602331656,
-            "3Y": 38.97182865336306,
-            "5Y": 29.507170818946516
+            "1W": 1.7294329016057652,
+            "1M": 12.631529555292275,
+            "YTD": 31.944144519087693,
+            "1Y": 31.779092748576552,
+            "3Y": 39.17695061102195,
+            "5Y": 29.721383248171975
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 6583.38
+              "date": "2026-11-27",
+              "level": 6606.79
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 6004.74
+              "date": "2026-11-04",
+              "level": 5967.29
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 5093.86
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 5098.52
+              "date": "2025-12-04",
+              "level": 5100.24
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 2476.73
+              "date": "2023-12-04",
+              "level": 2492.51
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 1828.72
             }
           },
-          "vs_nifty50_1y": 30.933556852258626,
+          "vs_nifty50_1y": 32.054474249686415,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -9990,14 +9990,14 @@
               "value": 128.98596278869994
             },
             {
-              "date": "2026-12-03",
-              "value": 130.0443177602936
+              "date": "2026-12-04",
+              "value": 131.21668846762068
             }
           ],
-          "off_5y_high": -0.3072649527877558,
-          "high_5y_date": "2026-11-30",
-          "high_5y_level": 6681.53,
-          "high_5y_start": "2021-12-03",
+          "off_5y_high": 0.0,
+          "high_5y_date": "2026-12-04",
+          "high_5y_level": 6721.05,
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -10010,11 +10010,11 @@
               "level": 2908.22
             },
             {
-              "date": "2026-12-03",
-              "level": 6661.0
+              "date": "2026-12-04",
+              "level": 6721.05
             }
           ],
-          "source_sha256": "4c450b698b0bd1449d593a1fe035c4ee941327a41d8ac1ce8cc5d7cf8a527f2d"
+          "source_sha256": "563d873c51fdbd8c264a73ba3e854e022a85073f8c7be84b443f29500bac9159"
         }
       ]
     },
@@ -10032,45 +10032,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 17467.86,
+          "latest_date": "2026-12-04",
+          "latest_level": 17375.22,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 1.5960738514224193,
-            "1M": 3.556630837334507,
-            "YTD": -0.7158203458036305,
-            "1Y": 1.7297930677823592,
-            "3Y": 13.779025398536838,
-            "5Y": 22.56773274873851
+            "1W": 0.44919734158423985,
+            "1M": 0.9920050219273557,
+            "YTD": -1.2423694710636646,
+            "1Y": 0.9129383558978743,
+            "3Y": 12.464929387508072,
+            "5Y": 22.423866563496063
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 17193.44
+              "date": "2026-11-27",
+              "level": 17297.52
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 16867.93
+              "date": "2026-11-04",
+              "level": 17204.55
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 17593.8
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 17170.84
+              "date": "2025-12-04",
+              "level": 17218.03
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 11849.71
+              "date": "2023-12-04",
+              "level": 12213.61
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 6315.67
             }
           },
-          "vs_nifty50_1y": 2.0175938967244234,
+          "vs_nifty50_1y": 1.1883198570077358,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -10281,14 +10281,14 @@
               "value": 100.36758370144894
             },
             {
-              "date": "2026-12-03",
-              "value": 101.35596898487135
+              "date": "2026-12-04",
+              "value": 100.81843221924818
             }
           ],
-          "off_5y_high": -13.9586340060192,
+          "off_5y_high": -14.414950472127952,
           "high_5y_date": "2024-08-01",
           "high_5y_level": 20301.7,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -10301,11 +10301,11 @@
               "level": 18356.3
             },
             {
-              "date": "2026-12-03",
-              "level": 17467.86
+              "date": "2026-12-04",
+              "level": 17375.22
             }
           ],
-          "source_sha256": "05241365e87d222f5065c6dbfd84cddbbe7d285747855fe730c46cb24d36e11b"
+          "source_sha256": "38803942f4ee7964008feaf5e44993e374204ada4bb28ae135927558c59d3b4b"
         },
         {
           "id": "nifty-mnc",
@@ -10317,45 +10317,45 @@
           "currency": "INR",
           "return_method": "official NSE gross total-return index",
           "status": "available",
-          "latest_date": "2026-12-03",
-          "latest_level": 49849.8,
+          "latest_date": "2026-12-04",
+          "latest_level": 49864.63,
           "history_start": "2021-11-22",
-          "history_observations": 1250,
+          "history_observations": 1251,
           "returns": {
-            "1W": 0.8985369552241496,
-            "1M": 5.9068423955395355,
-            "YTD": 3.4356759273610926,
-            "1Y": 4.218209764396907,
-            "3Y": 12.247122303185943,
-            "5Y": 12.02948358795306
+            "1W": 0.9684866237276601,
+            "1M": 3.914564568381973,
+            "YTD": 3.466447386303817,
+            "1Y": 4.517345941881934,
+            "3Y": 11.930710989158966,
+            "5Y": 12.02918015260057
           },
           "anchor_dates": {
             "1W": {
-              "date": "2026-11-26",
-              "level": 49405.87
+              "date": "2026-11-27",
+              "level": 49386.33
             },
             "1M": {
-              "date": "2026-11-03",
-              "level": 47069.48
+              "date": "2026-11-04",
+              "level": 47986.18
             },
             "YTD": {
               "date": "2025-12-31",
               "level": 48194.01
             },
             "1Y": {
-              "date": "2025-12-03",
-              "level": 47832.14
+              "date": "2025-12-04",
+              "level": 47709.43
             },
             "3Y": {
-              "date": "2023-12-01",
-              "level": 35223.19
+              "date": "2023-12-04",
+              "level": 35555.87
             },
             "5Y": {
               "date": "2021-12-03",
               "level": 28251.11
             }
           },
-          "vs_nifty50_1y": 4.506010593338972,
+          "vs_nifty50_1y": 4.792727442991795,
           "sparkline": [
             {
               "date": "2025-12-05",
@@ -10566,14 +10566,14 @@
               "value": 103.73564286745027
             },
             {
-              "date": "2026-12-03",
-              "value": 104.7091583807467
+              "date": "2026-12-04",
+              "value": 104.74030869265943
             }
           ],
-          "off_5y_high": -7.6601107860832744,
+          "off_5y_high": -7.632640253462442,
           "high_5y_date": "2026-08-10",
           "high_5y_level": 53985.12,
-          "high_5y_start": "2021-12-03",
+          "high_5y_start": "2021-12-04",
           "missing_5y_dates": [],
           "off_5y_high_reason": null,
           "source_checks": [
@@ -10586,11 +10586,11 @@
               "level": 44907.71
             },
             {
-              "date": "2026-12-03",
-              "level": 49849.8
+              "date": "2026-12-04",
+              "level": 49864.63
             }
           ],
-          "source_sha256": "94b35238030cb4248208be0caa9d092b5fabec73d0252c20c0877161a1b3640d"
+          "source_sha256": "324ec9c2fd02cf39e35e6ddd45f1254648a99c45fdba5ee1eb797c87365fd0bd"
         }
       ]
     }
