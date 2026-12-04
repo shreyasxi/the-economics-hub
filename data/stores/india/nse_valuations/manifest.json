@@ -1,7 +1,7 @@
 {
   "audit_only": true,
   "cutoff": "2026-12-04",
-  "generated_at": "2026-12-04T08:06:20.323708+00:00",
+  "generated_at": "2026-12-04T11:51:49.690040+00:00",
   "start_month": "2016-10",
   "expected_months": 123,
   "validated_months": 123,
@@ -4059,11 +4059,11 @@
       "month": "2026-12",
       "status": "validated",
       "source": {
-        "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_03122026.csv",
-        "observation_date": "2026-12-03",
-        "retrieved_at": "2026-12-04T07:33:19.948834+00:00",
-        "sha256": "a48edf69f13444590f7c8268b75f73a3903ddbdb7854c6cf6bababa60950448c",
-        "bytes": 17740,
+        "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv",
+        "observation_date": "2026-12-04",
+        "retrieved_at": "2026-12-04T11:51:49.196275+00:00",
+        "sha256": "d3d1cd80f46fefbf8275fcb126d9c19600cfee4c73caa076ffb55f077bf5c391",
+        "bytes": 16375,
         "content_type": "text/csv",
         "exact_target_names": [
           "Nifty 50",
@@ -4076,38 +4076,29 @@
           "Nifty Pharma",
           "Nifty PSU Bank",
           "Nifty Realty",
-          "Nifty Consumer Durables",
           "Nifty Private Bank",
           "Nifty Oil & Gas",
-          "Nifty Healthcare Index"
+          "Nifty Healthcare Index",
+          "Nifty Consumer Durables"
         ]
       },
       "attempts": [
         {
           "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv",
           "requested_date": "2026-12-04",
-          "retrieved_at": "2026-12-04T08:06:19.223935+00:00",
-          "http_status": 404,
-          "content_type": "text/html;charset=UTF-8",
-          "sha256": "13227e3bec00a1bd9bf275dce9f67b18916929be7303fe0c756f8708c4014705",
-          "outcome": "archive_not_found"
-        },
-        {
-          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_03122026.csv",
-          "requested_date": "2026-12-03",
-          "retrieved_at": "2026-12-04T08:06:19.773478+00:00",
+          "retrieved_at": "2026-12-04T11:51:49.196275+00:00",
           "http_status": 200,
           "content_type": "text/csv",
-          "sha256": "a48edf69f13444590f7c8268b75f73a3903ddbdb7854c6cf6bababa60950448c",
+          "sha256": "d3d1cd80f46fefbf8275fcb126d9c19600cfee4c73caa076ffb55f077bf5c391",
           "outcome": "validated_csv"
         }
       ]
     }
   ],
   "outputs": {
-    "monthly.csv": "34bd755c1e5bdf96ab6d67434a8ed67a33225db621400cdf7de84235c182eaac",
-    "extracted.csv": "782a58ac6f917d83d682b70d19dfb90c0a3b479cd56ba95b5767afe6d9d3384e",
+    "monthly.csv": "9605431ec13cd15eb7a2a0acf2c3bd6caeefb8427e93510cf5fb1478d6b3a8c2",
+    "extracted.csv": "b67736a40bcd1ac6136d5ec2f66799e14654ed08c59117ce71e9521fd1d67305",
     "coverage.csv": "31f5b89b6034170d54383c9fddeecebcdc4360db4ac0b66c8acdd2fffd3d0809",
-    "metric_details.json": "12b10741138c04926632f4d65b92bd5ef04b1e924e427c461ec2550e9a0c9249"
+    "metric_details.json": "96d6edad94f2c44a9b10ef95c4d184da3705e7607d5284b72c28db7bb358a5d1"
   }
 }
