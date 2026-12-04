@@ -1,38 +1,18 @@
 {
   "version": "nse_fpi_dii_cash_weekly_v1",
   "history_months": 6,
-  "source_note": "Six-month daily cash-market flow history; historical rows from the public archive, new rows from the provisional NSE daily endpoint.",
+  "source_note": "Six-month daily cash-market flow history from the validated public archive; used because NSE's daily API denied the collector. Latest available archive session is shown.",
   "sources": {
     "historical_archive": {
       "url": "https://indmarket.in/fii-dii-activity",
-      "retrieved_at": "2026-12-01T04:01:26.954569+00:00",
-      "path": "raw/2ed68ecae0b1dd00c846a83f851da0c742879978c05649ab76747583749795c6.html",
-      "sha256": "2ed68ecae0b1dd00c846a83f851da0c742879978c05649ab76747583749795c6",
-      "bytes": 642033
+      "retrieved_at": "2026-12-04T12:30:26.414808+00:00",
+      "path": "raw/b3f11c3d6dc57f95d5864c842e02aadb35086c32b078c46941f45e0be57103b9.html",
+      "sha256": "b3f11c3d6dc57f95d5864c842e02aadb35086c32b078c46941f45e0be57103b9",
+      "bytes": 646345
     }
   },
-  "nse_daily_snapshots": [
-    {
-      "date": "2026-11-30",
-      "url": "https://www.nseindia.com/api/fiidiiTradeReact",
-      "retrieved_at": "2026-12-01T04:01:26.954585+00:00",
-      "path": "raw/d4fcf53d6458b8717c3b739c853007f02b0f27b8a1cd260f9b84d707e6981f90.json",
-      "sha256": "d4fcf53d6458b8717c3b739c853007f02b0f27b8a1cd260f9b84d707e6981f90",
-      "bytes": 218
-    },
-    {
-      "date": "2026-12-01",
-      "url": "https://www.nseindia.com/api/fiidiiTradeReact",
-      "retrieved_at": "2026-12-02T11:55:15.399803+00:00",
-      "path": "raw/dc6a9792cd5ab93d21a604e2761914775af5f933c8d77f183004820899797b7c.json",
-      "sha256": "dc6a9792cd5ab93d21a604e2761914775af5f933c8d77f183004820899797b7c",
-      "bytes": 216
-    }
-  ],
+  "nse_daily_snapshots": [],
   "row_sources": {
-    "2026-06-01": "third_party_historical_archive",
-    "2026-06-02": "third_party_historical_archive",
-    "2026-06-03": "third_party_historical_archive",
     "2026-06-04": "third_party_historical_archive",
     "2026-06-05": "third_party_historical_archive",
     "2026-06-08": "third_party_historical_archive",
@@ -155,40 +135,16 @@
     "2026-11-25": "third_party_historical_archive",
     "2026-11-26": "third_party_historical_archive",
     "2026-11-27": "third_party_historical_archive",
-    "2026-11-30": "archive_cross_checked_against_nse",
-    "2026-12-01": "nse_official_daily_provisional"
+    "2026-11-30": "third_party_historical_archive",
+    "2026-12-01": "third_party_historical_archive",
+    "2026-12-02": "third_party_historical_archive",
+    "2026-12-03": "third_party_historical_archive",
+    "2026-12-04": "third_party_historical_archive"
   },
-  "refreshed_at": "2026-12-02T11:55:15.400309+00:00",
-  "first_date": "2026-06-01",
-  "last_date": "2026-12-01",
+  "refreshed_at": "2026-12-04T12:30:26.414816+00:00",
+  "first_date": "2026-06-04",
+  "last_date": "2026-12-04",
   "observations": [
-    {
-      "date": "2026-06-01",
-      "fpi_buy_cr": 17725.89,
-      "fpi_sell_cr": 21637.57,
-      "fpi_net_cr": -3911.68,
-      "dii_buy_cr": 15226.29,
-      "dii_sell_cr": 10117.16,
-      "dii_net_cr": 5109.13
-    },
-    {
-      "date": "2026-06-02",
-      "fpi_buy_cr": 16955.9,
-      "fpi_sell_cr": 25318.82,
-      "fpi_net_cr": -8362.92,
-      "dii_buy_cr": 22508.77,
-      "dii_sell_cr": 12919.45,
-      "dii_net_cr": 9589.32
-    },
-    {
-      "date": "2026-06-03",
-      "fpi_buy_cr": 17053.63,
-      "fpi_sell_cr": 22670.19,
-      "fpi_net_cr": -5616.56,
-      "dii_buy_cr": 17530.0,
-      "dii_sell_cr": 11789.11,
-      "dii_net_cr": 5740.89
-    },
     {
       "date": "2026-06-04",
       "fpi_buy_cr": 14012.52,
@@ -1304,8 +1260,35 @@
       "dii_buy_cr": 16116.61,
       "dii_sell_cr": 16235.97,
       "dii_net_cr": -119.36
+    },
+    {
+      "date": "2026-12-02",
+      "fpi_buy_cr": 18495.01,
+      "fpi_sell_cr": 17206.61,
+      "fpi_net_cr": 1288.4,
+      "dii_buy_cr": 17077.29,
+      "dii_sell_cr": 14809.26,
+      "dii_net_cr": 2268.03
+    },
+    {
+      "date": "2026-12-03",
+      "fpi_buy_cr": 12994.81,
+      "fpi_sell_cr": 14090.89,
+      "fpi_net_cr": -1096.08,
+      "dii_buy_cr": 16532.23,
+      "dii_sell_cr": 16514.2,
+      "dii_net_cr": 18.03
+    },
+    {
+      "date": "2026-12-04",
+      "fpi_buy_cr": 12452.48,
+      "fpi_sell_cr": 12908.79,
+      "fpi_net_cr": -456.31,
+      "dii_buy_cr": 16147.01,
+      "dii_sell_cr": 15403.82,
+      "dii_net_cr": 743.19
     }
   ],
-  "observations_path": "derived/7dabc6c404b24d0025d6bbb122cd2f4a6e70e011f44e8abb757f981ee8fce4c7.csv",
-  "observations_sha256": "7dabc6c404b24d0025d6bbb122cd2f4a6e70e011f44e8abb757f981ee8fce4c7"
+  "observations_path": "derived/589141a6a6764fe519b5239878abadb857c45e45236ff92f2bad8b720ab12cbb.csv",
+  "observations_sha256": "589141a6a6764fe519b5239878abadb857c45e45236ff92f2bad8b720ab12cbb"
 }
