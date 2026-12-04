@@ -249,7 +249,7 @@ jobs:
 
       - name: Refresh official NSE risk-appetite indices
         id: nse-risk
-        if: ${{ steps.nse-indices-contracts.outcome == 'success' }}
+        if: ${{ github.event.inputs.skip_fetch != 'true' && steps.nse-indices-contracts.outcome == 'success' }}
         continue-on-error: true
         timeout-minutes: 10
         env:
@@ -258,6 +258,7 @@ jobs:
 
       - name: Refresh official NSE daily India VIX and NIFTY 50 history
         id: nse-options-risk
+        if: ${{ github.event.inputs.skip_fetch != 'true' }}
         continue-on-error: true
         timeout-minutes: 15
         env:
@@ -266,6 +267,7 @@ jobs:
 
       - name: Refresh official NSE NIFTY 50 option skew history
         id: nse-downside-skew
+        if: ${{ github.event.inputs.skip_fetch != 'true' }}
         continue-on-error: true
         timeout-minutes: 20
         env:
@@ -274,6 +276,7 @@ jobs:
 
       - name: Refresh latest NSE institutional flow observation
         id: nse-institutional-flows
+        if: ${{ github.event.inputs.skip_fetch != 'true' }}
         continue-on-error: true
         timeout-minutes: 10
         env:
@@ -471,10 +474,10 @@ jobs:
           IIP_MANUAL_FALLBACK: ${{ github.event.inputs.manual_iip_fallback == 'true' }}
           IIP_INDUSTRIES_UPDATE_FAILED: ${{ (steps.mospi-iip-industries.outcome != 'success' && github.event.inputs.skip_fetch != 'true') || steps.india-activity-contracts.outcome == 'failure' }}
           PLFS_UPDATE_FAILED: ${{ (steps.mospi-plfs.outcome != 'success' && github.event.inputs.skip_fetch != 'true') || steps.india-activity-contracts.outcome == 'failure' }}
-          NSE_RISK_UPDATE_FAILED: ${{ steps.nse-risk.outcome != 'success' }}
-          NSE_OPTIONS_RISK_UPDATE_FAILED: ${{ steps.nse-options-risk.outcome != 'success' }}
-          NSE_DOWNSIDE_SKEW_UPDATE_FAILED: ${{ steps.nse-downside-skew.outcome != 'success' }}
-          NSE_INSTITUTIONAL_FLOWS_UPDATE_FAILED: ${{ steps.nse-institutional-flows.outcome != 'success' }}
+          NSE_RISK_UPDATE_FAILED: ${{ steps.nse-risk.outcome != 'success' && github.event.inputs.skip_fetch != 'true' }}
+          NSE_OPTIONS_RISK_UPDATE_FAILED: ${{ steps.nse-options-risk.outcome != 'success' && github.event.inputs.skip_fetch != 'true' }}
+          NSE_DOWNSIDE_SKEW_UPDATE_FAILED: ${{ steps.nse-downside-skew.outcome != 'success' && github.event.inputs.skip_fetch != 'true' }}
+          NSE_INSTITUTIONAL_FLOWS_UPDATE_FAILED: ${{ steps.nse-institutional-flows.outcome != 'success' && github.event.inputs.skip_fetch != 'true' }}
           NSE_ROTATION_UPDATE_FAILED: ${{ steps.nse-rotation.outcome != 'success' }}
           NSE_EQUITY_UPDATE_FAILED: ${{ (steps.nse-equity.outcome != 'success' && github.event.inputs.skip_fetch != 'true') || steps.nse-tri-contracts.outcome == 'failure' || steps.india-equity-matrix-contracts.outcome == 'failure' }}
           CPI_MAIN_UPDATE_FAILED: ${{ steps.cpi-main.outcome != 'success' }}
@@ -646,14 +649,17 @@ jobs:
           OPTIONS_REFRESH: ${{ steps.nse-options-risk.outcome }}
           SKEW_REFRESH: ${{ steps.nse-downside-skew.outcome }}
           FLOW_REFRESH: ${{ steps.nse-institutional-flows.outcome }}
+          SKIP_FETCH: ${{ github.event.inputs.skip_fetch }}
         run: |
           FAILED=0
-          for RESULT in "India VIX:$OPTIONS_REFRESH" "NIFTY downside skew:$SKEW_REFRESH" "FPI/DII flows:$FLOW_REFRESH"; do
-            if [[ "${RESULT#*:}" != "success" ]]; then
-              echo "::error title=India chart refresh failed::${RESULT%%:*} source refresh ended with ${RESULT#*:}."
-              FAILED=1
-            fi
-          done
+          if [[ "$SKIP_FETCH" != "true" ]]; then
+            for RESULT in "India VIX:$OPTIONS_REFRESH" "NIFTY downside skew:$SKEW_REFRESH" "FPI/DII flows:$FLOW_REFRESH"; do
+              if [[ "${RESULT#*:}" != "success" ]]; then
+                echo "::error title=India chart refresh failed::${RESULT%%:*} source refresh ended with ${RESULT#*:}."
+                FAILED=1
+              fi
+            done
+          fi
           MONTH_FOLDER=$(ls output/india/ | sort | tail -1)
           for NAME in 04_india_institutional_flows_weekly 05_india_nifty_downside_skew 21_india_risk_appetite; do
             if [ -z "$MONTH_FOLDER" ] || [ ! -f "output/india/$MONTH_FOLDER/$NAME.png" ]; then

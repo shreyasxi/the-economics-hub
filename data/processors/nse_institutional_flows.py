@@ -15,7 +15,9 @@ from data.paths import NSE_INSTITUTIONAL_FLOWS_DIR
 
 ROOT = NSE_INSTITUTIONAL_FLOWS_DIR
 ARCHIVE_URL = "https://indmarket.in/fii-dii-activity"
-NSE_DAILY_URL = "https://www.nseindia.com/api/fiidiiTradeReact"
+NSE_HOME_URL = "https://www.nseindia.in/"
+NSE_REPORT_URL = "https://www.nseindia.in/reports/fii-dii/"
+NSE_DAILY_URL = "https://www.nseindia.in/api/fiidiiTradeReact"
 VERSION = "nse_fpi_dii_cash_weekly_v1"
 HISTORY_MONTHS = 6
 # The historical publisher has a known 0.10 crore gross/net discrepancy on
@@ -105,19 +107,30 @@ def parse_nse_daily(payload: bytes) -> pd.DataFrame:
     by_category = {}
     dates = set()
     for item in rows:
-        if not isinstance(item, dict) or item.get("category") not in {"FII/FPI", "DII"}:
+        if not isinstance(item, dict):
             raise ValueError("Unexpected NSE FII/DII category")
+        category = str(item.get("category", "")).strip().upper().replace(" ", "")
+        if category in {"FII/FPI", "FII", "FPI"}:
+            category = "FII/FPI"
+        elif category == "DII":
+            category = "DII"
+        else:
+            raise ValueError(f"Unexpected NSE FII/DII category: {item.get('category')!r}")
         dates.add(pd.to_datetime(item.get("date"), format="%d-%b-%Y", errors="raise").normalize())
-        by_category[item["category"]] = item
+        if category in by_category:
+            raise ValueError(f"Duplicate NSE FII/DII category: {category}")
+        by_category[category] = item
     if set(by_category) != {"FII/FPI", "DII"} or len(dates) != 1:
         raise ValueError("NSE response must contain one date and both institutional categories")
     date_value = next(iter(dates))
     values = {}
     for category, prefix in (("FII/FPI", "fpi"), ("DII", "dii")):
         item = by_category[category]
-        values[f"{prefix}_buy_cr"] = item.get("buyValue")
-        values[f"{prefix}_sell_cr"] = item.get("sellValue")
-        values[f"{prefix}_net_cr"] = item.get("netValue")
+        for field, api_field in (("buy", "buyValue"), ("sell", "sellValue"), ("net", "netValue")):
+            value = item.get(api_field)
+            if isinstance(value, str):
+                value = value.replace(",", "").strip()
+            values[f"{prefix}_{field}_cr"] = value
     clean = _validate_row(values, str(date_value.date()), "NSE daily API")
     return pd.DataFrame([clean], index=pd.DatetimeIndex([date_value], name="date"))
 

@@ -2208,7 +2208,8 @@ def chart_institutional_flows_weekly(output_dir):
             raise ValueError("NSE institutional-flow refresh failed")
         daily, metadata = load()
         nifty_reports, _ = load_nse_daily_indices()
-        nifty = nifty_reports["nifty50_close"]
+        nifty_full = nifty_reports["nifty50_close"]
+        nifty = nifty_full
         daily, nifty, aligned_through, dropped = _market_series_cutoff(
             daily, nifty, "Institutional flows", "NIFTY 50 close history",
         )
@@ -2231,6 +2232,13 @@ def chart_institutional_flows_weekly(output_dir):
         # NSE can publish a special trading session without a corresponding
         # FPI/DII row; omit that week's total rather than suppressing the chart.
         incomplete_weeks = missing_sessions.to_period("W-FRI").unique()
+        last_week = last.to_period("W-FRI")
+        today_week = pd.Timestamp(_india_today()).to_period("W-FRI")
+        later_sessions_this_week = nifty_full.index[
+            (nifty_full.index > last) & (nifty_full.index.to_period("W-FRI") == last_week)
+        ]
+        if (last_week == today_week or len(later_sessions_this_week)) and last_week not in incomplete_weeks:
+            incomplete_weeks = incomplete_weeks.append(pd.PeriodIndex([last_week], freq="W-FRI"))
         if len(incomplete_weeks):
             labels = ", ".join(str(period) for period in incomplete_weeks)
             print(
@@ -2332,8 +2340,13 @@ def chart_institutional_flows_weekly(output_dir):
     fig.add_artist(Line2D([.075, .965], [.855, .855], transform=fig.transFigure,
                           color=EconStyle.RULE_HEAVY, linewidth=1.5))
     fig.subplots_adjust(left=.075, right=.965, bottom=.11, top=.83)
+    source_note = (
+        "Public archive fallback for FII/FPI & DII cash activity · NIFTY 50"
+        if not metadata.get("nse_daily_snapshots")
+        else "NSE FII/FPI & DII cash activity · historical archive backfill · NIFTY 50"
+    )
     EconStyle.add_source(
-        fig, "NSE FII/FPI & DII cash activity · historical archive backfill · NIFTY 50",
+        fig, source_note,
         date_text=f"Through {last:%d %b %Y}",
     )
     EconStyle.save_chart(fig, fp)

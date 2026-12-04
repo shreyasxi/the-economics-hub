@@ -17,7 +17,8 @@ from urllib3.util.retry import Retry
 
 from data.paths import NSE_INSTITUTIONAL_FLOWS_DIR
 from data.processors.nse_institutional_flows import (
-    ARCHIVE_URL, DAILY_COLUMNS, HISTORY_MONTHS, NSE_DAILY_URL, ROOT, VERSION,
+    ARCHIVE_URL, DAILY_COLUMNS, HISTORY_MONTHS, NSE_DAILY_URL, NSE_HOME_URL,
+    NSE_REPORT_URL, ROOT, VERSION,
     digest, load, parse_archive, parse_nse_daily, publish,
 )
 
@@ -25,11 +26,37 @@ ARCHIVE_REFRESH_DAYS = 7
 
 
 def session() -> requests.Session:
+    # NSE moved the live site from nseindia.com to nseindia.in. Seed cookies
+    # on the new host itself so the API request does not follow a cross-domain
+    # redirect with cookies scoped to the old host.
     client = requests.Session()
     client.headers.update({
-        "User-Agent": "Mozilla/5.0 (compatible; EconomicsHub institutional-flow collector)",
-        "Accept": "application/json,text/html,*/*",
-        "Referer": "https://www.nseindia.com/reports/fii-dii",
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": NSE_REPORT_URL,
+    })
+    client.mount("https://", HTTPAdapter(max_retries=Retry(
+        total=3, backoff_factor=0.7, status_forcelist=(429, 500, 502, 503, 504))))
+    for url in (NSE_HOME_URL, NSE_REPORT_URL):
+        response = client.get(url, timeout=(10, 30))
+        response.raise_for_status()
+    return client
+
+
+def _archive_session() -> requests.Session:
+    client = requests.Session()
+    client.headers.update({
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,*/*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": ARCHIVE_URL,
     })
     client.mount("https://", HTTPAdapter(max_retries=Retry(
         total=3, backoff_factor=0.7, status_forcelist=(429, 500, 502, 503, 504))))
@@ -50,6 +77,54 @@ def _fetch_nse(client: requests.Session) -> tuple[pd.DataFrame, bytes]:
     response = client.get(NSE_DAILY_URL, timeout=(10, 30))
     response.raise_for_status()
     return parse_nse_daily(response.content), response.content
+
+
+def _refresh_from_archive(root: Path, client: requests.Session, reason: str) -> tuple[pd.DataFrame, dict]:
+    """Use the validated rolling archive when NSE blocks the daily API."""
+    today = pd.Timestamp.now(tz="Asia/Kolkata").normalize().tz_localize(None)
+    cutoff = str((today - pd.DateOffset(months=HISTORY_MONTHS)).date())
+    response = client.get(ARCHIVE_URL, timeout=(10, 45))
+    response.raise_for_status()
+    frame = parse_archive(response.content, cutoff)
+    frame = frame.loc[frame.index <= today].copy()
+    if frame.empty:
+        raise ValueError("Public institutional-flow archive returned no recent observations")
+
+    last = frame.index[-1]
+    age = (today - last).days
+    if age > 7:
+        raise ValueError(
+            f"NSE daily API was denied ({reason}) and public archive is stale: "
+            f"latest observation is {age} days old ({last.date()})"
+        )
+
+    root = Path(root)
+    archive_raw = _save_raw(root, response.content, "html")
+    row_sources = {str(day.date()): "third_party_historical_archive" for day in frame.index}
+    manifest = {
+        "version": VERSION,
+        "history_months": HISTORY_MONTHS,
+        "source_note": (
+            "Six-month daily cash-market flow history from the validated public archive; "
+            "used because NSE's daily API denied the collector. Latest available archive session is shown."
+        ),
+        "sources": {
+            "historical_archive": {
+                "url": ARCHIVE_URL,
+                "retrieved_at": datetime.now(timezone.utc).isoformat(),
+                **archive_raw,
+            }
+        },
+        "nse_daily_snapshots": [],
+        "row_sources": row_sources,
+        "refreshed_at": datetime.now(timezone.utc).isoformat(),
+    }
+    published, metadata = publish(frame[DAILY_COLUMNS], manifest, root)
+    print(
+        f"NSE institutional-flow API denied access ({reason}); using validated public archive "
+        f"through {metadata['last_date']} ({len(published)} sessions)"
+    )
+    return published, metadata
 
 
 def bootstrap(root: Path = ROOT, client: requests.Session | None = None,
@@ -107,11 +182,16 @@ def bootstrap(root: Path = ROOT, client: requests.Session | None = None,
 
 
 def refresh(root: Path = ROOT, client: requests.Session | None = None) -> tuple[pd.DataFrame, dict]:
-    """Refresh today's NSE observation and periodically reconcile archive history."""
+    """Refresh NSE daily flows and fall back to the validated archive if NSE is unavailable."""
     root = Path(root)
     frame, previous = load(root)
-    client = client or session()
-    daily, payload = _fetch_nse(client)
+    try:
+        client = client or session()
+        daily, payload = _fetch_nse(client)
+    except requests.RequestException as exc:
+        status = exc.response.status_code if isinstance(exc, requests.HTTPError) and exc.response is not None else None
+        reason = f"HTTP {status}" if status is not None else type(exc).__name__
+        return _refresh_from_archive(root, client or _archive_session(), reason)
     day = daily.index[-1]
     last = frame.index[-1]
     row_sources = dict(previous.get("row_sources", {}))
