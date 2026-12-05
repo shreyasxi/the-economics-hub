@@ -3,10 +3,10 @@
   "source_description": "NSE daily index closing reports; exact Nifty 50 and India VIX rows",
   "source_url_template": "https://archives.nseindia.com/content/indices/ind_close_all_{date}.csv",
   "chart_window_calendar_days": 365,
-  "retained_start": "2024-12-03",
-  "last_date": "2026-12-03",
+  "retained_start": "2024-12-04",
+  "last_date": "2026-12-04",
   "matched_dates": 497,
-  "refreshed_at": "2026-12-04T12:30:15.726920+00:00",
+  "refreshed_at": "2026-12-05T16:45:06.761778+00:00",
   "unavailable_report_dates_this_refresh": [
     "2026-11-21",
     "2026-11-22",
@@ -15,13 +15,6 @@
     "2026-11-29"
   ],
   "sources": [
-    {
-      "date": "2024-12-03",
-      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_03122024.csv",
-      "path": "raw/1bba98225a0fbe0616c1b98c0f3300088b253abb4a83306ba1d42aa9a4e6ee38.csv",
-      "sha256": "1bba98225a0fbe0616c1b98c0f3300088b253abb4a83306ba1d42aa9a4e6ee38",
-      "bytes": 12930
-    },
     {
       "date": "2024-12-04",
       "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_04122024.csv",
@@ -3493,8 +3486,15 @@
       "path": "raw/a48edf69f13444590f7c8268b75f73a3903ddbdb7854c6cf6bababa60950448c.csv",
       "sha256": "a48edf69f13444590f7c8268b75f73a3903ddbdb7854c6cf6bababa60950448c",
       "bytes": 17740
+    },
+    {
+      "date": "2026-12-04",
+      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv",
+      "path": "raw/7a88cd8285a035deb951e4799d1fdc9e80ccb2633b57daa25ccbf1525ffd8332.csv",
+      "sha256": "7a88cd8285a035deb951e4799d1fdc9e80ccb2633b57daa25ccbf1525ffd8332",
+      "bytes": 17749
     }
   ],
-  "observations_path": "derived/a9c482de63976f1bc0eb1a922b8fab6b3a3bf2f353cb323c442c246e89296e75.csv",
-  "observations_sha256": "a9c482de63976f1bc0eb1a922b8fab6b3a3bf2f353cb323c442c246e89296e75"
+  "observations_path": "derived/ee9efde109d1471bcb68d3233cd031f414f9e6f21ea824f9f539109db54ff8ef.csv",
+  "observations_sha256": "ee9efde109d1471bcb68d3233cd031f414f9e6f21ea824f9f539109db54ff8ef"
 }

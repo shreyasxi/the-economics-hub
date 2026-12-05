@@ -1,10 +1,7 @@
 {
-  "status": "ready",
-  "requested_cutoff": "2026-12-04",
-  "started_at": "2026-12-04T12:33:33.536850+00:00",
-  "observation_date": "2026-12-04",
-  "finalized_months": [],
-  "current_sha256": "cfabdb743eeacb7a76a6e2a5c465eb0c4cdb07c3d4da66a7f3c3d5dde691513d",
-  "monthly_sha256": "9605431ec13cd15eb7a2a0acf2c3bd6caeefb8427e93510cf5fb1478d6b3a8c2",
-  "finished_at": "2026-12-04T12:33:34.676727+00:00"
+  "status": "failed_chart_must_be_omitted",
+  "requested_cutoff": "2026-12-05",
+  "started_at": "2026-12-05T16:48:18.980983+00:00",
+  "error": "Unresolved latest archive on 2026-12-04: [{'source_url': 'https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv', 'requested_date': '2026-12-04', 'retrieved_at': '2026-12-05T16:48:19.602632+00:00', 'http_status': 200, 'content_type': 'text/csv', 'sha256': '7a88cd8285a035deb951e4799d1fdc9e80ccb2633b57daa25ccbf1525ffd8332', 'outcome': 'unresolved_error', 'error': 'Official archive changed; immutable source retained for review'}, {'source_url': 'https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv', 'requested_date': '2026-12-04', 'retrieved_at': '2026-12-05T16:48:19.602632+00:00', 'http_status': 200, 'content_type': 'text/csv', 'sha256': '7a88cd8285a035deb951e4799d1fdc9e80ccb2633b57daa25ccbf1525ffd8332', 'outcome': 'unresolved_error', 'error': 'Official archive changed; immutable source retained for review'}, {'source_url': 'https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv', 'requested_date': '2026-12-04', 'retrieved_at': '2026-12-05T16:48:20.941402+00:00', 'http_status': 200, 'content_type': 'text/csv', 'sha256': '7a88cd8285a035deb951e4799d1fdc9e80ccb2633b57daa25ccbf1525ffd8332', 'outcome': 'unresolved_error', 'error': 'Official archive changed; immutable source retained for review'}, {'source_url': 'https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv', 'requested_date': '2026-12-04', 'retrieved_at': '2026-12-05T16:48:20.941402+00:00', 'http_status': 200, 'content_type': 'text/csv', 'sha256': '7a88cd8285a035deb951e4799d1fdc9e80ccb2633b57daa25ccbf1525ffd8332', 'outcome': 'unresolved_error', 'error': 'Official archive changed; immutable source retained for review'}, {'source_url': 'https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv', 'requested_date': '2026-12-04', 'retrieved_at': '2026-12-05T16:48:23.402927+00:00', 'http_status': 200, 'content_type': 'text/csv', 'sha256': '7a88cd8285a035deb951e4799d1fdc9e80ccb2633b57daa25ccbf1525ffd8332', 'outcome': 'unresolved_error', 'error': 'Official archive changed; immutable source retained for review'}, {'source_url': 'https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv', 'requested_date': '2026-12-04', 'retrieved_at': '2026-12-05T16:48:23.402927+00:00', 'http_status': 200, 'content_type': 'text/csv', 'sha256': '7a88cd8285a035deb951e4799d1fdc9e80ccb2633b57daa25ccbf1525ffd8332', 'outcome': 'unresolved_error', 'error': 'Official archive changed; immutable source retained for review'}]",
+  "finished_at": "2026-12-05T16:48:23.910964+00:00"
 }

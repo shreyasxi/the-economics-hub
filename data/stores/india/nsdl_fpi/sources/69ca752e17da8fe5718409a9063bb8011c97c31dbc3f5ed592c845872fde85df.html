@@ -1,0 +1,605 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1"><title>
+	FPI Net Investment Details (Calendar Year)
+</title>
+    <script type="text/javascript">
+
+        function PrintData() {
+
+            var prtGrid = document.getElementById('rpt');
+
+            prtGrid.border = 1;
+
+            var prtwin = window.open('', 'PrintGridViewData', 'left=100,top=100,width=1000,height=1000,tollbar=0,scrollbars=1,status=0,resizable=1');
+
+            prtwin.document.write(prtGrid.outerHTML);
+
+            prtwin.document.close();
+
+            prtwin.focus();
+
+            prtwin.print();
+
+            prtwin.close();
+
+        }
+
+    </script>
+    <script type="text/javascript">
+        function ExportDIVtoExcel() {
+            var html = '';
+            html += $("#rpt").html();
+            html = $.trim(html);
+
+            //vinay 12042022
+            html = html.replace('Currency:', '');            
+            var pattern1 = '<select id=\"ddlCurr\".+?</select>';
+            var r2 = html.match(pattern1);
+            html = html.replace(r2, '');
+            //end
+
+            html = html.replace(/>/g, '&gt;');
+            html = html.replace(/</g, '&lt;');
+
+            $("input[id$='HdnValexceldata']").val(html);
+        }
+    </script>
+    
+    <script src="https://www.fpi.nsdl.co.in/web/Scripts/jquery-3.5.1.js?20180306" type="text/javascript"></script>    
+</head>
+<body>
+    <link href="https://www.fpi.nsdl.co.in/web/Css/nsdl.css?ref=20180306" rel="stylesheet" />
+
+    <form method="post" action="./Yearwise.aspx?RptType=6" id="frmLatest">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="1CRpwALK6TCnpSsHxaKVmxOTVhenugKda2lGVgh0Tmo4rWwzZY2VExBl5/5i5XXA+L+gKTNJRGpS84THsPdrtgQ1nhjlIsI/3fFp2g91VZGa8fSpXFPIwH2TV+5oIX2+bfpzePGeP7nI12DTflcoOcDmFYCGLlncEy0Wl85O6wWyo1u34KwqxiyueYHqF9bW+xFzmtReIrlMYpzBVxdg1t3ZfVJX/W+rLFoIG9Ncm+S+O2R0+RPGCsMxH4dwCaHRuFgudjjjSbq9rDRrLX0n9j/o61wPTMhFwNmFT5njTkuem4UHmj1e3XeVTNdoCNk1d+ADORkv8yb6CNqz2+pJ/vameOUW8WfCERJaDMDpBqpoOkuMrbhirC8hYhvR2nAiLHbps6x7mD0snNBNpNzxGhoqhsxPzufQ9mgGp1kkx9sZMOxR11lM/Fz0Qrixlr+dccyo1Lw4KlOJbZDCwxuwlKuGBOsIzx0bnB9CU23MQUwzEwdGNugzbW3VFj+TMrZobQkG1M+lFjyBmmv2ifqJV64cJ+6b4cBfmIu6X9fVgb4og5UtlmooSLStZKLRN1W6e0HjYtiJBNM5LMYrPCuGeq9A9WG9iJ/W0Eklb//Tq0Fqup9W5ZSdQF4/THAesKTllPwNDBl5iswSHE1XmSRtF9wM0NwI2rEwz1nAsuAsX6OFfGX5YMCxKMan8voR+EryQN049ALuXS3x0AKEwthit39wITRnpwUq7bwbSzbFmJeQy37gVavAoJtBbAZfFK+Gd+kbOAUnJgztV0KNlo6+t+J9ei1jBhk8lXtHnw8CdhamZ4dHz7QlKvNGKlSQQQX9NN8XJZ5cm3XOH2xz1bAN1MTyudjOLgqVmNITSIwSPHg0+WyrQquzrA9XWu4ISGeJyli4v1ayRZ45Cry6SIHXan5MPbKdO1qEm45YE/3ig0Pg1bYifTdRerwsrlRbGLasoGlE8RC9IarfwWO2W2WlBqy+NEmqNKJ84+X23ecqehAWvNWzQSMUSrBjXEA7SmCRW4gD5pVmyRnK+RlXGyAeIyd+KdJ5z9WCZamgLy2H13Zku9ozIREiev+k/itsdwWI55IeJXswsg5XdE8vqQZhIdmZ8ragJgtUDmaCxAO+7cAiJkIPdHNLpVAmZiRbYkV2voxtJJ0Dd4gja7vepzyt/YsSMKPF8AaWJeBMr9edjgbRnGzKojQF4NVED9EZpL6IlrAPqGMB1a3fXwGRhezobwKVbpp6O5HnbmVdtJrT5qFMFHeMWyxYKrpZoWLP3tVeCKzdMd5UUIhoLXsPIY1FlLB5bK511LIuo5/1EZuEkDXGHVeiFIR4pmbAZORq3g8ixFA0OGyMCLnOKV72OkOCJijwSF6XjZdtrk5w5fD11MlQH1fDeUv0T5eUoc01z08HkDKnW1tkD7XHTf4Zm0yKmrlKJZ1JA9NdfEdjJ65roDZb/+RbpsMeOuOH/i6CbItHn5Gsl+eZ3ZbgqGpY0C/a96C7fHu0jzngw4YVVfiA8GLyQl+4mncx4VSh43uQkaSpCUqySGNTN/1oV2UaP0wRgk7wo4wjuV2m3txgBqyWQT0Ta3M1DMDNPwBv/uxZFKxr+sZh6LmxvFXW3bslqogyR3qh5T2mWU6OJ2OKSP5A7JPv0XZY9YaRI/asE4gGEc/NDl0LA2vdIi1jEBgG+23PbDt/Wp5GRpUC8TNqPqoEPJg2Uy7SOPlTDT4WLnUuJqNGUBvgmU6CwsPjR2E3prLiZbz6cMUcSIHarRJUl8RQ0m3JD3KfNW8jht7hHI2hBCZkaa7dTB3tLzrNbea1XfQd5+12WLzyR3gHQtASYwRjGt+uGoHYAiZuB12Y7MpX9M/Vy7zjV9WxWpukOAxlPzMYUzsOUHbj5jxc05OBwTjhQrxIxcW67PPX/XfAhkoBcLnZhMi6m/tGpkZwFzl/j5yV827GBqsvVIQ/5m9Tdrp01xHO4XEG9Q+4VZZhn9410YImTzDXIjIMRfRkeiZ3DRDicj53XVYNYOxJXAFtOvmssg3tMtXtw8HDIp957XoalseVPN97KP5kDOxH33MsM4WRgNrVuIXnDgW7ZvRdFneIl8iDutO+w8bb4iEvEve2lpTJHq+KE4BZ0Eukee1CEB5tOWzcUdgWZ/5PJVGrLgvPbKjpxRTHqVN5oVPJ2H5iILv641EqBSrztuu+D0Q1CA6sHIFc0Qo20f0Qjj2wge6JMespmzg50H2fTf72/eWU+2rMxqzv5MyQqNRl1vlXZfuFkh8Cxspv6/1umqcUMEEcP/uF/QuDtj+Gze62k8deLrvlTe/NDZiFDAVHkY+8Cb1n2bZZa7i9Lmfa7Pyc2WpyWVPO2nBTxpjOhyH380NbWpWiPQvssVoqwhyECrqY3ZOl0PoS4dUPdRrz0Yg/DjAfQRC1VJGFSS6ziiVmxqet6xWBC1kL9bMd3j0Ku8lchcuSdmJ7yoPsaDk2DpBVOoBxvcjH6l1K92ZvqCU7JYK4PxEUMKa7bN/+PVLzTATXPGO0dh2KfAQEKr3GRGbj+YjPtTGyqHU8UrcyL5qaRyuA5UTS2kE5v77SYz5bgrmiIW9+PF2BBWyfIoB7BhFEQHfE922Pr1l0QdqFu9RLunzfUhcEiq3IgO51sko+Cl24Wy9ZAP8iBAbgB6CYQneiBYXIlAohSAAVNReLJAzMespcCzonC+Fyes9fGT9s9UIIelRl/kXq8w7rX53QqKsx4HdQogo+nbuOhlDy1fx4yEzhEywhdJ+mjjOAsclfJAX6rv4ZRMm234KakBmD6etjKlpcbdADWazeRr5kegfQBh5ia2lnrIAj+Yw+apMraNEhCXplxee+aAGOdatucHr7HrWghhoRvU1+EE1n6prhZ9GlGsLnIpq/QCY2OTDQXXvmImuJOoUL05EForvtm34dZELXWGKc1cVxYkY0qlxVL81PMJeJmOMrAoq/RyMqwVHcCyXBOBDvt0yLzMFIT7oNAAgqhCRYD4vIJbyOl9chI3Lyqjkg2/2CdoM/rnTS/CRX+5SArwDDfllb9zxBui4Bg4yF1/omyhzii3ZRYDG4uU95sHD0lF/48KrP162kUPXAA1TJxWl1OMSIOswFN+3FmyNhlERz6bU34rY3/qd776V0YD59F61D9FsfTHGrwv7Fq6FBScIT4wR4bx0TL6ggBmhyr6XVN33RxCJv1mYNotXhyf0EoCniXmi8FpTNySaknvI7awfrYucwMMYOnu8zEYVcIidrDv5g5umEs0fsJCYw6aEn7jh0I+PCkj81G6fToI8DJ8cx6PPI3sRJvlaDKU5Gy8DUOpmuYsw0PApsSqv6wFP/PTJGNxrJ0hWWmzDwENWUSPZyuUZua03R+nYV1GRHwuGq0NSkIYEy1O1VYA82N42ceyPOhLwTl9bSvvFBgSI8c3S6AaugZGjK1NEgLn6f1NgCZ4XZDcr+akbXw/AtGV/ChPWVCwzOowxqG/KosueewX+OI7MfSZzpg0RUBAH+NmDFS6Qyz8cPjq1L7e/lX+oR8i2bUrq5QOS+Y0yVOyce8w6N8Wka8/eMu6GG/dd2g4f6Q43WzRoT4UFI7dcjn8m6+qFug9R+klTtA9/QENmn7Sw4gSPxpoGYvBi7YElNb1KhYMb2uzygpxjLYy8mTtJj7nR2+eOfGBIo+9TrajtOEUmQtZ6+V7SICnHLv1m8+uqFFnGYEr3WwVHFYiKCA9C4KnRJFCS0B+w782UzUsN7rWUFsNYnqABi2LYEU2DhVi5Emv/ONu19B8iGPlTglg+zNtkr8txsmMOoqkj0KfT1LqGVFVkAeWl597f4AfjzFvIhCGsTkQXuw1+4UEA/qxQOwgaOTYg3AdB4FFk3atSjK8Zy0mTyLEC7IKYA3sDZcrCGZ1DxkpGhHAaU/KhkkFrO0m66fWykhXKO5iJbPlkN4bJHsOdFNQYpzZu1cfu79qvZ9rBlg4O0ASy4g06dqwMeeiDJj8hVQ1bm4J3S+/0E1nf8nxwRhUYVIfba4Pr8b8huejtATBJ1osMIJ9KGPC6V5r9q+BHwtJc71ON0WwWF9hhdmQEincs1Y7g2VTcL6n5seNrrPoIdHvn+UqxJxGzeg1n3KcJM6m5VQempQbaipI+VDMcl3xyIBg5KgMxL+cegwYWRLNOhLZoRg4ZEM2tUsHccqn804Co9k4MVDMphnyz1B9GKIxcRNIqWribkczPovng7hJxZ2eQn5bQoWXInrqeIo7wWewwODw4HAW+EVWJb9kJZ7GNDWPxpDoIXwIPQVIZeWOtWABZUlW144/uPs5kLiWEbcbCNqsn5HicxoQxp10XW5PITiZUauFUv2uZ99sE1sVEtkTxiDwZEuZhVSWvojtdSlGBeUNEo+gC9mnNywBn0FaMFmPlG7Pl7cXQgoDMb8N5V0+FakNHErX/hkiyb4M6BrixDZiOx6bKfo1XSiC1rq60n3OE3e4vaYxIAupPNbwJgcVCR2ZCe/tN7qV4O9bKYW72rDhyizSX5+OZkyVycOuRsCA7+ZP1Gt2UCgMxt7HfyUrkA4U2pG8lNo5SMLAAZUxdqLo7nLy2FbDdIK6wbDHlPXLNBscietzuypIDCxo32mw8tQBygQN10WsdnkuHoBqLbA/wwOBGWe2gF9M9DFGCfauMGizp9pX1kAEopmilIXY+33Z1XNiauYeYC4kE9x62rJpNUi+ssaDK+c2ZGwNRnqQorC9BP+8UNw0NIfM9V1AuouMs0+Z2kC/+6F6sSZTJztoOYYzC204o50YJmcSi20lkDEoudb9nOJrXpBrikc93Uz3bXBWdhgVxc+Kpf/8nC5kHJX2NYKAWbPPpSiaSDFJqA/i2kuVV814J0pWINNJp5yF2KRdtbeH5JE6Q2zy855Z6SLi6NCABN5DR+fjE+tXTXjeWarGZWotGDnwRUQvWuHRIpYRusQmSB9wSeV2OTAEY8W6a4lgWtaQ3Wk9REmHBZOL9GIOmTZI374c/7OFFEw5BGgYrq3rOEvSwgOlviaz7/WnabLpofoEcoG9fBAxj2EIYOIhbMqKMznL6NMGblTvaWwpO8372HZ8Z6yj43DvCVuXjAxCIcpogJFzr0+gJDt7+nTM1Fpr0hSt6QuDl2lmXtVqI+ZDy+93n17HdqiNTiy2Nj59L5pR+dYsc1fZqd0yEAeA9+oPPWfdFrBBfhiGJhvQzhHJF9zn1IDwX2US1+KKMOBuZauwX+EdffPZLiOzVQmrmyupZMryKfRmw49Ig0y0r+Kd+sYrHdnhd2fUNFfNUyq05eU3TG1m0Bncvts1V+YXrO1nkVJ+4Kvtw7YMGtsvb+ga8jqtJLmKK59fLX0vSw7Tqm1oCfX1LehRS2iL4IjRnumuRQ1oSDsXqEsH5ZruXlq+P/HVEUldfLYKzO1k0ajmZC+HkoxKOKjnyxeexxpsdaLksPjjugLtljAM5Pl09xhu2Obfi0PFAU+juWy91hAypjZ5wyP6k8Re8Yd7inXZVNDfPCFE+2Aa7TzxB3JaIbw2ejtcb/pww2XbYl7irVnzPE476VxOSi4g9ehu6KJn5gLZYrQpFSfOQwG1JuF5KvouDByJESsGcWFuSKUieJA5wma69PKHr+HU0UgTPFxdKlFFDdjUwCVBN2LUcu/gtGV58xvHZ9JY4RTsjpaDu8ZDpwveC6c3fDn4K5jlkTBR2jFdhS8LX2lorEqKwnb/FnQSBk5TtkuoWXbySee+BGwF/aWVUDzSkffj2D1lxnA7WDsyAVgwNRtdb1KDg5odSZOCCE015mBEyl8XSegAshbrFdcKER1eMGNC3Thq6+Y9S/QsuWFuemzOIhNZGXalRzjT9tseD+s6N4Di1O+eDoXpo8Qpga3WcC4Hiiq5QQgR96PSVRSUs5gMpIYLkoSDRt8yLO4bQD/Tl258NA2X46T2/4E4aLCjUUCqkRhgStv9Aus9O4JoxKESyypXdqDAK2ncEa2223VmpqP2aCuH5s+zB3n37dnJdIFlg0sZWmNc1M6Qvd4AUHU3JiPbyROjrvE0By5fHV73OFp/2CrhrhsabEbvpuxPy7gUxOO6MgLEa4U44M5ZWe1o/hl5nV//WnKWY/9lI7Wg8ZmzKFCGYfobvN7FA1Vg5jPidqCv8A5giJsJHtAJ5D6a0GyEi6CHq83aXCn1Kf5be4P5jA+ac/dcontX41NC+lql+PdyyvMUj2jvwuGsDA3futBgJK66ukEECbdVSAHVNILRCvWO3bGcbc/dduNnZTCPz5GE5HcyVPRTP/IcyWycdeNbkV7rgLJ0tPjY+5Ew7UizRD9hWMy+i6jhowMjQPbnqzTzWs6gXUmfJd7sO0myuFhgO3G3quCQhHyLE6eDLCwN+MnhBAe0OH6ELZBikjX6vOa0lmh6CAq9AigzImlRS2H3aE89JvURj+Vx7v+/ixDsA4y8ryqfGUd6/GLjnhcmcGvfcjRzNes0cu4+6tJItv+2F9kkq7WuHCadM/Ac2fukWtEyxi48yji+q4J5h2HMz2tTDt2QoCLoPNq2BtmAcCvYQHzf95OQqHQOOGutucwvrBxPzk8xh3zgfode0l5vwYs4l3NX6pHbO8glOZahq3qSM6fkW6HLtMfZ7puCzR5zdKGQKzU7mkCXXTyb10FEm/mOsEnVQXv2c3DalnJPMjDAV1uWCrRimXe+UnBTSuweIlkBKKMONDhCtsgx00cMOet2WLfm3rAA1533RNOUJ4TOrmT/IBVne/CFHQskuYQUcV4bw4bXHAz9NkKTZ+A2CyCz1ggcxfdM+nG9/Jf2ugzwNOyPB7+n/jv1lrlppTkbebDZYmqszVdXOkNwI+WeXY1AO5TMfSeUElfDFCmc7MsnGX2fDlt5Dq4BUY9O4MuWaT/EJJL9Qx677tbjfPzEbR8163IwKp1xWdJY2ghTDHoAn5Rq5VVK/cBto5jFd6vDOiDxmquoaBR8zW8YpPsqsoWpbw20qCfOusLy/Cxgq7Zc2COztqkZo5FsZTvHQARow3Fg+e0RbpW94R83pvVEL3nLH/Vj2cNjadO+07J6WfXdo4mr5+b20edbxQfudxn1vNVljWQyP8Q+a5ZFc4VKq6p/9z1LbI4ZPtlbk42DHlbjFoH1NsqhWuo+BjuEo3z32r7Ko9PjKOQrB5W4Dozqz5g+AKlk0h2b0qrfV7BuT4/U70pCdz0NVB/2y1QupFxnG86KgxQS1FjjfhPz7AscylyULyWj35JhOZojSV8MnJLbojol43PfTnXN7UqQvKMhh5WiH0GwxBxd7GRbBI9OgLivEUg/hHTrYxy2DrDw6F0Ihav5psolcw0BsNZ+dgcTl+Gt3eZHdLGtxSAh+unAv7jaVHj7FFni4skl0qse4GAFP2SWXh5Xcmekqhmx8aTD6SgkV4VMx/rhjfSyytUfbjcTzTK62EfKZlWAJI0aZtf9IdmTUruxP3etS9idQoLCY696bOcNBfiOSZCGIk8WoWuNd0M2EBs7qaO8d2T2bjZfDw+D9dJmhSPcVgy0929lyih2kB2HrdLQ0NLbSLRmC5LW8Nz0AGo4o2uko5VldVZmwvv/nVB0J+fO0xLBuJ8O3zBhJen0HuL5Ff43GqvJ4HpfsH4xFAkfH9XdR6yj5MsMmTPZa3PMYgtdYJYGegp/uJNI+FBopjWdTynuzWHdOL76sgak5MTNnJvvbvGd5j96VsibhasAP2F9l33TW91LSUHBIpi1D+i1dXBVykxp2fNshDE6nnTTFy3mK0q7CEz9q9bA30xPrRBxzVMSGfhxnuykcY4K7OPnQHwgk+/llVPnzpqQQq5q9q4yQ8iYEJbkvmhEcmrsjUVyH7E8GZaFKyLv4L31pj4WiGCBMQ7olsqq5j0KnjYTB92mv0QwC5uHl960XhrEFGcLJEUMOSidfh6VP8YumxFNyTNlpx/eJxA/vw7750jHw/dYXB30RLk5ZLhcWc6n1Qjk4kO/u/XVdYSp10hH5a+ALCQjRaXS96MUfInNFvazA2LCXO5x/ja3y7nzVJkAPwwfQ13cgDUbu1ge64Bp8Rb7y7JyiTJP+MHPAb/1S4LqaN8zg0A/mgluUUPieGrWFh7rVPcCc14M/Tloi+/ozMMrsBte6GR88T/oc3pVjBiYV+U7+K26XADn87D2FvIjOscVh18dfKvDQGzrM7Z7e563sPJrJlcKB3yrnF6e1LPyKFe9gVps2z8rYzQIY08s/D+1NENWnzcr3sRBxW/k+r9rPRnge86Us7wvgznrUY9K40QDUwOfKBnQ0L59BPGGE9YPlPMF2PMsrmGTaPj74UF2fY8WbWOESgAJ95jEdLRv40479bmkUwDDODhsfwkzYCKeqQH7XE/WD8qAufZNgXss26NRP2rWwYa1CmFJhPQhCi93kOyOavt+lSKS6+9TZpK3g/S0uKO/goNI1sauVI44m8y+VbOYbOYm1k/cnlvzJ6q4q9ZANejK2g3/Uwyd9pMbjR/EZ1HTvxWUWfRa2JRXTFZ7RrxkMvBtR6aT9CNWJUeIPO/FDf16Fcfc9lS0UZMGHuCCQClmbhJD328EG5APdUnl/vn2zWpit2KOLilllZWtCABoXO5T3vJpqruvXIxVlocq2DTaofNU8GR3joRaFzM+j4P+nVkUDy74qIpO3/qyKeWGej3Y2F0xhveOW7izLJQvPNalj+hftlIQqpAdFjXXFwTtFmNrDBKyo113IQ5eoz1E1uDveEKIgjUB2KJhaVNnyx6YVuA06rX7RBdv+LU1HCCya92+wCwON7Egr4RmAzDlUac3jhv7GA6TVdFBmeH5/oV6jzRYFLL5kU0bJnzX2vkv3TNr+nnUPIFIk8cT8BYMfqSsa6VWh+qwwfhDdxapFH6NVSCF5uzVpoLAIzKlkvIXFMEJVUmJ/C3tYzqPA3Tpy2ZkzFYlSkChqS8cwGlnIJMO8u2QnqapIzB3M7GUSIew1HWvU93OAqT2uz7kMPjC2AKFKkVmBkYD8/PtE43pszgGk1KH6pAAVLIFwMDmSZg3uqlGNvA+CkqBQsGIxHpxrvyKKo75jq0vwx+jnJtB7mXCqKkOylWFPDWbVpKs8TbocX2ElqS43ut5bbaQ2Cq/KICkbGOItS+i92uV/GpN5RT8ngD8DWvHKfgvRbZ2YTD9sY2oxvPyqs/l5JVM9e6yyMDHdEk0fjVhg41lpb4m6lYFgoyR/ev19wvdSXurQaFe+SzZ4uRVDHBVREIXQRN70gGmgPz4S7/Wmky19qaENAtF0cpZ0KcCoJDwhALLJcsTRipPUp77ibHQxBsB2dZl+wuy7TWz/XEdMAHuRfPcz0ig8mF9iqNwfXOMIhnMexe9pPnD7jceUiIwyooJvOK0NjYFK2jke8S8J30y4P3kNySxjrkB3BjjyePF6Q1q/OPm2J/aCyuDc89yABnXDojvEHIJbCabzoqHziBndmzno5cA+/HfD9Ix8ZAEY8jdJPuIoDQwtS6pDw4QXvPPt2yL5kqzEIOd6dT+wTRSGVKgx3XydwSa5FOJRoCb7ldS+ZJqWaA9nIlwQWmC7v+6Et1j+1oI6OrxbM5m+XoMG+GlOMA4I9KBPmX5rRfMCTqH0/GCgc9VWcsJSMnm+y18oguP+PDzi8rL6q2X6jcCuOoFiIaxDRjqJT7jUDKMyzuuK2AY6zTG+Pwh7Q6Dvkw+7O0aG2oHqs3yLP1sJdJCEiItI3DHFo2CqCRFlUFIJq/d2ZoSAoIQdIUvyt5aRrxmL3bCY+KC4AksDgD0uXyrqPXsgRC0P0NY16YmwK84bbdXXBteOP30GpAyAQYew2E8jTGluKpx8Z5585/bCf0ro5/y+0ambltA+AolMXBPwIQQBKjHguyVmO4XpS62stALWcATdKvHGRxv6nZ9YtTnK1ehyAV7ktx3a+ftZ0Id6n8jaDEAB0bvbrz/wk0d15OMmZqBmUl6osp24ArByMTTrG0q/QpEJFbBGu2lXg9xSvEmAiUV5KwzvKqIJeCd5qYB2HkraixvF7Py7GPuUldpIwU4cDFa5tks3VnWV08slk6v+8RhHyVGj7RaXXwwZ3l8k3z5janUt16y6JtqLboGyImILUbZSAHo6AklcxPqM9JG3yDEptS821sQhplsP8cjFRBF4Q9x9oCF+VNnkn0qLD6y8ydJrQXxckEsHNrPghN47z64sh3S0tm8EKUAmrsKlaMpFrdkQsMi8lxd+vCoJgCjAxtU0J8f5CbCOoUl6zoZaLNazcHWjik2hw86AHo4WeBxjidMOBhnIyWmQwy5zII3SK6CNszvv9Lt9NxgrWkRKOMIzJQFsv6kXiVrrORqsm2cBT+8UbDFI9W2pAPOmkNqUt74viSNg/vMP7YhUnfLmRNASqXCC7q+ggdUOx2b9z0Qk/QsGcNMLuGyPrm1e9XtZ/d4jIhwS0Nb4qaW0MWi7BcSrXu4voeRGF1QMzTRvufuf4G7LXlb5FBjBAOocAQQhU6i2y6+yUPIpQelelu9dKL9QQO1ir2wZc2eo95cdqskSq98+DBJmTdZNkr8rYiJELcYm8nXTX3GHXlxcmsaqcU5ZO+5MwATmwOqrjlZo2sl+fXPtu+bnGMz1jKMvx2zd9PfFxsJaXPJx+aBaGhnZoltvcPU/lzbUIqwP8s6R2r1bkslD6DCuSBccpejDRh+f1qVN+SuUo+HEHnWLtXcIWMRQdGQ28Zzgu9s8+Cl8yzDXfUIxGnPJIRmf6ZRySRBwpBKN5skmZf6cxREJcu/tN3RgewIAma9IwX8cPjbTLapBwrbiPFP1gHJ7YhgDQoaoL3rKjvtVUR05b0A1cuTJX+VmzFeW5iFwetkmWsubpepb98+FY4J167JcdiYDjlcwBroumKX50SofAFMFesKtJWgSxZPHxjwmlVhTYh887jdisLjC5BV76cv6tUZnzVYhZuqP1WnFVqOFw5A0MWT7CWh3jRNvSrsbHJF3y7v9nX1Ef4siQqTIK5RlJ1Pzg30jeof6rIP9DH12VQ0JjKym0n+8FXQnPYsMdnC1yn+JE26eF2AKJYjgyeRkIs9tWmjxBgjTMffu2AdO/UAs5W+XWf9opKJtuSK+ec1xzzFXAb5W7UC+N73WY20NtK4Lw+F2K6oGygTKxtlYhLOVFGuTg9nDZ6mPbBg1clJ6UGh6oFoAmT/y8gWa3a3uNh8u4nMyGCebGOL7OJP/1s92rlxJVmIOPiA1TXpB3yzD2AQH6GDdmy+Asl9ZJ34qIslQIrnLWXZ+Xp9UEG/I5K+0FuUyjHOTIxB/9xpzdn3kRwjfYfva144MiEaGL+yOT6g3dh4GMz+zhji2u/YIP923c4/qibRAReXFAKWj6gSDuEYEG/vnPZsJbOYM/0lI4PD9UEsZgdOojHe2ATcBJ/Lglv0DYiYu5RQDVfk/oipPARImgUnx14k2kH9K/Sax8Y1yQRgS3thrDEk9uKsl8yS54F4tjEzLd/jmzYmiWJwXvT4ejjSEWkBXarHe0dOopvTm2YcAQiL8fo4xVW14b+183RMoIFDSyYof//ITLxEVFM2YBdl8YIiu8CkBcDpUgPeKsL3GJjqBNVl4m/n6azPMG7BtTf6XTl3dxfyUc2C0DXYzdCCK4nOomIiC7kzWFg1uThBjK2WGmwN44756V5em22i0nN85NII+6IuaLNuAYoYm2WYV34f75FSzd/mQ6kMkfqxkX4tRvL2vPYvgyNIHtVAVpNHytM0IZC3h7+imCYlMuaIJG7bkdVVURoGSmCvonaOpZ/suFdDf5LfoC6BdPF0Jc0IheDjRz9ULE8P5R40s+JjvqYo6tLomW2t0gWk6DGbtyNzHW80ZnqSRQnKpw7o++oj7x0Jg8EJhLtdhk6iryvOXp1XoHl+GJS1dhKm5EQzpQkxeBKSoxNmwtq6+NAqjNQoUxfL8n4CucRApgop+QePTtmnV3JR4hW3EMnrXccCzT99gg6XZwf/8Plecda03X8ZbKRgbfEFP6A8Oe3U5hvJEScM2nUutoIWGCx/98QM8EUge9+V+IJ/YWvbHxXO4Kl8WTTQqLCpcHDox/T/hAyi0FdXMzMmc5/DqdBO/1bR6LoU7r5lWkVsX5vyQRhRJc5F7xpx8Se7QPiDsOJriWgwFy2Ash5JC0npVeec2AaRl30asARX9NzqJ+XWbdSpHHnMrimB62utnzAnJ1eTJ1GCDrj+7QIV0PNsI5gunV41Xc1xZxb0/3f10gVRWSBmfCf8TpuufhpuZdJq9TnMJT11rCaMYBEXK7pXOuZ3OiUeKCt6S80498RofQnwwYEAb6KQel3bsI4bE2MmOlTBb9NK87rwPZ1nTYS31fLbkaWJvPEikFZ+c/QyXev4inSRdoRekru3qZr6Uid4DGLLr9CDIDFnM7tnta7xP8cTJXuAW8nsMHnZ+uJQTSfXXaxnm0fZiwUnyBhYHzj1vqJzy1PMeOZ6MQtXfoyCTgJAY79yhqmaNXmxbASRsUA1DQBXvUFBVq+xuFx6Fsj1eqTm8QBqq1EX9M19clKPQAcl0HFfpkG/vGez09vzhagptDwk+k086paJV8q9Hko7a3/Oex/n8FjtESZ4NIXE9r7h6nZWmdGtYHZFtKFKXlXYaIbMXGc4t+hSvvarCb8QMe1/CRzWCsSYfi45UkFmb8JUQSmvpePZ06YfQpn0djSdHl1aqgjOXYCRXGFVKt76Gsrdq5cM97LoOroLQvTtTBCUVyOohgNFr3reVTvoDUzT/mQpPgXqSoK7Ho/W0u+1jedAE8uJgCg24gsjeLQa9E4pLXDhntS52nhqMz2Iw/ohz75qXpSkyUK8JtiLVNaOFZrTI6lUN4lafN+7KFK5V2ed+asx9fy6n+yQlXyqE/KcILwBUAMQSq4sk25IIChvPEq8MiVcYz/ZckRbwd2pFOMD2gfnkF8DelUCnPhri/dLffzZXn1s/YSvvmQ+d5k6MQXXlHl6O43eCL2bfQcMmV/ZKYB7bYhHp+3uRkJ3F1CO6xy2s/iMBjwm7iWmVCOJyt1fEfNcZ1oYOZAO0fTd9AEK30STcdYPEtnnrHXMfRilGTxEnJ2sLw2zhiufYWKO3xQWAvYsnuMjgnEOZ84vuiHrSuXwfV9JI3dkaeEiChyEmDunf6kHK5QtuMasQPBL/RM1XbwfWfGuCe1OGXR1Tj3Sfd5wEHbXTpJq1GZIx5K4ORGWNdBUAZGGX5nGkjHQv7yzSKFY+lnVCx8gy8" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['frmLatest'];
+if (!theForm) {
+    theForm = document.frmLatest;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="B1F238DB" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="s8MiLxZVo0EtZRwVFJlZF9O7S0ohR7Oyf9wEyyPxS60GXTomF9pDI8C77p9M5apDa9txj7PDIRoXlyqxmjAqSd/EbZoa963KifciyZ2SpHDaxEBbzueh6BDh7eKFbj/H8gH2XzgZ7JWaQCqKpOTcsNw8o6/Xwxzg7+bJQ0flDpBgRjoNXq+Rp7+0eqjIX3z+b0GlwquwmVGSW1X47F1pOHHwgdLgAceFnNLl3oD0hRo6kCpq40/MP2ni9o5pmhfS9ORcTJdUbbEcGVnrWOvvEUk0tZO09doHMmDAto7GCwzUgtSTn//dhzxgze/xw9YElgtvjqCXIU8WdWztG/tEjFWVmXoj8PQcHMyKVbpfMCglWLZu0fSxkTPtcc6t9EQ7ERwEQI9CPXxuCBtGYrjTgHd+CpCQN1PnsmByCWg2dtBcgtmAP5snaLIdNmsn5N6uJVhq1rH+uK1tWLs/9NDW/7+L21P4W0RfegN0ImsmtXj+NzUzOwFMVwg2qFA+thuCSislFc7+orGZANjv7zWYX2uNxBin7mWfLcf/2fIq3lgZuV7c6XmZGbZ1/WE6ZxVJew6H4dhj+9ig6e0KhMp1yfKDtvhJPUvVmefvqhVOw913f5yTekpzuIP8V8ighH9TAgrEo55A0TmbZJpMBH90SqTJBZ4GM01G2PfGaH58MtSJL8WGic1dQ5lQBta3y9xfvndZa1G8Bk5IV4zzLS9jbbJZwhReDd+Oombquw93SJo=" />
+</div>
+        <div class="mainWrapper">
+            
+
+    <script type="text/javascript" src="https://www.fpi.nsdl.co.in/web/Scripts/dw_event.js"></script>
+    <script type="text/javascript" src="https://www.fpi.nsdl.co.in/web/Scripts/font.js"></script>
+
+<script type="text/javascript" language="javascript">
+    //function DisableBackButton() {
+    //    window.history.forward()
+    //}
+    //DisableBackButton();
+    //window.onload = DisableBackButton;
+    //window.onpageshow = function (evt) { if (evt.persisted) DisableBackButton() }
+    //window.onunload = function () { void (0) }
+ </script>
+
+
+
+<script type="text/javascript">
+    //window.history.pushState(null, null, window.location.href);
+    //window.onpopstate = function () {
+    //    window.history.go(1);
+    //};
+    window.history.forward();
+    window.onload = function () {
+        window.history.forward();
+    };
+
+    window.onunload = function () {
+        null;
+    };
+    </script>
+
+
+<script type="text/javascript">
+
+
+    /**
+      * Disable right-click of mouse, F12 key, and save key combinations on page
+      * By Arthur Gareginyan (arthurgareginyan[at]gmail[dot]com)
+      * For full source code, visit https://mycyberuniverse.com
+      */
+    window.onload = function () {
+        document.addEventListener("contextmenu", function (e) {
+            e.preventDefault();
+        }, false);
+        document.addEventListener("keydown", function (e) {
+            //document.onkeydown = function(e) {
+            // "I" key
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 73) {
+                disabledEvent(e);
+            }
+            // "J" key
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 74) {
+                disabledEvent(e);
+            }
+            // "S" key + macOS
+            if (e.keyCode == 83 && (navigator.platform.match("Mac") ? e.metaKey : e.ctrlKey)) {
+                disabledEvent(e);
+            }
+            // "U" key
+            if (e.ctrlKey && e.keyCode == 85) {
+                disabledEvent(e);
+            }
+            // "F12" key
+            if (event.keyCode == 123) {
+                disabledEvent(e);
+            }
+        }, false);
+        function disabledEvent(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            } else if (window.event) {
+                window.event.cancelBubble = true;
+            }
+            e.preventDefault();
+            return false;
+        }
+    };
+</script>
+
+<div class="main_header position_R">
+			<div class="fL" style="background:#f5ecc4;height:100px;width:165px;">
+				<a href="https://www.fpi.nsdl.co.in/web/Default.aspx" ><img  class="mL5 mT25" src="https://www.fpi.nsdl.co.in/web/Images/nsdl_logo.png" alt="NSDL logo" height="52" width="152" /></a>
+			</div>
+			<div id="HeaderControl_fpilogo" class="fL mL20 mT50" style="display:;">
+				<a href="https://www.fpi.nsdl.co.in/web/Default.aspx"><img src="https://www.fpi.nsdl.co.in/web/Images/subhead_new.png" alt="NSDL Logo"  /></a>
+			</div>
+    		<div id="HeaderControl_tradelogo" class="fL mL20 mT50" style="display:none;">
+				<a href="https://www.fpi.nsdl.co.in/web/Default.aspx"><img src="https://www.fpi.nsdl.co.in/web/Images/subhead_new1.png" alt="NSDL Logo"  /></a>
+			</div>
+    
+			<div class="fR mT45 w350">
+				<div id="HeaderControl_dvHlinks" class="fL mR5 tabs01 mT5">
+					
+                    <div id="HeaderControl_headmenu">
+						<div class="tabslist"><a class="tabslist" href="https://www.fpi.nsdl.co.in/web/Reports/ReportsListing.aspx">FPI Investments</a></div>
+						<div class="pp1" style="color:floralwhite">|</div>
+                        <div class="tabslist"><a class="tabslist" title="Foreign Investment Limit Monitoring(FILM)" href="https://www.fpi.nsdl.co.in/web/Reports/ForeignInvestmentLimitMonitoringListing.aspx">Foreign Investment Limit Monitoring</a> </div>
+						<div class="pp1" style="color:floralwhite">|</div>
+						<div class="tabslist"> <a class="tabslist" href="https://www.fpi.nsdl.co.in/web/HomePage/FrmHomePage.aspx">Common Application Form</a></div>
+                        <div style="clear:both;"></div>
+					</div>
+                   
+				 </div>
+				
+				<div id="HeaderControl_dvLogin" class="fL mR5"><a id="HeaderControl_btnLogin" href="javascript:__doPostBack(&#39;HeaderControl$btnLogin&#39;,&#39;&#39;)"><img src="https://www.fpi.nsdl.co.in/web/Images/login.png" height="38" width="63" alt="Login" /></a></div>
+                
+				<div class="clr"></div>
+                <div class="position_A clr fontAdjust" id="sizer">
+					<div class="display_B mT4 s11 b clrYellow fL">Font Size :</div>
+					<a title="Decrease text size" href="#" class="decrease mT5 display_B fL"><img alt="" src="https://www.fpi.nsdl.co.in/web/Images/Sm_A.png"></a>
+					<a title="Restore default font-sizes" href="#" class="reset mT4 display_B fL"><img alt="" src="https://www.fpi.nsdl.co.in/web/Images/Md_A.png"></a>
+					<a title="Increase text size" href="#" class="increase mT4 display_B fL"><img alt="" src="https://www.fpi.nsdl.co.in/web/Images/Bg_A.png"></a>
+				</div>
+			</div>
+			<div class="clr"></div>
+		</div>
+
+<script type="text/javascript">
+    //Prevents backspace except in the case of textareas and text inputs to prevent user navigation.
+    $(document).keydown(function (e) {
+        var preventKeyPress;
+        if (e.keyCode == 8) {
+            var d = e.srcElement || e.target;
+            switch (d.tagName.toUpperCase()) {
+                case 'TEXTAREA':
+                    preventKeyPress = d.readOnly || d.disabled;
+                    break;
+                case 'INPUT':
+                    preventKeyPress = d.readOnly || d.disabled ||
+                        (d.attributes["type"] && $.inArray(d.attributes["type"].value.toLowerCase(), ["radio", "checkbox", "submit", "button"]) >= 0);
+                    break;
+                case 'DIV':
+                    preventKeyPress = d.readOnly || d.disabled || !(d.attributes["contentEditable"] && d.attributes["contentEditable"].value == "true");
+                    break;
+                default:
+                    preventKeyPress = true;
+                    break;
+            }
+        }
+        else
+            preventKeyPress = false;
+
+        if (preventKeyPress)
+            e.preventDefault();
+    });
+</script> 
+
+            <div id="mainContent" class="main_content">
+                
+
+<div style="padding-bottom:10px;border-bottom:1px solid #edeeee;"><!-- Breadcrumbs -->
+    <div class="fL">
+	    <div id="BrdControl_dvBreadcrumbs" class="tabs03"><ul><li><a href='https://www.fpi.nsdl.co.in/web/Default.aspx'>Home</a></li><li><a href='https://www.fpi.nsdl.co.in/web/Reports/ReportsListing.aspx'>FPI Investments</a></li><li><span class='last s12'>View Report</span></li></ul></div>
+    </div>
+    <div class="clr"></div>
+</div>
+
+                
+                <table id='tblhdrddl' border='0' width="100%" >
+                <tr>
+                <td width="83%" nowrap="">
+                <div id="dvHdr" class="heading01 mT10">FPI Net Investment Details (Calendar Year)</div>
+                
+                </td>
+
+                <td align="right">
+                <div id="dvDDL" style="float: right;">
+                    <label id="lbl1" style="margin-left: 10px;"><b>Year:</b></label>
+                    
+                    <select name="ddl" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ddl\&#39;,\&#39;\&#39;)&#39;, 0)" id="ddl" class="select02" style="float: none;">
+	<option value="2002">2002</option>
+	<option value="2003">2003</option>
+	<option value="2004">2004</option>
+	<option value="2005">2005</option>
+	<option value="2006">2006</option>
+	<option value="2007">2007</option>
+	<option value="2008">2008</option>
+	<option value="2009">2009</option>
+	<option value="2010">2010</option>
+	<option value="2011">2011</option>
+	<option value="2012">2012</option>
+	<option value="2013">2013</option>
+	<option value="2014">2014</option>
+	<option value="2015">2015</option>
+	<option value="2016">2016</option>
+	<option value="2017">2017</option>
+	<option value="2018">2018</option>
+	<option value="2019">2019</option>
+	<option value="2020">2020</option>
+	<option value="2021">2021</option>
+	<option value="2022">2022</option>
+	<option value="2023">2023</option>
+	<option value="2024">2024</option>
+	<option value="2025">2025</option>
+	<option selected="selected" value="2026">2026</option>
+
+</select>
+                 
+                </div>
+                </td>
+                
+                </tr>
+                </table>
+                
+                 
+ <input type="submit" name="Button1" value="Export To Excel" onclick="ExportDIVtoExcel();" id="Button1" class="gry_center01 btn_Text" style="padding-top:0px;margin-top:18px;float:right;" /> 
+                <div id="Div1" class="" style="background: url(&#39;../Images/top_arrow.png&#39;) no-repeat 30px 1px; padding-top: 6px; height: 5px;">
+                    <!--height:8px; -->
+                    <div style="border-bottom: 3px solid #4d4d4d; padding-bottom: 2px;"></div>
+                </div>
+                
+                
+                <br />
+                
+
+                <div id="rpt" class="mT10" style="float:right;width:100%;"><table cellspacing='0' cellpadding='0' width='100%' class='tbls01'><tr><th style='border-right-style: none;'>&nbsp;</th><th align='center' colspan='11' style='text-align:center;font-size:10pt;color:blue; border-right: 0px;'>Monthly FPI Net Investments (Calendar Year - 2026)</th><th align='center' colspan='2' style='text-align:right;font-size:10pt;'><label id='lbl1' runat='server' style='margin-left: 10px;'>Currency: </label><select id='ddlCurr' style='height: 23px; width: 62px;'><option value='INR' selected>INR</option><option value='USD' >USD</option></select></th></tr><tr><th align='center' rowspan='3' style='font-size:10pt'>Calendar Year</th><th align='center' colspan='12' style='text-align:center;font-size:10pt'>INR Crores</th></tr><tr><th align='center' style='text-align:center;font-size:10pt'>Equity</th><th align='center' colspan='3' style='text-align:center;font-size:10pt'>Debt</th><th align='center' style='text-align:center;font-size:10pt'>Hybrid</th><th align='center' colspan='5' style='text-align:center;font-size:10pt'>Mutual Funds</th><th align='center' style='text-align:center;font-size:10pt;word-wrap:break-word;width:150px;'>Alternative Investment Funds(AIFs)</th><th align='center' rowspan='2' style='text-align:center;font-size:10pt'>Total</th></tr><tr><th align='center' style='text-align:center;font-size:10pt'>Equity</th><th align='center' style='text-align:center;font-size:10pt'>Debt-General Limit</th><th align='center' style='text-align:center;font-size:10pt'>Debt-VRR</th><th align='center' style='text-align:center;font-size:10pt'>Debt-FAR</th><th align='center' style='text-align:center;font-size:10pt'>Hybrid</th><th align='center' style='text-align:center;font-size:10pt'>Equity</th><th align='center' style='text-align:center;font-size:10pt'>Debt</th><th align='center' style='text-align:center;font-size:10pt'>Hybrid</th><th align='center' style='text-align:center;font-size:10pt'>Solution Oriented</th><th align='center' style='text-align:center;font-size:10pt'>Other</th><th align='center' style='text-align:center;font-size:10pt'>AIF</th></tr><tr><td>January</td><td style='text-align:right;'>-35962</td><td style='text-align:right;'>-7308</td><td style='text-align:right;'>60</td><td style='text-align:right;'>13261</td><td style='text-align:right;'>232</td><td style='text-align:right;'>312</td><td style='text-align:right;'>42</td><td style='text-align:right;'>0</td><td style='text-align:right;'>0</td><td style='text-align:right;'>128</td><td style='text-align:right;'>-4</td><td style='text-align:right;'>-29240</td><tr><td>February</td><td style='text-align:right;'>22615</td><td style='text-align:right;'>5380</td><td style='text-align:right;'>4772</td><td style='text-align:right;'>8639</td><td style='text-align:right;'>-3896</td><td style='text-align:right;'>252</td><td style='text-align:right;'>14</td><td style='text-align:right;'>-152</td><td style='text-align:right;'>0</td><td style='text-align:right;'>180</td><td style='text-align:right;'>0</td><td style='text-align:right;'>37804</td><tr><td>March</td><td style='text-align:right;'>-117775</td><td style='text-align:right;'>6304</td><td style='text-align:right;'>-3228</td><td style='text-align:right;'>-11545</td><td style='text-align:right;'>1868</td><td style='text-align:right;'>-107</td><td style='text-align:right;'>-335</td><td style='text-align:right;'>-147</td><td style='text-align:right;'>0</td><td style='text-align:right;'>-773</td><td style='text-align:right;'>0</td><td style='text-align:right;'>-125736</td><tr><td>April</td><td style='text-align:right;'>-60847</td><td style='text-align:right;'>-7671</td><td style='text-align:right;'>-3008</td><td style='text-align:right;'>-147</td><td style='text-align:right;'>444</td><td style='text-align:right;'>245</td><td style='text-align:right;'>196</td><td style='text-align:right;'>-57</td><td style='text-align:right;'>0</td><td style='text-align:right;'>-40</td><td style='text-align:right;'>1</td><td style='text-align:right;'>-70885</td><tr><td>May</td><td style='text-align:right;'>-32963</td><td style='text-align:right;'>-100</td><td style='text-align:right;'>-1548</td><td style='text-align:right;'>4405</td><td style='text-align:right;'>985</td><td style='text-align:right;'>167</td><td style='text-align:right;'>-321</td><td style='text-align:right;'>48</td><td style='text-align:right;'>0</td><td style='text-align:right;'>-161</td><td style='text-align:right;'>5</td><td style='text-align:right;'>-29484</td><tr><td>June</td><td style='text-align:right;'>-49340</td><td style='text-align:right;'>30620</td><td style='text-align:right;'>3246</td><td style='text-align:right;'>21652</td><td style='text-align:right;'>-1363</td><td style='text-align:right;'>-177</td><td style='text-align:right;'>14</td><td style='text-align:right;'>11</td><td style='text-align:right;'>0</td><td style='text-align:right;'>5</td><td style='text-align:right;'>0</td><td style='text-align:right;'>4669</td><tr><td>July</td><td style='text-align:right;'>20200</td><td style='text-align:right;'>29212</td><td style='text-align:right;'>-13584</td><td style='text-align:right;'>3033</td><td style='text-align:right;'>166</td><td style='text-align:right;'>61</td><td style='text-align:right;'>22</td><td style='text-align:right;'>-35</td><td style='text-align:right;'>0</td><td style='text-align:right;'>952</td><td style='text-align:right;'>4</td><td style='text-align:right;'>40031</td><tr><td>August</td><td style='text-align:right;'>29631</td><td style='text-align:right;'>-2224</td><td style='text-align:right;'>503</td><td style='text-align:right;'>264</td><td style='text-align:right;'>-2663</td><td style='text-align:right;'>125</td><td style='text-align:right;'>15</td><td style='text-align:right;'>-45</td><td style='text-align:right;'>0</td><td style='text-align:right;'>-114</td><td style='text-align:right;'>0</td><td style='text-align:right;'>25492</td><tr><td>September</td><td style='text-align:right;'>-35861</td><td style='text-align:right;'>-5247</td><td style='text-align:right;'>-5049</td><td style='text-align:right;'>-10431</td><td style='text-align:right;'>-2078</td><td style='text-align:right;'>247</td><td style='text-align:right;'>1</td><td style='text-align:right;'>99</td><td style='text-align:right;'>0</td><td style='text-align:right;'>-125</td><td style='text-align:right;'>0</td><td style='text-align:right;'>-58443</td><tr><td>October</td><td style='text-align:right;'>-34843</td><td style='text-align:right;'>7336</td><td style='text-align:right;'>341</td><td style='text-align:right;'>-6986</td><td style='text-align:right;'>-297</td><td style='text-align:right;'>9722</td><td style='text-align:right;'>-20</td><td style='text-align:right;'>-93</td><td style='text-align:right;'>0</td><td style='text-align:right;'>366</td><td style='text-align:right;'>0</td><td style='text-align:right;'>-24475</td><tr><td>November</td><td style='text-align:right;'>156489</td><td style='text-align:right;'>4745</td><td style='text-align:right;'>-3921</td><td style='text-align:right;'>7623</td><td style='text-align:right;'>-84</td><td style='text-align:right;'>614</td><td style='text-align:right;'>23</td><td style='text-align:right;'>-3</td><td style='text-align:right;'>0</td><td style='text-align:right;'>78</td><td style='text-align:right;'>-9</td><td style='text-align:right;'>165555</td><tr><td>December **</td><td style='text-align:right;'>12733</td><td style='text-align:right;'>-2183</td><td style='text-align:right;'>-306</td><td style='text-align:right;'>-3566</td><td style='text-align:right;'>-102</td><td style='text-align:right;'>-189</td><td style='text-align:right;'>22</td><td style='text-align:right;'>-1</td><td style='text-align:right;'>0</td><td style='text-align:right;'>145</td><td style='text-align:right;'>0</td><td style='text-align:right;'>6553</td><tr class='total'><td style='text-align:right'>Total - 2026</td><td style='text-align:right;'>-125923</td><td style='text-align:right;'>58864</td><td style='text-align:right;'>-21722</td><td style='text-align:right;'>26202</td><td style='text-align:right;'>-6788</td><td style='text-align:right;'>11272</td><td style='text-align:right;'>-327</td><td style='text-align:right;'>-375</td><td style='text-align:right;'>0</td><td style='text-align:right;'>641</td><td style='text-align:right;'>-3</td><td style='text-align:right;'>-58159</td></tr><tr><td colspan='13' style='text-align:left'><br /><br />** up to 04 Dec 2026</td></tr><tr><td colspan='13' style=''><br /><br />* The data presented above is compiled on the basis of reports submitted to SEBI/Depositories by Custodians and constitutes trades conducted by FPIs on and up to the previous trading day(s).</td></tr><tr><td colspan='13' style=''><br />* No bifurcation of net investment data available before March 1997</td></tr></table></div>
+                <br />
+                <br />
+                <input type="button" id="btnPrint" value="Print" onclick="PrintData()" style="background-color: #0099FF; border: solid;display:none;" />&nbsp;&nbsp;
+ 
+                <input type="hidden" name="HdnValexceldata" id="HdnValexceldata" />                
+                <input type="hidden" name="hdnCurr" id="hdnCurr" />                                      
+            </div>
+
+
+
+            
+
+            
+<link href="../Css/footer.css" rel="stylesheet" />
+<script src="../Scripts/bootstrap.min.js"></script>
+<script type="text/javascript">
+    function ContactNote() {
+        var left = (screen.width / 2) - (600 / 2);
+        var top = (screen.height / 2) - (300 / 2);
+        popupWindow = window.open('/ContactUs.html', 'popUpWindow', 'height=400,width=600,top=' + top + ',left=' + left + ',titlebar=yes,resizable=no,scrollbars=no,toolbar=no,menubar=no,location=yes,directories=no,status=no');
+    }
+    function TermsAndConditionNote() {
+        var left = (screen.width / 2) - (600 / 2);
+        var top = (screen.height / 2) - (300 / 2);
+        popupWindow = window.open('/TermsAndCondition.html', 'popUpWindow', 'top=' + top + ',left=' + left + ',titlebar=yes,resizable=no,scrollbars=yes,toolbar=no,menubar=no,location=yes,directories=no,status=no');
+    }
+    function PrivacyPolicy() {
+        var left = (screen.width / 2) - (600 / 2);
+        var top = (screen.height / 2) - (300 / 2);
+        popupWindow = window.open('/PrivacyPolicy.html', 'popUpWindow', 'top=' + top + ',left=' + left + ',titlebar=yes,resizable=no,scrollbars=yes,toolbar=no,menubar=no,location=yes,directories=no,status=no');
+    }
+    function Feedback() {
+        var left = (screen.width / 2) - (900 / 2);
+        var top = (screen.height / 2) - (450 / 2);
+        popupWindow = window.open('/Feedback.aspx', 'popUpWindow', 'height=700,width=700,top=' + top + ',left=' + left + ',titlebar=yes,resizable=yes,scrollbars=yes,toolbar=yes,menubar=yes,location=yes,directories=no,status=no');//KETAN SHAH||15112022
+    }
+</script>
+<div class="main_footer">
+	
+		<div class="fR mR10 mT10">
+			
+
+            <div class="bottonlinks">
+              
+			    <a href="#" id="contactuslink" data-target="#modalcontactus" tabindex="19" onkeypress="" style="cursor: pointer;" data-toggle="modal" class="footlink">Contact Us:</a>
+				
+				
+				
+				
+                <a href="#" id="termsadncondition" tabindex="21" data-target="#modaltermscondition" style="cursor: pointer;" data-toggle="modal" class="footlink">Terms and Condition:</a>
+
+				  <a href="#" id="termsprivacylink" tabindex="22" data-target="#modalprivacypolicy" style="cursor: pointer;" data-toggle="modal" class="footlink">Privacy Policy:</a>
+                  
+
+                  
+			    
+				
+            <a href="#" tabindex="25" onclick="Feedback();" class="footlink">Feedback</a>
+			</div>
+
+
+			<div class="clr"></div>
+			<div class="s11 clraaa aR">
+			<label id="FooterControl_lblReleaseDate" name="lblReleaseDate">Website updated as on: 28 Nov 2026</label>&nbsp &nbsp &nbsp &nbsp	© Copyright 2014, National Securities Depository Ltd. (NSDL)
+			</div>
+		</div>
+
+     <div class="fL mL10 mT10" >
+            <div class="bottonlinks">
+               <a href="https://twitter.com/NSDL_Depository" target="_blank"> <img style="margin: 0px;border-radius: 15px;" alt="twitter" src="../Images/25X25PixTweet.jpg"></a>
+               <a href="https://www.linkedin.com/company/national-securities-depository-limited/" target="_blank"> <img style="border-radius: 15px;" alt="linkedin" src="../Images/25X25PixIn.jpg"></a>
+            <a href="https://www.facebook.com/NSDL-National-Securities-Depository-Limited-101492279013266" target="_blank"> <img style="border-radius: 15px;" alt="facebook" src="../Images/25X25PixFB.jpg"></a>     
+            <a href="https://www.youtube.com/c/NSDLNationalSecuritiesDepositoryLimited" target="_blank"> <img style="border-radius: 15px;" alt="youtube" src="../Images/25X25PixYt.jpg"></a>
+                
+                 <//div>
+            </div>
+
+      
+          <div class="modal fade" id="modalcontactus" role="dialog" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog">
+
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header" style="background:#882017;color:white;">
+                                 <button type="button" class="close" data-dismiss="modal">X</button>
+                  
+
+                        <h3 style="margin-top:0px;margin-bottom:0px"><b>Contact Us</b></h3>
+                    </div>
+                    <div class="modal-header">
+                       
+                        <h4 style="margin-top:0px;margin-bottom:0px"><b>For any queries, you can contact NSDL at</b></h4>
+                    </div>
+                    <div class="modal-body" >
+
+                        
+                          <b>Address:</b><br />
+                          <!--Changed by Shivani on 26/08/2024-->
+                          National Securities Depository Limited<br />
+                          3rd Floor, Naman Chamber,<br />
+                          Plot C-32, G-Block,<br />
+                          Bandra Kurla Complex,<br />
+                          Bandra East, Mumbai - 400 013,<br />
+                          India.<br />
+                          Tel No: 91-22-6944-8400/ 8500<br />
+                          
+                          Email :<span style="color:blue;">fpiassist[at]nsdl[dot]com</span>
+                        
+                        
+                          
+                     
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+            
+
+            <div class="modal fade" id="modalprivacypolicy" role="dialog" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog">
+
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header" style="background:#882017;color:white;">
+                       <button type="button" class="close" data-dismiss="modal">X</button>
+                        <h3><b>Privacy Policy</b></h3>
+                    </div>
+                    <div class="modal-header">
+                      
+                        <h4><b>Privacy Policy for the use of <strong>FPI</strong> services of NSDL by Shareholder.</b></h4>
+                    </div>
+                    <div class="modal-body" style="list-style: none;">
+
+                        <ul>
+                          <li>1.<strong>Definitions:</strong> In this document, the following words and phrases have the meaning set opposite them unless the context indicates otherwise:</li>
+                          <li style="margin-left: 2%;">A) <strong>NSDL:</strong> means National Securities Depository Limited, a company incorporated under the Companies Act, 1956 and registered under the Depositories Act, 1996 with Securities and Exchange Board of India.</li>
+                          <li style="margin-left: 2%;">B) <strong>FPI:</strong> means a process for recording votes by the members/shareholders using a computer based machine to display an electronic ballot and to record the vote and also the number of votes polled in favour or against such that the entire voting gets registered and counted in an electronic registry in a centralized server.</li>
+                          <li style="margin-left: 2%;">C) <strong>Internet:</strong> refers to a Global network of inter connected Computers network, each using Transmission Control Protocol / Internet Protocol or any combination thereof or such other standard network inter connection protocols as is used to transmit data that is directly or indirectly delivered to a Computer.</li>
+                          <li style="margin-left: 2%;">D) <strong>User:</strong> The User could be anyone from the following entities:-</li>
+                          <li style="margin-left: 3%;">i) Issuer who places its resolutions for voting on the <strong>FPI</strong> system of NSDL.</li>
+                          <li style="margin-left: 3%;">ii) Registrar &amp; Transfer Agent through which the Issuer has established electronic connectivity with NSDL and has been authorised by the Issuer for taking necessary actions on its behalf in respect of activities pertaining to <strong>FPI</strong> system of NSDL.</li>
+                          <li style="margin-left: 3%;">iii) Scrutinizer appointed by the Issuer to conduct the voting process in <strong>FPI</strong> system of NSDL.</li>
+                          <li style="margin-left: 3%;">iv) Shareholders who casts vote in the <strong>FPI</strong> system of NSDL.</li>
+                          <li>2.<strong>Disclosure of Personal Information:</strong> The User agrees that NSDL may hold and process its Personal Information on computer or otherwise in connection with <strong>FPI</strong> as well as for statistical analysis. The User also agrees that NSDL may disclose, in strict confidence, to other institutions, such Personal Information as may be reasonably necessary for reasons inclusive of but not limited to the following:</li>
+                          <li style="margin-left: 3%;">i) In compliance with a legal directive &amp; For fraud prevention purposes, etc.</li>
+                          <li>3.<strong>Proprietary Rights:</strong> The User acknowledges that the software underlying <strong>FPI</strong> is the legal property of NSDL. The permission given by NSDL to access&nbsp;&nbsp;&nbsp; <strong>FPI</strong> will not convey any proprietary or ownership rights in the above software. The User shall not attempt to modify, translate, disassemble, decompile or reverse engineer the software underlying <strong>FPI</strong> or create any derivative product based on that software.</li>
+                          <li>4.<strong>Safeguards:</strong></li>
+                          <li style="margin-left: 3%;">i) The User agrees to commit the password/PIN to memory and not record it in any form including written or electronic.</li>
+                             <li style="margin-left: 3%;">ii) The User agrees to keep the password/PIN confidential and to not reveal the same to any third party.</li>
+                             <li style="margin-left: 3%;">iii) The User agrees that he shall not let any unauthorised person to have access to computers or leave them unattended while accessing<strong>FPI</strong>.</li>
+                          <li>5.<strong>Voting in respect of Demat Accounts/folios held in joint name:</strong> User agrees that in respect of account/folios held in joint holding pattern, the vote casted using the User ID and password sent to first holder shall be recognized on behalf of all joint holders of that account/folio.</li>
+                          <li>6.<strong>Recognition of Vote:</strong> User agrees that by casting the vote through <strong>FPI</strong>, the same shall only be considered for voting, where any other means of voting is also undertaken by him.</li>
+                          <li>7.<strong>Change of Terms and Conditions:</strong> NSDL reserves the absolute discretion to amend or supplement any of the terms and conditions at any time and will endeavour to give prior notice of fifteen days wherever feasible for such changes. NSDL may introduce new services within <strong>FPI</strong> from time to time. The existence and availability of the new services will be notified to the Users as and when they become available. The changed terms and conditions applicable to the new features in <strong>FPI</strong> shall be communicated to the User. By using these new services, the User agrees to be bound by the revised terms and conditions as may be applicable. The availability / non-availability of a particular service shall be advised either through email, web page of NSDL or written communication.</li>
+                          <li>8.<strong>Non-Transferability:</strong> The right of use of <strong>FPI</strong> service of NSDL is not transferable by a User under any circumstance and shall be used by the concerned User only.</li>
+                          <li>9.<strong>Liability:</strong> NSDL shall not be liable to the User for any transactions executed on the <strong>FPI</strong> system and the User hereby fully indemnifies and hold NSDL harmless against any action, suit, proceeding initiated against it or any loss, cost or damage incurred by it as a result thereof. NSDL shall under no circumstance be liable to the User if the access is not available in the desired manner for reasons including but not limited to natural calamities, legal restraints, faults in the telecommunication network or network failure or any other reason beyond the control of NSDL. Under no circumstance shall NSDL be liable for damages whatsoever whether such damages are direct, indirect, incidental, consequential and irrespective whether any claim is based on loss of revenue, interruption of business, or any loss of any character or nature and whether sustained by the user or any other person. Illegal or improper use of <strong>FPI</strong> system of NSDL shall render the User liable for payment of financial charges as decided by NSDL and may result in suspension of the access to <strong>FPI</strong> system.</li>
+                          <li>10.<strong>Governing Law:</strong> These terms and conditions and / or the use of the services provided through <strong>FPI</strong> shall be governed by the laws of the Republic of India and no other nation. The User agrees to submit to the exclusive jurisdiction of the Courts located in Mumbai, India as regards any claims or matters arising under these terms and conditions. Any dispute or difference arising between the User shall be settled by mutual consultation / discussion, failing which the same shall be referred to arbitration. The Arbitration proceedings shall be governed and conducted in accordance with the Indian Arbitration and Conciliation Act, 1996 and that the Arbitration proceedings shall take place in Mumbai. NSDL accepts no liability whatsoever, direct or indirect, for non-compliance with the laws of any country other than the Republic of India. The mere fact that <strong>FPI</strong> can be accessed through Internet by a User in a country other than India shall not be interpreted to imply that the laws of the said country govern these terms and conditions.</li>
+                          <li><strong>Disclaimer:</strong></li>
+                          <li style="margin-left: 4%;">All information provided in <strong>FPI</strong> system of NSDL is obtained by NSDL from sources believed to be accurate and reliable. Access and use of <strong>FPI</strong> system of NSDL is a confirmation by the Users that they have understood and accepted the terms and conditions for using this service. All proprietary rights in the information received shall remain the property of NSDL. Reproduction, redistribution and transmission of any information contained on the website are strictly prohibited. The information provided in <strong>FPI</strong> system is without warranty of any kind and NSDL shall not be liable for any damages, losses (direct or indirect) whatsoever, due to disruption or non availability of any of services/facility(ies) due to maintenance/technical fault/error or any failure in telecommunication network or any error in any software or hardware systems. NSDL makes no representation and disclaims all express, implied and statutory warranties of any kind to the user and/or any third party including warranties as to accuracy, timeliness, completeness, merchantability or fitness of the information for any particular purpose.</li>
+                          </ul>                    
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+            
+            <div class="modal fade" id="modaltermscondition" role="dialog" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog">
+
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header" style="background:#882017;color:white;">
+               <button type="button" class="close" data-dismiss="modal">X</button>
+                        <h3><b>Terms &amp; Conditions</b></h3>
+                    </div>
+                    <div class="modal-header">
+                      
+                        <h4><b>Terms and Conditions for the use of <strong>FPI</strong> services of NSDL by Shareholder.</b></h4>
+                    </div>
+                    <div class="modal-body" style="list-style: none;">
+
+                        <ul>
+                          <li>1.<strong>Definitions:</strong> In this document, the following words and phrases have the meaning set opposite them unless the context indicates otherwise:</li>
+                          <li style="margin-left: 2%;">A) <strong>NSDL:</strong> means National Securities Depository Limited, a company incorporated under the Companies Act, 1956 and registered under the Depositories Act, 1996 with Securities and Exchange Board of India.</li>
+                          <li style="margin-left: 2%;">B) <strong>FPI:</strong> means a process for recording votes by the members/shareholders using a computer based machine to display an electronic ballot and to record the vote and also the number of votes polled in favour or against such that the entire voting gets registered and counted in an electronic registry in a centralized server.</li>
+                          <li style="margin-left: 2%;">C) <strong>Internet:</strong> refers to a Global network of inter connected Computers network, each using Transmission Control Protocol / Internet Protocol or any combination thereof or such other standard network inter connection protocols as is used to transmit data that is directly or indirectly delivered to a Computer.</li>
+                          <li style="margin-left: 2%;">D) <strong>User:</strong> The User could be anyone from the following entities:-</li>
+                          <li style="margin-left: 3%;">i) Issuer who places its resolutions for voting on the <strong>FPI</strong> system of NSDL.</li>
+                          <li style="margin-left: 3%;">ii) Registrar &amp; Transfer Agent through which the Issuer has established electronic connectivity with NSDL and has been authorised by the Issuer for taking necessary actions on its behalf in respect of activities pertaining to <strong>FPI</strong> system of NSDL.</li>
+                          <li style="margin-left: 3%;">iii) Scrutinizer appointed by the Issuer to conduct the voting process in <strong>FPI</strong> system of NSDL.</li>
+                          <li style="margin-left: 3%;">iv) Shareholders who casts vote in the <strong>FPI</strong> system of NSDL.</li>
+                          <li>2.<strong>Disclosure of Personal Information:</strong> The User agrees that NSDL may hold and process its Personal Information on computer or otherwise in connection with <strong>FPI</strong> as well as for statistical analysis. The User also agrees that NSDL may disclose, in strict confidence, to other institutions, such Personal Information as may be reasonably necessary for reasons inclusive of but not limited to the following:</li>
+                          <li style="margin-left: 3%;">i) In compliance with a legal directive &amp; For fraud prevention purposes, etc.</li>
+                          <li>3.<strong>Proprietary Rights:</strong> The User acknowledges that the software underlying <strong>FPI</strong> is the legal property of NSDL. The permission given by NSDL to access&nbsp;&nbsp;&nbsp; <strong>FPI</strong> will not convey any proprietary or ownership rights in the above software. The User shall not attempt to modify, translate, disassemble, decompile or reverse engineer the software underlying <strong>FPI</strong> or create any derivative product based on that software.</li>
+                          <li>4.<strong>Safeguards:</strong></li>
+                          <li style="margin-left: 3%;">i) The User agrees to commit the password/PIN to memory and not record it in any form including written or electronic.</li>
+                             <li style="margin-left: 3%;">ii) The User agrees to keep the password/PIN confidential and to not reveal the same to any third party.</li>
+                             <li style="margin-left: 3%;">iii) The User agrees that he shall not let any unauthorised person to have access to computers or leave them unattended while accessing<strong>FPI</strong>.</li>
+                          <li>5.<strong>Voting in respect of Demat Accounts/folios held in joint name:</strong> User agrees that in respect of account/folios held in joint holding pattern, the vote casted using the User ID and password sent to first holder shall be recognized on behalf of all joint holders of that account/folio.</li>
+                          <li>6.<strong>Recognition of Vote:</strong> User agrees that by casting the vote through <strong>FPI</strong>, the same shall only be considered for voting, where any other means of voting is also undertaken by him.</li>
+                          <li>7.<strong>Change of Terms and Conditions:</strong> NSDL reserves the absolute discretion to amend or supplement any of the terms and conditions at any time and will endeavour to give prior notice of fifteen days wherever feasible for such changes. NSDL may introduce new services within <strong>FPI</strong> from time to time. The existence and availability of the new services will be notified to the Users as and when they become available. The changed terms and conditions applicable to the new features in <strong>FPI</strong> shall be communicated to the User. By using these new services, the User agrees to be bound by the revised terms and conditions as may be applicable. The availability / non-availability of a particular service shall be advised either through email, web page of NSDL or written communication.</li>
+                          <li>8.<strong>Non-Transferability:</strong> The right of use of <strong>FPI</strong> service of NSDL is not transferable by a User under any circumstance and shall be used by the concerned User only.</li>
+                          <li>9.<strong>Liability:</strong> NSDL shall not be liable to the User for any transactions executed on the <strong>FPI</strong> system and the User hereby fully indemnifies and hold NSDL harmless against any action, suit, proceeding initiated against it or any loss, cost or damage incurred by it as a result thereof. NSDL shall under no circumstance be liable to the User if the access is not available in the desired manner for reasons including but not limited to natural calamities, legal restraints, faults in the telecommunication network or network failure or any other reason beyond the control of NSDL. Under no circumstance shall NSDL be liable for damages whatsoever whether such damages are direct, indirect, incidental, consequential and irrespective whether any claim is based on loss of revenue, interruption of business, or any loss of any character or nature and whether sustained by the user or any other person. Illegal or improper use of <strong>FPI</strong> system of NSDL shall render the User liable for payment of financial charges as decided by NSDL and may result in suspension of the access to <strong>FPI</strong> system.</li>
+                          <li>10.<strong>Governing Law:</strong> These terms and conditions and / or the use of the services provided through <strong>FPI</strong> shall be governed by the laws of the Republic of India and no other nation. The User agrees to submit to the exclusive jurisdiction of the Courts located in Mumbai, India as regards any claims or matters arising under these terms and conditions. Any dispute or difference arising between the User shall be settled by mutual consultation / discussion, failing which the same shall be referred to arbitration. The Arbitration proceedings shall be governed and conducted in accordance with the Indian Arbitration and Conciliation Act, 1996 and that the Arbitration proceedings shall take place in Mumbai. NSDL accepts no liability whatsoever, direct or indirect, for non-compliance with the laws of any country other than the Republic of India. The mere fact that <strong>FPI</strong> can be accessed through Internet by a User in a country other than India shall not be interpreted to imply that the laws of the said country govern these terms and conditions.</li>
+                          <li><strong>Disclaimer:</strong></li>
+                          <li style="margin-left: 4%;">All information provided in <strong>FPI</strong> system of NSDL is obtained by NSDL from sources believed to be accurate and reliable. Access and use of <strong>FPI</strong> system of NSDL is a confirmation by the Users that they have understood and accepted the terms and conditions for using this service. All proprietary rights in the information received shall remain the property of NSDL. Reproduction, redistribution and transmission of any information contained on the website are strictly prohibited. The information provided in <strong>FPI</strong> system is without warranty of any kind and NSDL shall not be liable for any damages, losses (direct or indirect) whatsoever, due to disruption or non availability of any of services/facility(ies) due to maintenance/technical fault/error or any failure in telecommunication network or any error in any software or hardware systems. NSDL makes no representation and disclaims all express, implied and statutory warranties of any kind to the user and/or any third party including warranties as to accuracy, timeliness, completeness, merchantability or fitness of the information for any particular purpose.</li>
+                            </ul>                    
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+          <div class="modal fade" id="aboutus" role="dialog" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog">
+
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header" style="background:#882017;color:white;">
+                       <button type="button" class="close" data-dismiss="modal"">X</button>
+                        <h3><b>About Us</b></h3>
+                    </div>
+                    <div class="modal-header">
+                      
+                        <h4><b>For any queries, you can contact NSDL at</b></h4>
+                    </div>
+                    
+                </div>
+
+            </div>
+        </div>
+
+            <div class="modal fade" id="help" role="dialog" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog">
+
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header" style="background:#882017;color:white;">
+                        <button type="button" class="close" data-dismiss="modal" style="color:white;"><b>&times;</b></button>
+                        <h3><b>Help</b></h3>
+                    </div>
+                    <div class="modal-header">
+                      
+                        <h4><b>For any queries, you can contact NSDL at</b></h4>
+                    </div>
+                    
+                </div>
+
+            </div>
+        </div>
+</div>
+        </div>
+    
+<script type='text/javascript'> document.getElementById('dvDDL').style.display='inline'; </script></form>
+    <script language="javascript" type ="text/javascript">
+        // $(document).ready(function(){
+        //     debugger;
+        // $("ddlCurr").change(function(){
+
+        //     var selCurr = $(this).children("option:selected").val();
+
+        //     alert("Currency - " + selCurr);
+
+        // });
+        //});
+
+        $("#ddlCurr").change(function (e) {
+
+            //alert("currency" + $("#ddlCurr").val());
+            //debugger;
+            document.getElementById("hdnCurr").value = $("#ddlCurr").val();
+            //window.Location= "Yearwise.aspx?RptType=6" ;
+            __doPostBack();
+            // var jsonData = JSON.stringify({ aData: aData });
+            //$.ajax({
+            //    type: "POST",
+            //    //getListOfCars is my webmethod   
+            //    url: "Yearwise.aspx?RptType=6&year=2011&CurrVal=" + $("#ddlCurr").val() + "",
+            //    data: jsonData,
+            //    contentType: "application/json; charset=utf-8",
+            //    dataType: "json", // dataType is json format
+            //    success: OnSuccess,
+            //    error: OnErrorCall
+            //});
+
+            //function OnSuccess(response) {
+            //    alert("Currency");
+            //    console.log(response.d)
+            //}
+            //function OnErrorCall(response) { console.log(error); }
+        });
+
+
+
+        </script>
+
+
+
+</body>
+</html>

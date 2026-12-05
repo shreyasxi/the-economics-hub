@@ -1,7 +1,7 @@
 {
-  "month": "2026-10",
-  "published": "2026-10-23",
-  "url": "https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24516",
+  "month": "2026-11",
+  "published": "2026-11-25",
+  "url": "https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24587",
   "cycles": [
     {
       "cycle_type": "tightening",
@@ -19,29 +19,18 @@
     {
       "cycle_type": "easing",
       "cycle_start": "2025-02",
-      "cycle_end": "2026-08",
+      "cycle_end": "2026-09",
       "repo_bps": -125,
-      "wadtdr_fresh_bps": -95,
-      "wadtdr_outstanding_bps": -53,
+      "wadtdr_fresh_bps": -101,
+      "wadtdr_outstanding_bps": -54,
       "eblr_bps": -125,
-      "mclr_bps": -30,
-      "walr_fresh_bps": -72,
-      "overall_bps": -76,
+      "mclr_bps": -39,
+      "walr_fresh_bps": -82,
+      "overall_bps": -82,
       "walr_outstanding_bps": -91
     }
   ],
   "monthly": [
-    {
-      "month": "2026-06",
-      "repo_bps": 0,
-      "wadtdr_fresh_bps": 15,
-      "wadtdr_outstanding_bps": 1,
-      "eblr_bps": 0,
-      "mclr_bps": -15,
-      "walr_fresh_bps": 2,
-      "overall_bps": 6,
-      "walr_outstanding_bps": -1
-    },
     {
       "month": "2026-07",
       "repo_bps": 0,
@@ -63,6 +52,17 @@
       "walr_fresh_bps": 9,
       "overall_bps": -1,
       "walr_outstanding_bps": -1
+    },
+    {
+      "month": "2026-09",
+      "repo_bps": 0,
+      "wadtdr_fresh_bps": -6,
+      "wadtdr_outstanding_bps": -1,
+      "eblr_bps": 0,
+      "mclr_bps": -9,
+      "walr_fresh_bps": -10,
+      "overall_bps": -6,
+      "walr_outstanding_bps": 0
     }
   ],
   "table": "Table IV.3: Transmission to Banks’ Deposit and Lending Rates"
