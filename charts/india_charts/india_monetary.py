@@ -186,8 +186,8 @@ def wacr_spread(frame, output):
                 ha='center', va='center', rotation=90, multialignment='center',
                 fontsize=EconStyle.FONT_SIZE_ANNOTATION,
                 color=EconStyle.TEXT_MUTED)
-    EconStyle.set_title(ax, 'Overnight Funding vs. the RBI Policy Rate',
-                        'Measures how closely actual overnight funding conditions are aligned with the RBI’s policy stance')
+    EconStyle.set_title(ax, 'Unsecured Overnight Funding (WACR) vs. RBI Repo Rate',
+                        'Weighted Average Call Rate less the policy repo rate, in basis points')
     EconStyle.add_top_rule(ax)
     EconStyle.add_source(fig, 'RBI — Money Market Operations / MPC resolutions',
                          f'As of {latest.name:%d %b %Y}')
