@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-05",
+  "retrieved_at": "2026-12-05T22:19:54.569786+05:30",
+  "units": "INR crore",
+  "scope": "all segments",
+  "completed": {
+    "2026-09": "-58443",
+    "2026-10": "-24475",
+    "2026-11": "165555"
+  },
+  "mtd": {
+    "month": "2026-12",
+    "asof": "2026-12-04",
+    "value": "6553.19"
+  },
+  "sources": [
+    {
+      "url": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6",
+      "sha256": "69ca752e17da8fe5718409a9063bb8011c97c31dbc3f5ed592c845872fde85df"
+    },
+    {
+      "url": "https://www.fpi.nsdl.co.in/web/Reports/Monthly.aspx",
+      "sha256": "8697171d98ba56cb01ab926ced86e63d78c0ff69265e57bd0d2a9945f7fbf04c"
+    }
+  ]
+}

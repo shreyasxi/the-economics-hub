@@ -8,9 +8,9 @@
   },
   "weekly_date_calendar": "Official NSE / NIFTY Indices NIFTY 50 daily closes",
   "legacy_underlying_source": "NIFTY 50 official historical index closes",
-  "requested_end": "2026-12-03",
-  "retained_start": "2023-12-03",
-  "refreshed_at": "2026-12-04T12:30:23.272754+00:00",
+  "requested_end": "2026-12-04",
+  "retained_start": "2023-12-04",
+  "refreshed_at": "2026-12-05T16:45:15.476765+00:00",
   "sources": [
     {
       "date": "2023-12-08",
@@ -1817,7 +1817,7 @@
       "archive_sha256": "becc894692f4877071bcd9fa9dc1c91b09ea6274e830f8b299e8e4f43dfc4c6b",
       "archive_bytes": 1528543,
       "rows": 1206,
-      "retrieved_at": "2026-12-04T12:30:20.372389+00:00",
+      "retrieved_at": "2026-12-05T16:45:10.772070+00:00",
       "subset_path": "raw/4dc1e5085971f6294a376b03537c105141cfdad21899d94410263e5996c835b3.csv",
       "subset_sha256": "4dc1e5085971f6294a376b03537c105141cfdad21899d94410263e5996c835b3",
       "subset_bytes": 72485
@@ -1829,22 +1829,22 @@
       "archive_sha256": "eecb17f5ff8de20b606e7691133759ca10e4c320fb7e67afa417416e062012b2",
       "archive_bytes": 1118968,
       "rows": 1340,
-      "retrieved_at": "2026-12-04T12:30:21.491011+00:00",
+      "retrieved_at": "2026-12-05T16:45:12.502866+00:00",
       "subset_path": "raw/b77dfc1e9d154ee38b01080082e005a2faa5711d7156a7280ae2fad5765be13d.csv",
       "subset_sha256": "b77dfc1e9d154ee38b01080082e005a2faa5711d7156a7280ae2fad5765be13d",
       "subset_bytes": 80156
     },
     {
-      "date": "2026-12-03",
-      "url": "https://archives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261203_F_0000.csv.zip",
+      "date": "2026-12-04",
+      "url": "https://archives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261204_F_0000.csv.zip",
       "archive_format": "udiff",
-      "archive_sha256": "2f819fb01ffe2c708608aae34625b63e73339a44f6fb3dc63ac0fb3df8a34a8e",
-      "archive_bytes": 1196326,
+      "archive_sha256": "e2032e4bf577e65cc92a8948ba4c8ebd9a7433d5fc587b5b70f79b088f7f6880",
+      "archive_bytes": 1209798,
       "rows": 1312,
-      "retrieved_at": "2026-12-04T12:30:22.221234+00:00",
-      "subset_path": "raw/9206f4a5b2ebe4a882226a8867fb61817f9d88f8a8bb59daf594311f5b78c2ac.csv",
-      "subset_sha256": "9206f4a5b2ebe4a882226a8867fb61817f9d88f8a8bb59daf594311f5b78c2ac",
-      "subset_bytes": 78066
+      "retrieved_at": "2026-12-05T16:45:14.694961+00:00",
+      "subset_path": "raw/0345531fbb5f39382552eab3dab11805961d9dc2bf10dae3ae45fa2cf422650f.csv",
+      "subset_sha256": "0345531fbb5f39382552eab3dab11805961d9dc2bf10dae3ae45fa2cf422650f",
+      "subset_bytes": 78140
     }
   ],
   "source_dates": [
@@ -2004,10 +2004,10 @@
     "2026-11-13",
     "2026-11-20",
     "2026-11-27",
-    "2026-12-03"
+    "2026-12-04"
   ],
-  "last_option_date": "2026-12-03",
+  "last_option_date": "2026-12-04",
   "option_contract_rows": 146936,
-  "observations_path": "derived/6c8b9bab33029d59bb209e2cbe4699eaac669f040795ca0eeb97ca34ea017e87.csv",
-  "observations_sha256": "6c8b9bab33029d59bb209e2cbe4699eaac669f040795ca0eeb97ca34ea017e87"
+  "observations_path": "derived/373838ed198acd937465d76634eed59a22758c8fa565d6a1c5bdd4912bd08dd6.csv",
+  "observations_sha256": "373838ed198acd937465d76634eed59a22758c8fa565d6a1c5bdd4912bd08dd6"
 }
