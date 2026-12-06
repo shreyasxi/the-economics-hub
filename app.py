@@ -1961,6 +1961,51 @@ def _chart_title(filename: str) -> str:
     return _fresh_config(_loader).clean_title(filename)
 
 
+def _chart_source_reference(chart_path: Path) -> str | None:
+    """A clickable link to the latest official release behind four RBI charts."""
+    key = chart_key(chart_path.name)
+    if key not in {
+        "india_money_market_corridor", "india_treps_repo_spread",
+        "india_system_liquidity", "india_liquidity_operations",
+    }:
+        return None
+    snapshot = _eh_monetary_market_snapshot()
+    if key in {"india_money_market_corridor", "india_treps_repo_spread"}:
+        reading = snapshot.get("wacr" if key == "india_money_market_corridor" else "treps")
+        if reading:
+            observed = datetime.strptime(reading["date"], "%Y-%m-%d").strftime("%d %b %Y")
+            label = f"RBI Money Market Operations · latest observation {observed}"
+            source_url = reading.get("source_url")
+        else:
+            return None
+    elif key == "india_system_liquidity":
+        reading = snapshot.get("system_liquidity")
+        if reading:
+            observed = datetime.strptime(reading["date"], "%Y-%m-%d").strftime("%d %b %Y")
+            label = f"RBI Money Market Operations · latest observation {observed}"
+            source_url = reading.get("source_url")
+        else:
+            return None
+    elif key == "india_liquidity_operations":
+        reading = snapshot.get("liquidity_operations")
+        if reading:
+            observed = datetime.strptime(reading["date"], "%Y-%m-%d").strftime("%d %b %Y")
+            released = datetime.strptime(reading["release_date"], "%Y-%m-%d").strftime("%d %b %Y")
+            label = f"RBI WSS Table 8 · observations through {observed}, release {released}"
+            source_url = reading.get("source_url")
+        else:
+            return None
+    else:
+        return None
+    if not source_url:
+        return None
+    return (
+        '<div class="eh-chart-source">Source: '
+        f'<a href="{html.escape(source_url, quote=True)}" target="_blank" '
+        f'rel="noopener noreferrer">{html.escape(label)}</a></div>'
+    )
+
+
 def _chart_slug(filename: str) -> str:
     """'14_india_credit_deposit.png' -> 'india-credit-deposit'."""
     return chart_key(filename).replace("_", "-")
@@ -2024,6 +2069,9 @@ def _render_chart(chart_path: Path, image_source=None) -> None:
     if insight:
         with st.expander("Chart insights"):
             st.markdown(insight)
+            source_reference = _chart_source_reference(chart_path)
+            if source_reference:
+                st.markdown(source_reference, unsafe_allow_html=True)
 
 
 def _render_global_inflation(chart_path: Path, snapshot: dict) -> None:
@@ -3043,14 +3091,14 @@ _SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     "jobs": ("labour",), "employment": ("labour",), "unemployment": ("labour",),
     "stocks": ("equities", "sector", "nifty", "breadth"), "shares": ("equities", "nifty"),
     "bonds": ("yield", "bond", "spreads"), "gsec": ("yield", "bond"), "gilts": ("yield", "bond"),
-    "rates": ("rate", "yield", "transmission"), "repo": ("rate", "transmission", "stance"),
+    "rates": ("rate", "yield", "stance"), "repo": ("rate", "stance"),
     "policy": ("rbi", "stance", "rate"), "mpc": ("rbi", "stance", "sentiment"),
-    "passthrough": ("transmission",), "borrowers": ("transmission", "credit"),
+    "borrowers": ("credit",),
     "currency": ("fx", "forex", "dollar"), "rupee": ("fx", "forex"), "dollar": ("fx", "dollar"),
     "growth": ("pmi", "iip", "cli"), "activity": ("pmi", "iip"), "industrial": ("iip",),
     "budget": ("fiscal", "expenditure", "capex", "gst"), "tax": ("gst",),
-    "liquidity": ("money", "credit"), "loans": ("credit", "transmission"),
-    "lending": ("credit", "transmission"), "deposits": ("credit", "transmission"),
+    "liquidity": ("money", "credit"), "loans": ("credit",),
+    "lending": ("credit",), "deposits": ("credit",),
     "foreign": ("fpi", "forex", "em"), "fii": ("fpi",), "flows": ("fpi",),
     "crude": ("oil",), "energy": ("oil", "commodities"),
     "crypto": ("btc", "eth"), "bitcoin": ("btc",),
@@ -3612,6 +3660,8 @@ p.eh-evidence {font-size:.86rem!important;line-height:1.6!important;margin:12px 
 .eh-metrics {display:flex;flex-wrap:wrap;gap:12px 30px;margin:18px 0;}
 .eh-metric {font-size:.75rem;color:#606773;}
 .eh-metric b {display:block;color:#172331;font-size:1.15rem;font-variant-numeric:tabular-nums;}
+.eh-chart-source {font-family:Inter,sans-serif;font-size:.76rem;line-height:1.5;color:#606773;margin:.6rem 0 0;}
+.eh-chart-source a {color:#315f82;text-decoration:underline;text-underline-offset:2px;}
 @media(max-width:1000px) {.eh-cards {grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:640px) {.eh-cards {grid-template-columns:minmax(0,1fr);}.eh-card {padding:18px 18px 14px;}.eh-card .eh-arrow {top:18px;right:18px;}.eh-card .eh-card-title {min-height:0;}}
 </style>
@@ -3620,6 +3670,60 @@ p.eh-evidence {font-size:.86rem!important;line-height:1.6!important;margin:12px 
 
 def _eh_number(value) -> bool:
     return isinstance(value, (int, float)) and math.isfinite(value)
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def _eh_monetary_market_snapshot() -> dict:
+    """Latest validated RBI readings reused by the section metrics and source links."""
+    result = {}
+    try:
+        import pandas as pd
+        from charts.india_charts.india_monetary import (
+            liquidity_average, treps_spread_data, wacr_spread_data,
+        )
+        from data.fetchers.rbi_money_market import read_rows as read_money_market
+
+        frame = pd.DataFrame(read_money_market())
+        frame["date"] = pd.to_datetime(frame["date"], errors="raise")
+        frame = frame.sort_values("date")
+        for key, valid in (("wacr", wacr_spread_data(frame)),
+                           ("treps", treps_spread_data(frame))):
+            latest = valid.iloc[-1]
+            result[key] = {
+                "value": float(latest["spread_bps"]),
+                "date": latest.name.strftime("%Y-%m-%d"),
+                "repo_rate": float(latest["repo_rate"]),
+                "source_url": latest["source_url"],
+            }
+
+        latest = frame.iloc[-1]
+        result["system_liquidity"] = {
+            "value": float(latest["net_liquidity_injection_cr"]),
+            "date": latest["date"].strftime("%Y-%m-%d"),
+            "source_url": latest["source_url"],
+        }
+        trend = liquidity_average(frame).dropna()
+        if not trend.empty:
+            result["liquidity_trend"] = {
+                "value": float(trend.iloc[-1]),
+                "date": trend.index[-1].strftime("%Y-%m-%d"),
+            }
+    except (ImportError, OSError, ValueError, KeyError, TypeError, OverflowError):
+        pass
+
+    try:
+        from data.fetchers.rbi_liquidity import read_rows as read_liquidity_operations
+        rows = read_liquidity_operations()
+        if rows:
+            latest = rows[-1]
+            result["liquidity_operations"] = {
+                "date": latest["date"],
+                "release_date": latest["release_date"],
+                "source_url": latest["source_url"],
+            }
+    except (ImportError, OSError, ValueError, KeyError, TypeError):
+        pass
+    return result
 
 
 @st.cache_data(ttl=600, show_spinner=False)
@@ -3632,8 +3736,9 @@ def _eh_india_observations() -> dict:
     """
     import sqlite3
     from contextlib import closing
-    result = {"monthly": [], "weekly": [], "iip": [], "transmission": [], "fiscal": [],
+    result = {"monthly": [], "weekly": [], "iip": [], "fiscal": [],
               "real_policy": None, "equity": [], "consumer": {}, "sector_rotation": {}, "sector_valuations": []}
+    result["monetary_market"] = _eh_monetary_market_snapshot()
     path = INDIA_DB
     if path.exists():
         try:
@@ -3719,18 +3824,12 @@ def _eh_india_observations() -> dict:
             result['industry_leaders'] = matrix.get('leaders', [])
     except (OSError, ValueError, KeyError):
         pass
-    # Reuse the validated, offline chart loaders. Cached here so Excel/CSV
+    # Reuse the validated, offline fiscal loader. Cached here so workbook
     # processing happens once, not for each question or card.
     try:
-        from generate_india import load_transmission, load_cag_tables
+        from generate_india import load_cag_tables
     except ImportError:
         return result
-    try:
-        transmission = load_transmission()
-        if transmission is not None:
-            result["transmission"] = transmission.to_dict("records")
-    except (OSError, ValueError, KeyError):
-        pass
     try:
         actual, _, _ = load_cag_tables()
         result["fiscal"] = actual.to_dict("records")
@@ -3827,36 +3926,49 @@ def _eh_india_answers(obs: dict, brief: dict) -> list[dict]:
         inflation_evidence += "; ".join(f'{m["label"].replace(" CPI YoY", "")} {m["value"] - m["previous"]:+.2f} pp'
                                          for m in aligned if m["previous"] is not None) + " vs prior observation."
     inflation = _eh_result(state, inflation_evidence, prices)
-    # Bank borrowing costs come from the validated transmission path. Its
-    # cumulative cycle-to-date changes are differenced within the SAME cycle.
-    # A newer MPC decision is shown separately, never backdated into bank rates.
-    transmission = obs.get("transmission", [])
-    costs = [_eh_metric(transmission, key, label, " bp", "cycle_end") for key, label in (
-        ("walr_fresh_bps", "Fresh loan rates / cycle"),
-        ("walr_outstanding_bps", "Outstanding loan rates / cycle"))]
-    costs = [m for m in costs if m]
-    state = _eh_direction(costs, "Tightening", "Easing")
     action = brief.get("rate_action")
-    action_sign = {"hike": 1, "cut": -1, "hold": 0}.get(action)
-    # A policy pivot conflicting with lagged bank rates warrants Mixed; a hold
-    # does not negate observed transmission. Do not vote with credit growth.
-    if action_sign is not None and ((state == "Easing" and action_sign > 0) or
-                                    (state == "Tightening" and action_sign < 0)):
-        state = "Mixed"
-    monetary_metrics = list(costs)
+    state = {"hike": "Tightening", "cut": "Easing", "hold": "On hold"}.get(action, "Awaiting data")
+    monetary_metrics = []
     repo = brief.get("repo_rate_pct")
     if _eh_number(repo):
         monetary_metrics.insert(0, {"label": "Repo rate", "value": repo, "display": f"{repo:.2f}%",
-                                    "period": brief.get("policy_cycle", ""), "previous": None})
-    real_policy = obs.get("real_policy")
-    if real_policy and _eh_number(real_policy.get("value")):
-        monetary_metrics.insert(1 if _eh_number(repo) else 0, real_policy)
+                                    "period": f"As of {brief.get('policy_cycle', '')}", "previous": None})
+    market = obs.get("monetary_market", {})
+    for key, label in (("wacr", "WACR − repo"), ("treps", "TREPS − repo")):
+        reading = market.get(key, {})
+        if _eh_number(reading.get("value")):
+            period = datetime.strptime(reading["date"], "%Y-%m-%d").strftime("%d %b %Y")
+            period += f" · repo {reading['repo_rate']:.2f}%"
+            monetary_metrics.append({
+                "label": label,
+                "value": reading["value"],
+                "display": f"{reading['value']:+.0f} bps".replace("-", "−"),
+                "period": period,
+                "previous": None,
+            })
+    trend = market.get("liquidity_trend", {})
+    if _eh_number(trend.get("value")):
+        amount = abs(trend["value"])
+        direction = "injected" if trend["value"] > 0 else "absorbed" if trend["value"] < 0 else "balanced"
+        period = datetime.strptime(trend["date"], "%Y-%m-%d").strftime("Weekdays through %d %b %Y")
+        monetary_metrics.append({
+            "label": "20-weekday RBI liquidity trend",
+            "value": trend["value"],
+            "display": f"₹{amount:.2f} lakh cr {direction}",
+            "period": period,
+            "previous": None,
+        })
     action_text = {"hike": "raised", "cut": "cut", "hold": "held"}.get(action, "unavailable")
-    cost_text = "; ".join(f'{m["label"].split(" / ")[0]} {m["value"] - m["previous"]:+.0f} bp vs prior observation'
-                          for m in costs if m["previous"] is not None)
-    monetary = _eh_result(state, f"Latest MPC: repo {action_text}. " +
-                          (cost_text + "; bank-rate evidence lags the policy decision." if cost_text else
-                           "Awaiting comparable fresh and outstanding bank lending rates."), monetary_metrics)
+    evidence = f"Latest MPC: repo {action_text}."
+    if _eh_number(repo):
+        evidence += f" The policy repo rate is {repo:.2f}%."
+    if market.get("wacr") and market.get("treps"):
+        market_date = max(market["wacr"]["date"], market["treps"]["date"])
+        market_repo = market["wacr"]["repo_rate"]
+        evidence += (f" Latest WACR and TREPS readings are through "
+                    f"{datetime.strptime(market_date, '%Y-%m-%d'):%d %b}; "
+                    f"their spreads use the {market_repo:.2f}% repo rate then in force.")
+    monetary = _eh_result(state, evidence, monetary_metrics)
     reserve = _eh_metric(obs["weekly"], "forex_reserves_usd_bn", "FX reserves", " bn USD", "week_ending")
     trade = _eh_metric(rows, "india_trade_deficit_usd_bn", "Trade deficit", " bn USD")
     external_state = "Awaiting data"
@@ -4659,7 +4771,7 @@ def page_india() -> None:
             _page_header_html(
                 "The Indian Economy",
                 "Growth, equity markets, inflation, consumer confidence, external conditions and public finances, "
-                "from RBI, MoSPI, NSE and CAG data. Charts reflect the latest data committed to the repository.",
+                "from RBI, MoSPI, NSE and CAG data. Charts reflect the latest data available for this edition.",
                 "Edition",
                 datetime.strptime(date_label, "%Y-%m").strftime("%B %Y"),
                 nav=[(label, _anchor("india", anchor)) for label, anchor in zip(
@@ -4700,15 +4812,16 @@ def page_india() -> None:
         keywords = (
             ("pmi", "iip", "india_gdp", "gva", "gross_fixed_capital_formation"),
             ("inflation", "cpi", "wpi", "household_price_categories"),
-            ("money_market_corridor", "system_liquidity", "credit_deposit", "rate_transmission", "money_supply", "liquidity"),
+            ("money_market_corridor", "treps_repo_spread", "system_liquidity", "liquidity_operations", "credit_deposit", "short_term_funding_raised", "money_supply", "liquidity"),
             ("external_vulnerability", "forex", "reserves", "reer", "trade", "export", "import"),
             ("fiscal", "deficit", "capex", "expenditure", "gst", "tax", "revenue", "consolidation"),
         )
         for index, keys in enumerate(keywords):
             section_charts = [c for c in charts if any(k in c.name for k in keys)]
             if index == 2:
-                order = ("money_market_corridor", "system_liquidity", "credit_deposit",
-                         "rate_transmission", "money_supply", "liquidity")
+                order = ("money_market_corridor", "treps_repo_spread",
+                         "system_liquidity", "liquidity_operations", "credit_deposit",
+                         "short_term_funding_raised", "money_supply", "liquidity")
                 section_charts.sort(key=lambda c: next((i for i, key in enumerate(order) if key in c.name), len(order)))
             if index == 3:
                 order = ("external_vulnerability", "forex_reserves", "reer", "trade")

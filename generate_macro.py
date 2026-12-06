@@ -1334,9 +1334,9 @@ def chart_oecd_cli(cli, output_dir, mode="dashboard"):
                     textcoords="offset points", va="center", ha="left" if right else "right",
                     fontsize=9, fontweight="bold", color=INK)
         ax.annotate(phase, xy=(1, yi), xycoords=("axes fraction", "data"), ha="right", va="center",
-                    fontsize=9, fontweight="bold", color=CLI_PHASE_COLORS[phase])
+                    fontsize=11, fontweight="bold", color=CLI_PHASE_COLORS[phase])
     ax.annotate("Cycle phase", xy=(1, len(rows) - 0.5), xycoords=("axes fraction", "data"), ha="right",
-                va="bottom", fontsize=8, color=INK_MUTED)
+                va="bottom", fontsize=9.5, color=INK_MUTED)
 
     _style_row_axes(ax, rows["label"], lambda v, _: f"{v + 100:.0f}")
     ax.set_xlim(dev.min() - 0.35, dev.max() + (dev.max() - dev.min()) * 0.46)
@@ -1349,7 +1349,7 @@ def chart_oecd_cli(cli, output_dir, mode="dashboard"):
     EconStyle.set_title(ax, _t, _s)
     EconStyle.add_top_rule(ax)
     fig.tight_layout(rect=[0.02, 0.04, 0.98, 0.96])
-    EconStyle.add_source(fig, f"OECD Composite Leading Indicators, amplitude-adjusted ({period:%B %Y})")
+    EconStyle.add_source(fig, f"OECD Composite Leading Indicators, amplitude-adjusted (Data as of {period:%B %Y})")
     EconStyle.save_chart(fig, output_dir / "11_macro_oecd_cli.png")
     print("   ✓ OECD Composite Leading Indicators")
 

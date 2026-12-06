@@ -235,7 +235,7 @@ class RedesignTests(unittest.TestCase):
         module = ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0)] +
                             [node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in names],type_ignores=[])
         exec(compile(ast.fix_missing_locations(module),'app.py','exec'),namespace)
-        observations = {'monthly':[],'weekly':[],'iip':[],'transmission':[],'fiscal':[],
+        observations = {'monthly':[],'weekly':[],'iip':[],'fiscal':[],
                         'real_policy':{'label':'Real policy rate','value':.43,'display':'+0.43 pp','period':'2026-08 · ex-post'}}
         brief = {'repo_rate_pct':5.5,'policy_cycle':'2026-10-07','rate_action':'hike'}
         result = namespace['_eh_india_answers'](observations,brief)[2]

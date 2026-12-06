@@ -73,7 +73,7 @@ only after commit/push and a successful GitHub Actions run. Source code and work
   command/path instructions required it. Ignore rules and NSE byte-preservation attributes were checked locally.
   These checks establish local readiness, not successful deployment. Rollout and tracking discussion: §5.7.1–5.7.2.
 - **Saturday India job:** 08:00 UTC / 13:30 IST. GVA/IIP contract tests → `india_fetcher.py --append` (including GVA)
-  → official IIP industries/monthly PLFS/General IIP → RBI transmission → NSE daily VIX/NIFTY checks, options risk premium, rotation and valuations → CPI checks/collector → main
+  → official IIP industries/monthly PLFS/General IIP → NSE daily VIX/NIFTY checks, options risk premium, rotation and valuations → CPI checks/collector → main
   inflation bridge → CPI items/REER/external vulnerability → dashboard → RBI briefing → copy/prune/persist. Check `india.yml` for exact conditions:
   `skip_fetch` skips the initial India/IIP updates, but does not skip every independent source updater.
 - **Daily India monetary job:** standalone `rbi_monetary_conditions.yml`, daily 15:10 UTC / 20:40 IST,
@@ -371,7 +371,7 @@ generate_signals.py         Analysis page "Signal or noise" board: writes signal
 generate_macro_cards.py     Four overview cards: --publish --only markets/world/india; assets/macro_cards.json
 generate_macro.py           World page: 22 charts (including inflation breadth, yields, banking liquidity, CFNAI, NFCI, European stress/sector rotation and supply chains) + world_snapshot.json
 generate_india.py           India page: core charts plus optional validated-source charts (chart_* functions)
-generate_soe.py             India page: RBI's "State of the Economy" briefing (soe.json) + rate-transmission history
+generate_soe.py             India page: RBI's "State of the Economy" briefing (soe.json)
 generate_rbi_sentinel.py    RBI Sentinel (--auto in CI; see §8)
 
 config/
@@ -426,7 +426,6 @@ data/
     gmd_investment.csv/json  saved India investment-rate series and provenance
     india_equity_tri.json    verified official gross TRI equity histories
     india_trade_releases.json verified releases supplementing missing DBIE merchandise months
-    rbi_transmission.csv     pass-through history, one row per edition and cycle
     rbi_money_market.csv     official daily operations/effective-date policy rates; canonical RBI sign
     rbi_wss_reserves.csv, rbi_reer.csv, india_external_vulnerability.csv  official external stores
   stores/world/
@@ -578,7 +577,6 @@ words in the file name (§5.3). Where the data is typed by hand, §5.4 says how 
 | `15_india_iip` | India IIP | Growth & Activity | `chart_iip` | Industrial production, % YoY | official General IIP published YoY, base 2022–23; `india_iip_monthly` |
 | `06_india_inflation_bar` | India Inflation | Inflation | `chart_inflation_bar` | Headline and food CPI, % YoY | official MoSPI published headline and Food and beverages rates; `mospi_inflation.py` bridge |
 | `14_india_credit_deposit` | India Credit Deposit | Monetary Conditions | `chart_credit_deposit` | Credit against deposit growth | `india_bank_credit_yoy`, `india_deposit_growth_yoy` (DBIE) |
-| `18_india_rate_transmission` | India Rate Transmission | Monetary Conditions | `chart_rate_transmission` | How far repo changes have reached deposit and lending rates | `data/stores/india/rbi_transmission.csv` (automatic, `generate_soe.py`) |
 | `19_india_money_market_corridor` | WACR Relative to the RBI Policy Rate (legacy key/caption) | Monetary Conditions | `charts.india_charts.india_monetary.wacr_spread` | Overnight call rate minus same-day repo, bps; full observed range | `data/stores/india/rbi_money_market.csv`, official RBI MMO and MPC resolutions |
 | `20_india_system_liquidity` | Banking System Liquidity | Monetary Conditions | `charts.india_charts.india_monetary.liquidity` | Surplus (+) / deficit (−), outstanding RBI operations; 20-weekday average | same canonical CSV; stored RBI sign reversed for display only |
 | `16_india_forex_reserves` | India Forex Reserves | External Sector | `chart_forex_reserves` / `charts.india_charts.india_external.load_forex` | Reserves, weekly | canonical `data/stores/india/rbi_wss_reserves.csv`, RBI WSS |
@@ -719,7 +717,7 @@ Data comes from the project's fetchers: `fred_fetcher.fetch_series("DGS10", peri
     Emerging Markets (`macro_em_`) → Global Growth (`oecd_cli`) → Other.
   - India: snapshot at top → **Growth & Activity** (PMI, IIP, investment rate, GVA; explicit order)
     → **Inflation** (headline/food CPI, contributions, item panels, inflation surveys)
-    → **Monetary Conditions** (WACR, liquidity, credit/deposits, transmission)
+    → **Monetary Conditions** (WACR, liquidity, credit/deposits)
     → **External Sector** (vulnerability, reserves, REER, trade) → **Public Finances**
     → **Equity Markets** (FPI, risk appetite, valuations, rotation) → **Consumer Confidence**
     → Supporting Indicators. Read `page_india()` for exact membership and order.
@@ -751,7 +749,7 @@ preview any `set`.
 | India | DBIE bank credit, deposits, M3, exports/imports and legacy reserve/RBI portfolio rows (published reserves/FPI use separate sources) | Download RBI's DBIE workbook, save it over `data/50 Macroeconomic Indicators.xlsx` (same name), then `PYTHONPATH=. .venv/bin/python data/fetchers/india_fetcher.py --dry-run` and `… --append` (updates the months present; other columns untouched). A wrong figure is corrected by RBI's next workbook, not by hand. | `india_monthly`, `india_weekly` |
 | India | fiscal: revenue spending, capex, fiscal deficit, interest, subsidies, Budget (BE) rows, deficit financing | One row per month in `data/inputs/cag/cag_manual_accounts.csv`, **year-to-date ₹ crore**, rules in the file's header comment (the financing rows must add up, to within ₹1 crore). A row in `data/inputs/cag/cag_monthly_accounts.xlsx` for the same month wins, except the `fin_*` columns. Checked by `tests/test_cag_manual.py` and by `generate_india.py`, which stops on a bad figure. | the CSV / workbook |
 | India | official activity, CPI items and RBI external stores | Separate collector commands and contracts in §6; no manual replacement of official observations. | canonical CSVs / source archives |
-| India | rate transmission, State of the Economy briefing | Automatic from RBI's Bulletin (`generate_soe.py`); never typed. | `data/stores/india/rbi_transmission.csv`, `soe.json` |
+| India | State of the Economy briefing | Automatic from RBI's Bulletin (`generate_soe.py`); never typed. | `soe.json` |
 | RBI Sentinel | 10-year G-sec close on a decision day (live test) | Add one line: `2026-10-07,<previous day close>,<decision day close>,Investing.com` | `data/stores/rbi_sentinel/rbi_live_market.csv` |
 | RBI Sentinel | a repo-rate decision recorded wrongly | Correct `RATE_CHANGES` in `rbi_sentinel/seed_rates.py` (`(date, new_rate, action, change_bps)`), then `python -m rbi_sentinel.seed_rates` | `data/stores/rbi_sentinel/rbi_sentinel.db` |
 | RBI Sentinel | tone scores | Never edited by hand; rescoring costs money (§8). | `data/stores/rbi_sentinel/rbi_sentinel.db` |
@@ -1244,34 +1242,12 @@ sign; now by meaning (`good` per column in `SCOREBOARD_COLUMNS`, applied in `_sc
     Chart pointers ("(Chart III.5a)") are stripped; nothing else in a quoted sentence is touched. A topic missing from
     either month is left out, and a previous edition that cannot be read simply means no comparison. `generate_soe.py`
     fetches the previous edition too, trying two months back before giving up.
-  - `data/stores/india/rbi_transmission.csv` — Table IV.3 (pass-through of policy rate changes to bank deposit and lending rates)
-    from every edition, which draws `18_india_rate_transmission.png`. Backfilled to Feb 2025; `python generate_soe.py --history` reads any editions missing from the file. The chart follows
-    whichever cycle is current, easing or tightening, and the title says which; a new cycle with only one month behind
-    it leaves the finished cycle up until it has two, because one point is not a path.
-  - **Independent briefing (30 Oct 2026):** workflow uses `generate_soe.py --briefing-only`, which skips
-    table extraction/validation for both the current and comparison editions. A normal combined run saves
-    `soe.json` before attempting transmission; a table failure cannot discard the briefing. The optional
-    chart also catches rendering/data failures and removes its omitted artifact before publication.
-  - **Compact transmission:** one figure combines cycle-to-date policy, loan and deposit history
-    with the latest month's memo changes. Fixed-weight fresh lending appears only in the monthly panel. `data/stores/india/rbi_transmission.json` stores the validated source
-    edition, cycles and memo rows. Monthly detail must match the CSV's edition, URL, publication date, cycle
-    and cumulative values; it is never inferred by differencing publication vintages. Historical vintages and
-    coverage dates remain explicit. Insights explain composition effects without prescribing policy cuts.
-  - **October PDF regression:** tightly spaced header lines need reduced line tolerance; merged fresh-WALR
-    headers are propagated using cell geometry. Justified word fragments are rejoined before paragraph
-    detection so the summary, conclusion and comparison remain faithful to the report.
+  - **PDF extraction:** Justified word fragments are rejoined before paragraph detection so the
+    summary, conclusion and comparison remain faithful to the report.
   - **Access:** HTML first, then the official PDF linked in the same Bulletin row when needed. Challenge/
     CAPTCHA responses are rejected; there is no bypass. A manually downloaded PDF can be supplied with
     `generate_soe.py --month YYYY-MM --pdf-file /path/to/report.pdf`; official source identity and printed
     month are checked. Past editions use the Bulletin archive. The article starts in November 2020.
-  - **Layout traps** (all seen between 2021 and 2026, all covered by tests): charts and the high-frequency tables
-    III.1–III.5 are images, so only four HTML tables can be read; the transmission table has been numbered Table 5,
-    Table 4 and Table IV.3, so it is found by caption; its columns are matched by pattern and a renamed or reordered
-    column stops the run; the "overall interest rate effect" column only exists from 2025; some editions put the
-    cycle's name on one row and its dates on the next; month cells carry footnote marks ("Jul* 2025"); and two
-    editions can restate the same month, where the newer figure wins.
-  - **Cross-check:** RBI's own repo column is compared with the Sentinel's rate history (`data/stores/rbi_sentinel/rbi_sentinel.db`)
-    for every cycle; a disagreement is a problem and fails the run. Both cycles matched on 18 Sep 2026.
 - **Workflow:** Saturday 08:00 UTC fetches then regenerates charts; a failed fetch still regenerates
   from the last good database. A push does **not** trigger it — use Actions → Run workflow. The two State of the
   Economy steps are `continue-on-error`: RBI being slow or reshaping its table never stops the charts.
@@ -1661,7 +1637,7 @@ Portfolio Lab also runs `portfolio_refresh.yml` on Wednesday/Saturday at 10:45 U
 | `headlines.yml` ("Headline Collector") | every 4 h at :41 | `generate_news.py --collect` into the headline pool (Actions cache only; previous copy deleted) | nothing |
 | `rates.yml` ("Central Bank Rates") | Mon–Fri 06:30 and 21:00 | `generate_macro.py --rates-only` (strip, policy-rate cells, rate cycle chart into the newest `assets/macro/` edition; writes nothing when no rate changed) | `assets/macro/`, both PBoC rate ledgers |
 | `macro.yml` ("World Generator") | Sat 10:00 | `generate_macro.py --mode dashboard` (fails on stale/failed sources), copies PNGs + `world_snapshot.json`, keeps the last 4 months | `assets/macro/`, showcase |
-| `india.yml` ("India Dashboard Generator") | Sat 08:00 + manual (`skip_fetch` option) | GVA/General IIP/industry IIP/monthly PLFS tests and updates, RBI transmission, NSE updates, CPI tests/update/bridge/items, REER/vulnerability, generation, RBI briefing, copy/prune; see §0.1; keeps the last 4 months | `india_macro.db`, `rbi_transmission.csv`, NSE stores, CPI/main/contributions/items, WSS/REER/external CSVs, MoSPI activity CSVs/raw archives, GVA/IIP archives, `assets/india/` and showcase |
+| `india.yml` ("India Dashboard Generator") | Sat 08:00 + manual (`skip_fetch` option) | GVA/General IIP/industry IIP/monthly PLFS tests and updates, NSE updates, CPI tests/update/bridge/items, REER/vulnerability, generation, RBI briefing, copy/prune; see §0.1; keeps the last 4 months | `india_macro.db`, NSE stores, CPI/main/contributions/items, WSS/REER/external CSVs, MoSPI activity CSVs/raw archives, GVA/IIP archives, `assets/india/` and showcase |
 | `rbi_monetary_conditions.yml` ("RBI Monetary Conditions Daily") | Daily 15:10, including weekends + manual; 20:40 IST | `python -m data.fetchers.rbi_money_market --refresh-recent --overlap 10`, then targeted `python -m charts.india_charts.india_monetary --refresh-current` only on data change | only `data/stores/india/rbi_money_market.csv` and the two current-edition monetary PNGs, only when changed; local implementation, deployment pending |
 | `rbi_sentinel.yml` | weekdays, see §8 | `generate_rbi_sentinel.py --auto`, keeps the last 4 months of charts | `rbi_sentinel.db`, `assets/rbi_sentinel/`, live log |
 | `keep_alive.yml` ("Keep Streamlit App Alive") | 00:00, 10:00, 20:00 | `.github/scripts/keep_alive.py` visits the app so it doesn't hibernate | nothing |
@@ -1712,7 +1688,7 @@ only for a non-empty diff. Rebase/push retries up to three times accommodate unr
 conflicts fail without automatic resolution or force-pushing. Render failure prevents the commit step.
 This job installs only pandas, NumPy, Matplotlib, requests and Beautiful Soup, uses the automatic
 `GITHUB_TOKEN` with `contents: write`, and has a 25-minute limit. No LLM/model calls, paid API keys,
-Sentinel database, macro database, transmission CSV, full India generation, pruning or briefing updates.
+Sentinel database, macro database, full India generation, pruning or briefing updates.
 
 ### Secrets
 | Name | Where | Used by |

@@ -79,7 +79,7 @@ economics_hub/
 ├── generate_news.py             # Weekly page: The Week in Headlines (collects every 4 hours, ranks with the weekly charts)
 ├── generate_macro.py            # World page: central banks, six-economy scoreboard, 22 charts (Saturdays via CI)
 ├── generate_india.py            # India charts, Saturdays via CI + manual
-├── generate_soe.py              # India page: RBI's State of the Economy (briefing + rate transmission history)
+├── generate_soe.py              # India page: RBI's State of the Economy briefing
 ├── generate_rbi_sentinel.py     # RBI MPC sentiment pipeline (automated via CI)
 ├── generate_signals.py          # Research & About: Signal or noise, 52 markets' weekly moves against their typical week
 │
@@ -177,22 +177,18 @@ python generate_macro.py
 Generates India charts covering FPI, institutional cash flows, NIFTY downside skew, options risk premium, sector valuations and rotation, investment, GVA growth contributions, GST, fiscal accounts, credit and trade — runs every Saturday via GitHub Actions. The options risk-premium chart compares daily India VIX with annualized NIFTY 50 realized volatility over the trailing 30 calendar days, with the index's trailing 252-session drawdown below. The weekly NIFTY downside-skew chart shows 30-day constant-maturity 25-delta put implied volatility minus call implied volatility, with NIFTY 50's trailing 252-session drawdown below; its rolling 36-month history is collected from NSE legacy and UDiFF F&O bhavcopies. Monthly figures without an API (PMI, GST, CPI, IIP) are entered with the manual-entry CLI.
 
 The RBI State of the Economy reader prefers HTML and falls back to the PDF
-linked alongside the article in the Bulletin contents. PDF dates and transmission
-table columns are validated before use. If RBI returns a CAPTCHA instead of the
-PDF, download it in your browser and run
+linked alongside the article in the Bulletin contents. PDF publication dates
+and article structure are validated before use. If RBI returns a CAPTCHA
+instead of the PDF, download it in your browser and run
 `python generate_soe.py --month YYYY-MM --pdf-file /path/to/report.pdf`.
 The official source URL is still discovered from the Bulletin contents page.
 Unrecognised PDF layouts require review; no figures are inferred from them.
 The PDF request uses the Bulletin page as its referrer. Regression tests include
-RBI's September 2026 PDF and verify the conclusion across pages and columns,
-plus the distinction between fresh-loan interest-rate effects and outstanding
-loan rates. Existing loans use the final table column; HTML merged headers and
-PDF column boundaries determine the mapping.
+RBI's September 2026 PDF and verify the summary and conclusion across pages.
 ```bash
 python -m data.processors.india_manual_entry status
 python generate_india.py
-python generate_soe.py              # RBI's State of the Economy: briefing + transmission history
-python generate_soe.py --history    # read any editions missing from data/stores/india/rbi_transmission.csv
+python generate_soe.py              # RBI's State of the Economy briefing
 ```
 
 ### India data refresh and publication

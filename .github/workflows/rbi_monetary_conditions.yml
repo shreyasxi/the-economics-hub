@@ -46,7 +46,7 @@ jobs:
         id: refresh
         run: python -m data.fetchers.rbi_money_market --refresh-recent --overlap 10
 
-      - name: Render and publish only two current-edition monetary charts
+      - name: Render and publish current-edition monetary charts
         id: charts
         if: steps.refresh.outputs.changed == 'true'
         run: python -m charts.india_charts.india_monetary --refresh-current
@@ -60,7 +60,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add -- "$(python -m data.paths --relative RBI_MONEY_MARKET_CSV)"
-          git add -- "assets/india/$CURRENT_EDITION/19_india_money_market_corridor.png" "assets/india/$CURRENT_EDITION/20_india_system_liquidity.png"
+          git add -- "assets/india/$CURRENT_EDITION/19_india_money_market_corridor.png" "assets/india/$CURRENT_EDITION/19a_india_treps_repo_spread.png" "assets/india/$CURRENT_EDITION/20_india_system_liquidity.png"
           if git diff --cached --quiet; then
             echo 'No monetary data or chart changes to commit.'
             exit 0

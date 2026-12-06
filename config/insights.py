@@ -738,49 +738,63 @@ Here W_i is the official division weight in percent, I is the division index, G 
     # ── INDIA: MONETARY CONDITIONS ───────────────────────────────────────────
 
     "india_repo_rate": """\
-**How to read this chart:** The RBI's policy repo rate history shown as a step chart — each horizontal segment represents a policy hold period, each vertical step represents an MPC decision to hike or cut. Annotated with each meeting date and the prevailing rate. This is the anchor of India's entire yield curve: repo rate decisions directly set the overnight interbank rate (WACR) and, with a lag, influence 91-day T-bills, 10-year G-Secs, and ultimately bank lending and deposit rates.
+**How to read this chart:** The policy repo rate is the rate at which the RBI lends short-term funds to banks under its repo facility. The step line stays flat while the RBI holds the rate and moves when the Monetary Policy Committee raises or lowers it.
 
-**Practical takeaway:** The rate cycle context determines everything downstream in India macro. Identify whether the RBI is in a tightening cycle (2022–23), a prolonged hold (2023–24), or an easing cycle (2024-onwards). Each phase has a distinct transmission: tightening compresses credit growth and slows home loans; easing stimulates both. India's neutral real rate is estimated at 1–1.5%, meaning a repo rate above 5.5–6% is restrictive. Watch the gap between the repo rate and current CPI — when the real rate turns positive and persistent, the preconditions for a rate cut cycle are satisfied.
+**Practical takeaway:** A higher repo rate tends to make money more expensive for banks and can feed through to some loan and deposit rates over time. A lower rate can ease that pressure. The effect is gradual and varies by bank and loan contract: the repo rate is not the rate every household or business pays. Read the history as the RBI's policy direction, not a promise of its next decision.
 """,
 
     "india_credit_deposit": """\
-**How to read this chart:** Grouped bars showing bank credit growth YoY % and deposit growth YoY % side-by-side each month, with the Credit-Deposit (CD) ratio overlaid as a secondary-axis line. The CD ratio (total credit ÷ total deposits) is the core liquidity health metric for India's banking system: a rising CD ratio means the system is lending more of every deposit rupee, compressing the liquidity buffer.
+**How to read this chart:** The bars compare how quickly bank loans and bank deposits are growing from a year earlier. The line compares the total amount banks have lent with the deposits they have collected. A rising line means loans are taking up a larger share of deposits; it does not mean banks have run out of money.
 
-**Practical takeaway:** India's banking system historically operates with a CD ratio between 70–78%. Sustained CD ratios above 78% signal that deposit mobilisation is lagging credit demand — which has historically preceded RBI calls for banks to raise deposit rates, moderated loan growth, or tighter systemic liquidity. The chart also shows whether credit-deposit divergence is cyclical (temporary growth surge) or structural (persistent deposit shortfall). When deposit growth consistently trails credit growth for 4+ months, watch for RBI governor commentary on deposit mobilisation — this has been a frequent conference theme in 2023–24.
+**Practical takeaway:** If loan growth stays ahead of deposit growth for several months, banks may need to compete harder for savings, use other sources of funding, or become more selective about new lending. That can affect deposit rates, loan availability and banks' costs. A short-lived gap can reflect timing or a temporary pickup in borrowing, so look for a sustained pattern and compare it with the other liquidity charts. There is no single credit-to-deposit ratio level that, by itself, proves the system is under stress.
 
 **Source:** RBI Database on Indian Economy (DBIE) — https://data.rbi.org.in/DBIE/#/dbie/ind1
 """,
 
     "india_money_market_corridor": """\
-**How to read this chart:** WACR minus the same day's policy repo rate, in basis points: (call rate − repo) × 100. Zero means alignment; negative values mean overnight call funding below repo, positive values above repo. The subtle ±10 bp band is a descriptive alignment guide, not an RBI-defined corridor or threshold.
+**How to read this chart:** WACR is the average rate banks pay when they lend to one another overnight. The chart subtracts the RBI repo rate from WACR and shows the difference in basis points (100 basis points = 1 percentage point). Zero means the two rates are equal. Above zero, overnight borrowing is costing more than the repo rate; below zero, it is costing less.
 
-**Observations:** The line connects consecutive valid, positive-volume RBI observations directly, including genuine weekend trades. Zero-volume missing-WACR dates have no plotted observation. No calendar reindexing, filling or smoothing is used. Positive-volume missing-WACR rows fail validation.
+**Practical takeaway:** A line that stays above zero can be a sign that overnight funds are harder or more expensive for banks to obtain. A line below zero can fit with easier cash conditions. A brief jump can happen on a particular day, so a lasting move is more useful than one spike. Compare the line with the neighbouring liquidity charts: together they show whether RBI operations and overnight borrowing costs are moving in the same direction. This spread alone does not tell us why rates moved or predict the next RBI decision.
 
-**Display range:** The full observed spread range is shown, with padding above the maximum and below the minimum. Every genuine observation remains visible and unchanged; no clipping, winsorisation or suppression is used. Read persistent deviations alongside the neighbouring system-liquidity chart; a single spread is not a policy-stance verdict.
+**Reading the data:** Only dates with an actual RBI WACR observation and positive trading volume are plotted. Dates without a valid observation are left out rather than filled in; the line connects the reported observations. The light band around zero is a visual guide, not an official RBI threshold.
 
-**Source:** Reserve Bank of India — Money Market Operations / MPC resolutions. The as-of date is the latest valid WACR observation.
+""",
+
+    "india_treps_repo_spread": """\
+**How to read this chart:** TREPS (the Triparty Repo market) is overnight borrowing against government securities used as collateral. The line shows the TREPS rate minus the RBI policy repo rate, in basis points; 100 basis points equal 1 percentage point. Zero means the rates match. Above zero, secured overnight funding costs more than the RBI repo rate; below zero, it costs less.
+
+**Practical takeaway:** A sustained move above zero can mean banks and other market participants are paying more than the RBI's policy benchmark to borrow overnight, while a move below zero can fit with cash being more readily available in the secured market. Compare this with the WACR chart: if both spreads rise, overnight funding pressure may be broad; if WACR rises more while TREPS stays near or below zero, unsecured funding may be comparatively more expensive. Different borrowers, collateral and trading conditions affect the two rates, so this is a clue about market conditions rather than a stand-alone stress signal.
+
+**Reading the data:** The chart includes RBI-reported TREPS rates only on dates with positive market volume. Dates with no reported trading rate are left out, not treated as zero. The line shows every valid observation without smoothing or clipping; short-lived moves can reflect that day's market conditions.
+
 """,
 
     "india_system_liquidity": """\
-**How to read this chart:** Daily bars show net RBI liquidity injection (+) / absorption (−), in ₹ lakh crore, using RBI's official total net liquidity injected from outstanding operations including today's operations. Positive injection meets a banking-system deficit; negative absorption indicates a surplus. Both the chart and stored values retain RBI's original sign convention. The line averages 20 Mon–Fri observations; weekend operations remain in the bars. Missing weekdays invalidate an average window rather than being filled.
+**How to read this chart:** The daily bars show the RBI's net cash supplied to or absorbed from the banking system through liquidity operations, in ₹ lakh crore. Above zero means the RBI supplied more funds; below zero means it absorbed more funds. The dark line smooths the daily readings using the latest 20 Monday-to-Friday observations, so it is easier to see the broader direction.
 
-**Why it matters:** Negative values mean excess liquidity is being absorbed by RBI; positive values mean RBI is supplying liquidity to meet a system funding shortage. A move from surplus towards deficit can signal tighter liquidity; read it alongside WACR relative to repo. This operations-based measure also reflects RBI’s response, so a deficit itself is not evidence of policy tightening.
+**Practical takeaway:** Repeated positive bars mean the RBI is supplying funds to the banking system; repeated negative bars mean it is absorbing funds. A move toward more lending can suggest banks need more cash, while a move toward absorption can suggest cash is more plentiful. The chart records RBI operations, including its response to conditions; it is not a complete tally of every rupee available to banks and does not by itself show a change in policy. Check whether the overnight bank borrowing rate is also moving above or below the repo rate.
 
-**Caveats:** Taxes, government balances, currency demand, FX transactions and RBI operations make daily liquidity noisy. The total outstanding figure differs from today's operations alone and from net durable liquidity. WSS Liquidity Operations by RBI includes a different flow formula, including OMO; it is not substituted here. The weekday average includes holidays when RBI publishes operations, so it is not an exchange-holiday-adjusted business-day measure.
+**Data note:** Daily readings can move sharply when taxes are paid, government balances change, people withdraw cash or the RBI conducts market operations. The line is an average, not a separate RBI series. Missing weekdays are not estimated, so they can interrupt the average line.
 
-**Source:** Reserve Bank of India — Money Market Operations, total outstanding net injection (+) / absorption (−). ₹100,000 crore equals ₹1 lakh crore.
 """,
 
-    "india_rate_transmission": """\
-**How to read this chart:** The left panel traces cumulative changes in policy, loan and deposit rates during the displayed policy cycle. The right panel shows changes in the latest available month, taken directly from the same edition's memo rows rather than differences between editions. Its fixed-mix fresh-loan bar holds sector weights fixed at the reference period specified by RBI, helping distinguish changes in lending rates from changes in the mix of loans. Negative values mean rates fell; positive values mean they rose. Bank-rate coverage and the Bulletin publication date are shown separately.
+    "india_liquidity_operations": """\
+**How to read this chart:** The coloured areas show four ways the RBI moves money to or from banks. The Standing Deposit Facility (SDF) and variable-rate reverse repo (VRRR) are ways banks place money with the RBI, so they absorb cash from the system and appear above zero. Variable-rate repo (VRR) and the Marginal Standing Facility (MSF) are ways banks borrow from the RBI, so they add cash and appear below zero. The dashed line shows the RBI's reported net result across its operations: above zero means net cash was taken in; below zero means net cash was supplied. Amounts are in ₹ lakh crore.
 
-**Why it matters:** Policy rates and the rates borrowers and savers experience can move differently. Compare fresh loans with outstanding loans, and fresh deposits with the repo rate, to see where adjustment is occurring. Outstanding loans need not adjust less than fresh loans over a whole cycle: loan mix, benchmark coverage and reset schedules differ. These weighted averages do not measure the experience of an unchanged individual borrower or depositor.
+**Practical takeaway:** The areas help show which RBI facilities were active; the dashed line gives the overall direction. If absorption grows while injection facilities stay quiet, the RBI is taking more cash back through the operations covered by this table. If injection grows, the RBI is supplying more. These readings help describe short-term cash conditions, but they do not by themselves say whether policy is tightening or easing. Compare them with the overnight bank rate and the separate system-liquidity chart.
 
-**Interpretation:** A rise in the actual fresh-loan average alongside a fall in its fixed-weight measure can reflect a shift towards higher-rate loan categories rather than a broad increase in comparable lending rates. Bank-group and sector breakdowns in the Bulletin provide additional context; the aggregate chart cannot identify those differences or establish banks' margins. Incomplete pass-through alone does not establish a need for further repo cuts: inflation, growth, liquidity and financial stability also matter.
+**Data note:** The dashed net line includes other RBI operations as well as the four coloured facilities, so it will not always equal the visible areas added together. The chart covers RBI operations, not all sources of cash in the economy. RBI publishes daily observations in a weekly table and can revise them; dates with no reported observation are left blank rather than treated as zero.
 
-**Caveats:** Bank rates arrive with a lag and may be revised. The historical path uses the latest available edition for each data month, so it combines publication vintages. Fixed-weight data are omitted where RBI did not publish them; monthly detail is shown only when it matches the plotted edition and data month. A failed refresh retains the last validated history under its original dates.
+""",
 
-**Source:** RBI Bulletin, State of the Economy, transmission table and its notes; accompanying bank-group and sector charts. https://rbi.org.in/scripts/BS_ViewBulletin.aspx
+    "india_short_term_funding_raised": """\
+**How to read this chart:** Each month compares the amount raised through three short-term instruments. Treasury bills (T-bills) are issued by the Government of India; certificates of deposit (CDs) are issued by banks; commercial paper (CP) is issued by companies and financial firms. The bars show the total new issuance reported during the month, in ₹ lakh crore.
+
+**Practical takeaway:** The chart helps answer who is raising short-term money and whether reported issuance is rising or falling. A taller bar means more was issued, but it does not automatically mean that borrower faced trouble or that the economy had more liquidity. Borrowers often issue a new instrument to repay one that is coming due, so gross issuance can be high even when the total amount owed changes little.
+
+**Data note:** T-bills are reported after weekly auctions; CD and CP figures are reported every two weeks. The latest month may therefore be incomplete for one instrument or may not line up exactly across all three. Compare them as broad funding activity, not as perfectly matched monthly totals.
+
+**Source:** [RBI Bulletin — Current Statistics](https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx), Certificates of Deposit and Commercial Paper; [RBI Treasury-bill auction results](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx).
 """,
 
     # ── INDIA: ECONOMIC ACTIVITY ──────────────────────────────────────────────

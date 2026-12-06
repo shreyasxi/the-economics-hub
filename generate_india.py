@@ -63,12 +63,11 @@ from charts.style import EconStyle
 # CONFIG
 # ═══════════════════════════════════════════
 
-from data.paths import INDIA_MANUAL_CSV, CAG_WORKBOOK, INDIA_DB, RBI_TRANSMISSION_CSV, CAG_MANUAL_CSV
+from data.paths import INDIA_MANUAL_CSV, CAG_WORKBOOK, INDIA_DB, CAG_MANUAL_CSV
 
 DEFAULT_CSV   = INDIA_MANUAL_CSV
 DEFAULT_CAG   = CAG_WORKBOOK
 DEFAULT_DB    = INDIA_DB
-TRANSMISSION_CSV = RBI_TRANSMISSION_CSV
 OUTPUT_BASE   = Path(__file__).parent / "output" / "india"
 
 # Colors
@@ -3113,196 +3112,6 @@ def chart_iip(df, output_dir):
 
 
 # ═══════════════════════════════════════════
-# CHART 18: MONETARY TRANSMISSION
-# ═══════════════════════════════════════════
-
-TRANSMISSION_SERIES = [
-    # column, label, colour, line style
-    ("repo_bps",             "Policy repo rate",  "#000000",  "-"),
-    ("walr_fresh_bps",       "Fresh loans",       "#1E3A8A",  "-"),
-    ("walr_outstanding_bps", "Existing loans",    "#0B8F82",  "-"),
-    ("wadtdr_fresh_bps",     "Fresh deposits",    "#D97706",  "--"),
-]
-
-
-class TransmissionDataError(ValueError):
-    """The transmission history is present but cannot be trusted."""
-
-
-def load_transmission(path=TRANSMISSION_CSV):
-    """
-    The current rate cycle from data/stores/india/rbi_transmission.csv, one row per edition.
-
-    Each edition of RBI's State of the Economy restates the cycle to date, so
-    reading the same row across editions gives the path of pass-through through
-    the cycle — including the recent months when fresh deposit rates gave some
-    of the cut back. Only the newest cycle is returned; earlier cycles stay in
-    the file as history.
-
-    Missing file: returns None, and the chart is skipped. A file that is there
-    but malformed raises, because wrong basis points on a chart are worse than
-    no chart.
-    """
-    if not path.exists():
-        return None
-
-    df = pd.read_csv(path)
-    needed = {"month", "cycle_type", "cycle_start", "cycle_end"} | {c for c, _, _, _ in TRANSMISSION_SERIES}
-    missing = needed - set(df.columns)
-    if missing:
-        raise TransmissionDataError(f"{path.name} is missing columns {sorted(missing)}")
-    if df.empty:
-        return None
-
-    # Every figure in the file is checked, not only the ones about to be drawn:
-    # a blank or a stray word anywhere means the file was hand-edited, and the
-    # run stops rather than charting whatever survives.
-    for column, label, _, _ in TRANSMISSION_SERIES:
-        df[column] = pd.to_numeric(df[column], errors="coerce")
-        if df[column].isna().any():
-            raise TransmissionDataError(
-                f"{path.name}: {label} is blank or not a number in "
-                f"{df.loc[df[column].isna(), 'month'].tolist()}"
-            )
-
-    # The newest cycle that has enough months to draw a path. When the RBI turns
-    # from cutting to hiking, its table starts a new cycle with a single row, and
-    # one point is not a chart: the completed cycle stays up, under its own dates,
-    # until the new one has two months of bank rates behind it.
-    starts = sorted(df["cycle_start"].unique(), reverse=True)
-    drawable = [s for s in starts if (df["cycle_start"] == s).sum() >= 2]
-    if not drawable:
-        return None
-    current_start = drawable[0]
-    df = df[df["cycle_start"] == current_start].copy()
-    # Two editions can restate the same data month (RBI revises the figures a
-    # month later), so the newest edition's version of a month is the one kept.
-    df = (df.sort_values(["cycle_end", "month"])
-            .drop_duplicates(subset="cycle_end", keep="last"))
-
-    # Every row must describe the same cycle, and RBI's own repo column must not
-    # wander within it: both would mean rows from different tables were mixed.
-    if df["cycle_type"].nunique() != 1:
-        raise TransmissionDataError(f"{path.name}: cycle {current_start} holds more than one cycle type")
-
-    df["date"] = pd.to_datetime(df["cycle_end"], format="%Y-%m")
-    return df
-
-
-def transmission_monthly_detail(path, latest):
-    """Use only the same edition's explicit memo row; never difference vintages."""
-    import json
-    detail_path = path.with_suffix(".json")
-    if not detail_path.exists():
-        return None
-    try:
-        detail = json.loads(detail_path.read_text(encoding="utf-8"))
-        if detail["month"] != latest["month"] or detail["url"] != latest["url"] or detail["published"] != latest["published"]:
-            return None
-        matching = [r for r in detail["cycles"] if r["cycle_start"] == latest["cycle_start"]
-                    and r["cycle_end"] == latest["cycle_end"]]
-        if len(matching) != 1:
-            return None
-        fields = [c for c, _, _, _ in TRANSMISSION_SERIES] + ["overall_bps", "wadtdr_outstanding_bps"]
-        if any(matching[0].get(c) != latest[c] for c in fields):
-            return None
-        monthly = [r for r in detail["monthly"] if r["month"] == latest["cycle_end"]]
-        if len(monthly) != 1:
-            return None
-        row = monthly[0]
-        if any(type(row.get(c)) is not int or abs(row[c]) > 1000 for c in fields):
-            return None
-        return row
-    except (ValueError, KeyError, TypeError, OSError):
-        return None
-
-
-def chart_rate_transmission(output_dir, path=TRANSMISSION_CSV):
-    """An optional transmission chart must never block the later SOE briefing."""
-    destination = output_dir / "18_india_rate_transmission.png"
-    if os.environ.get("RBI_SOE_TESTS_FAILED") == "true":
-        destination.unlink(missing_ok=True)
-        print("   Skipping Monetary Transmission — RBI source checks failed")
-        return None
-    try:
-        return _render_rate_transmission(output_dir, path)
-    except Exception as exc:
-        destination.unlink(missing_ok=True)
-        print(f"   Skipping Monetary Transmission: {exc}")
-        return None
-
-
-def _render_rate_transmission(output_dir, path):
-    """One compact figure: cumulative history and the latest published monthly changes."""
-    df = load_transmission(path)
-    if df is None or len(df) < 2:
-        (output_dir / "18_india_rate_transmission.png").unlink(missing_ok=True)
-        print("   Skipping Monetary Transmission — insufficient validated history")
-        return None
-    latest = df.iloc[-1]
-    # Optional columns were not printed in early editions. Gaps remain gaps.
-    for field in ("overall_bps", "wadtdr_outstanding_bps"):
-        df[field] = pd.to_numeric(df.get(field), errors="coerce")
-    latest = df.iloc[-1]
-    monthly = transmission_monthly_detail(path, latest)
-    fig, (ax, memo) = EconStyle.create_figure(size="wide", ncols=2,
-        gridspec_kw={"width_ratios": [1.65, 1], "wspace": .65})
-    fig.subplots_adjust(left=.07, right=.96, bottom=.23, top=.76)
-    start = pd.to_datetime(latest["cycle_start"])
-    end = latest["date"]
-    published = pd.to_datetime(latest["published"])
-    EconStyle.add_editorial_header(fig, "Monetary Transmission",
-        f"{latest['cycle_type'].capitalize()} cycle from {start:%b %Y} | Bank rates through {end:%b %Y} | Bulletin {published:%d %b %Y}")
-    for column, label, color, style in TRANSMISSION_SERIES:
-        ax.plot(df["date"], df[column], color=color, lw=1.8, ls=style, label=label,
-                drawstyle="steps-post" if column == "repo_bps" else "default")
-    ax.set_title("Cumulative change since cycle start", loc="left", fontsize=10, weight="bold", pad=12)
-    ax.set_ylabel("Basis points", fontsize=9)
-    ax.axhline(0, color="#777777", lw=.7)
-    ax.grid(axis="y", alpha=.18)
-    ax.xaxis.set_major_locator(mdates.MonthLocator(interval=max(2, len(df)//6)))
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b '%y"))
-    ax.tick_params(labelsize=8)
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left",
-               bbox_to_anchor=(.07, .18), ncol=3, fontsize=7.5, frameon=False, borderaxespad=0)
-    memo.set_title(f"{end:%b %Y}: monthly change", loc="left", fontsize=10, weight="bold", pad=12)
-    if monthly:
-        rows = [("repo_bps", "Repo", "#000000"),
-                ("walr_fresh_bps", "Fresh loans", "#1E3A8A"),
-                ("overall_bps", "Fresh loans: fixed mix", "#8B5CF6"),
-                ("walr_outstanding_bps", "Existing loans", "#0B8F82"),
-                ("wadtdr_fresh_bps", "Fresh deposits", "#D97706"),
-                ("wadtdr_outstanding_bps", "Existing deposits", "#A16207")]
-        values = [monthly[c] for c, _, _ in rows]
-        memo.grid(False)
-        memo.barh(range(len(rows)), values, color=[color for _, _, color in rows], height=.55)
-        memo.set_yticks(range(len(rows)), [label for _, label, _ in rows], fontsize=8)
-        memo.invert_yaxis()
-        extent = max(5, max(abs(v) for v in values))
-        memo.set_xlim(min(0, min(values))-extent*.25, max(0, max(values))+extent*.3)
-        for i, value in enumerate(values):
-            memo.annotate(f"{value:+d}" if value else "0", (value, i),
-                          xytext=(4 if value >= 0 else -4, 0), textcoords="offset points",
-                          va="center", ha="left" if value >= 0 else "right", fontsize=8, weight="bold")
-        memo.axvline(0, color="#777777", lw=.7)
-        memo.set_xlabel("Basis points; + rise / - fall", fontsize=8)
-        memo.tick_params(axis="x", labelsize=8)
-    else:
-        memo.text(.5, .5, "Matching monthly detail unavailable", transform=memo.transAxes,
-                  ha="center", va="center", fontsize=9, wrap=True)
-        memo.set_axis_off()
-    for panel in (ax, memo):
-        panel.spines[["top", "right"]].set_visible(False)
-    fig.text(.07, .075, "Fixed mix: RBI's reference weights. Historical observations may use different publication vintages.",
-             fontsize=7, color="#555555")
-    EconStyle.add_source(fig, "RBI Bulletin, SOE transmission table", date_text=f"Published {published:%d %b %Y}")
-    fp = output_dir / "18_india_rate_transmission.png"
-    EconStyle.save_chart(fig, fp)
-    print(f"   Monetary Transmission ({len(df)} data months)")
-    return fp
-
-
-# ═══════════════════════════════════════════
 # CHART 16: FOREX RESERVES
 # ═══════════════════════════════════════════
 
@@ -3909,9 +3718,12 @@ def main():
 
     # ── Monetary Conditions charts ─────────────────────────────────────────────
     chart_credit_deposit(df, output_dir)
-    chart_rate_transmission(output_dir)
     from charts.india_charts.india_monetary import generate as chart_monetary_plumbing
     chart_monetary_plumbing(df, output_dir)
+    from charts.india_charts.india_liquidity_operations import generate as chart_liquidity_operations
+    chart_liquidity_operations(output_dir)
+    from charts.india_charts.india_short_term_funding import generate as chart_short_term_funding
+    chart_short_term_funding(output_dir)
 
     # ── Economic Activity — IIP (new) ──────────────────────────────────────────
     chart_iip(df, output_dir)

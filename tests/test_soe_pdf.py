@@ -19,7 +19,7 @@ SUMMARY = ('The global economy continues to face uncertainty as trade policies e
            'Financial markets remain sensitive to developments in the global economy and the outlook for growth.')
 
 
-def make_pdf(month='September 2026', table=False):
+def make_pdf(month='September 2026'):
     doc = fitz.open()
     page = doc.new_page(width=620, height=800)
     page.insert_text((40, 35), 'State of the Economy')
@@ -29,29 +29,6 @@ def make_pdf(month='September 2026', table=False):
     page.insert_text((330, 60), 'V. Conclusion')
     page.insert_textbox(fitz.Rect(330, 80, 590, 200), SUMMARY, fontsize=10)
     page.insert_text((40, 775), 'RBI Bulletin ' + month)
-    if table:
-        page.insert_text((40, 300), 'Repo Rate and WADTDR transmission table')
-    payload = doc.tobytes()
-    doc.close()
-    return payload
-
-
-def make_table_pdf():
-    doc = fitz.open(stream=make_pdf(), filetype='pdf')
-    page = doc.new_page(width=1100, height=800)
-    xs = [30, 270, 360, 450, 540, 630, 720, 810, 900, 990]
-    rows = [
-        ['Period', 'Repo Rate', 'WADTDR Fresh', 'WADTDR Outstanding', 'EBLR', 'MCLR', 'WALR Fresh', 'Interest Rate Effect', 'WALR Outstanding'],
-        ['Easing Cycle Feb 2025 to Jul 2026', '-125', '-65', '-52', '-125', '-50', '-80', '-79', '-91'],
-        ['Jul 2026', '0', '-2', '-1', '0', '0', '-3', '-2', '-2'],
-    ]
-    for y in [100, 155, 210, 265]:
-        page.draw_line((xs[0], y), (xs[-1], y))
-    for x in xs:
-        page.draw_line((x, 100), (x, 265))
-    for r, row in enumerate(rows):
-        for c, text in enumerate(row):
-            page.insert_textbox(fitz.Rect(xs[c]+4, 105+r*55, xs[c+1]-4, 150+r*55), text, fontsize=9)
     payload = doc.tobytes()
     doc.close()
     return payload
@@ -99,19 +76,7 @@ class PdfFallbackTests(unittest.TestCase):
         with self.assertRaisesRegex(soe.SoeError, 'printed Bulletin month'):
             pdf_to_article(make_pdf('August 2026'), '2026-09', URL)
 
-    def test_unreadable_transmission_is_not_silently_absent(self):
-        with self.assertRaisesRegex(soe.SoeError, 'table could not be extracted'):
-            pdf_to_article(make_pdf(table=True), '2026-09', URL)
-
-    def test_pdf_transmission_keeps_column_identity_and_signs(self):
-        page = pdf_to_article(make_table_pdf(), '2026-09', URL)
-        transmission = soe.parse_transmission(page)
-        self.assertEqual(transmission['cycles'][0]['wadtdr_fresh_bps'], -65)
-        self.assertEqual(transmission['cycles'][0]['walr_fresh_bps'], -80)
-        self.assertEqual(transmission['cycles'][0]['cycle_end'], '2026-07')
-        self.assertEqual(transmission['monthly'][0]['repo_bps'], 0)
-
-    def test_real_september_pdf_summary_conclusion_and_columns(self):
+    def test_real_september_pdf_summary_and_conclusion(self):
         source = 'https://rbidocs.rbi.org.in/rdocs/Bulletin/PDFs/1ARTICLE25092026551C90FB61784218909A840A2A4F1E39.PDF'
         payload = Path('tests/fixtures/soe/2026-09.pdf').read_bytes()
         page = pdf_to_article(payload, '2026-09', source)
@@ -128,14 +93,6 @@ class PdfFallbackTests(unittest.TestCase):
         self.assertEqual(len(topics), 5)
         self.assertIn('4.8 per cent', topics['Inflation'])
         self.assertNotIn('Chart', topics['Inflation'])
-        table = soe.parse_transmission(page)
-        easing = table['cycles'][-1]
-        self.assertEqual(easing['walr_outstanding_bps'], -90)  # last printed column
-        self.assertEqual(easing['overall_bps'], -75)          # interest-rate effect
-        self.assertEqual(easing['walr_fresh_bps'], -81)
-        self.assertEqual(easing['wadtdr_fresh_bps'], -72)
-        self.assertEqual(table['monthly'][-1]['repo_bps'], 0)
-        self.assertEqual(table['monthly'][-1]['wadtdr_fresh_bps'], -9)
 
     def test_latest_month_needs_no_archive_post(self):
         page = f'<h1>Bulletin - September 2026</h1><table><tr><td>State of the Economy</td><td><a href="{URL}">PDF</a></td></tr></table>'

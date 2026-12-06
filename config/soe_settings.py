@@ -2,13 +2,9 @@
 RBI Bulletin — State of the Economy: where it is read from and what must hold.
 
 The article is the RBI's monthly account of the Indian economy, published in the
-Bulletin around the 22nd-25th. Two things are taken from it:
-
-  1. the opening summary and concluding assessment, shown at the top of the
-     India tab (`data/processors/rbi_soe.py` -> soe.json -> app.py);
-  2. Table IV.3, the transmission of policy rate changes to bank deposit and
-     lending rates, which becomes `data/stores/india/rbi_transmission.csv` and the
-     pass-through chart on the India tab.
+Bulletin around the 22nd-25th. Its opening summary and concluding assessment
+are shown at the top of the India tab
+(`data/processors/rbi_soe.py` -> soe.json -> app.py).
 
 Access: prefer the HTML article linked from the Bulletin contents. When HTML is
 absent or cannot be parsed, use the PDF linked in that same article row. RBI's
@@ -24,7 +20,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from data.paths import PROJECT_ROOT as REPO_ROOT, RBI_SOE_CACHE, RBI_TRANSMISSION_CSV
+from data.paths import PROJECT_ROOT as REPO_ROOT, RBI_SOE_CACHE
 
 PROJECT_ROOT = REPO_ROOT
 
@@ -52,7 +48,6 @@ MAX_ATTEMPTS = 3
 
 CACHE_DIR = RBI_SOE_CACHE     # git-ignored
 BRIEFING_FILENAME = "soe.json"                          # written into the India edition folder
-TRANSMISSION_CSV = RBI_TRANSMISSION_CSV   # tracked history
 
 # ─────────────────────────────────────────────
 # BRIEFING
@@ -110,64 +105,3 @@ CHANGES_MAX = 5
 
 # A sentence shorter than this is a fragment, not a verdict worth quoting.
 CHANGES_MIN_WORDS = 8
-
-# ─────────────────────────────────────────────
-# TRANSMISSION TABLE (Table IV.3, numbered differently in older editions)
-# ─────────────────────────────────────────────
-
-# The table is found by what its caption says, never by its number: it has been
-# Table 5 (2021), Table 4 (2023) and Table IV.3 (2026), and the wording moves
-# between "Transmission to Banks' Deposit and Lending Rates" and "Banks' Deposit
-# and Lending Rates during the Ongoing Easing Cycle".
-TRANSMISSION_CAPTION = r"(transmission|pass-through|deposit and lending rates)"
-
-# The eight numeric columns, in the order RBI prints them. The parser matches
-# each header cell to one of these patterns and fails if the order or the count
-# changes, so a renamed or inserted column stops the run instead of quietly
-# shifting every value one place.
-
-TRANSMISSION_COLUMNS: list[tuple[str, str]] = [
-    ("repo_bps",               r"repo\s*rate"),
-    ("wadtdr_fresh_bps",       r"wadtdr.*fresh"),
-    ("wadtdr_outstanding_bps", r"wadtdr.*outstanding"),
-    ("eblr_bps",               r"\beblr\b"),
-    ("mclr_bps",               r"mclr"),
-    ("walr_fresh_bps",         r"walr.*fresh"),
-    ("overall_bps",            r"interest\s*rate\s*effect"),
-    ("walr_outstanding_bps",   r"walr.*outstanding"),
-]
-
-# "Fresh loans: interest rate effect" was added to the table during 2025; editions
-# before that have no effect subcolumn. Columns listed here may be absent.
-# Any other missing or reordered column stops the run.
-# overall_bps is the legacy CSV key for the fresh-loan interest-rate effect;
-# it is NOT the Overall fresh WALR column or the outstanding-loan column.
-TRANSMISSION_OPTIONAL: set[str] = {"overall_bps"}
-
-# What each column is, for the chart and the dashboard's insight text.
-COLUMN_LABELS: dict[str, str] = {
-    "repo_bps":               "Policy repo rate",
-    "wadtdr_fresh_bps":       "Fresh deposits",
-    "wadtdr_outstanding_bps": "Outstanding deposits",
-    "eblr_bps":               "External benchmark lending rate",
-    "mclr_bps":               "1-year MCLR (median)",
-    "walr_fresh_bps":         "Fresh rupee loans",
-    "overall_bps":            "Fresh loans: interest rate effect",
-    "walr_outstanding_bps":   "Outstanding rupee loans",
-}
-
-# How a cycle's row is labelled. RBI writes it three ways, all seen between
-# 2025 and 2026:
-#   "Easing Cycle Feb 2025 to Jun 2026"      -> CYCLE_ROW, one row
-#   "Easing Phase" then "Feb 2025 to Jun 2025" -> CYCLE_LABEL_ROW then PERIOD_ROW
-#   "May-2026"                                -> MONTHLY_ROW, the monthly block
-# The middle word has been Cycle, Phase and Period, and month names carry
-# footnote marks ("Jun* 2025"), so both are matched loosely.
-CYCLE_ROW = r"(?i)^(tightening|easing)\s+(?:cycle|phase|period)\s+(.+?)\s+to\s+(.+?)$"
-CYCLE_LABEL_ROW = r"(?i)^(tightening|easing)(?:\s+(?:cycle|phase|period))?$"
-PERIOD_ROW = r"(?i)^([A-Za-z]+[*^#]?\s+\d{4})\s+to\s+([A-Za-z]+[*^#]?\s+\d{4})$"
-MONTHLY_ROW = r"(?i)^([A-Z][a-z]{2,})[-\s](\d{4})$"
-
-# No policy rate has moved more than this in a single cycle; a parse that returns
-# a larger number has read the wrong row or the wrong units.
-MAX_PLAUSIBLE_BPS = 1000

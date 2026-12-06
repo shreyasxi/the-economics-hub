@@ -247,7 +247,7 @@ class DailyTests(unittest.TestCase):
         self.assertIn('--refresh-recent --overlap 10',daily)
         self.assertIn('python -m charts.india_charts.india_monetary --refresh-current',daily)
         self.assertEqual(daily.count("if: steps.refresh.outputs.changed == 'true'"),2)
-        for forbidden in ('generate_india.py','rbi_sentinel','india_macro.db','rbi_transmission',
+        for forbidden in ('generate_india.py','rbi_sentinel','india_macro.db',
                           'OPENAI','ANTHROPIC','claude','requirements.txt','git add -A'):
             self.assertNotIn(forbidden,daily)
         self.assertIn('git diff --cached --quiet',daily)

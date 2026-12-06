@@ -191,6 +191,9 @@ _TITLE_OVERRIDES = {
     "india_reer": "India’s Real Effective Exchange Rate",
     "india_external_vulnerability": "India’s External Vulnerability",
     "india_money_market_corridor": "WACR Relative to the RBI Policy Rate",
+    "india_treps_repo_spread": "TREPS Relative to the RBI Policy Rate",
+    "india_short_term_funding_raised": "How Much Short-Term Funding Is Raised?",
+    "india_liquidity_operations": "RBI Liquidity Operations",
     # Cross-asset ratios: a slash reads as a ratio, an underscore does not
     "btc_mvrv_zscore":           "Bitcoin MVRV Z-Score",
     "btc_zscore_global_m2":      "Bitcoin vs Global M2 and the Z-Score",

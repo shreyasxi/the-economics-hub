@@ -25,6 +25,7 @@ ROOT = REPO_ROOT
 log = logging.getLogger(__name__)
 # Stable artifact key keeps dashboard ordering and prevents stale duplicates.
 WACR_SPREAD = '19_india_money_market_corridor.png'
+TREPS_SPREAD = '19a_india_treps_repo_spread.png'
 LIQUIDITY = '20_india_system_liquidity.png'
 REAL = '21_india_real_policy_rate.png'
 
@@ -98,6 +99,37 @@ def wacr_spread_data(frame):
     return valid.set_index('date')
 
 
+def treps_spread_data(frame):
+    """Only actual positive-volume TREPS dates; connect without calendar filling."""
+    if frame.empty or frame.date.isna().any():
+        raise RbiMoneyMarketError('TREPS observation dates unavailable')
+    if frame.date.duplicated().any():
+        raise RbiMoneyMarketError('Duplicate TREPS observation dates')
+    volume = pd.to_numeric(frame.treps_volume_cr, errors='raise')
+    rate = pd.to_numeric(frame.treps_rate, errors='coerce')
+    if (~np.isfinite(volume) | (volume < 0)).any():
+        raise RbiMoneyMarketError('Invalid TREPS market volume')
+    missing = rate.isna()
+    if (missing & (volume > 0)).any():
+        dates = frame.loc[missing & (volume > 0), 'date'].dt.strftime('%Y-%m-%d').tolist()
+        raise RbiMoneyMarketError(f'Positive TREPS volume but missing rate: {dates}')
+    if ((~missing) & ((volume == 0) | ~np.isfinite(rate)
+                      | (rate <= 0) | (rate >= 30))).any():
+        raise RbiMoneyMarketError('TREPS must be finite with positive trading volume')
+    repo = pd.to_numeric(frame.repo_rate, errors='coerce')
+    valid = frame.loc[(~missing) & (volume > 0)].sort_values('date').copy()
+    if valid.empty or (~np.isfinite(repo.loc[valid.index]) | (repo.loc[valid.index] <= 0)).any():
+        raise RbiMoneyMarketError('Comparable TREPS / repo observations unavailable')
+    valid['spread_bps'] = (rate.loc[valid.index] - repo.loc[valid.index]) * 100
+    if (~np.isfinite(valid.spread_bps)).any():
+        raise RbiMoneyMarketError('Invalid TREPS spread calculation')
+    cutoff = frame.date.max() - pd.DateOffset(months=12)
+    valid = valid.loc[valid.date >= cutoff]
+    if valid.empty:
+        raise RbiMoneyMarketError('No recent valid TREPS observations')
+    return valid.set_index('date')
+
+
 def spread_display_limits(values):
     """Full observed range with 8% padding on each side (at least 10 bps)."""
     low, high = float(values.min()), float(values.max())
@@ -161,6 +193,60 @@ def wacr_spread(frame, output):
                          f'As of {latest.name:%d %b %Y}')
     fig.tight_layout(rect=[.02, .07, .98, .97])
     return EconStyle.save_chart(fig, Path(output) / WACR_SPREAD)
+
+
+def treps_spread(frame, output):
+    """TREPS funding premium/discount to RBI repo, in basis points."""
+    valid = treps_spread_data(frame)
+    low, high = spread_display_limits(valid.spread_bps)
+    latest = valid.iloc[-1]
+    fig, ax = EconStyle.create_figure(size=(10.5, 5.4))
+    ax.axhspan(-10, 10, color='#F2F3F4', zorder=0)
+    ax.fill_between(valid.index, valid.spread_bps, 0, where=valid.spread_bps >= 0,
+                    interpolate=True, color=EconStyle.CATEGORICAL_COLORS[7],
+                    alpha=.25, linewidth=0, zorder=1)
+    ax.fill_between(valid.index, valid.spread_bps, 0, where=valid.spread_bps <= 0,
+                    interpolate=True, color=EconStyle.CATEGORICAL_COLORS[1],
+                    alpha=.25, linewidth=0, zorder=1)
+    ax.axhline(0, color=EconStyle.INK, lw=1.25, zorder=2)
+    ax.plot(valid.index, valid.spread_bps, color=EconStyle.LINE_ORANGE,
+            lw=2.0, zorder=3)
+    ax.set_ylim(low, high)
+    ax.set_xlim(valid.index.min()-pd.Timedelta(days=3),
+                valid.index.max()+pd.Timedelta(days=80))
+    candidates = mticker.MaxNLocator(nbins=8, steps=[1, 2, 2.5, 5, 10]).tick_values(low, high)
+    ax.yaxis.set_major_locator(mticker.FixedLocator(
+        candidates[(candidates > low) & (candidates < high)]))
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(
+        lambda value, pos: f'{value:+.0f} bps'.replace('-', '−') if value else '0 bps'))
+    ticks = pd.date_range(valid.index.min().to_period('M').start_time,
+                          valid.index.max(), freq='2MS')
+    ax.set_xticks(ticks)
+    ax.xaxis.set_major_formatter(mdates.DateFormatter('%b %Y'))
+    ax.grid(axis='x', visible=False)
+    ax.grid(axis='y', color=EconStyle.GRID_COLOR, lw=.8, alpha=1.)
+    ax.tick_params(labelsize=EconStyle.FONT_SIZE_TICK)
+
+    latest_y = float(latest.spread_bps)
+    ax.scatter([latest.name], [latest_y], s=32, color=EconStyle.LINE_ORANGE, zorder=6)
+    latest_text = f'Latest: {latest.spread_bps:+.0f} bps'.replace('-', '−')
+    ax.annotate(f'{latest_text}\n{latest.name:%d %b %Y}',
+                xy=(latest.name, latest_y), xytext=(12, 0), textcoords='offset points',
+                va='center', fontsize=EconStyle.FONT_SIZE_ANNOTATION,
+                color=EconStyle.LINE_ORANGE)
+    for y, label in ((high*.50, 'Tighter funding\nconditions'),
+                     (low*.50, 'Easier funding\nconditions')):
+        ax.text(1.025, y, label, transform=ax.get_yaxis_transform(),
+                ha='center', va='center', rotation=90, multialignment='center',
+                fontsize=EconStyle.FONT_SIZE_ANNOTATION,
+                color=EconStyle.TEXT_MUTED)
+    EconStyle.set_title(ax, 'TREPS vs. the RBI Policy Rate',
+                        'Secured overnight funding cost minus the policy repo rate, in basis points')
+    EconStyle.add_top_rule(ax)
+    EconStyle.add_source(fig, 'RBI — Money Market Operations / MPC resolutions',
+                         f'As of {latest.name:%d %b %Y}')
+    fig.tight_layout(rect=[.02, .07, .98, .97])
+    return EconStyle.save_chart(fig, Path(output) / TREPS_SPREAD)
 
 
 def liquidity(frame, output):
@@ -260,11 +346,11 @@ def generate(macro, output, path=DEFAULT_PATH):
         age = (date.today() - frame.date.max().date()).days
         if age > 7:
             log.warning('RBI plumbing source is stale by %s days; charts retain explicit historical as-of date', age)
-        generated.extend([wacr_spread(frame, output), liquidity(frame, output)])
+        generated.extend([wacr_spread(frame, output), treps_spread(frame, output), liquidity(frame, output)])
     except (RbiMoneyMarketError, OSError) as exc:
         log.warning('RBI monetary plumbing unavailable: %s', exc)
         # An invalid dataset must not leave an old current-edition artifact.
-        for name in (WACR_SPREAD, LIQUIDITY):
+        for name in (WACR_SPREAD, TREPS_SPREAD, LIQUIDITY):
             (Path(output)/name).unlink(missing_ok=True)
     # Retired chart: remove an earlier local artifact, but retain calculation.
     (Path(output)/REAL).unlink(missing_ok=True)
@@ -288,20 +374,22 @@ def active_india_edition(assets=ROOT/'assets'):
 
 
 def refresh_current(path=DEFAULT_PATH, assets=ROOT/'assets'):
-    """Validate canonical data; render both PNGs before replacing live assets.
+    """Validate canonical data; render monetary PNGs before replacing live assets.
 
-    Only the two monetary PNGs are published. Render failures leave both live
-    PNGs intact; a replacement failure rolls back any already replaced asset.
+    Render failures leave all live PNGs intact; a replacement failure rolls
+    back any already replaced asset.
     This entry point never reads or modifies Sentinel or the macro database.
     """
     frame = pd.DataFrame(read_rows(path))
     frame['date'] = pd.to_datetime(frame.date)
     wacr_spread_data(frame)
+    treps_spread_data(frame)
     edition = active_india_edition(assets)
-    names = (WACR_SPREAD, LIQUIDITY)
+    names = (WACR_SPREAD, TREPS_SPREAD, LIQUIDITY)
     with tempfile.TemporaryDirectory(dir=edition, prefix='.monetary-render-') as folder:
         staging = Path(folder)
         wacr_spread(frame, staging)
+        treps_spread(frame, staging)
         liquidity(frame, staging)
         for name in names:
             if not (staging/name).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):

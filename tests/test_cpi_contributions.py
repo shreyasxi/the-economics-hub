@@ -242,8 +242,8 @@ class CPITests(unittest.TestCase):
         candidates=[n for n in ast.walk(tree) if isinstance(n,ast.Lambda) and 'india_cpi_contributions' in ast.unparse(n)]
         self.assertEqual(len(candidates),1)
         key=eval(compile(ast.Expression(candidates[0]),'<dashboard order>','eval'))
-        names=['14_india_credit_deposit.png','24_india_cpi_contributions.png','15_india_rate_transmission.png','06_india_inflation_bar.png']
-        self.assertEqual([p.name for p in sorted(map(Path,names),key=key)],[names[3],names[1],names[0],names[2]])
+        names=['14_india_credit_deposit.png','24_india_cpi_contributions.png','06_india_inflation_bar.png']
+        self.assertEqual([p.name for p in sorted(map(Path,names),key=key)],[names[2],names[1],names[0]])
         from config.insights import get_insight
         text=get_insight('india_cpi_contributions')
         for url in (cpi.API_URL,cpi.CATALOGUE_URL,cpi.WEIGHTS_URL,cpi.ROUNDING_URL): self.assertIn(url,text)
