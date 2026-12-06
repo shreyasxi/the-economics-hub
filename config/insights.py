@@ -822,7 +822,7 @@ Here W_i is the official division weight in percent, I is the division index, G 
 
 **Practical takeaway:** Real appreciation can pressure price competitiveness and moderate imported inflation; depreciation can support competitiveness while increasing import costs. REER is an index, not an estimate of equilibrium: above 100 does not establish overvaluation, and below 100 does not establish undervaluation. The six-currency moving-base series is not used. Missing months are never interpolated.
 
-**Source:** RBI Bulletin Current Statistics, Table 37 — Indices of Nominal Effective Exchange Rate (NEER) and Real Effective Exchange Rate (REER) of the Indian Rupee. Monthly history: RBI Handbook of Statistics on the Indian Economy, 40-currency monthly table. Methodology: RBI Bulletin, January 2021.
+**Source:** [RBI Bulletin Current Statistics, Table 37](https://rbi.org.in/Scripts/BS_ViewBulletin.aspx) — Indices of Nominal Effective Exchange Rate (NEER) and Real Effective Exchange Rate (REER) of the Indian Rupee. Monthly history: RBI Handbook of Statistics on the Indian Economy, 40-currency monthly table. Methodology: RBI Bulletin, January 2021.
 """,
 
     "india_forex_reserves": """\

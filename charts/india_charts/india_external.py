@@ -83,6 +83,10 @@ def chart_reer(output_dir, path=REER_PATH):
     ax.axhline(100, color=EconStyle.TEXT_MUTED, linewidth=.9, linestyle='--')
     ax.text(.01, .04, '100 = index base; not an estimate of fair value', transform=ax.transAxes,
             fontsize=EconStyle.FONT_SIZE_SOURCE, color=EconStyle.TEXT_MUTED)
+    if os.environ.get('REER_UPDATE_FAILED') == 'true':
+        ax.text(.99, .96, 'Refresh failed · stored data shown', transform=ax.transAxes,
+                fontsize=EconStyle.FONT_SIZE_SOURCE, color=EconStyle.NEGATIVE,
+                fontweight='bold', ha='right', va='top')
     label_latest(ax, frame['reer'], provisional=rows[-1]['provisional'] == 'true')
     ax.set_ylabel('Index · 2015–16 = 100')
     decorate(ax)
@@ -90,7 +94,9 @@ def chart_reer(output_dir, path=REER_PATH):
     EconStyle.add_top_rule(ax)
     fig.tight_layout(rect=[.02,.09,.98,.98])
     latest = pd.Timestamp(rows[-1]['date']).strftime('%b %Y')
-    EconStyle.add_source(fig, 'RBI Bulletin Table 37 / Handbook', f'{latest} · P = provisional')
+    released = pd.Timestamp(rows[-1]['release_date']).strftime('%d %b %Y')
+    source_note = f'{latest} data · release {released} · P = provisional'
+    EconStyle.add_source(fig, 'RBI Bulletin Table 37 / Handbook', source_note)
     dest = Path(output_dir) / '30_india_reer.png'
     EconStyle.save_chart(fig, dest)
     return dest

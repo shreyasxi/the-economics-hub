@@ -2,8 +2,9 @@
 
 Run: python -m data.fetchers.rbi_external --series all
 Use --history-years 3 for an initial quarterly backfill. Subsequent runs refresh
-2 release-years (BoP/debt), the current Handbook + Bulletin (REER), and 8 WSS
-releases. Every dataset is validated and staged completely before atomic replace.
+2 release-years (BoP/debt), the current Bulletin plus best-effort Handbook and
+archive backfills (REER), and 8 WSS releases. Every dataset is validated and
+staged completely before atomic replace.
 
 REER contract: 40 currencies, trade weights, CPI, 2015-16=100 only. RBI's
 January 2021 article supplied the revised back-series, replacing 36 currencies /
@@ -25,11 +26,13 @@ import os
 import re
 import sqlite3
 import tempfile
+from requests.adapters import HTTPAdapter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 import requests
+from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 
 BASE = 'https://www.rbi.org.in/Scripts/'
@@ -223,6 +226,20 @@ def parse_reer(html, source_url):
         provisional = f'{fiscal}-{str(fiscal + 1)[-2:]}' in text.split('Note:')[-1]
         out.append(reer_row(obs, targets[0][col], release, source_url, provisional))
     return validate_rows(out, 'reer')
+
+
+def validate_current_reer_freshness(rows, today=None, max_age_months=2):
+    """Reject a discoverable bulletin whose latest REER month is materially stale."""
+    rows = validate_rows(rows, 'reer')
+    latest = max(parse_date(row['date']) for row in rows)
+    today = today or datetime.now(timezone.utc).date()
+    age_months = (today.year - latest.year) * 12 + today.month - latest.month
+    if age_months > max_age_months:
+        raise ExternalDataError(
+            f'Latest RBI REER observation is {latest:%Y-%m}; '
+            f'{age_months} months old (limit {max_age_months})'
+        )
+    return rows
 
 
 def parse_reer_history(html, source_url):
@@ -584,6 +601,12 @@ class OfficialClient:
     def __init__(self, cache_dir=None):
         self.session = requests.Session(); self.cache_dir = Path(cache_dir) if cache_dir else None
         self.session.headers['User-Agent'] = 'EconHub official statistics collector'
+        retry = Retry(
+            total=3, connect=3, read=2, status=3, backoff_factor=0.5,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=frozenset({'GET'}), respect_retry_after_header=True,
+        )
+        self.session.mount('https://', HTTPAdapter(max_retries=retry))
 
     def get(self, url):
         official_url(url); response = self.session.get(url, timeout=(15, 60)); response.raise_for_status(); official_url(response.url)
@@ -671,21 +694,32 @@ def collect_reer(client):
     bulletin = client.get(BASE + 'BS_ViewBulletin.aspx')
     urls = links_matching(bulletin, r'^37\. Indices of Nominal Effective Exchange Rate')
     if len(urls) != 1: raise ExternalDataError('Current Table 37 discovery failed')
-    current = parse_reer(client.get(urls[0]), urls[0])
+    current = validate_current_reer_freshness(parse_reer(client.get(urls[0]), urls[0]))
+    # The current Bulletin is the authoritative monthly update. The Handbook
+    # and archive pages only improve history/revision coverage, so their
+    # temporary failures must not discard observations from the current table.
+    history = []
     handbook = BASE + 'AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20Economy'
-    urls = links_matching(client.get(handbook), r'40-Currency Basket.*Monthly')
-    if len(urls) != 1: raise ExternalDataError('Monthly Handbook discovery failed')
-    history = parse_reer_history(client.get(urls[0]), urls[0])
-    # Refresh the preceding two Bulletin editions: the Handbook may lag by
-    # several months, and the current table supplies just the last two months.
+    try:
+        handbook_urls = links_matching(client.get(handbook), r'40-Currency Basket.*Monthly')
+        if len(handbook_urls) != 1: raise ExternalDataError('Monthly Handbook discovery failed')
+        history = parse_reer_history(client.get(handbook_urls[0]), handbook_urls[0])
+    except Exception as exc:
+        print(f'REER history backfill unavailable; keeping stored history: {exc}')
+
+    # Recent archives can revise one overlap month, but the current table is
+    # sufficient to advance the series if an archive form or page is offline.
     release = parse_date(current[-1]['release_date'])
     for lag in (2, 1):
         serial = release.year * 12 + release.month - 1 - lag
         year, month = divmod(serial, 12)
-        archive = client.archive(BASE + 'BS_ViewBulletin.aspx', year, month + 1)
-        prior_urls = links_matching(archive, r'^37\. Indices of Nominal Effective Exchange Rate')
-        if len(prior_urls) != 1: raise ExternalDataError('Previous Table 37 discovery failed')
-        history = merge_rows(history, parse_reer(client.get(prior_urls[0]),prior_urls[0]), 'reer')
+        try:
+            archive = client.archive(BASE + 'BS_ViewBulletin.aspx', year, month + 1)
+            prior_urls = links_matching(archive, r'^37\. Indices of Nominal Effective Exchange Rate')
+            if len(prior_urls) != 1: raise ExternalDataError('Previous Table 37 discovery failed')
+            history = merge_rows(history, parse_reer(client.get(prior_urls[0]), prior_urls[0]), 'reer')
+        except Exception as exc:
+            print(f'REER archive backfill {year}-{month + 1:02d} unavailable: {exc}')
     return merge_rows(history, current, 'reer')
 
 
@@ -762,6 +796,9 @@ def main():
             rows=action();print(f'{name}: {len(rows)} observations, {rows[0]["date"]} through {rows[-1]["date"]}')
         except Exception as exc:
             failures.append(name);print(f'{name} refresh FAILED; stored data preserved: {exc}')
+            if name == 'reer':
+                message = str(exc).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                print(f'::warning title=RBI REER refresh failed::{message}')
     if failures: raise SystemExit(1)
 
 

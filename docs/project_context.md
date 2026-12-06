@@ -1290,8 +1290,10 @@ and short-term debt/reserves observations, with publication dates/source metadat
 Collectors reject challenge pages, unofficial URLs, changed definitions and invalid rows. Standalone refresh:
 `PYTHONPATH=. .venv/bin/python -m data.fetchers.rbi_external --series all` (or `wss`, `reer`, `vulnerability`).
 Saturday India collects WSS through its India fetcher, then REER and vulnerability independently;
-source CSVs retain publication metadata. Failed REER/vulnerability refreshes omit only their chart,
-including removal from published assets; `skip_fetch` uses saved stores. Tests: `test_rbi_external.py`,
+source CSVs retain publication metadata. The latest RBI Bulletin is required for a REER refresh; the
+Handbook and older Bulletins are best-effort history/revision backfills, and a latest observation more
+than two calendar months old fails visibly. A failed refresh preserves and labels validated stored history
+with its release date; `skip_fetch` uses saved stores. Tests: `test_rbi_external.py`,
 `test_india_source_workflow.py`. New wiring awaits deployment verification.
 
 Merchandise quick estimates in `data/stores/india/india_trade_releases.json` are verified release inputs, not guesses.
