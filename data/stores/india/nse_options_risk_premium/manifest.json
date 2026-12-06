@@ -3,25 +3,19 @@
   "source_description": "NSE daily index closing reports; exact Nifty 50 and India VIX rows",
   "source_url_template": "https://archives.nseindia.com/content/indices/ind_close_all_{date}.csv",
   "chart_window_calendar_days": 365,
-  "retained_start": "2024-12-04",
+  "retained_start": "2024-12-05",
   "last_date": "2026-12-04",
-  "matched_dates": 497,
-  "refreshed_at": "2026-12-05T16:45:06.761778+00:00",
+  "matched_dates": 496,
+  "refreshed_at": "2026-12-06T08:06:05.921844+00:00",
   "unavailable_report_dates_this_refresh": [
     "2026-11-21",
     "2026-11-22",
     "2026-11-24",
     "2026-11-28",
-    "2026-11-29"
+    "2026-11-29",
+    "2026-12-05"
   ],
   "sources": [
-    {
-      "date": "2024-12-04",
-      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_04122024.csv",
-      "path": "raw/f0201d46a645ac7d44f0055758e39f6ba0d546da17fb277054211823b32fa765.csv",
-      "sha256": "f0201d46a645ac7d44f0055758e39f6ba0d546da17fb277054211823b32fa765",
-      "bytes": 12978
-    },
     {
       "date": "2024-12-05",
       "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_05122024.csv",
@@ -3495,6 +3489,6 @@
       "bytes": 17749
     }
   ],
-  "observations_path": "derived/ee9efde109d1471bcb68d3233cd031f414f9e6f21ea824f9f539109db54ff8ef.csv",
-  "observations_sha256": "ee9efde109d1471bcb68d3233cd031f414f9e6f21ea824f9f539109db54ff8ef"
+  "observations_path": "derived/b3025633c702dbd016f1e694db03912656e4f097c8b90682401fd3c79346e5e5.csv",
+  "observations_sha256": "b3025633c702dbd016f1e694db03912656e4f097c8b90682401fd3c79346e5e5"
 }
