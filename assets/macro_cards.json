@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T18:42:29.656909+00:00",
+  "generated_at": "2026-12-06T06:30:50.795961+00:00",
   "editions": {
-    "weekly": "assets/weekly/2026-12-05",
+    "weekly": "assets/weekly/2026-12-06",
     "macro": "assets/macro/2026-12",
     "india": "assets/india/2026-12"
   },
@@ -100,11 +100,11 @@
     },
     "commodities": {
       "state": "Mixed",
-      "evidence": "4/13 futures are currently above their 200-day averages (6/13 a month earlier). Three-month prices: Brent -4.8%, copper -15.4%, gold -15.5%. WTI near\u2013six-month spread +6.70 $/bbl (+7.90 a month earlier). Backwardation narrowed, suggesting less prompt tightness.",
+      "evidence": "5/13 futures are currently above their 200-day averages (6/13 a month earlier). Three-month prices: Brent -4.8%, copper -14.3%, gold -15.5%. WTI near\u2013six-month spread +6.70 $/bbl (+7.90 a month earlier). Backwardation narrowed, suggesting less prompt tightness.",
       "metrics": [
         {
           "pillar": "breadth",
-          "state": "Narrow"
+          "state": "Mixed"
         },
         {
           "pillar": "prices",
@@ -120,7 +120,7 @@
         }
       ],
       "context": "",
-      "conclusion": "Commodity uptrends are concentrated; oil\u2019s prompt premium has narrowed.",
+      "conclusion": "Commodity trend participation is uneven; oil\u2019s prompt premium has narrowed.",
       "observation_date": "2026-12-04"
     }
   },
@@ -233,11 +233,11 @@
         "month_change_pct": 30.02028001823229
       },
       "copper": {
-        "latest": 5.578000068664551,
+        "latest": 5.6554999351501465,
         "observation": "2026-12-04",
-        "quarter": -15.446415560865145,
+        "quarter": -14.271641192947238,
         "quarter_anchor": "2026-09-04",
-        "month": -12.88458261741976,
+        "month": -11.674214540532423,
         "month_anchor": "2026-11-04"
       },
       "brent": {
@@ -341,11 +341,11 @@
         "month_anchor": "2026-11-04"
       },
       "copper": {
-        "latest": 5.578000068664551,
+        "latest": 5.6554999351501465,
         "observation": "2026-12-04",
-        "quarter": -15.446415560865145,
+        "quarter": -14.271641192947238,
         "quarter_anchor": "2026-09-04",
-        "month": -12.88458261741976,
+        "month": -11.674214540532423,
         "month_anchor": "2026-11-04"
       },
       "gold": {
@@ -426,7 +426,7 @@
         "ticker": "ZC=F",
         "label": "Corn",
         "observation": "2026-12-04",
-        "above_200d": false,
+        "above_200d": true,
         "previous_above_200d": false,
         "previous_observation": "2026-11-04"
       },
