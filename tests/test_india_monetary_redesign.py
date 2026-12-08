@@ -5,7 +5,7 @@ import math
 import sqlite3
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from unittest.mock import patch
 import numpy as np
@@ -108,7 +108,7 @@ class RedesignTests(unittest.TestCase):
 
     def test_titles_use_unmodified_house_style(self):
         source = self.sample().assign(net_liquidity_injection_cr=-100000.)
-        for chart, title in ((monetary.wacr_spread, 'Overnight Funding vs. the RBI Policy Rate'),
+        for chart, title in ((monetary.wacr_spread, 'Unsecured Overnight Funding (WACR) vs. RBI Repo Rate'),
                              (monetary.liquidity, 'India’s Banking System Liquidity')):
             with patch.object(monetary.EconStyle, 'set_title', wraps=monetary.EconStyle.set_title) as styled, \
                  patch.object(monetary.EconStyle, 'save_chart', side_effect=lambda fig,path:fig):
@@ -219,32 +219,41 @@ class RedesignTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             old = Path(folder)/monetary.REAL
             old.write_bytes(b'stale')
-            rows = self.sample().assign(date=lambda f: f.date.dt.strftime('%Y-%m-%d')).to_dict('records')
+            rows = self.sample().assign(
+                treps_rate=[3.80, np.nan, 6.85], treps_volume_cr=[100., 0., 200.],
+                date=lambda f: f.date.dt.strftime('%Y-%m-%d')).to_dict('records')
             with patch.object(monetary,'read_rows',return_value=rows), \
                  patch.object(monetary,'wacr_spread',return_value='spread') as c, \
+                 patch.object(monetary,'treps_spread',return_value='treps') as t, \
                  patch.object(monetary,'liquidity',return_value='liquidity') as l:
-                self.assertEqual(monetary.generate(pd.DataFrame(),folder), ['spread','liquidity'])
-            c.assert_called_once(); l.assert_called_once()
+                self.assertEqual(monetary.generate(pd.DataFrame(),folder), ['spread','treps','liquidity'])
+            c.assert_called_once(); t.assert_called_once(); l.assert_called_once()
             self.assertFalse(old.exists())
 
-    def test_banner_metric_order_and_missing_behavior(self):
+    def test_banner_market_metric_order_and_missing_behavior(self):
         names = {'_eh_number','_eh_pair','_eh_metric','_eh_result','_eh_direction','_eh_india_answers'}
         tree = ast.parse((ROOT/'app.py').read_text())
-        namespace = {'math': math, 'date':date}
+        namespace = {'math': math, 'date':date, 'datetime':datetime}
         # Execute production helpers without launching Streamlit or importing its UI.
         module = ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0)] +
                             [node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in names],type_ignores=[])
         exec(compile(ast.fix_missing_locations(module),'app.py','exec'),namespace)
         observations = {'monthly':[],'weekly':[],'iip':[],'fiscal':[],
-                        'real_policy':{'label':'Real policy rate','value':.43,'display':'+0.43 pp','period':'2026-08 · ex-post'}}
+                        'monetary_market':{
+                            'wacr':{'value':12.,'date':'2026-10-08','repo_rate':5.5},
+                            'treps':{'value':-3.,'date':'2026-10-08','repo_rate':5.5},
+                            'liquidity_trend':{'value':.42,'date':'2026-10-08'},
+                        }}
         brief = {'repo_rate_pct':5.5,'policy_cycle':'2026-10-07','rate_action':'hike'}
         result = namespace['_eh_india_answers'](observations,brief)[2]
-        self.assertEqual([m['label'] for m in result['metrics']], ['Repo rate','Real policy rate'])
-        self.assertEqual(result['metrics'][1]['display'], '+0.43 pp')
-        for missing in (None, {'value':float('nan')}):
-            observations['real_policy'] = missing
-            result = namespace['_eh_india_answers'](observations,brief)[2]
-            self.assertEqual([m['label'] for m in result['metrics']], ['Repo rate'])
+        self.assertEqual([m['label'] for m in result['metrics']],
+                         ['Repo rate','WACR − repo','TREPS − repo','20-weekday RBI liquidity trend'])
+        self.assertEqual(result['metrics'][1]['display'], '+12 bps')
+        self.assertEqual(result['metrics'][2]['display'], '−3 bps')
+        self.assertEqual(result['metrics'][3]['display'], '₹0.42 lakh cr injected')
+        observations['monetary_market'] = {}
+        result = namespace['_eh_india_answers'](observations,brief)[2]
+        self.assertEqual([m['label'] for m in result['metrics']], ['Repo rate'])
 
 if __name__ == '__main__':
     unittest.main()
