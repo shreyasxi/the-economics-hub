@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T05:39:13.885561+00:00",
+  "generated_at": "2026-12-10T12:37:47.245426+00:00",
   "editions": {
-    "weekly": "assets/weekly/2026-12-06",
+    "weekly": "assets/weekly/2026-12-10",
     "macro": "assets/macro/2026-12",
     "india": "assets/india/2026-12"
   },
@@ -100,11 +100,11 @@
     },
     "commodities": {
       "state": "Mixed",
-      "evidence": "5/13 futures are currently above their 200-day averages (6/13 a month earlier). Three-month prices: Brent -4.8%, copper -14.3%, gold -15.5%. WTI near\u2013six-month spread +6.70 $/bbl (+7.90 a month earlier). Backwardation narrowed, suggesting less prompt tightness.",
+      "evidence": "4/13 futures are currently above their 200-day averages (6/13 a month earlier). Three-month prices: Brent -4.8%, copper -15.4%, gold -15.5%. WTI near\u2013six-month spread +6.70 $/bbl (+7.90 a month earlier). Backwardation narrowed, suggesting less prompt tightness.",
       "metrics": [
         {
           "pillar": "breadth",
-          "state": "Mixed"
+          "state": "Narrow"
         },
         {
           "pillar": "prices",
@@ -120,7 +120,7 @@
         }
       ],
       "context": "",
-      "conclusion": "Commodity trend participation is uneven; oil\u2019s prompt premium has narrowed.",
+      "conclusion": "Commodity uptrends are concentrated; oil\u2019s prompt premium has narrowed.",
       "observation_date": "2026-12-04"
     }
   },
@@ -202,27 +202,27 @@
         "month_anchor": "2026-11-04"
       },
       "us_ig": {
-        "latest": 0.93,
-        "observation": "2026-12-03",
-        "quarter": 12.0,
+        "latest": 0.94,
+        "observation": "2026-12-04",
+        "quarter": 12.99999999999999,
         "quarter_anchor": "2026-09-04",
-        "month": 2.0000000000000018,
+        "month": 2.9999999999999916,
         "month_anchor": "2026-11-04"
       },
       "us_hy": {
-        "latest": 3.48,
-        "observation": "2026-12-03",
-        "quarter": 79.99999999999999,
+        "latest": 3.55,
+        "observation": "2026-12-04",
+        "quarter": 86.99999999999997,
         "quarter_anchor": "2026-09-04",
-        "month": 16.000000000000014,
+        "month": 23.0,
         "month_anchor": "2026-11-04"
       },
       "em_corp": {
-        "latest": 1.86,
-        "observation": "2026-12-03",
-        "quarter": 50.0,
+        "latest": 1.9,
+        "observation": "2026-12-04",
+        "quarter": 53.99999999999998,
         "quarter_anchor": "2026-09-04",
-        "month": 6.000000000000005,
+        "month": 9.999999999999986,
         "month_anchor": "2026-11-04"
       },
       "vix": {
@@ -233,11 +233,11 @@
         "month_change_pct": 30.02028001823229
       },
       "copper": {
-        "latest": 5.6554999351501465,
+        "latest": 5.578000068664551,
         "observation": "2026-12-04",
-        "quarter": -14.271641192947238,
+        "quarter": -15.446415560865145,
         "quarter_anchor": "2026-09-04",
-        "month": -11.674214540532423,
+        "month": -12.88458261741976,
         "month_anchor": "2026-11-04"
       },
       "brent": {
@@ -341,11 +341,11 @@
         "month_anchor": "2026-11-04"
       },
       "copper": {
-        "latest": 5.6554999351501465,
+        "latest": 5.578000068664551,
         "observation": "2026-12-04",
-        "quarter": -14.271641192947238,
+        "quarter": -15.446415560865145,
         "quarter_anchor": "2026-09-04",
-        "month": -11.674214540532423,
+        "month": -12.88458261741976,
         "month_anchor": "2026-11-04"
       },
       "gold": {
@@ -426,7 +426,7 @@
         "ticker": "ZC=F",
         "label": "Corn",
         "observation": "2026-12-04",
-        "above_200d": true,
+        "above_200d": false,
         "previous_above_200d": false,
         "previous_observation": "2026-11-04"
       },

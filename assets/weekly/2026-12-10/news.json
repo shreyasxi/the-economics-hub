@@ -1,0 +1,158 @@
+{
+ "generated_at": "2026-12-10 12:36 UTC",
+ "reads": {
+  "count": 15,
+  "first": "2026-12-04 01:27 UTC"
+ },
+ "headlines": {
+  "from": "2026-12-03",
+  "to": "2026-12-10",
+  "world": {
+   "items": [
+    {
+     "title": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
+     "url": "https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&at_campaign=rss",
+     "publisher": "BBC News",
+     "date": "2026-12-09",
+     "theme": "Central banks",
+     "also": [
+      "CNBC",
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 6
+    },
+    {
+     "title": "Inside India newsletter: Modi is turning Trump’s trade war into trade deals for India",
+     "url": "https://www.cnbc.com/2026/12/10/us-trade-trump-modi-india.html",
+     "publisher": "CNBC",
+     "date": "2026-12-10",
+     "theme": "Trade & tariffs",
+     "also": [
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 4
+    },
+    {
+     "title": "US economy unexpectedly loses 6,000 jobs in November",
+     "url": "https://www.ft.com/content/6d88cf08-9b7b-419e-b8f9-dab49c6552ba?syn-25a6b1a6=1",
+     "publisher": "Financial Times",
+     "date": "2026-12-04",
+     "theme": "Growth & jobs",
+     "also": [
+      "CNBC",
+      "Bloomberg"
+     ],
+     "days": 3
+    },
+    {
+     "title": "Cybersecurity stocks surge, Nvidia sinks, and Salesforce fails to impress",
+     "url": "https://www.cnbc.com/investingclub/2026/12/05/cybersecurity-stocks-surge-nvidia-sinks-and-salesforce-fails-to-impress.html",
+     "publisher": "CNBC",
+     "date": "2026-12-05",
+     "theme": "Markets",
+     "also": [
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 2
+    },
+    {
+     "title": "Investment-grade inflation",
+     "url": "https://www.ft.com/content/d01b989c-c6d6-4597-bb6e-4486629576e7?syn-25a6b1a6=1",
+     "publisher": "Financial Times",
+     "date": "2026-12-08",
+     "theme": "Inflation",
+     "also": [
+      "CNBC"
+     ],
+     "days": 2
+    }
+   ],
+   "publishers": [
+    "BBC News",
+    "CNBC",
+    "Financial Times",
+    "Bloomberg"
+   ],
+   "unavailable": [
+    "The Guardian"
+   ]
+  },
+  "india": {
+   "items": [
+    {
+     "title": "Asia markets stage relief rally after US Fed rate hike; Sensex, Nifty in focus",
+     "url": "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html",
+     "publisher": "Mint",
+     "date": "2026-12-10",
+     "theme": "Central banks",
+     "also": [
+      "Business Standard",
+      "BusinessLine"
+     ],
+     "days": 4
+    },
+    {
+     "title": "Govt weighs tax breaks on corporate debt to attract foreign investors",
+     "url": "https://www.business-standard.com/economy/news/govt-weighs-tax-breaks-on-corporate-debt-to-attract-foreign-investors-126120800550_1.html",
+     "publisher": "Business Standard",
+     "date": "2026-12-08",
+     "theme": "Public finances",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 2
+    },
+    {
+     "title": "SAT directs Sebi to give Jane Street counterparty trade data in partial relief to firm",
+     "url": "https://www.livemint.com/market/jane-street-sebi-case-jane-street-sat-appeal-11796820211441.html",
+     "publisher": "Mint",
+     "date": "2026-12-09",
+     "theme": "Trade & tariffs",
+     "also": [
+      "Business Standard",
+      "BusinessLine"
+     ],
+     "days": 1
+    },
+    {
+     "title": "Crude Check: Sideways trend may persist",
+     "url": "https://www.thehindubusinessline.com/portfolio/commodity-analysis/crude-checksideways-trend-may-persist/article71780324.ece",
+     "publisher": "BusinessLine",
+     "date": "2026-12-05",
+     "theme": "Energy & commodities",
+     "also": [
+      "Mint"
+     ],
+     "days": 2
+    },
+    {
+     "title": "ADB raises India’s growth forecast by 10 bps to 7.1% for FY27",
+     "url": "https://www.thehindubusinessline.com/economy/adb-raises-indias-growth-forecast-by-10-bps-to-71-for-fy27/article71794766.ece",
+     "publisher": "BusinessLine",
+     "date": "2026-12-09",
+     "theme": "Growth & jobs",
+     "also": [
+      "Mint"
+     ],
+     "days": 2
+    }
+   ],
+   "publishers": [
+    "Mint",
+    "Business Standard",
+    "BusinessLine"
+   ],
+   "unavailable": [
+    "The Indian Express"
+   ]
+  }
+ },
+ "problems": [
+  "The Guardian feed (https://www.theguardian.com/business/economics/rss): HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/economics/rss",
+  "The Indian Express feed (https://indianexpress.com/section/business/economy/feed/): HTTPError: 403 Client Error: Forbidden for url: https://indianexpress.com/section/business/economy/feed/"
+ ]
+}
