@@ -1,9 +1,17 @@
 {
-  "workbook": "/home/runner/work/the-economics-hub/the-economics-hub/data/inputs/rbi/rbi_bimonthly_manual/inflation_survey/IESH07102026.xlsx",
-  "workbook_sha256": "3b8dfffb84af93032caa6a3adfd317f7088b7d0f7cd807748132c7ff9f4dff3e",
+  "workbook": "/home/runner/work/the-economics-hub/the-economics-hub/data/inputs/rbi/rbi_bimonthly_manual/inflation_survey/IESH04122026_F.xlsx",
+  "workbook_sha256": "7a0fb82e7528c7b17e3cf7f43f5eb551b6f125b05da2e9260243a60601820987",
   "source": "https://www.rbi.org.in/Scripts/BimonthlyPublications.aspx?head=Inflation%20Expectations%20Survey%20of%20Households%20-%20Bi-monthly",
   "statistic": "Median",
   "latest": {
+    "date": "2026-11-01",
+    "round": "85B",
+    "source_row": 149,
+    "current": 8.37295270484862,
+    "three_month": 9.99512382792674,
+    "one_year": 10.1503633783509
+  },
+  "previous": {
     "date": "2026-09-01",
     "round": "85",
     "source_row": 147,
@@ -11,21 +19,13 @@
     "three_month": 9.90092033489579,
     "one_year": 10.0409419822465
   },
-  "previous": {
-    "date": "2026-07-01",
-    "round": "84",
-    "source_row": 145,
-    "current": 7.80648773794659,
-    "three_month": 9.23152316113977,
-    "one_year": 9.40702419788694
-  },
   "year_earlier": {
-    "date": "2025-09-01",
-    "round": "81",
-    "source_row": 135,
-    "current": 7.41045835555363,
-    "three_month": 8.14207811366797,
-    "one_year": 8.71445177018498
+    "date": "2025-11-01",
+    "round": "81B",
+    "source_row": 137,
+    "current": 6.62010916401772,
+    "three_month": 7.55714935481977,
+    "one_year": 7.9810681461167
   },
   "missing_fields": [
     {

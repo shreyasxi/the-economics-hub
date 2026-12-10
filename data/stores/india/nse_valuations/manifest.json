@@ -1,7 +1,7 @@
 {
   "audit_only": true,
-  "cutoff": "2026-12-04",
-  "generated_at": "2026-12-04T12:33:34.464203+00:00",
+  "cutoff": "2026-12-10",
+  "generated_at": "2026-12-10T05:36:42.035112+00:00",
   "start_month": "2016-10",
   "expected_months": 123,
   "validated_months": 123,
@@ -4059,11 +4059,11 @@
       "month": "2026-12",
       "status": "validated",
       "source": {
-        "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv",
-        "observation_date": "2026-12-04",
-        "retrieved_at": "2026-12-04T11:51:49.196275+00:00",
-        "sha256": "d3d1cd80f46fefbf8275fcb126d9c19600cfee4c73caa076ffb55f077bf5c391",
-        "bytes": 16375,
+        "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_09122026.csv",
+        "observation_date": "2026-12-09",
+        "retrieved_at": "2026-12-10T05:36:41.472715+00:00",
+        "sha256": "c94bc55f3096e9d664d28bbe096ff06f161452cd9f796c55f544857f9f3549d1",
+        "bytes": 17740,
         "content_type": "text/csv",
         "exact_target_names": [
           "Nifty 50",
@@ -4084,21 +4084,30 @@
       },
       "attempts": [
         {
-          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_04122026.csv",
-          "requested_date": "2026-12-04",
-          "retrieved_at": "2026-12-04T12:33:33.749993+00:00",
+          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_10122026.csv",
+          "requested_date": "2026-12-10",
+          "retrieved_at": "2026-12-10T05:36:41.042466+00:00",
+          "http_status": 404,
+          "content_type": "text/html;charset=UTF-8",
+          "sha256": "6aaa464798290e9f83ef348c675329961476d096c75e7ba76dca416b8b94184d",
+          "outcome": "archive_not_found"
+        },
+        {
+          "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_09122026.csv",
+          "requested_date": "2026-12-09",
+          "retrieved_at": "2026-12-10T05:36:41.472715+00:00",
           "http_status": 200,
           "content_type": "text/csv",
-          "sha256": "d3d1cd80f46fefbf8275fcb126d9c19600cfee4c73caa076ffb55f077bf5c391",
+          "sha256": "c94bc55f3096e9d664d28bbe096ff06f161452cd9f796c55f544857f9f3549d1",
           "outcome": "validated_csv"
         }
       ]
     }
   ],
   "outputs": {
-    "monthly.csv": "9605431ec13cd15eb7a2a0acf2c3bd6caeefb8427e93510cf5fb1478d6b3a8c2",
-    "extracted.csv": "b67736a40bcd1ac6136d5ec2f66799e14654ed08c59117ce71e9521fd1d67305",
+    "monthly.csv": "bf9931e0d59197746e2d8fbf1e97f73845e8de29d4e16d7b41a5f7b940a6e06b",
+    "extracted.csv": "7dd903a4a024a0aa862975751ffaefa2f37dfd9f64de0d2b8a80bff268ddc384",
     "coverage.csv": "31f5b89b6034170d54383c9fddeecebcdc4360db4ac0b66c8acdd2fffd3d0809",
-    "metric_details.json": "96d6edad94f2c44a9b10ef95c4d184da3705e7607d5284b72c28db7bb358a5d1"
+    "metric_details.json": "956a1741a8c94439988a24a43776fa33f94e4ef1781e2383be7560fb8817a74c"
   }
 }
