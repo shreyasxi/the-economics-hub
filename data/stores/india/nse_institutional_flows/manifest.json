@@ -35,10 +35,17 @@
       "path": "raw/1d6c0802d38e22fbbeedba6ffe8f8089b5128380585da6ac1a9670c2a9d3e588.json",
       "sha256": "1d6c0802d38e22fbbeedba6ffe8f8089b5128380585da6ac1a9670c2a9d3e588",
       "bytes": 217
+    },
+    {
+      "date": "2026-12-10",
+      "url": "https://www.nseindia.in/api/fiidiiTradeReact",
+      "retrieved_at": "2026-12-11T06:42:48.083389+00:00",
+      "path": "raw/8d913c4a5ff6ff4c68c103dc962d1a23f4e5ed4769058f4cfda9f18d24eadf0c.json",
+      "sha256": "8d913c4a5ff6ff4c68c103dc962d1a23f4e5ed4769058f4cfda9f18d24eadf0c",
+      "bytes": 217
     }
   ],
   "row_sources": {
-    "2026-06-09": "third_party_historical_archive",
     "2026-06-10": "third_party_historical_archive",
     "2026-06-11": "third_party_historical_archive",
     "2026-06-12": "third_party_historical_archive",
@@ -164,21 +171,13 @@
     "2026-12-04": "third_party_historical_archive",
     "2026-12-07": "archive_cross_checked_against_nse",
     "2026-12-08": "nse_official_daily_provisional",
-    "2026-12-09": "nse_official_daily_provisional"
+    "2026-12-09": "nse_official_daily_provisional",
+    "2026-12-10": "nse_official_daily_provisional"
   },
-  "refreshed_at": "2026-12-10T04:21:50.791565+00:00",
-  "first_date": "2026-06-09",
-  "last_date": "2026-12-09",
+  "refreshed_at": "2026-12-11T06:42:48.083984+00:00",
+  "first_date": "2026-06-10",
+  "last_date": "2026-12-10",
   "observations": [
-    {
-      "date": "2026-06-09",
-      "fpi_buy_cr": 14735.47,
-      "fpi_sell_cr": 19301.5,
-      "fpi_net_cr": -4566.03,
-      "dii_buy_cr": 17664.98,
-      "dii_sell_cr": 11505.5,
-      "dii_net_cr": 6159.48
-    },
     {
       "date": "2026-06-10",
       "fpi_buy_cr": 14047.79,
@@ -1312,8 +1311,17 @@
       "dii_buy_cr": 14969.54,
       "dii_sell_cr": 15623.98,
       "dii_net_cr": -654.44
+    },
+    {
+      "date": "2026-12-10",
+      "fpi_buy_cr": 19896.43,
+      "fpi_sell_cr": 14910.87,
+      "fpi_net_cr": 4985.56,
+      "dii_buy_cr": 18962.28,
+      "dii_sell_cr": 15017.89,
+      "dii_net_cr": 3944.39
     }
   ],
-  "observations_path": "derived/dbf588f4b85d98532f17d6029fb21dcfe499e1a9825aefcc1ac57f50715591c8.csv",
-  "observations_sha256": "dbf588f4b85d98532f17d6029fb21dcfe499e1a9825aefcc1ac57f50715591c8"
+  "observations_path": "derived/1d9e013322c10bccc46a5c453c9bc9fb8a5539b46629614aca35527d30abaa3f.csv",
+  "observations_sha256": "1d9e013322c10bccc46a5c453c9bc9fb8a5539b46629614aca35527d30abaa3f"
 }
