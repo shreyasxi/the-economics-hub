@@ -1,0 +1,158 @@
+{
+ "generated_at": "2026-12-12 21:31 UTC",
+ "reads": {
+  "count": 13,
+  "first": "2026-12-06 01:53 UTC"
+ },
+ "headlines": {
+  "from": "2026-12-05",
+  "to": "2026-12-12",
+  "world": {
+   "items": [
+    {
+     "title": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
+     "url": "https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&at_campaign=rss",
+     "publisher": "BBC News",
+     "date": "2026-12-09",
+     "theme": "Central banks",
+     "also": [
+      "CNBC",
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 6
+    },
+    {
+     "title": "Modi hosts rally in Toronto as India and Canada seek trade deal",
+     "url": "https://www.ft.com/content/1b60cb27-6dfa-4dc9-91c6-536aa85788b1?syn-25a6b1a6=1",
+     "publisher": "Financial Times",
+     "date": "2026-12-12",
+     "theme": "Trade & tariffs",
+     "also": [
+      "CNBC",
+      "Bloomberg"
+     ],
+     "days": 5
+    },
+    {
+     "title": "The closely watched CPI inflation report will be released Thursday. Here's what to expect",
+     "url": "https://www.cnbc.com/2026/12/09/cpi-inflation-november-2026.html",
+     "publisher": "CNBC",
+     "date": "2026-12-09",
+     "theme": "Inflation",
+     "also": [
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 3
+    },
+    {
+     "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
+     "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
+     "publisher": "BBC News",
+     "date": "2026-12-11",
+     "theme": "Energy & commodities",
+     "also": [
+      "CNBC",
+      "Financial Times"
+     ],
+     "days": 1
+    },
+    {
+     "title": "US tech stocks rise as Nvidia steadies after sell-off",
+     "url": "https://www.ft.com/content/50dc4c18-37f0-4edd-8f92-aa1c8bceb2be?syn-25a6b1a6=1",
+     "publisher": "Financial Times",
+     "date": "2026-12-08",
+     "theme": "Markets",
+     "also": [
+      "Bloomberg"
+     ],
+     "days": 2
+    }
+   ],
+   "publishers": [
+    "BBC News",
+    "CNBC",
+    "Financial Times",
+    "Bloomberg"
+   ],
+   "unavailable": [
+    "The Guardian"
+   ]
+  },
+  "india": {
+   "items": [
+    {
+     "title": "Gold price prediction: How Fed rate hike will affect gold rates in India? Impact on yellow metal decoded here",
+     "url": "https://www.livemint.com/market/commodities/gold-price-prediction-how-fed-rate-hike-will-affect-gold-rates-in-india-impact-on-yellow-metal-decoded-here-11796555110164.html",
+     "publisher": "Mint",
+     "date": "2026-12-06",
+     "theme": "Central banks",
+     "also": [
+      "Business Standard",
+      "BusinessLine"
+     ],
+     "days": 6
+    },
+    {
+     "title": "ADB lifts India's FY27 growth forecast to 7.1% on stronger demand, exports",
+     "url": "https://www.business-standard.com/economy/news/adb-india-gdp-growth-forecast-fy27-inflation-outlook-december-2026-126120900386_1.html",
+     "publisher": "Business Standard",
+     "date": "2026-12-09",
+     "theme": "Trade & tariffs",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 3
+    },
+    {
+     "title": "Govt weighs tax breaks on corporate debt to attract foreign investors",
+     "url": "https://www.business-standard.com/economy/news/govt-weighs-tax-breaks-on-corporate-debt-to-attract-foreign-investors-126120800550_1.html",
+     "publisher": "Business Standard",
+     "date": "2026-12-08",
+     "theme": "Public finances",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 2
+    },
+    {
+     "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
+     "url": "https://www.thehindubusinessline.com/markets/forex/rupee-gains-on-week-as-oil-prices-drop-ai-worries-draw-foreign-flows/article71803600.ece",
+     "publisher": "BusinessLine",
+     "date": "2026-12-11",
+     "theme": "Energy & commodities",
+     "also": [
+      "Business Standard"
+     ],
+     "days": 3
+    },
+    {
+     "title": "ADB raises India’s FY27 GDP growth forecast to 7.1%",
+     "url": "https://www.livemint.com/economy/adb-india-gdp-growth-forecast-fy27-11796804588803.html",
+     "publisher": "Mint",
+     "date": "2026-12-09",
+     "theme": "Growth & jobs",
+     "also": [
+      "BusinessLine"
+     ],
+     "days": 2
+    }
+   ],
+   "publishers": [
+    "Mint",
+    "Business Standard",
+    "BusinessLine"
+   ],
+   "unavailable": [
+    "The Indian Express"
+   ]
+  }
+ },
+ "problems": [
+  "The Guardian feed (https://www.theguardian.com/business/economics/rss): HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/economics/rss",
+  "The Indian Express feed (https://indianexpress.com/section/business/economy/feed/): HTTPError: 403 Client Error: Forbidden for url: https://indianexpress.com/section/business/economy/feed/"
+ ]
+}
