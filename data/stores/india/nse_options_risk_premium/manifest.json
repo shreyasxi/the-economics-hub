@@ -3,41 +3,18 @@
   "source_description": "NSE daily index closing reports; exact Nifty 50 and India VIX rows",
   "source_url_template": "https://archives.nseindia.com/content/indices/ind_close_all_{date}.csv",
   "chart_window_calendar_days": 365,
-  "retained_start": "2024-12-09",
-  "last_date": "2026-12-09",
-  "matched_dates": 497,
-  "refreshed_at": "2026-12-10T05:33:30.575234+00:00",
+  "retained_start": "2024-12-12",
+  "last_date": "2026-12-11",
+  "matched_dates": 496,
+  "refreshed_at": "2026-12-12T23:34:51.841737+00:00",
   "unavailable_report_dates_this_refresh": [
-    "2026-11-21",
-    "2026-11-22",
-    "2026-11-24",
     "2026-11-28",
     "2026-11-29",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-12"
   ],
   "sources": [
-    {
-      "date": "2024-12-09",
-      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_09122024.csv",
-      "path": "raw/36e2fb29405bef79fbcefc3e4881924530172c52d47c394050c8e3c77aee50c7.csv",
-      "sha256": "36e2fb29405bef79fbcefc3e4881924530172c52d47c394050c8e3c77aee50c7",
-      "bytes": 12959
-    },
-    {
-      "date": "2024-12-10",
-      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_10122024.csv",
-      "path": "raw/a4718349851b357de11f65f0ac1a0bb4a3a42f609dadc535713374636756d03f.csv",
-      "sha256": "a4718349851b357de11f65f0ac1a0bb4a3a42f609dadc535713374636756d03f",
-      "bytes": 12921
-    },
-    {
-      "date": "2024-12-11",
-      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_11122024.csv",
-      "path": "raw/659f79bfaa096892288e745d030339dbec96e3ac40de79d440433320033f1e46.csv",
-      "sha256": "659f79bfaa096892288e745d030339dbec96e3ac40de79d440433320033f1e46",
-      "bytes": 12858
-    },
     {
       "date": "2024-12-12",
       "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_12122024.csv",
@@ -3495,8 +3472,22 @@
       "path": "raw/c94bc55f3096e9d664d28bbe096ff06f161452cd9f796c55f544857f9f3549d1.csv",
       "sha256": "c94bc55f3096e9d664d28bbe096ff06f161452cd9f796c55f544857f9f3549d1",
       "bytes": 17740
+    },
+    {
+      "date": "2026-12-10",
+      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_10122026.csv",
+      "path": "raw/6f2bc484057eed18eeeb5d502c1bc310993b10eb2915c0a2ea46b404136dc321.csv",
+      "sha256": "6f2bc484057eed18eeeb5d502c1bc310993b10eb2915c0a2ea46b404136dc321",
+      "bytes": 17930
+    },
+    {
+      "date": "2026-12-11",
+      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_11122026.csv",
+      "path": "raw/00382710d3edf87016067e86d225550ba6c8c8bd15ea0162728f476bfcace8a3.csv",
+      "sha256": "00382710d3edf87016067e86d225550ba6c8c8bd15ea0162728f476bfcace8a3",
+      "bytes": 17685
     }
   ],
-  "observations_path": "derived/8017d0a3d5b0b6b124542820cdea16c64ca881d98c322cb1c10ed7e2f736b991.csv",
-  "observations_sha256": "8017d0a3d5b0b6b124542820cdea16c64ca881d98c322cb1c10ed7e2f736b991"
+  "observations_path": "derived/fa724ddae519317eb635e5d5212c6878e08fb8b9f50824f188a62fe51c5f130f.csv",
+  "observations_sha256": "fa724ddae519317eb635e5d5212c6878e08fb8b9f50824f188a62fe51c5f130f"
 }

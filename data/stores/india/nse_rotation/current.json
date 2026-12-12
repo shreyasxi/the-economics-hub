@@ -1,113 +1,113 @@
 {
   "metadata": {
     "methodology": "round((last / oneYearAgoVal - 1) * 100, 2)",
-    "observation_date": "2026-12-10",
-    "previous_close_date": "2026-12-09",
+    "observation_date": "2026-12-11",
+    "previous_close_date": "2026-12-11",
     "return_type": "price; dividends excluded",
     "source_url": "https://www.nseindia.com/api/allIndices",
-    "timestamp": "10-Dec-2026 11:06",
-    "year_ago_date": "2025-12-09"
+    "timestamp": "11-Dec-2026 15:40",
+    "year_ago_date": "2025-12-12"
   },
   "rows": [
     {
       "index": "NIFTY 50",
       "label": "NIFTY 50",
-      "last": 25867.35,
-      "observation_date": "2026-12-10",
-      "return_pct": 0.11,
-      "year_ago": 25839.65,
-      "year_ago_date": "2025-12-09"
+      "last": 25921.8,
+      "observation_date": "2026-12-11",
+      "return_pct": -0.48,
+      "year_ago": 26046.95,
+      "year_ago_date": "2025-12-12"
     },
     {
       "index": "NIFTY PHARMA",
       "label": "Pharma",
-      "last": 30447.55,
-      "observation_date": "2026-12-10",
-      "return_pct": 35.19,
-      "year_ago": 22522.85,
-      "year_ago_date": "2025-12-09"
+      "last": 30224.45,
+      "observation_date": "2026-12-11",
+      "return_pct": 32.51,
+      "year_ago": 22808.7,
+      "year_ago_date": "2025-12-12"
     },
     {
       "index": "NIFTY PSU BANK",
       "label": "PSU Bank",
-      "last": 9858.35,
-      "observation_date": "2026-12-10",
-      "return_pct": 19.48,
-      "year_ago": 8251.3,
-      "year_ago_date": "2025-12-09"
+      "last": 9848.75,
+      "observation_date": "2026-12-11",
+      "return_pct": 19.41,
+      "year_ago": 8247.8,
+      "year_ago_date": "2025-12-12"
     },
     {
       "index": "NIFTY METAL",
       "label": "Metal",
-      "last": 11875.65,
-      "observation_date": "2026-12-10",
-      "return_pct": 17.43,
-      "year_ago": 10112.65,
-      "year_ago_date": "2025-12-09"
-    },
-    {
-      "index": "NIFTY REALTY",
-      "label": "Realty",
-      "last": 945.35,
-      "observation_date": "2026-12-10",
-      "return_pct": 8.68,
-      "year_ago": 869.85,
-      "year_ago_date": "2025-12-09"
+      "last": 11642.25,
+      "observation_date": "2026-12-11",
+      "return_pct": 10.49,
+      "year_ago": 10536.45,
+      "year_ago_date": "2025-12-12"
     },
     {
       "index": "NIFTY BANK",
       "label": "Bank Nifty",
-      "last": 64229.25,
-      "observation_date": "2026-12-10",
-      "return_pct": 8.45,
-      "year_ago": 59222.35,
-      "year_ago_date": "2025-12-09"
+      "last": 64552.9,
+      "observation_date": "2026-12-11",
+      "return_pct": 8.69,
+      "year_ago": 59389.95,
+      "year_ago_date": "2025-12-12"
+    },
+    {
+      "index": "NIFTY REALTY",
+      "label": "Realty",
+      "last": 946.55,
+      "observation_date": "2026-12-11",
+      "return_pct": 6.77,
+      "year_ago": 886.55,
+      "year_ago_date": "2025-12-12"
     },
     {
       "index": "NIFTY ENERGY",
       "label": "Energy",
-      "last": 37020.75,
-      "observation_date": "2026-12-10",
-      "return_pct": 6.79,
-      "year_ago": 34666.8,
-      "year_ago_date": "2025-12-09"
+      "last": 36702.1,
+      "observation_date": "2026-12-11",
+      "return_pct": 4.74,
+      "year_ago": 35039.85,
+      "year_ago_date": "2025-12-12"
     },
     {
       "index": "NIFTY AUTO",
       "label": "Auto",
-      "last": 28455.65,
-      "observation_date": "2026-12-10",
-      "return_pct": 3.86,
-      "year_ago": 27399.25,
-      "year_ago_date": "2025-12-09"
+      "last": 28700.35,
+      "observation_date": "2026-12-11",
+      "return_pct": 3.16,
+      "year_ago": 27820.85,
+      "year_ago_date": "2025-12-12"
     },
     {
       "index": "NIFTY INFRASTRUCTURE",
       "label": "Infra",
-      "last": 9395.95,
-      "observation_date": "2026-12-10",
-      "return_pct": -0.37,
-      "year_ago": 9430.85,
-      "year_ago_date": "2025-12-09"
-    },
-    {
-      "index": "NIFTY IT",
-      "label": "IT",
-      "last": 34557.35,
-      "observation_date": "2026-12-10",
-      "return_pct": -9.37,
-      "year_ago": 38130.6,
-      "year_ago_date": "2025-12-09"
+      "last": 9374.95,
+      "observation_date": "2026-12-11",
+      "return_pct": -1.85,
+      "year_ago": 9551.55,
+      "year_ago_date": "2025-12-12"
     },
     {
       "index": "NIFTY FMCG",
       "label": "FMCG",
-      "last": 49216.05,
-      "observation_date": "2026-12-10",
-      "return_pct": -9.73,
-      "year_ago": 54521.2,
-      "year_ago_date": "2025-12-09"
+      "last": 49150.25,
+      "observation_date": "2026-12-11",
+      "return_pct": -9.8,
+      "year_ago": 54490.8,
+      "year_ago_date": "2025-12-12"
+    },
+    {
+      "index": "NIFTY IT",
+      "label": "IT",
+      "last": 34191.6,
+      "observation_date": "2026-12-11",
+      "return_pct": -10.67,
+      "year_ago": 38274.75,
+      "year_ago_date": "2025-12-12"
     }
   ],
-  "sha256": "e48c7098fddfd87746fe4f2e3d06d46c8f6627d086ace5f55d49e39ed209c289"
+  "sha256": "fb6437d704d108425c5266a4a4347d88e906dcd9a29524f218c7dd2c58ff9ba2"
 }

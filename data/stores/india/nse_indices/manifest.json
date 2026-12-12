@@ -3,12 +3,12 @@
   "source_url": "https://www.niftyindices.com/reports/historical-data",
   "index_variant": "price return; excludes dividends",
   "requested_start": "2016-10-04",
-  "requested_end": "2026-12-09",
+  "requested_end": "2026-12-12",
   "base_date": "2016-10-04",
-  "last_date": "2026-12-09",
-  "matched_dates": 2524,
+  "last_date": "2026-12-11",
+  "matched_dates": 2526,
   "unmatched_dates": [],
-  "imported_at": "2026-12-10T05:33:27.043046+00:00",
+  "imported_at": "2026-12-12T23:34:47.687392+00:00",
   "sources": [
     {
       "role": "smallcap",
@@ -1523,15 +1523,57 @@
       "date": "2026-12-09",
       "rows": 1,
       "retrieved_at": "2026-12-10T05:33:26.488966+00:00"
+    },
+    {
+      "role": "smallcap",
+      "index": "NIFTY SMALLCAP 250",
+      "path": "raw/6f2bc484057eed18eeeb5d502c1bc310993b10eb2915c0a2ea46b404136dc321.csv",
+      "sha256": "6f2bc484057eed18eeeb5d502c1bc310993b10eb2915c0a2ea46b404136dc321",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_10122026.csv",
+      "format": "daily",
+      "date": "2026-12-10",
+      "rows": 1,
+      "retrieved_at": "2026-12-12T23:34:46.434353+00:00"
+    },
+    {
+      "role": "largecap",
+      "index": "NIFTY 50",
+      "path": "raw/6f2bc484057eed18eeeb5d502c1bc310993b10eb2915c0a2ea46b404136dc321.csv",
+      "sha256": "6f2bc484057eed18eeeb5d502c1bc310993b10eb2915c0a2ea46b404136dc321",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_10122026.csv",
+      "format": "daily",
+      "date": "2026-12-10",
+      "rows": 1,
+      "retrieved_at": "2026-12-12T23:34:46.434367+00:00"
+    },
+    {
+      "role": "smallcap",
+      "index": "NIFTY SMALLCAP 250",
+      "path": "raw/00382710d3edf87016067e86d225550ba6c8c8bd15ea0162728f476bfcace8a3.csv",
+      "sha256": "00382710d3edf87016067e86d225550ba6c8c8bd15ea0162728f476bfcace8a3",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_11122026.csv",
+      "format": "daily",
+      "date": "2026-12-11",
+      "rows": 1,
+      "retrieved_at": "2026-12-12T23:34:46.739970+00:00"
+    },
+    {
+      "role": "largecap",
+      "index": "NIFTY 50",
+      "path": "raw/00382710d3edf87016067e86d225550ba6c8c8bd15ea0162728f476bfcace8a3.csv",
+      "sha256": "00382710d3edf87016067e86d225550ba6c8c8bd15ea0162728f476bfcace8a3",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_11122026.csv",
+      "format": "daily",
+      "date": "2026-12-11",
+      "rows": 1,
+      "retrieved_at": "2026-12-12T23:34:46.739982+00:00"
     }
   ],
   "refresh": {
-    "started_at": "2026-12-10T05:33:22.317082+00:00",
-    "requested_start": "2026-11-20",
-    "requested_end": "2026-12-09",
+    "started_at": "2026-12-12T23:34:40.750605+00:00",
+    "requested_start": "2026-11-25",
+    "requested_end": "2026-12-12",
     "received_dates": [
-      "2026-11-20",
-      "2026-11-23",
       "2026-11-25",
       "2026-11-26",
       "2026-11-27",
@@ -1542,16 +1584,16 @@
       "2026-12-04",
       "2026-12-07",
       "2026-12-08",
-      "2026-12-09"
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11"
     ],
     "unavailable_dates": [
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-24",
       "2026-11-28",
       "2026-11-29",
       "2026-12-05",
-      "2026-12-06"
+      "2026-12-06",
+      "2026-12-12"
     ],
     "status": "validated_with_unavailable_reports",
     "unresolved_report_dates": [
@@ -1581,10 +1623,11 @@
       "2026-11-28",
       "2026-11-29",
       "2026-12-05",
-      "2026-12-06"
+      "2026-12-06",
+      "2026-12-12"
     ]
   },
-  "signal_path": "signals/4099caa369a10150f1331fcf0c0c34aa045ba7e11af1e84a58398db24cbb8102.csv",
-  "signal_sha256": "4099caa369a10150f1331fcf0c0c34aa045ba7e11af1e84a58398db24cbb8102",
+  "signal_path": "signals/9e8ccbed6cbb28245baee2d596b75a93c3154a128029dcbf27a194ac1406106e.csv",
+  "signal_sha256": "9e8ccbed6cbb28245baee2d596b75a93c3154a128029dcbf27a194ac1406106e",
   "calendar_note": "Matched source dates; missing dates in both exports cannot be detected without a separate exchange calendar."
 }
