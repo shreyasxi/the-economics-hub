@@ -43,22 +43,24 @@ window.WORLD = (() => {
   /* ── Equities: European sectors ───────────────────── */
   function europeSectors(grid) {
     const E = W.europe_sectors; if (!E) return;
-    const words = { w: 'this week', y: 'over the past year' };
+    const fri = new Date(P(E.latest || E.as_of)).getUTCDay() === 5;
+    const words = { d: 'on the day', w: fri ? 'this week' : 'over the past week', y: 'over the past year' };
+    const HZ = [...(E.rows.every(r => r.d != null) ? [['d', 'Day']] : []), ['w', 'Week'], ['y', 'Past year']];
     const rowsAt = k => E.rows.map(r => ({ id: r.name, name: r.name.replace(' & ', ' and '), value: r[k], label: pct(r[k], 1),
-      tip: `<b>${esc(r.name)}</b>` + kv('Week', pct(r.w, 2)) + kv('Past year', pct(r.y, 2)) }));
+      tip: `<b>${esc(r.name)}</b>` + HZ.map(([j, lab]) => kv(lab, pct(r[j], 2))).join('') }));
     const title = k => {
       const s_ = E.rows.slice().sort((a, b) => b[k] - a[k]), hi = s_[0], lo = s_[s_.length - 1], up = s_.filter(r => r[k] > 0).length;
-      return `${hi.name.replace(' & ', ' and ')} led Europe’s sectors ${words[k]}, ${pct(hi[k], 1)}; ${lo.name.replace(' & ', ' and ')} trailed, ${pct(lo[k], 1)}` + (k === 'w' ? ` (${up} of ${s_.length} rose)` : '');
+      return `${hi.name.replace(' & ', ' and ')} led Europe’s sectors ${words[k]}, ${pct(hi[k], 1)}; ${lo.name.replace(' & ', ' and ')} trailed, ${pct(lo[k], 1)}` + (k !== 'y' ? ` (${up} of ${s_.length} rose)` : '');
     };
     let k = 'w';
     const F = figure(grid, {
       span: 'c6', title: title(k),
       sub: `Total return in euros of the STOXX Europe 600 supersectors, which include the UK and Switzerland, measured through sector ETFs. Pick a horizon to re-rank.`,
       source: `iShares STOXX Europe 600 sector ETFs, via Yahoo Finance · to ${fmtDate(P(E.latest || E.as_of))}`,
-      csv: () => csv('europe-sectors', ['sector', 'week_pct', 'past_year_pct'], E.rows.map(r => [r.name, r.w, r.y])),
+      csv: () => csv('europe-sectors', ['sector', ...HZ.map(([j, lab]) => lab.toLowerCase().replace(' ', '_') + '_pct')], E.rows.map(r => [r.name, ...HZ.map(([j]) => r[j])])),
     });
     const B = bars(F.plot, {});
-    segmented(F.controls, [['w', 'Week'], ['y', 'Past year']], k, x => { k = x; B.update(rowsAt(k)); F.title.textContent = title(k); }, 'Horizon');
+    segmented(F.controls, HZ, k, x => { k = x; B.update(rowsAt(k)); F.title.textContent = title(k); }, 'Horizon');
     B.update(rowsAt(k));
   }
 

@@ -97,6 +97,12 @@ const MC = (() => {
   function change(r, key, tRef) {
     const i1 = tRef == null ? r.t.length - 1 : atOrBefore(r.t, tRef);
     if (i1 < 0) return null;
+    // A day is the previous observation, whatever the calendar gap (a Monday against Friday).
+    if (key === '1D') {
+      if (i1 < 1) return null;
+      const v0 = r.v[i1 - 1], v1 = r.v[i1];
+      return { v0, v1, t0: r.t[i1 - 1], t1: r.t[i1], pct: (v1 / v0 - 1) * 100, diff: v1 - v0 };
+    }
     const a = anchor(tRef == null ? r.t[i1] : tRef, key);
     const i0 = key === 'MAX' ? 0 : atOrBefore(r.t, a);
     if (i0 < 0 || i0 === i1) return null;

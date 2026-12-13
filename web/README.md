@@ -33,18 +33,29 @@ straight from disk. `web/data/` and `web/dist/` are not tracked.
 ## Publishing
 
 `.github/workflows/web_edition.yml` builds the pages and publishes `web/dist/` to
-GitHub Pages on every push to `redesign/monetaria-site`. It runs this branch's
-code on `main`'s data: before exporting, it copies `assets/` and `data/stores/`
-from `main`, which the weekly, India and RBI workflows keep current. The preview
-therefore shows the same numbers as the Streamlit dashboard. To refresh the data
-without a new commit, open the latest Web Edition run under Actions and choose
-**Re-run all jobs**. A failed export stops the run, and the last good version
-stays up.
+GitHub Pages. It runs this branch's code on `main`'s data: before exporting, it
+copies `assets/` and `data/stores/` from `main`, which the weekly, India and RBI
+workflows keep current, then refreshes the NSE stores behind the India market
+charts in the runner (never committed). A failed export stops the run, and the
+last good version stays up.
 
-GitHub runs scheduled and manually started workflows only from `main`, so while
-the workflow lives on this branch it runs only on a push or a re-run. The
-`github-pages` environment must allow this branch to deploy (Settings →
-Environments → github-pages → Deployment branches and tags).
+It runs on every push to `redesign/monetaria-site`, and on a schedule through
+`.github/workflows/web_edition_daily.yml` on `main`: weekdays at 22:30 UTC, after
+the US close, and Saturdays at 13:00 UTC, after the weekly, India and World
+runs. GitHub runs schedules only from `main`, so that file lives there and calls
+this branch's build. **Run workflow** on Web Edition (daily), under Actions,
+rebuilds by hand. The `github-pages` environment must allow this branch to
+deploy (Settings → Environments → github-pages → Deployment branches and tags).
+
+### Daily and weekly
+
+Market series run to the latest completed session (`last_session()` in
+`export_weekly.py`; `WEB_AS_OF=YYYY-MM-DD` overrides it). Every ranked chart and
+both scoreboards have a day (1D) beside the week, and the unusual-moves board has
+a Day view: the latest session against the root mean square of the previous 756
+daily moves. The lead, the edition's headline and the unusual moves on the week
+stay with the weekly edition's Friday, as the newsletter does. Monthly and
+quarterly data change only when they are published.
 
 ## Layout
 

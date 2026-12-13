@@ -8,8 +8,12 @@ name: Web Edition
 # current. The preview therefore shows the same numbers as the live Streamlit
 # dashboard while the redesign stays off main.
 #
-# Runs on every push to the redesign branch. To refresh the data without a new
-# commit, open the latest run under Actions and choose "Re-run all jobs".
+# Runs on every push to the redesign branch, and every weekday evening and
+# Saturday through web_edition_daily.yml on main, which calls this file: GitHub
+# runs schedules only from the default branch. Market series run to the latest
+# completed session; the NSE stores behind the India market charts are refreshed
+# in the runner first (never committed), so those run to the latest session too.
+# "Run workflow" on Web Edition (daily) under Actions rebuilds it by hand.
 #
 # One-time setting: Settings -> Environments -> github-pages -> Deployment
 # branches and tags must allow redesign/monetaria-site (only main is allowed by
@@ -19,6 +23,12 @@ on:
   push:
     branches: [redesign/monetaria-site]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      code_ref:
+        description: "Branch holding the web edition's code"
+        type: string
+        default: redesign/monetaria-site
 
 permissions:
   contents: read
@@ -37,6 +47,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          # Called from main's schedule, github.sha is main's: take the web edition's branch.
+          ref: ${{ inputs.code_ref || github.sha }}
           fetch-depth: 1
 
       - name: Take the latest data from main
@@ -53,6 +65,44 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt jinja2
+
+      # The India workflow refreshes these on Saturdays only. Each step can fail
+      # on its own (NSE is sometimes slow); the export then uses the stored data
+      # from main and says so under the page's notes.
+      - name: Refresh NSE India VIX and Nifty 50 history
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          PYTHONPATH: "."
+        run: python -m data.fetchers.nse_options_risk_premium
+
+      - name: Refresh NSE institutional flows
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PYTHONPATH: "."
+        run: python -m data.fetchers.nse_institutional_flows
+
+      - name: Refresh NSE gross total-return indices
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          PYTHONPATH: "."
+        run: python -m data.fetchers.india_equity_tri
+
+      - name: Refresh NSE sector snapshot
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PYTHONPATH: "."
+        run: python -m data.fetchers.nse_sector_rotation
+
+      - name: Refresh NSE sector valuations
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PYTHONPATH: "."
+        run: python -m data.fetchers.nse_valuations.collector --update
 
       - name: Export page data
         env:

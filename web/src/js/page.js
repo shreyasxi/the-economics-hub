@@ -139,8 +139,7 @@ const PG = (() => {
     h('div', { class: 'l' }, el).innerHTML = `<span>${esc(o.label)}</span>`;
     const last = o.v.length - 1;
     const v = h('div', { class: 'v' }, el, o.fmt(o.v[last]));
-    const cl = h('div', { class: 'c' }, el);
-    cl.innerHTML = o.change;
+    for (const c of [].concat(o.change)) h('div', { class: 'c' }, el).innerHTML = c;
     if (o.v.length < 2) return el;
     const sv = s('svg', { 'aria-hidden': 'true' }, el);
     const geo = spark(sv, o.t, o.v, { w: 200, h: 36, color: '--ink2', base: o.base });

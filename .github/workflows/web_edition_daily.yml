@@ -1,0 +1,30 @@
+name: Web Edition (daily)
+
+# Rebuilds the Monetaria web edition (https://shreyasxi.github.io/the-economics-hub/)
+# every weekday evening, after the US close, and on Saturday after the weekly,
+# India and World runs have published that week's edition.
+#
+# GitHub runs schedules only from the default branch, so this file lives on main.
+# The build itself lives with the web edition's code, in web_edition.yml on
+# redesign/monetaria-site; this file only calls it. It reads main's data and
+# commits nothing, so the Streamlit dashboard is untouched.
+#
+# "Run workflow" on this workflow, under Actions, rebuilds the site by hand.
+
+on:
+  schedule:
+    - cron: '30 22 * * 1-5'   # weekdays, after the US close (21:00 UTC in winter, 20:00 in summer)
+    - cron: '0 13 * * 6'      # Saturday, after Weekly (06:00), India (08:00) and World (10:00)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  web:
+    uses: shreyasxi/the-economics-hub/.github/workflows/web_edition.yml@redesign/monetaria-site
+    with:
+      code_ref: redesign/monetaria-site
+    secrets: inherit

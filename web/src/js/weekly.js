@@ -9,8 +9,13 @@
   const { MONTHS, word, cap, ofN, OfN, list, longDate, longDay, pct, bp, section, figure, chips, seriesCsv } = PG;
   const DATA = PG.data();
   const CONTENT = PG.content();
-  const END = P(DATA.edition.week_to);
+  // Charts run to the latest close (the page is rebuilt each weekday evening); the lead and
+  // the edition's own text stay with the week to Friday.
+  const WEEK_END = P(DATA.edition.week_to);
+  const END = P(DATA.edition.as_of || DATA.edition.week_to);
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  // "This week" only while the latest close is a Friday; midweek a week is the past seven days.
+  const WK = new Date(END).getUTCDay() === 5 ? 'this week' : 'over the past week';
 
   /* Series store: G.group.id → decoded series */
   const G = {};
@@ -26,28 +31,29 @@
   const short = l => l.replace(/\s*\(.*?\)\s*/g, ' ').trim();
   const a1 = v => Math.abs(v).toFixed(1);
   const a0 = v => Math.abs(Math.round(v));
-  const PHRASE = { '1W': 'this week', '1M': 'over the past month', '3M': 'over three months', 'YTD': 'so far this year', '1Y': 'over the past year' };
+  const PHRASE = { '1D': 'on the day', '1W': WK, '1M': 'over the past month', '3M': 'over three months', 'YTD': 'so far this year', '1Y': 'over the past year' };
   const PERIOD = { '3M': 'three months', '6M': 'six months', 'YTD': 'the year to date', '1Y': 'the past year', '2Y': 'two years', '3Y': 'three years', '5Y': 'five years', '10Y': 'ten years' };
-  const HZ = [['1W', '1W'], ['1M', '1M'], ['3M', '3M'], ['YTD', 'YTD'], ['1Y', '1Y']];
+  const HZ = [['1D', '1D'], ['1W', '1W'], ['1M', '1M'], ['3M', '3M'], ['YTD', 'YTD'], ['1Y', '1Y']];
   const kv = (k, v) => `<div class="r"><i></i><span>${esc(k)}</span><em>${v}</em></div>`;
 
   /* ── Lead ────────────────────────────────────────── */
   function lead() {
     const el = document.getElementById('lead');
-    const fri = new Date(END);
-    document.getElementById('dl-left').textContent = `Week to ${DAYS[fri.getUTCDay()]} ${longDate(END)}`;
+    const fri = new Date(WEEK_END), now = new Date(END);
+    document.getElementById('dl-left').textContent = `Week to ${DAYS[fri.getUTCDay()]} ${longDate(WEEK_END)}`
+      + (END > WEEK_END ? ` · prices to ${DAYS[now.getUTCDay()]} ${longDate(END)}` : '');
     const sp = G.equities && G.equities.sp500, ten = G.real && G.real.nominal, hy = G.credit && G.credit.hy;
     const brent = G.commodities && G.commodities.brent, dxy = G.extra && G.extra.dxy;
     const parts = [];
-    const cs = sp && change(sp, '1W', END);
+    const cs = sp && change(sp, '1W', WEEK_END);
     if (cs) {
       const sig = DATA.signals.rows.find(r => r.name === 'S&P 500');
       const m = sig ? Math.abs(sig.multiple) : 0;
       parts.push(`The S&P 500 ${cs.pct >= 0 ? 'rose' : 'fell'} ${a1(cs.pct)}% in the week` + (m >= 1.2 ? `, ${m.toFixed(1)} times its typical weekly move.` : '.'));
     }
-    const ct = ten && change(ten, '1W', END), ch = hy && change(hy, '1W', END);
+    const ct = ten && change(ten, '1W', WEEK_END), ch = hy && change(hy, '1W', WEEK_END);
     if (ct && ch) parts.push(`The 10-year Treasury yield ${ct.diff >= 0 ? 'rose' : 'fell'} ${a0(ct.diff * 100)} bp to ${ct.v1.toFixed(2)}%, and high-yield spreads ${ch.diff >= 0 ? 'widened' : 'narrowed'} ${a0(ch.diff)} bp to ${num(ch.v1)} bp.`);
-    const cb = brent && change(brent, '1W', END), cd = dxy && change(dxy, '1W', END);
+    const cb = brent && change(brent, '1W', WEEK_END), cd = dxy && change(dxy, '1W', WEEK_END);
     if (cb && cd) parts.push(`Brent ${cb.pct >= 0 ? 'rose' : 'fell'} ${a1(cb.pct)}% and the dollar index ${cd.pct >= 0 ? 'rose' : 'fell'} ${a1(cd.pct)}%.`);
     const own = CONTENT.edition === DATA.edition.weekly;
     el.querySelector('h1').textContent = own && CONTENT.headline ? CONTENT.headline : 'The week in markets';
@@ -60,13 +66,16 @@
     for (const f of DATA.figures) {
       const r = ref(f.ref); if (!r) continue;
       const c = change(r, '1W', END); if (!c) continue;
+      const d = change(r, '1D', END);
       const dp = v => f.kind === 'pct' ? (Math.abs(v) >= 1000 ? 0 : 2) : 0;
       const val = v => f.kind === 'bp' ? v.toFixed(2) + '%' : f.kind === 'diff' ? num(v, 0) + ' bp' : (f.prefix || '') + num(v, dp(v));
-      const chg = f.kind === 'pct' ? pct(c.pct) : bp(f.kind === 'bp' ? c.diff * 100 : c.diff);
-      const dir = (f.kind === 'pct' ? c.pct : c.diff) >= 0 ? 'up' : 'dn';
+      const chg = x => f.kind === 'pct' ? pct(x.pct) : bp(f.kind === 'bp' ? x.diff * 100 : x.diff);
+      const dir = x => (f.kind === 'pct' ? x.pct : x.diff) >= 0 ? 'up' : 'dn';
       const i1 = atOrBefore(r.t, END), i0 = Math.max(0, atOrBefore(r.t, anchor(END, '1Y')));
+      // A series that trails the latest close (FRED publishes a day later) says which day it is.
       PG.tile(box, { label: f.label, t: r.t.slice(i0, i1 + 1), v: r.v.slice(i0, i1 + 1), fmt: val,
-        change: PG.changeLine(dir, chg, c.t1 < END ? 'to ' + fmtDay(c.t1) : 'on the week') });
+        change: [...(d ? [PG.changeLine(dir(d), chg(d), d.t1 < END ? 'on ' + fmtDay(d.t1) : '1D')] : []),
+          PG.changeLine(dir(c), chg(c), '1W')] });
     }
   }
 
@@ -78,39 +87,55 @@
     const down = mrows.filter(r => r.returns['1W'] < 0).length;
     const y = mrows.filter(r => r.returns['1Y'] != null).sort((a, b) => b.returns['1Y'] - a.returns['1Y']);
     const best = y[0], worst = y[y.length - 1];
-    const note = `<b>${cap(word(down))} of ${mrows.length} markets in the scoreboard fell this week</b> in US-dollar terms. Over the past year ${esc(inText(best.name))} has ${best.returns['1Y'] >= 0 ? 'returned' : 'lost'} ${a0(best.returns['1Y'])}% and ${esc(inText(worst.name))} has ${worst.returns['1Y'] >= 0 ? 'returned' : 'lost'} ${a0(worst.returns['1Y'])}%.`;
+    const note = `<b>${cap(word(down))} of ${mrows.length} markets in the scoreboard fell ${WK}</b> in US-dollar terms. Over the past year ${esc(inText(best.name))} has ${best.returns['1Y'] >= 0 ? 'returned' : 'lost'} ${a0(best.returns['1Y'])}% and ${esc(inText(worst.name))} has ${worst.returns['1Y'] >= 0 ? 'returned' : 'lost'} ${a0(worst.returns['1Y'])}%.`;
     const grid = section('the-week', 'The week', note, `${cap(word(down))} of ${mrows.length} markets fell`);
 
-    /* Figure: unusual moves */
-    const S = DATA.signals, rows = S.rows.map(r => ({ ...r, name: short(r.name) }));
+    /* Figure: unusual moves, on the week (the edition's board) or on the latest day */
+    const VIEW = { w: DATA.signals, ...(DATA.signals_day ? { d: DATA.signals_day } : {}) };
+    const UNIT = { w: 'week', d: 'day' };
+    let view = 'w';
+    const S = () => VIEW[view];
+    const rowsOf = () => S().rows.map(r => ({ ...r, name: short(r.name) }));
     const byMult = (a, b) => Math.abs(b.multiple) - Math.abs(a.multiple);
-    const top = rows.slice().sort(byMult);
-    const notable = top.filter(r => Math.abs(r.multiple) >= S.notable).length;
+    const titleOf = () => {
+      const top = rowsOf().sort(byMult), n = S().notable, u = UNIT[view];
+      const notable = top.filter(r => Math.abs(r.multiple) >= n).length;
+      return notable ? `${cap(word(notable))} ${notable === 1 ? 'market' : 'markets'} moved more than ${n} times ${notable === 1 ? 'its' : 'their'} typical ${u}`
+        : `${list(top.slice(0, 3).map(r => r.name))} made the ${u}'s most unusual moves`;
+    };
+    const subOf = () => view === 'w'
+      ? `Each move divided by that market's typical weekly move: the root mean square of its last ${DATA.signals.window_weeks} weekly moves. A long bar is a big week for that market, whatever its size in per cent.`
+      : `Each market's latest session divided by its typical session: the root mean square of its last ${DATA.signals_day.window_sessions} daily moves, about three years. A long bar is a big day for that market, whatever its size in per cent.`;
+    const sourceOf = () => view === 'w' ? `Yahoo Finance, FRED · week to ${fmtDate(WEEK_END)}` : `Yahoo Finance, FRED · latest session to ${fmtDate(P(DATA.signals_day.as_of))}`;
     const F = figure(grid, {
-      span: 'c5',
-      title: notable ? `${cap(word(notable))} ${notable === 1 ? 'market' : 'markets'} moved more than ${S.notable} times ${notable === 1 ? 'its' : 'their'} typical week`
-        : `${list(top.slice(0, 3).map(r => r.name))} made the week's most unusual moves`,
-      sub: `Each move divided by that market's typical weekly move: the root mean square of its last ${S.window_weeks} weekly moves. A long bar is a big week for that market, whatever its size in per cent.`,
-      source: `Yahoo Finance, FRED · week to ${fmtDate(END)}`,
-      csv: () => csv('unusual-moves', ['market', 'group', 'move', 'unit', 'typical', 'multiple', 'level', 'largest_since'],
-        top.map(r => [r.name, r.group, r.move, r.measure === 'bp' ? 'bp' : '%', r.typical, r.multiple, r.level, r.since])),
+      span: 'c5', title: titleOf(), sub: subOf(), source: sourceOf(),
+      csv: () => csv(view === 'w' ? 'unusual-moves' : 'unusual-moves-day', ['market', 'group', 'move', 'unit', 'typical', 'multiple', 'level', 'largest_since', 'last_price'],
+        rowsOf().sort(byMult).map(r => [r.name, r.group, r.move, r.measure === 'bp' ? 'bp' : '%', r.typical, r.multiple, r.level, r.since, r.last_price || ''])),
     });
     const moveTxt = r => r.measure === 'bp' ? bp(r.move) : pct(r.move);
     const lvl = r => r.fmt === 'yield' ? r.level.toFixed(2) + '%' : r.fmt === 'spread' ? num(r.level * 100, 0) + ' bp'
       : r.fmt === 'fx4' ? r.level.toFixed(4) : r.fmt === 'fx2' ? r.level.toFixed(2) : level(r.level);
-    const tipOf = r => `<b>${esc(r.name)}</b>` + kv('This week', moveTxt(r)) + kv('Typical week', (r.measure === 'bp' ? num(r.typical, 1) + ' bp' : r.typical.toFixed(2) + '%'))
-      + kv('Multiple', Math.abs(r.multiple).toFixed(2) + '×') + kv('Level', lvl(r))
-      + (r.since ? `<div class="m">Largest ${r.move >= 0 ? 'rise' : 'fall'} since ${fmtDate(P(r.since))}</div>` : `<div class="m">Largest ${r.move >= 0 ? 'rise' : 'fall'} since ${fmtDate(P(r.history_from))}, the start of the data</div>`);
-    const groups = ['All', ...new Set(rows.map(r => r.group))];
+    const tipOf = r => {
+      const u = UNIT[view], on = view === 'd' && r.last_price ? fmtDay(P(r.last_price)) : (view === 'w' ? 'This week' : 'On the day');
+      return `<b>${esc(r.name)}</b>` + kv(on, moveTxt(r)) + kv(`Typical ${u}`, (r.measure === 'bp' ? num(r.typical, 1) + ' bp' : r.typical.toFixed(2) + '%'))
+        + kv('Multiple', Math.abs(r.multiple).toFixed(2) + '×') + kv('Level', lvl(r))
+        + (r.since ? `<div class="m">Largest ${r.move >= 0 ? 'rise' : 'fall'} since ${fmtDate(P(r.since))}</div>` : `<div class="m">Largest ${r.move >= 0 ? 'rise' : 'fall'} since ${fmtDate(P(r.history_from))}, the start of the data</div>`);
+    };
     let grp = 'All', all = false;
-    const B = bars(F.plot, { marks: [{ v: 1, label: 'Typical' }, { v: S.notable, label: `${S.notable}×` }] });
+    const notableMark = () => [{ v: 1, label: 'Typical' }, { v: S().notable, label: `${S().notable}×` }];
+    const B = bars(F.plot, { marks: notableMark() });
+    const inGroup = () => rowsOf().filter(r => grp === 'All' || r.group === grp);
     const render = () => {
-      let rs = rows.filter(r => grp === 'All' || r.group === grp).sort(byMult);
+      let rs = inGroup().sort(byMult);
       if (!all) rs = rs.slice(0, 10);
       B.update(rs.map(r => ({ id: r.id, name: r.name, value: Math.abs(r.multiple), sign: r.move, label: moveTxt(r), tip: tipOf(r) })));
-      more.textContent = all ? 'Top 10' : `All ${rows.filter(r => grp === 'All' || r.group === grp).length}`;
-      more.hidden = rows.filter(r => grp === 'All' || r.group === grp).length <= 10;
+      more.textContent = all ? 'Top 10' : `All ${inGroup().length}`;
+      more.hidden = inGroup().length <= 10;
     };
+    if (VIEW.d) segmented(F.controls, [['d', 'Day'], ['w', 'Week']], view, v => {
+      view = v; F.title.textContent = titleOf(); F.sub.innerHTML = subOf(); F.src.innerHTML = sourceOf(); render();
+    }, 'Period');
+    const groups = ['All', ...new Set(DATA.signals.rows.map(r => r.group))];
     segmented(F.controls, groups.map(g => [g, g === 'All' ? 'All markets' : g]), 'All', g => { grp = g; render(); }, 'Asset class');
     const more = h('button', { class: 'chip', type: 'button' }, F.controls);
     more.addEventListener('click', () => { all = !all; render(); });
@@ -169,7 +194,7 @@
     }
 
     /* Figure: the scoreboard */
-    const HK = ['1W', '1M', '3M', 'YTD', '1Y', '3Y', '5Y'];
+    const HK = ['1D', '1W', '1M', '3M', 'YTD', '1Y', '3Y', '5Y'];
     const up = mrows.filter(r => r.trend_state === 'uptrend').length;
     const weekend = mrows.filter(r => P(r.latest_date) > END);
     const weekendNote = weekend.length ? ` ${esc(list(weekend.map(r => r.name)))} ${weekend.length > 1 ? 'trade' : 'trades'} every day, so ${weekend.length > 1 ? 'their' : 'its'} week runs to ${DAYS[new Date(P(weekend[0].latest_date)).getUTCDay()]} ${longDay(P(weekend[0].latest_date))}.` : '';
@@ -268,7 +293,7 @@
     if (!eq.length) return;
     const w = eq.map(r => ({ r, c: change(r, '1W', END) })).filter(x => x.c).sort((a, b) => a.c.pct - b.c.pct);
     const nd = w.filter(x => x.c.pct < 0).length, lo = w[0], hi = w[w.length - 1];
-    const note = `<b>${OfN(nd, w.length)} indices fell this week.</b> ${esc(lo.r.name)} ${lo.c.pct < 0 ? 'fell' : 'rose'} most, ${pct(lo.c.pct)}; ${esc(hi.r.name)} ${hi.c.pct >= 0 ? 'rose' : 'fell'} ${a1(hi.c.pct)}%.`;
+    const note = `<b>${OfN(nd, w.length)} indices fell ${WK}.</b> ${esc(lo.r.name)} ${lo.c.pct < 0 ? 'fell' : 'rose'} most, ${pct(lo.c.pct)}; ${esc(hi.r.name)} ${hi.c.pct >= 0 ? 'rose' : 'fell'} ${a1(hi.c.pct)}%.`;
     const grid = section('equities', 'Equities', note, `${OfN(nd, w.length)} indices fell`);
 
     rankedFigure(grid, {
@@ -344,13 +369,13 @@
     ratioFig(ratios.breadth, {
       short: 'RSP ÷ SPY', color: '--s1',
       title: (c, when) => `Equal weight has ${c >= 0 ? 'gained' : 'lost'} ${a1(c)}% against cap weight ${when}`,
-      sub: 'The equal-weight S&P 500 ETF (RSP) divided by the cap-weighted S&P 500 ETF (SPY), weekly. A falling line means the largest companies are doing the lifting. Shaded: US recessions.',
+      sub: 'The equal-weight S&P 500 ETF (RSP) divided by the cap-weighted S&P 500 ETF (SPY), daily closes. A falling line means the largest companies are doing the lifting. Shaded: US recessions.',
       source: 'Yahoo Finance; recessions from NBER via FRED (USREC)',
     });
     ratioFig(ratios.beta, {
       short: 'SPHB ÷ SPLV', color: '--s2',
       title: (c, when) => `High beta has ${c >= 0 ? 'gained' : 'lost'} ${a1(c)}% against low volatility ${when}`,
-      sub: 'The S&P 500 High Beta ETF (SPHB) divided by the S&P 500 Low Volatility ETF (SPLV), weekly. A rising line means investors are paying up for risk. Shaded: US recessions.',
+      sub: 'The S&P 500 High Beta ETF (SPHB) divided by the S&P 500 Low Volatility ETF (SPLV), daily closes. A rising line means investors are paying up for risk. Shaded: US recessions.',
       source: 'Yahoo Finance; recessions from NBER via FRED (USREC)',
     });
     usSectors(grid);
@@ -360,11 +385,11 @@
   /* S&P 500 sectors: total return by horizon, against the index */
   function usSectors(grid) {
     const U = DATA.us_sectors; if (!U) return;
-    const HZ = { w: ['Week', 'this week'], m3: ['3 months', 'over three months'], ytd: ['Year to date', 'this year'], y: ['Past year', 'over the past year'] };
+    const HZ = { d: ['Day', 'on the day'], w: ['Week', WK], m3: ['3 months', 'over three months'], ytd: ['Year to date', 'this year'], y: ['Past year', 'over the past year'] };
     const kv = (k, v) => `<div class="r"><i></i><span>${esc(k)}</span><em>${v}</em></div>`;
     const have = Object.keys(HZ).filter(k => U.bench[k] != null && U.rows.filter(r => r[k] != null).length >= 9);
     if (!have.length) return;
-    let k = have[0];
+    let k = have.includes('w') ? 'w' : have[0];
     const rowsAt = k => U.rows.filter(r => r[k] != null).map(r => ({ id: r.ticker, name: r.name, value: r[k], label: pct(r[k], 1),
       tip: `<b>${esc(r.name)}</b><div class="m">${esc(r.ticker)}</div>` + have.map(j => kv(HZ[j][0], pct(r[j], 2))).join('') + kv('S&P 500, ' + HZ[k][0].toLowerCase(), pct(U.bench[k], 2)) }));
     const title = k => {
@@ -398,7 +423,7 @@
       const two = C.y[iLast][ix('2Y')], i1w = atOrBefore(T, anchor(T[iLast], '1W'));
       const d2 = (two - C.y[i1w][ix('2Y')]) * 100;
       const sl = Math.round((C.y[iLast][ix('10Y')] - two) * 100);
-      note = `<b>The 10-year Treasury yield ${ct.diff >= 0 ? 'rose' : 'fell'} ${a0(ct.diff * 100)} bp this week to ${ct.v1.toFixed(2)}%</b>, and the 2-year ${d2 >= 0 ? 'rose' : 'fell'} ${a0(d2)} bp to ${two.toFixed(2)}%. Ten-year yields are ${sl >= 0 ? sl + ' bp above' : a0(sl) + ' bp below'} two-year yields.`;
+      note = `<b>The 10-year Treasury yield ${ct.diff >= 0 ? 'rose' : 'fell'} ${a0(ct.diff * 100)} bp ${WK} to ${ct.v1.toFixed(2)}%</b>, and the 2-year ${d2 >= 0 ? 'rose' : 'fell'} ${a0(d2)} bp to ${two.toFixed(2)}%. Ten-year yields are ${sl >= 0 ? sl + ' bp above' : a0(sl) + ' bp below'} two-year yields.`;
     }
     const grid = section('rates', 'Rates', note, ct ? `10-year yield ${bp(ct.diff * 100)} to ${ct.v1.toFixed(2)}%` : 'US Treasuries');
 
@@ -560,12 +585,12 @@
     const i1 = atOrBefore(hy.t, END), cur = hy.v[i1];
     let j = i1 - 1; while (j >= 0 && hy.v[j] < cur) j--;
     const since = j >= 0 && END - hy.t[j] > 60 * DAY ? `the widest since ${fmtMonth(hy.t[j])}` : j < 0 ? 'the widest in the three years of data' : null;
-    const note = `<b>High-yield spreads ${ch.diff >= 0 ? 'widened' : 'narrowed'} ${a0(ch.diff)} bp this week to ${num(cur)} bp${since ? ', ' + since : ''}.</b> Investment-grade spreads ${ci.diff >= 0 ? 'widened' : 'narrowed'} ${a0(ci.diff)} bp to ${num(ci.v1)} bp.`;
+    const note = `<b>High-yield spreads ${ch.diff >= 0 ? 'widened' : 'narrowed'} ${a0(ch.diff)} bp ${WK} to ${num(cur)} bp${since ? ', ' + since : ''}.</b> Investment-grade spreads ${ci.diff >= 0 ? 'widened' : 'narrowed'} ${a0(ci.diff)} bp to ${num(ci.v1)} bp.`;
     const grid = section('credit', 'Credit', note, `High yield ${bp(ch.diff)} to ${num(cur)} bp`);
     const st = DATA.credit.stress;
     const F = figure(grid, {
       span: 'c6',
-      title: since ? `High-yield spreads are at ${since.replace('the ', 'their ')}` : `High-yield spreads ${ch.diff >= 0 ? 'widened' : 'narrowed'} ${a0(ch.diff)} bp this week`,
+      title: since ? `High-yield spreads are at ${since.replace('the ', 'their ')}` : `High-yield spreads ${ch.diff >= 0 ? 'widened' : 'narrowed'} ${a0(ch.diff)} bp ${WK}`,
       sub: `Option-adjusted spreads over Treasuries on the ICE BofA US high-yield and investment-grade indices. The dotted lines at ${st.hy} bp and ${st.ig} bp mark stress. Each ring marks the peak of a past shock. FRED keeps three years of these indices.`,
       source: `FRED, ICE BofA option-adjusted spreads · to ${fmtDate(hy.t[i1])}`,
       csv: seriesCsv('credit-spreads', [hy, ig], 'bp'),
@@ -633,7 +658,7 @@
     const weak = wk.filter(v => v < 0).length;
     const b = G.commodities.brent && change(G.commodities.brent, '1W', END), g = G.commodities.gold && change(G.commodities.gold, '1W', END);
     const d = G.extra.dxy && change(G.extra.dxy, '1W', END);
-    const note = (b && g ? `<b>Brent ${b.pct >= 0 ? 'rose' : 'fell'} ${a1(b.pct)}% and gold ${g.pct >= 0 ? 'rose' : 'fell'} ${a1(g.pct)}% this week.</b> ` : '')
+    const note = (b && g ? `<b>Brent ${b.pct >= 0 ? 'rose' : 'fell'} ${a1(b.pct)}% and gold ${g.pct >= 0 ? 'rose' : 'fell'} ${a1(g.pct)}% ${WK}.</b> ` : '')
       + (d ? `The dollar index ${d.pct >= 0 ? 'rose' : 'fell'} ${a1(d.pct)}%, and ${ofN(weak, wk.length)} currencies here weakened against it.` : '');
     const grid = section('commodities', 'Commodities and currencies', note, b ? `Brent ${pct(b.pct)}; dollar index ${d ? pct(d.pct) : ''}` : 'Commodities and currencies');
 
@@ -799,9 +824,9 @@
   /* ── Notes on method ──────────────────────────────── */
   function method() {
     const items = [
-      `Every series stops at Friday ${longDate(END)}. A weekly change compares the last close on or before that Friday with the last close on or before the Friday before; longer horizons use the same calendar anchors. FRED series end a day earlier, as published.`,
+      `The page is rebuilt every weekday evening, after the US close. Every market series stops at ${DAYS[new Date(END).getUTCDay()]} ${longDate(END)}, the latest close at the last rebuild; the lead and the unusual moves on the week stay with the week to Friday ${longDate(WEEK_END)}. A day's change compares the last close with the one before it, whatever the calendar gap. A weekly change compares the last close with the last close on or before the same day a week earlier; longer horizons use the same calendar anchors. FRED series end a day earlier, as published.`,
       'Equity indices are price indices in local currency. The scoreboard instead uses total returns in US dollars: ' + esc(MX.methodology.return_basis),
-      `Unusual moves: each market's Friday-to-Friday move, divided by the root mean square of its previous ${DATA.signals.window_weeks} weekly moves.`,
+      `Unusual moves: each market's Friday-to-Friday move, divided by the root mean square of its previous ${DATA.signals.window_weeks} weekly moves` + (DATA.signals_day ? `; on the day, the latest session's move divided by the root mean square of its previous ${DATA.signals_day.window_sessions} daily moves.` : '.'),
       'Commodities are front-month futures, so the series jump when the contract rolls. Currencies are shown as each currency against the US dollar.',
       'Credit spreads are ICE BofA option-adjusted spreads, published on FRED with three years of history only.',
       `The rate cycle counts moves by the ${DATA.rate_cycle.banks} central banks in the BIS policy-rate data; the weighted view uses PPP GDP weights for ${DATA.rate_cycle.weighted.gdp_year} and caps each bank's move at ${DATA.rate_cycle.weighted.cap_bp} bp a month.`,

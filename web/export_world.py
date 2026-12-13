@@ -100,6 +100,10 @@ def from_snapshot(snap: dict) -> None:
     attempt("supply_chain", supply)
 
     def europe():
+        try:
+            return europe_daily()
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"europe_sectors: daily refresh failed, World edition kept ({e})")
         es = snap["europe_sectors"]
         return {"as_of": es["as_of"], "latest": es.get("latest_observation"), "week_start": es.get("week_start"),
                 "ttm_start": es.get("ttm_start"), "coverage": es.get("coverage"), "basis": es.get("return_basis"),
@@ -122,6 +126,31 @@ def from_snapshot(snap: dict) -> None:
         out = {k: payload(pd.Series([r[k] for r in nf["rows"]], index=idx), 4) for k in ("NFCI", "Risk", "Credit", "Leverage")}
         return {**out, "as_of": nf["as_of"], "latest": nf.get("latest_observation"), "source_url": nf.get("source_url")}
     attempt("nfci", nfci)
+
+
+def europe_daily() -> dict:
+    """The World pipeline's own European sector calculation (data/fetchers/europe_sectors.py:
+    the same ETFs, adjusted closes and common-date rules), run to the latest session, with
+    the day's change added from the same common dates."""
+    from datetime import timedelta
+    from data.fetchers.europe_sectors import SECTORS, prepare
+    from data.fetchers.yfinance_fetcher import YFinanceFetcher
+    from export_weekly import last_session
+    yf = YFinanceFetcher()
+    hist = {t: yf.get_total_return_series(t, period="2y") for t in SECTORS}
+    res = prepare(hist, today=last_session() + timedelta(days=1))
+    naive = lambda d: (lambda x: x.tz_localize(None) if x.tzinfo else x)(pd.Timestamp(d)).normalize()
+    frame = pd.concat({t: pd.Series(pd.to_numeric(h, errors="coerce").to_numpy(), index=[naive(d) for d in h.index])
+                       for t, h in hist.items()}, axis=1).dropna()
+    end = pd.Timestamp(res["latest_observation"])
+    frame = frame[frame.index <= end]
+    prev = frame.index[-2]
+    day = {t: (frame.at[end, t] / frame.at[prev, t] - 1) * 100 for t in SECTORS}
+    return {"as_of": res["as_of"], "latest": res["latest_observation"], "week_start": res["week_start"],
+            "ttm_start": res["ttm_start"], "day_start": prev.strftime("%Y-%m-%d"), "coverage": res["coverage"],
+            "basis": res["return_basis"],
+            "rows": [{"name": r["sector"], "d": sig(day[r["ticker"]], 4), "w": sig(r["weekly"], 4), "y": sig(r["ttm"], 4)}
+                     for r in res["rows"]]}
 
 
 # ── Through generate_macro.py's fetchers and calculations ─────────────────

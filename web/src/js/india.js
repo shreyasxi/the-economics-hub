@@ -123,10 +123,10 @@
     }
     const nifty = dec(D.vol && D.vol.nifty);
     if (nifty) {
-      const c = change(nifty, '1W');
+      const c = change(nifty, '1W'), d = change(nifty, '1D');
       const i0 = Math.max(0, atOrBefore(nifty.t, anchor(lastT(nifty), '1Y')));
       PG.tile(box, { label: 'Nifty 50', t: nifty.t.slice(i0), v: nifty.v.slice(i0), fmt: v => num(v, 0),
-        change: c ? PG.changeLine(c.pct >= 0 ? 'up' : 'dn', pct(c.pct), 'on the week') : '' });
+        change: [...(d ? [PG.changeLine(d.pct >= 0 ? 'up' : 'dn', pct(d.pct), '1D')] : []), c ? PG.changeLine(c.pct >= 0 ? 'up' : 'dn', pct(c.pct), '1W') : ''] });
     }
   }
 
@@ -457,8 +457,9 @@
       const bench = R.rows.find(r => /NIFTY 50/i.test(r.name));
       const rows = R.rows.filter(r => r !== bench);
       const kv = (k, v) => `<div class="r"><i></i><span>${esc(k)}</span><em>${v}</em></div>`;
-      const HZ = { w: ['Week', 'this week'], y: ['Past year', 'over the year'] };
-      const val = (r, k) => (k === 'w' ? r.w : r.v);
+      const fri = new Date(P(R.asof)).getUTCDay() === 5;
+      const HZ = { d: ['Day', 'on the day'], w: ['Week', fri ? 'this week' : 'over the past week'], y: ['Past year', 'over the year'] };
+      const val = (r, k) => (k === 'y' ? r.v : r[k]);
       const have = Object.keys(HZ).filter(k => rows.every(r => val(r, k) != null) && (!bench || val(bench, k) != null));
       let k = have.includes('y') ? 'y' : have[0];
       const title = k => {
@@ -470,8 +471,8 @@
       const setMark = k => { cfg.marks = bench ? [{ v: val(bench, k), label: `Nifty 50 ${pct(val(bench, k), 1)}` }] : []; };
       const F = figure(grid, {
         span: 'c5', title: title(k),
-        sub: `Price change of the NSE sector indices, dividends excluded, ${have.includes('w') ? `over the week from ${fmtDate(P(R.week_from))} and ` : ''}over the year from ${fmtDate(P(R.from))}, to ${fmtDate(P(R.asof))}. The mark shows the Nifty 50, so bars to its right beat the index. Pick a horizon to re-rank.`,
-        source: 'NSE', csv: () => csv('india-sector-rotation', ['index', 'week_pct', 'year_pct', 'last'], R.rows.map(r => [r.name, r.w ?? '', r.v, r.last])),
+        sub: `Price change of the NSE sector indices, dividends excluded, ${have.includes('d') ? 'on the day against the previous close, ' : ''}${have.includes('w') ? `over the week from ${fmtDate(P(R.week_from))} and ` : ''}over the year from ${fmtDate(P(R.from))}, to ${fmtDate(P(R.asof))}. The mark shows the Nifty 50, so bars to its right beat the index. Pick a horizon to re-rank.`,
+        source: `NSE · to ${fmtDate(P(R.asof))}`, csv: () => csv('india-sector-rotation', ['index', 'day_pct', 'week_pct', 'year_pct', 'last'], R.rows.map(r => [r.name, r.d ?? '', r.w ?? '', r.v, r.last])),
       });
       const rowsAt = k => rows.map(r => ({ id: r.name, name: r.name, value: val(r, k), label: pct(val(r, k), 1),
         tip: `<b>${esc(r.name)}</b>` + have.map(j => kv(HZ[j][0], pct(val(r, j), 2))).join('') + kv('Last', num(r.last, 2)) }));
@@ -553,7 +554,7 @@
   }
 
   function matrix(grid, X) {
-    const HK = ['1W', '1M', 'YTD', '1Y', '3Y', '5Y'];
+    const HK = ['1D', '1W', '1M', 'YTD', '1Y', '3Y', '5Y'].filter(k => k !== '1D' || X.groups.some(g => g.rows.some(r => r.returns['1D'] != null)));
     const rows = X.groups.flatMap(g => g.rows.map(r => ({ ...r, label: r.label.replace(/^NIFTY /, 'Nifty '), gl: g.label, st: r.st.map(P) })));
     const y1 = rows.filter(r => r.returns['1Y'] != null), up = y1.filter(r => r.returns['1Y'] > 0).length;
     const best = y1.slice().sort((a, b) => b.returns['1Y'] - a.returns['1Y'])[0];
@@ -586,7 +587,7 @@
       const groups = sortK ? [{ label: `Ranked by ${sortK === 'off' ? 'distance from high' : sortK}`, rows: rows.filter(r => val(r) != null).sort((a, b) => sortDir * (val(a) - val(b))) }]
         : X.groups.map(g => ({ label: g.label, rows: rows.filter(r => r.gl === g.label) }));
       for (const g of groups) {
-        h('th', { colspan: 9, scope: 'rowgroup' }, h('tr', { class: 'g' }, tb), g.label);
+        h('th', { colspan: HK.length + 3, scope: 'rowgroup' }, h('tr', { class: 'g' }, tb), g.label);
         for (const r of g.rows) {
           const tr = h('tr', { class: 'm nolink' }, tb);
           tr.innerHTML = `<td><span class="nm">${esc(r.label)}</span></td><td class="sp"><svg aria-hidden="true"></svg></td>` + HK.map(k => {

@@ -5,6 +5,11 @@ Reads the JSON the weekly and World workflows already publish under assets/
 the interactive charts need from Yahoo Finance and FRED through the project's
 own fetchers. Writes web/data/weekly.json.
 
+The page is rebuilt every weekday evening, so the daily series run to the latest
+completed session (AS_OF), not to the weekly edition's Friday. The scoreboard is
+rebuilt to the same date, and the unusual-moves board gains a daily view. The
+lead and the edition's own text stay with the week to Friday.
+
 Nothing is estimated or filled in. A series that fails to fetch is left out and
 listed under "problems"; the page then leaves that chart out.
 
@@ -53,6 +58,56 @@ CREDIT_EVENTS = {
 
 problems: list[str] = []
 CUTOFF: pd.Timestamp | None = None
+
+
+def last_session(now: datetime | None = None) -> date:
+    """The latest weekday whose US session has closed: today after 21:15 UTC (16:15 in New York
+    in winter, an hour after the close in summer), otherwise the weekday before. WEB_AS_OF
+    (YYYY-MM-DD) overrides it, for a rebuild of a given day."""
+    import os
+    if os.environ.get("WEB_AS_OF"):
+        return date.fromisoformat(os.environ["WEB_AS_OF"])
+    now = now or datetime.now(timezone.utc)
+    d = now.date() if now.hour * 60 + now.minute >= 21 * 60 + 15 else now.date() - timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
+def day_signals(series: pd.Series, spec: dict, as_of: pd.Timestamp, window: int = 756, min_obs: int = 250,
+                stale_days: int = 4) -> tuple[dict | None, str | None]:
+    """The weekly board's arithmetic (data/processors/signals.py) applied to single sessions:
+    the latest session's move against the root mean square of the `window` session moves
+    before it (three years, as the weekly board uses 156 weeks). Moves run from one
+    observation to the next, so a holiday is never a move."""
+    s = series.dropna()
+    if getattr(s.index, "tz", None) is not None:
+        s = s.copy()
+        s.index = s.index.tz_localize(None)
+    s = s.sort_index()
+    s = s[s.index.normalize() <= as_of]
+    if len(s) < 3:
+        return None, "no data"
+    last = s.index[-1]
+    if (as_of - last.normalize()).days > stale_days:
+        return None, f"no price since {last.day} {last:%b}"
+    moves = (s.diff() * 100) if spec["measure"] == "bp" else (s.pct_change(fill_method=None) * 100)
+    move = float(moves.iloc[-1])
+    if not math.isfinite(move):
+        return None, "no move on the day"
+    history = moves.iloc[:-1].dropna()
+    win = history.iloc[-window:]
+    if len(win) < min_obs:
+        return None, f"only {len(win)} sessions of history"
+    typical = math.sqrt(float((win ** 2).mean()))
+    if typical == 0:
+        return None, "no movement in the past three years"
+    as_large = history[history >= move] if move > 0 else history[history <= move] if move < 0 else history.iloc[:0]
+    return {"id": spec["id"], "name": spec["name"], "group": spec["group"], "measure": spec["measure"], "fmt": spec["fmt"],
+            "level": round(float(s.iloc[-1]), 6), "move": round(move, 4), "typical": round(typical, 4),
+            "multiple": round(move / typical, 3),
+            "since": as_large.index[-1].date().isoformat() if len(as_large) else None,
+            "history_from": history.index[0].date().isoformat(), "last_price": last.date().isoformat()}, None
 
 
 def latest_dir(base: Path) -> Path:
@@ -130,7 +185,8 @@ def main() -> None:
     world = json.loads((macro_dir / "world_snapshot.json").read_text())
     print(f"Weekly edition {weekly_dir.name}, World {macro_dir.name}")
     global CUTOFF
-    CUTOFF = pd.Timestamp(signals["week"]["to"])
+    CUTOFF = max(pd.Timestamp(last_session()), pd.Timestamp(signals["week"]["to"]))
+    print(f"Daily series to {CUTOFF.date()}")
 
     def group(ids: list[str]) -> list[dict]:
         out = []
@@ -232,7 +288,7 @@ def main() -> None:
         both = pd.concat({"a": sa, "b": sb}, axis=1).dropna()
         if since:
             both = both[both.index >= since]
-        return (both["a"] / both["b"]).resample("W-FRI").last().dropna()
+        return (both["a"] / both["b"]).dropna()
     rsp = ratio("RSP", "SPY", LONG_VIEW_START)
     hb = ratio("SPHB", "SPLV", None)
     usrec = fred(fr, "USREC", 25)
@@ -266,6 +322,9 @@ def main() -> None:
         marks = {"w": end - pd.Timedelta(days=7), "m3": end - pd.DateOffset(months=3),
                  "ytd": pd.Timestamp(end.year - 1, 12, 31), "y": end - pd.DateOffset(years=1)}
         out, dates = {}, {}
+        if len(px) > 1:   # a day is the previous session, whatever the calendar gap
+            out["d"] = sig((px.iloc[-1] / px.iloc[-2] - 1) * 100, 4)
+            dates["d"] = px.index[-2].strftime("%Y-%m-%d")
         for k, when in marks.items():
             prior = px[px.index <= when]
             if prior.empty or (when - prior.index[-1]).days > 7:
@@ -291,6 +350,20 @@ def main() -> None:
         data["us_sectors"] = {"as_of": spy.index[-1].strftime("%Y-%m-%d"), "from": anchors,
                               "bench": {"name": "S&P 500", **bench}, "rows": sector_rows}
 
+    print("Scoreboard, rebuilt to the latest session")
+    try:
+        import tempfile
+        from data.fetchers.nse_tri import NiftyTRIFetcher
+        from data.processors.market_matrix import build as build_matrix
+        with tempfile.TemporaryDirectory() as tmp:
+            fresh = build_matrix(YFinanceFetcher(), CUTOFF, nse_fetcher=NiftyTRIFetcher(audit_dir=Path(tmp)))
+        fresh["as_of"] = str(CUTOFF.date())
+        if sum(len(g["rows"]) for g in fresh["groups"]) < 0.8 * sum(len(g["rows"]) for g in matrix["groups"]):
+            raise ValueError("fewer than four in five of the edition's markets")
+        matrix = fresh
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"Scoreboard kept at the weekly edition ({matrix['as_of']}): {e}")
+
     print("Assets JSON")
     keep = ("id", "label", "group", "currency", "source", "source_url", "instrument_or_index", "ticker_or_series",
             "return_method", "latest_date", "latest_level", "returns", "anchor_dates", "off_high", "high_date",
@@ -303,6 +376,26 @@ def main() -> None:
                              for r in g["rows"]]} for g in matrix["groups"]],
     }
     data["signals"] = {k: signals[k] for k in ("week", "window_weeks", "history_years", "notable", "rows")}
+
+    print("Unusual moves on the day")
+    import config.signals_settings as scfg
+    day_rows, left = [], []
+    for spec in scfg.SERIES:
+        try:
+            series = (yf.get_close_series(spec["code"], period=f"{scfg.HISTORY_YEARS}y") if spec["source"] == "yfinance"
+                      else fr.fetch_series(spec["code"], period_years=scfg.HISTORY_YEARS))
+            row, reason = day_signals(pd.to_numeric(series, errors="coerce"), spec, CUTOFF)
+        except Exception as e:  # noqa: BLE001
+            row, reason = None, f"download failed ({e})"
+        if row is None:
+            left.append(f"{spec['name']}: {reason}")
+        else:
+            day_rows.append(row)
+    if len(left) > scfg.MAX_MISSING_SHARE * len(scfg.SERIES):
+        problems.append(f"Unusual moves on the day left out: {len(left)} of {len(scfg.SERIES)} series could not be measured")
+    else:
+        data["signals_day"] = {"as_of": str(CUTOFF.date()), "window_sessions": 756, "notable": scfg.NOTABLE,
+                               "rows": sorted(day_rows, key=lambda r: (-abs(r["multiple"]), r["name"])), "left_out": left}
 
     meta = {b["id"]: b for b in CENTRAL_BANKS}
     banks = []
@@ -357,7 +450,10 @@ def main() -> None:
             weeks = pd.date_range(hs.index[0] - pd.Timedelta(days=6), CUTOFF, freq="W-FRI")
             wk = hs.resample("W-FRI").last().reindex(weeks).ffill(limit=None)
             wk = wk[wk.index <= hs.index[-1] + pd.Timedelta(days=45)].dropna()
-            b["path"] = payload(wk, 4)
+            known = hs[hs.index <= CUTOFF]
+            if len(known) and CUTOFF not in wk.index and (CUTOFF - known.index[-1]).days <= 45:
+                wk.loc[CUTOFF] = known.iloc[-1]   # the rate in force on the latest session
+            b["path"] = payload(wk.sort_index(), 4)
         data["pboc_cutover"] = ws.PBOC_POLICY_RATE_CUTOVER.isoformat()
     except Exception as e:  # noqa: BLE001
         problems.append(f"Policy-rate paths: {e}")
@@ -365,8 +461,13 @@ def main() -> None:
     data["rate_cycle"] = world["rate_cycle"]
     data["calendar"] = world.get("calendar", [])
 
+    # The latest close in the market series, which can trail CUTOFF when a source is late.
+    closes = [pd.Timestamp(r["d0"]) + pd.Timedelta(days=sum(r["dd"])) for g in ("equities", "commodities", "fx")
+              for r in data.get(g, {}).get("series", [])]
     data["edition"] = {"weekly": weekly_dir.name, "world": macro_dir.name,
-                       "week_from": signals["week"]["from"], "week_to": signals["week"]["to"]}
+                       "week_from": signals["week"]["from"], "week_to": signals["week"]["to"],
+                       "as_of": (max(closes) if closes else CUTOFF).strftime("%Y-%m-%d"),
+                       "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
     data["problems"] = problems
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))

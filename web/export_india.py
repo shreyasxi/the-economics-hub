@@ -233,27 +233,52 @@ def valuations() -> dict:
 
 
 def rotation(folder: Path) -> dict:
-    """Twelve-month sector returns from the published chart, and the same NSE snapshot's
-    one-week changes from the rotation store, used only when both share every closing level."""
+    """NIFTY sector returns from the stored NSE allIndices snapshot, which the web build
+    refreshes each weekday: the day (against the previous close), the week and the year,
+    validated by the rotation chart's own checks (nse_sector_rotation.validate_snapshot).
+    If the snapshot fails them, the published twelve-month chart is used alone."""
     from data import paths
-    j = sidecar(folder, "23_india_sector_rotation_12m_benchmark.json")
-    week, week_from = {}, None
+    from data.fetchers.nse_sector_rotation import validate_snapshot
     try:
         status = json.loads((paths.NSE_ROTATION_DIR / "status.json").read_text())
-        snap = json.loads((paths.NSE_ROTATION_DIR / "raw" / f"{status['sha256']}.json").read_text())["changes"]
-        if all(r["index"] in snap and abs(snap[r["index"]]["last"] - r["last"]) < 1e-6 for r in j["rows"]):
-            week = {k: v["change_pct"] for k, v in snap.items()}
-            week_from = datetime.strptime(snap[j["rows"][0]["index"]]["week_ago_date"], "%d-%b-%Y").date().isoformat()
-        else:
-            problems.append("NIFTY sector week: the stored NSE snapshot is not the one behind the 12-month chart")
+        raw = json.loads((paths.NSE_ROTATION_DIR / "raw" / f"{status['sha256']}.json").read_text())
+        rows, meta = validate_snapshot(raw["changes"], raw["snapshot"])
+        live = {r["index"]: r for r in raw["snapshot"]["data"]}
+        ch = raw["changes"]
+        day = lambda i: sig((live[i]["last"] / live[i]["previousClose"] - 1) * 100, 4) if live[i].get("previousClose") else None
+        return {"asof": meta["observation_date"], "from": meta["year_ago_date"],
+                "week_from": datetime.strptime(ch[rows[0]["index"]]["week_ago_date"], "%d-%b-%Y").date().isoformat(),
+                "basis": meta["return_type"],
+                "rows": [{"name": r["label"], "v": r["return_pct"], "w": ch[r["index"]]["change_pct"], "d": day(r["index"]),
+                          "last": r["last"]} for r in rows]}
     except Exception as e:  # noqa: BLE001
-        problems.append(f"NIFTY sector week: {e}")
-    return {"asof": j["observation_date"], "from": j["year_ago_date"], "week_from": week_from, "basis": j["return_type"],
-            "rows": [{"name": r["label"], "v": r["return_pct"], "w": week.get(r["index"]), "last": r["last"]} for r in j["rows"]]}
+        problems.append(f"NIFTY sectors: the NSE snapshot failed its checks, twelve months only ({e})")
+    j = sidecar(folder, "23_india_sector_rotation_12m_benchmark.json")
+    return {"asof": j["observation_date"], "from": j["year_ago_date"], "week_from": None, "basis": j["return_type"],
+            "rows": [{"name": r["label"], "v": r["return_pct"], "w": None, "d": None, "last": r["last"]} for r in j["rows"]]}
 
 
 def equity_matrix(folder: Path) -> dict:
-    j = sidecar(folder, "india_equity_matrix.json")
+    """The India matrix rebuilt from the stored official NSE gross TRI histories, which the web
+    build refreshes each weekday, with each index's day added from the same history. If the
+    rebuild fails its checks, the monthly edition's matrix is used as published."""
+    try:
+        from config.india_equity_matrix import INDICES
+        from data.fetchers.india_equity_tri import DEFAULT_PATH
+        from data.processors.india_equity_matrix import build, validate_series
+        snap = json.loads(Path(DEFAULT_PATH).read_text())
+        j = build(snap, pd.Timestamp(date.today()))
+        specs = {x["id"]: x for x in INDICES}
+        hist = {e["id"]: validate_series(e, specs[e["id"]], snap["as_of"]) for e in snap["series"]}
+        for g in j["groups"]:
+            for r in g["rows"]:
+                h = hist.get(r["id"])
+                if r.get("status") == "available" and h is not None:
+                    h = h.loc[:r["latest_date"]]
+                    r["returns"]["1D"] = float((h.iloc[-1] / h.iloc[-2] - 1) * 100) if len(h) > 1 else None
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"India equity matrix kept at the monthly edition: {e}")
+        j = sidecar(folder, "india_equity_matrix.json")
     groups = []
     for g in j["groups"]:
         rows = []
