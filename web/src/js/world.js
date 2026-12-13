@@ -206,6 +206,69 @@ window.WORLD = (() => {
     });
   }
 
+  /* ── Central banks: real policy rates, and policy-rate paths ── */
+  // Real policy rate: the policy rate less the latest year-on-year inflation, from the scoreboard.
+  function realRates(grid) {
+    const SB = W.scoreboard; if (!SB) return false;
+    const rows = SB.map(c => {
+      const pr = c.cells.policy_rate, cp = c.cells.cpi_yoy;
+      if (!pr || !cp || pr.value == null || cp.value == null) return null;
+      return { id: c.country, name: SHORT[c.label] || c.label, full: c.label, pol: pr.value, cpi: cp.value, per: cp.period, rr: pr.value - cp.value };
+    }).filter(Boolean);
+    if (rows.length < 3) return false;
+    const v = rows.slice().sort((a, b) => b.rr - a.rr), hi = v[0], lo = v[v.length - 1], below = v.filter(r => r.rr < 0).length;
+    const gap = r => r.rr >= 0 ? `${num(r.rr, 1)} points above inflation` : `${num(-r.rr, 1)} points below it`;
+    const inName = n => n === 'Euro area' ? 'the euro area' : /^United /.test(n) ? 'the ' + n : n;
+    const F = figure(grid, {
+      span: 'c5', title: `Policy is tightest in ${inName(hi.full)}, ${gap(hi)}, and loosest in ${inName(lo.full)}, ${lo.rr >= 0 ? num(lo.rr, 1) + ' points above' : gap(lo)}` + (below ? `; rates sit below inflation in ${word(below)} of the ${word(rows.length)}` : ''),
+      sub: 'Each economy’s policy rate less its latest year-on-year consumer price inflation: a rough gauge of how tight policy is. Above zero, the central bank is holding rates above inflation. Headline inflation as published (euro area: HICP), so a one-off swing in food or energy prices moves it. Hover a bar for the inflation month.',
+      source: 'Central banks; national statistics offices via FRED, OECD and Eurostat',
+      csv: () => csv('real-policy-rates', ['economy', 'policy_rate', 'cpi_yoy', 'cpi_month', 'real_rate'], rows.map(r => [r.full, r.pol, r.cpi, r.per, Math.round(r.rr * 100) / 100])),
+    });
+    bars(F.plot, {}).update(rows.map(r => ({ id: r.id, name: r.name, value: r.rr, label: signed(r.rr, 1) + ' pts', color: 'var(--s1)',
+      tip: `<b>${esc(r.full)}</b>` + kv('Policy rate', p2(r.pol)) + kv(`Inflation, ${monthName(ym(r.per))}`, p1(r.cpi)) + kv('Real policy rate', signed(r.rr, 2) + ' pts') })));
+    return true;
+  }
+
+  // Each bank's policy rate since 2015, weekly, in the colours the table uses.
+  function policyPaths(grid, banks, cutover) {
+    const ser = banks.filter(b => b.path).map(b => ({ id: b.id, name: b.short, short: b.short, ...decode(b.path), color: b.color }));
+    if (ser.length < 2) return;
+    const tEnd = Math.max(...ser.map(lastT));
+    // China's rate changed measure on the cutover date, so a year-on-year change across it is not comparable.
+    const cutT = cutover ? P(cutover) : null;
+    const ch = ser.map(r => {
+      const i = atOrBefore(r.t, tEnd - 365 * DAY);
+      if (i < 0 || (r.id === 'pboc' && cutT && r.t[i] < cutT)) return null;
+      return { r, d: Math.round((last(r) - r.v[i]) * 100) };
+    }).filter(Boolean);
+    const up = ch.filter(x => x.d > 0).sort((a, b) => b.d - a.d), dn = ch.filter(x => x.d < 0).sort((a, b) => a.d - b.d), held = ch.filter(x => x.d === 0);
+    const who = xs => xs.length > 4 ? `${word(xs.length)} of the ${word(ch.length)}` : list(xs.map(x => 'the ' + x.r.name));
+    const verb = (xs, v) => `${xs.length === 1 ? 'has' : 'have'} ${v}`;
+    const level = held.length ? `; ${who(held)} ${held.length === 1 ? 'is' : 'are'} where ${held.length === 1 ? 'it was' : 'they were'} a year ago` : '';
+    let title;
+    if (!up.length && !dn.length) title = `None of the ${word(ch.length)} central banks has moved rates in the past year`;
+    else if (up.length && !dn.length) title = `${cap(who(up))} ${verb(up, 'raised rates')} over the past year, the ${up[0].r.name} most, by ${up[0].d} bp` + level;
+    else if (dn.length && !up.length) title = `${cap(who(dn))} ${verb(dn, 'cut rates')} over the past year, the ${dn[0].r.name} most, by ${-dn[0].d} bp` + level;
+    else title = `Over the past year ${who(up)} ${verb(up, 'raised rates')} and ${who(dn)} ${verb(dn, 'cut')}`;
+    // China changed its policy rate's tenor; mark the switch so its step down does not read as a cut.
+    const events = [];
+    const cn = ser.find(r => r.id === 'pboc'), cut = cutover ? P(cutover) : null;
+    let switched = false;
+    if (cn && cut) {
+      const i = atOrBefore(cn.t, cut - DAY), j = cn.t.findIndex(t => t >= cut);
+      if (i >= 0 && j > i && cn.v[j] !== cn.v[i]) { switched = true; events.push({ t: cn.t[j], v: cn.v[j], label: 'PBoC switches tenor', short: 'PBoC tenor' }); }
+    }
+    lineFig(grid, {
+      span: 'c6', title,
+      sub: 'Each central bank’s policy rate since 2015, weekly, from its official daily series with its latest announcement applied. The Fed line is the top of its target range; the ECB’s is the deposit rate. The Bank of Japan’s series starts in September 2016, China’s in 2019 and the RBI’s with the archive in October 2016.'
+        + (switched ? ` China’s rate is the 7-day reverse repo until ${longDate(cut)} and the overnight reverse repo after it; the ring marks the switch, which was a change of measure, not a cut.` : ''),
+      source: 'FRED; ECB; Bank of England; BIS; People’s Bank of China; RBI Sentinel', file: 'policy-rates', tipDate: fmtDay,
+      ranges: [['3Y', '3Y'], ['5Y', '5Y'], ['MAX', 'Since 2015']], sortTip: true,
+      panels: [{ fmt: p2, yfmt: v => v + '%', base: 0, events, series: ser }],
+    });
+  }
+
   /* ── The world economy ───────────────────────────── */
   const SHORT = { 'United States': 'US', 'United Kingdom': 'UK', 'South Korea': 'Korea', 'Korea': 'Korea', 'South Africa': 'S. Africa' };
   const SB_COLS = [['mfg_pmi', 'PMI', v => num(v, 1)], ['cpi_yoy', 'Inflation', p1], ['unemployment', 'Jobless', p1],
@@ -390,14 +453,13 @@ window.WORLD = (() => {
 
   /* ── Valuations and country risk ──────────────────── */
   function valuationsRisk() {
-    const grid = section('country-risk', 'Equity risk premiums and country risk', '', '');
+    const grid = section('country-risk', 'Country risk', '', '');
     const V = W.valuations;
-    erp(grid);
     const CR = W.country_risk;
     if (CR) {
       const g = CR.g20.slice().sort((a, b) => b.erp - a.erp), none = g.filter(r => r.crp === 0).length;
       const F = figure(grid, {
-        span: 'c6', title: `${g[0].name} carries the G20’s highest equity risk premium, ${p2(g[0].erp)}; ${word(none)} countries add no country premium`,
+        span: 'c4', title: `${g[0].name} carries the G20’s highest equity risk premium, ${p2(g[0].erp)}; ${word(none)} countries add no country premium`,
         sub: `Each country’s total equity risk premium: the mature-market premium of ${p2(CR.mature)} (the line) plus a country risk premium from its sovereign rating. The note gives the Moody’s rating.`,
         source: `Aswath Damodaran, NYU Stern · ${monthName(P(CR.date))} update`,
         csv: () => csv('g20-equity-risk-premiums', ['country', 'rating', 'total_erp', 'country_risk_premium', 'cds_based_crp'], CR.g20.map(r => [r.name, r.rating || '', r.erp, r.crp, r.crp_cds ?? ''])),
@@ -408,7 +470,7 @@ window.WORLD = (() => {
       const gap = CR.g20.filter(r => r.crp_cds != null).map(r => ({ ...r, gap: r.crp_cds - r.crp })).sort((a, b) => b.gap - a.gap);
       const noCds = CR.g20.filter(r => r.crp_cds == null).map(r => r.name);
       const F2 = figure(grid, {
-        span: 'c6', title: `Markets charge ${gap[0].name} ${num(gap[0].gap, 2)} points more than its rating implies; ${gap[gap.length - 1].name} ${num(Math.abs(gap[gap.length - 1].gap), 2)} points less`,
+        span: 'c4', title: `Markets charge ${gap[0].name} ${num(gap[0].gap, 2)} points more than its rating implies; ${gap[gap.length - 1].name} ${num(Math.abs(gap[gap.length - 1].gap), 2)} points less`,
         sub: `The country risk premium priced by credit default swaps minus the one implied by the Moody’s rating, percentage points. Positive: markets see more risk than the rating agency.${noCds.length ? ` No CDS-based premium for ${list(noCds)}.` : ''}`,
         source: `Aswath Damodaran, NYU Stern · ${monthName(P(CR.date))} update`,
         csv: () => csv('ratings-vs-markets', ['country', 'rating_crp', 'cds_crp', 'gap'], gap.map(r => [r.name, r.crp, r.crp_cds, r.gap])),
@@ -428,7 +490,7 @@ window.WORLD = (() => {
     const regs = CR.regions.slice().sort((a, b) => a.now - b.now);
     const wid = regs.slice().sort((a, b) => (b.before - b.now) - (a.before - a.now))[0];
     const F = figure(grid, {
-      span: 'c6', title: `${cap(theName(regs[regs.length - 1].name))} is the riskiest region, at ${p2(regs[regs.length - 1].now)}; ${theName(wid.name)}’s premium fell most over the year, ${num(wid.before - wid.now, 2)} points`,
+      span: 'c4', title: `${cap(theName(regs[regs.length - 1].name))} is the riskiest region, at ${p2(regs[regs.length - 1].now)}; ${theName(wid.name)}’s premium fell most over the year, ${num(wid.before - wid.now, 2)} points`,
       sub: `Each dot is a rated country’s total equity risk premium; the bar marks its region’s GDP-weighted average now, the hollow ring a year earlier (${monthName(P(CR.before_date))}). Premiums above ${CR.cap}% are drawn at the edge.`,
       source: `Aswath Damodaran, NYU Stern · ${monthName(P(CR.date))} update`,
       csv: () => csv('regional-equity-risk-premiums', ['region', 'average_now', 'average_year_ago', 'country', 'country_erp'], regs.flatMap(r => r.members.map(m => [r.name, r.now, r.before, m.name, m.erp]))),
@@ -464,5 +526,5 @@ window.WORLD = (() => {
     new ResizeObserver(draw).observe(root);
   }
 
-  return { europeSectors, cape, globalYields, emBorrowing, ciss, cissDrivers, nfci, emDollar, supplyChain, worldEconomy, usEconomy, valuationsRisk };
+  return { europeSectors, cape, erp, realRates, policyPaths, globalYields, emBorrowing, ciss, cissDrivers, nfci, emDollar, supplyChain, worldEconomy, usEconomy, valuationsRisk };
 })();

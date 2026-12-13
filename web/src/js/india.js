@@ -455,14 +455,30 @@
     const R = D.rotation;
     if (R) {
       const bench = R.rows.find(r => /NIFTY 50/i.test(r.name));
-      const rows = R.rows.filter(r => r !== bench).sort((a, b) => b.v - a.v);
+      const rows = R.rows.filter(r => r !== bench);
+      const kv = (k, v) => `<div class="r"><i></i><span>${esc(k)}</span><em>${v}</em></div>`;
+      const HZ = { w: ['Week', 'this week'], y: ['Past year', 'over the year'] };
+      const val = (r, k) => (k === 'w' ? r.w : r.v);
+      const have = Object.keys(HZ).filter(k => rows.every(r => val(r, k) != null) && (!bench || val(bench, k) != null));
+      let k = have.includes('y') ? 'y' : have[0];
+      const title = k => {
+        const v = rows.slice().sort((a, b) => val(b, k) - val(a, k)), hi = v[0], lo = v[v.length - 1];
+        const beat = bench ? v.filter(r => val(r, k) > val(bench, k)).length : null;
+        return `${hi.name} led the sectors ${HZ[k][1]}, ${pct(val(hi, k), 1)}; ${lo.name} trailed, ${pct(val(lo, k), 1)}` + (beat != null ? `. ${cap(word(beat))} of ${word(v.length)} beat the Nifty 50` : '');
+      };
+      const cfg = { marks: [] };
+      const setMark = k => { cfg.marks = bench ? [{ v: val(bench, k), label: `Nifty 50 ${pct(val(bench, k), 1)}` }] : []; };
       const F = figure(grid, {
-        span: 'c5', title: `${rows[0].name} led the sectors over the year, up ${num(rows[0].v, 1)}%; ${rows[rows.length - 1].name} ${rows[rows.length - 1].v < 0 ? 'fell ' + num(Math.abs(rows[rows.length - 1].v), 1) + '%' : 'lagged'}`,
-        sub: `Price change of NSE sector indices over the year to ${fmtDate(P(R.asof))}, dividends excluded. The mark shows the Nifty 50.`,
-        source: 'NSE', csv: () => csv('india-sector-rotation-12m', ['index', 'return_pct', 'last'], R.rows.map(r => [r.name, r.v, r.last])),
+        span: 'c5', title: title(k),
+        sub: `Price change of the NSE sector indices, dividends excluded, ${have.includes('w') ? `over the week from ${fmtDate(P(R.week_from))} and ` : ''}over the year from ${fmtDate(P(R.from))}, to ${fmtDate(P(R.asof))}. The mark shows the Nifty 50, so bars to its right beat the index. Pick a horizon to re-rank.`,
+        source: 'NSE', csv: () => csv('india-sector-rotation', ['index', 'week_pct', 'year_pct', 'last'], R.rows.map(r => [r.name, r.w ?? '', r.v, r.last])),
       });
-      bars(F.plot, { marks: bench ? [{ v: bench.v, label: `Nifty 50 ${pct(bench.v, 1)}` }] : [] }).update(rows.map(r => ({ id: r.name, name: r.name, value: r.v, label: pct(r.v, 1),
-        tip: `<b>${esc(r.name)}</b>` + kv('Change over the year', pct(r.v, 2)) + kv('Last', num(r.last, 2)) })));
+      const rowsAt = k => rows.map(r => ({ id: r.name, name: r.name, value: val(r, k), label: pct(val(r, k), 1),
+        tip: `<b>${esc(r.name)}</b>` + have.map(j => kv(HZ[j][0], pct(val(r, j), 2))).join('') + kv('Last', num(r.last, 2)) }));
+      setMark(k);
+      const B = bars(F.plot, cfg);
+      if (have.length > 1) segmented(F.controls, have.map(j => [j, HZ[j][0]]), k, x => { k = x; setMark(k); B.update(rowsAt(k)); F.title.textContent = title(k); }, 'Horizon');
+      B.update(rowsAt(k));
     }
     const V = D.valuations;
     if (V) {

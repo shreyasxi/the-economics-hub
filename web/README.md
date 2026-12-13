@@ -15,7 +15,7 @@ download the numbers behind each figure as CSV.
 ## Build
 
 ```bash
-PYTHONPATH=. .venv/bin/python web/export_weekly.py   # web/data/weekly.json
+PYTHONPATH=. .venv/bin/python web/export_weekly.py   # web/data/weekly.json (also S&P 500 sectors and policy-rate paths)
 PYTHONPATH=. .venv/bin/python web/export_world.py    # web/data/world.json (merged into the Global page)
 PYTHONPATH=. .venv/bin/python web/export_india.py    # web/data/india.json
 PYTHONPATH=. .venv/bin/python web/export_rbi.py      # web/data/rbi.json
@@ -86,3 +86,8 @@ The footer shows the Streamlit footer's email link too; set `SHOW_EMAIL` in
 - Data lines use the categorical colours, drawn bold with a thin darker edge
   and a paper halo. Dashed grey or ink lines are reserved for reference levels
   such as the repo rate or the policy corridor.
+- A figure shows its number, title and chart. Its description sits behind the
+  (i) button beside the title: hover to read it on a desktop, click or tap to
+  keep it open (`figure()` in `page.js`, the `sub` option).
+- Axis labels are drawn above the data lines, with a paper halo, so a line never
+  hides one.

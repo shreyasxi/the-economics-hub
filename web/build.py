@@ -112,7 +112,7 @@ def footer_html(available: list[dict]) -> str:
         '<div class="fbrand">'
         '<a class="brand" href="index.html">Monetaria</a>'
         f'<p>{html.escape(resources.FOOTER_TAGLINE)}</p>'
-        f'<a class="fsub" href="{html.escape(resources.FOOTER_SUBSCRIBE, quote=True)}" target="_blank" rel="noopener">'
+        f'<a class="subbtn" href="{html.escape(resources.FOOTER_SUBSCRIBE, quote=True)}" target="_blank" rel="noopener">'
         'Subscribe on Substack<span aria-hidden="true">↗</span></a>'
         '</div>'
         + col("Sections", sections) + col("The project", project) + col("Connect", connect) +

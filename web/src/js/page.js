@@ -43,14 +43,58 @@ const PG = (() => {
     return grid;
   }
 
+  /* "About this chart": each figure's description sits behind an (i) button beside
+     the title. Hovering shows it on a desktop; a click or tap pins it open, and a
+     second click, a click elsewhere or Escape closes it. One is open at a time. */
+  let openInfo = null;
+  function setInfo(btn, box, on, pin) {
+    if (on && openInfo && openInfo.btn !== btn) setInfo(openInfo.btn, openInfo.box, false);
+    btn.setAttribute('aria-expanded', String(on));
+    box.classList.toggle('on', on);
+    if (on) openInfo = { btn, box, pin: !!pin };
+    else if (openInfo && openInfo.btn === btn) openInfo = null;
+  }
+  document.addEventListener('click', ev => {
+    if (openInfo && !openInfo.box.contains(ev.target) && !openInfo.btn.contains(ev.target)) setInfo(openInfo.btn, openInfo.box, false);
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape' || !openInfo) return;
+    const b = openInfo.btn; setInfo(b, openInfo.box, false); b.focus();
+  });
+  const hoverable = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const INFO_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.9" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="4.85" r=".95" fill="currentColor"/><path d="M8 7.3v4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
   function figure(grid, o) {
     figN++;
     const f = h('figure', { class: `fx ${o.span || 'c12'} reveal`, id: o.id || 'figure-' + figN }, grid);
     const head = h('figcaption', { class: 'fhead' }, f);
     h('a', { class: 'fnum', href: '#' + f.id }, head, 'Figure ' + figN);
-    const title = h('h3', { class: 'ftitle' }, head, o.title || '');
-    const sub = o.sub ? h('p', { class: 'fsub' }, head) : null;
-    if (sub) sub.innerHTML = o.sub;
+    const trow = h('div', { class: 'ftrow' }, head);
+    const title = h('h3', { class: 'ftitle' }, trow, o.title || '');
+    let sub = null;
+    if (o.sub) {
+      const id = f.id + '-about';
+      const btn = h('button', { class: 'finfo', type: 'button', 'aria-label': 'About this chart', 'aria-expanded': 'false', 'aria-controls': id }, trow);
+      btn.innerHTML = INFO_ICON;
+      const box = h('div', { class: 'fabout', id, role: 'note' }, head);
+      h('p', { class: 'fablab' }, box, 'About this chart');
+      sub = h('div', { class: 'fabody' }, box);
+      sub.innerHTML = o.sub;
+      f.setAttribute('aria-describedby', id);
+      btn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        const pinned = openInfo && openInfo.btn === btn && openInfo.pin;
+        setInfo(btn, box, !pinned, true);
+      });
+      if (hoverable) {
+        let timer;
+        const mine = () => openInfo && openInfo.btn === btn;
+        const enter = () => { clearTimeout(timer); if (!mine()) setInfo(btn, box, true, false); };
+        const leave = () => { clearTimeout(timer); timer = setTimeout(() => { if (mine() && !openInfo.pin) setInfo(btn, box, false); }, 180); };
+        btn.addEventListener('pointerenter', enter); btn.addEventListener('pointerleave', leave);
+        box.addEventListener('pointerenter', () => clearTimeout(timer)); box.addEventListener('pointerleave', leave);
+      }
+    }
     const controls = h('div', { class: 'controls' }, f);
     const plot = h('div', { class: 'plot' }, f);
     const foot = h('div', { class: 'ffoot' }, f);

@@ -241,7 +241,7 @@ const MC = (() => {
 
       // Recession bands sit behind everything, across every panel.
       const bandG = s('g', {}, svg);
-      let y0 = T; const geo = [], paths = [];
+      let y0 = T; const geo = [], paths = [], tkl = [];
       for (const p of panels) {
         const top = y0 + GAP, bot = top + avail * (p.h || 1) / wsum;
         const vs = p.vis.flatMap(r => r.v);
@@ -260,7 +260,8 @@ const MC = (() => {
         }
         for (const v of sc.ticks) {
           s('line', { x1: 0, x2: PW, y1: y(v), y2: y(v), style: 'stroke:var(--grid)' }, svg);
-          s('text', { x: 0, y: y(v) - 5, class: 'tk' }, svg).textContent = (p.yfmt || String)(v);
+          tkl.push(s('text', { x: 0, y: y(v) - 5, class: 'tk' }, svg));
+          tkl[tkl.length - 1].textContent = (p.yfmt || String)(v);
         }
         if (p.base != null) s('line', { x1: 0, x2: PW, y1: y(p.base), y2: y(p.base), style: 'stroke:var(--ink2)', 'stroke-width': 1 }, svg);
         for (const th of p.thresholds || []) {
@@ -311,6 +312,8 @@ const MC = (() => {
         geo.push({ p, y, top, bot });
         y0 = bot;
       }
+      // Axis labels go on top of the lines (with a paper halo), so a line never hides one.
+      for (const t of tkl) svg.appendChild(t);
       for (const b of cfg.bands || []) {
         const a = Math.max(t0, P(b[0])), c = Math.min(t1, P(b[1])); if (c <= a) continue;
         s('rect', { x: x(a), y: T + GAP - 8, width: Math.max(2, x(c) - x(a)), height: H - B - T - GAP + 8, style: 'fill:var(--c2);opacity:.22' }, bandG);

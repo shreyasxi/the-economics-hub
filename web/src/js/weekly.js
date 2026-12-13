@@ -353,7 +353,37 @@
       sub: 'The S&P 500 High Beta ETF (SPHB) divided by the S&P 500 Low Volatility ETF (SPLV), weekly. A rising line means investors are paying up for risk. Shaded: US recessions.',
       source: 'Yahoo Finance; recessions from NBER via FRED (USREC)',
     });
-    if (WORLD) { WORLD.europeSectors(grid); WORLD.cape(grid); }
+    usSectors(grid);
+    if (WORLD) { WORLD.europeSectors(grid); WORLD.cape(grid); WORLD.erp(grid); }
+  }
+
+  /* S&P 500 sectors: total return by horizon, against the index */
+  function usSectors(grid) {
+    const U = DATA.us_sectors; if (!U) return;
+    const HZ = { w: ['Week', 'this week'], m3: ['3 months', 'over three months'], ytd: ['Year to date', 'this year'], y: ['Past year', 'over the past year'] };
+    const kv = (k, v) => `<div class="r"><i></i><span>${esc(k)}</span><em>${v}</em></div>`;
+    const have = Object.keys(HZ).filter(k => U.bench[k] != null && U.rows.filter(r => r[k] != null).length >= 9);
+    if (!have.length) return;
+    let k = have[0];
+    const rowsAt = k => U.rows.filter(r => r[k] != null).map(r => ({ id: r.ticker, name: r.name, value: r[k], label: pct(r[k], 1),
+      tip: `<b>${esc(r.name)}</b><div class="m">${esc(r.ticker)}</div>` + have.map(j => kv(HZ[j][0], pct(r[j], 2))).join('') + kv('S&P 500, ' + HZ[k][0].toLowerCase(), pct(U.bench[k], 2)) }));
+    const title = k => {
+      const v = U.rows.filter(r => r[k] != null).sort((a, b) => b[k] - a[k]), hi = v[0], lo = v[v.length - 1];
+      const beat = v.filter(r => r[k] > U.bench[k]).length;
+      return `${hi.name} led US sectors ${HZ[k][1]}, ${pct(hi[k], 1)}; ${lo.name} trailed, ${pct(lo[k], 1)}. ${cap(word(beat))} of ${word(v.length)} beat the S&P 500`;
+    };
+    const cfg = { marks: [] };
+    const setMark = k => { cfg.marks = [{ v: U.bench[k], label: `S&P 500 ${pct(U.bench[k], 1)}` }]; };
+    const F = figure(grid, {
+      span: 'c6', title: title(k),
+      sub: 'Total return of the eleven S&P 500 sectors, dividends included, measured through the SPDR sector ETFs. The mark shows the S&P 500 itself (SPY), so bars to its right beat the index. Pick a horizon to re-rank.',
+      source: `SPDR sector ETFs and SPY, via Yahoo Finance · to ${fmtDate(P(U.as_of))}`,
+      csv: () => csv('us-sectors', ['sector', 'ticker', ...have.map(j => j + '_pct')], [['S&P 500', 'SPY', ...have.map(j => U.bench[j])], ...U.rows.map(r => [r.name, r.ticker, ...have.map(j => r[j])])]),
+    });
+    setMark(k);
+    const B = bars(F.plot, cfg);
+    if (have.length > 1) segmented(F.controls, have.map(j => [j, HZ[j][0]]), k, x => { k = x; setMark(k); B.update(rowsAt(k)); F.title.textContent = title(k); }, 'Horizon');
+    B.update(rowsAt(k));
   }
 
   /* ── 03 Rates ─────────────────────────────────────── */
@@ -650,27 +680,48 @@
       + (streak >= 2 ? `Across the ${RC.banks} central banks the BIS tracks, more have raised rates than cut every month since ${MONTHS[new Date(monthT(k + 1)).getUTCMonth()]}.` : `In ${MONTHS[new Date(monthT(lastFull)).getUTCMonth()]}, ${RC.hikes[lastFull]} of the ${RC.banks} central banks the BIS tracks raised rates and ${RC.cuts[lastFull]} cut.`);
     const grid = section('central-banks', 'Central banks', note, latest ? `${latest.short} ${latest.last_move.bps > 0 ? '+' : '−'}${Math.abs(latest.last_move.bps)} bp on ${longDay(P(latest.last_move.date))}` : 'Policy rates');
 
-    /* Policy rates */
+    /* Policy rates now: level, twelve-month change, last and next decision, three-year path */
+    const BANK_COLORS = { fed: '--s1', ecb: '--s2', boe: '--s3', boj: '--s4', pboc: '--s5', rbi: '--s6' };
+    for (const b of banks) b.color = BANK_COLORS[b.id] || '--x1';
+    const paths = Object.fromEntries(banks.filter(b => b.path).map(b => [b.id, decode(b.path)]));
+    const cutT = DATA.pboc_cutover ? P(DATA.pboc_cutover) : null;
+    const change12 = b => {
+      const p = paths[b.id]; if (!p) return null;
+      const i = atOrBefore(p.t, P(b.as_of) - 365 * DAY);
+      if (i < 0 || (b.id === 'pboc' && cutT && p.t[i] < cutT)) return null;   // a change of measure, not a move
+      return Math.round((b.rate - p.v[i]) * 100);
+    };
+    const yearTxt = t => new Date(t).getUTCFullYear() !== new Date(END).getUTCFullYear() ? ' ' + new Date(t).getUTCFullYear() : '';
     const F = figure(grid, {
-      span: 'c5', title: latest ? `The ${latest.short} ${moveTxt(latest.last_move)}` : 'Policy rates',
-      sub: 'Policy rates of the six central banks this site follows, with each one’s last move and next decision.',
+      span: 'c7', title: latest ? `The ${latest.short} ${moveTxt(latest.last_move)}` : 'Policy rates',
+      sub: 'Policy rates of the six central banks this site follows: the rate now, its change over twelve months, the last move and the next scheduled decision. The small lines trace each rate over three years, each on its own scale, in the colours of the policy-rate chart. The Fed’s 12-month change is measured on the top of its target range. China changed the tenor of its policy rate in November 2026, so its 12-month change is not comparable and is left blank.',
       source: 'Central bank announcements; FRED; Bank of England; BIS; RBI Sentinel',
       csv: () => csv('policy-rates', ['bank', 'rate', 'last_move_bp', 'last_move_date', 'next_decision'], banks.map(b => [b.name, b.display, b.last_move ? b.last_move.bps : '', b.last_move ? b.last_move.date : '', b.next || ''])),
     });
     F.controls.remove();
-    const t = h('table', { class: 'cbt' }, F.plot);
-    t.innerHTML = '<thead><tr><th>Bank</th><th>Rate</th><th>Last move</th><th>Next</th></tr></thead>';
+    const t = h('table', { class: 'cbt' }, h('div', { class: 'cbwrap' }, F.plot));
+    t.innerHTML = '<thead><tr><th scope="col">Central bank</th><th scope="col" class="n">Rate</th><th scope="col" class="n c">12 months</th><th scope="col">Last move</th><th scope="col">Next decision</th><th scope="col" class="sp">3 years</th></tr></thead>';
     const tb = h('tbody', {}, t);
     for (const b of banks) {
       const tr = h('tr', {}, tb);
-      const mv = b.last_move ? `<span class="tri ${b.last_move.bps > 0 ? 'up' : 'dn'}">${b.last_move.bps > 0 ? '+' : '−'}${Math.abs(b.last_move.bps)} bp</span> <em>${fmtDay(P(b.last_move.date))}${new Date(P(b.last_move.date)).getUTCFullYear() !== new Date(END).getUTCFullYear() ? ' ' + new Date(P(b.last_move.date)).getUTCFullYear() : ''}</em>` : '<em>No move in the data</em>';
-      const nx = b.id === 'pboc' ? 'Daily operations' : b.next ? fmtDay(P(b.next)) + (new Date(P(b.next)).getUTCFullYear() !== new Date(END).getUTCFullYear() ? ' ' + new Date(P(b.next)).getUTCFullYear() : '') : '–';
-      tr.innerHTML = `<td class="b">${esc(b.short)}<small>${esc(b.rate_label)}</small></td><td class="r">${esc(b.display)}%</td><td class="mv">${mv}</td><td class="nx">${nx}</td>`;
+      const c12 = change12(b);
+      const mv = b.last_move ? `<span class="tri ${b.last_move.bps > 0 ? 'up' : 'dn'}"></span>${b.last_move.bps > 0 ? '+' : '−'}${Math.abs(b.last_move.bps)} bp<em>${fmtDay(P(b.last_move.date))}${yearTxt(P(b.last_move.date))}</em>` : '<em>No move in the data</em>';
+      const nx = b.id === 'pboc' ? 'No fixed schedule<em>Daily operations</em>' : b.next ? `${fmtDay(P(b.next))}${yearTxt(P(b.next))}` : '–';
+      tr.innerHTML = `<th scope="row"><b>${esc(b.short)}</b><small>${esc(b.rate_label)}</small></th><td class="n r">${esc(b.display)}%</td>`
+        + `<td class="n c">${c12 == null ? '–' : c12 === 0 ? 'Unchanged' : (c12 > 0 ? '+' : '−') + Math.abs(c12) + ' bp'}</td><td class="mv">${mv}</td><td class="nx">${nx}</td><td class="sp"></td>`;
+      const p = paths[b.id];
+      if (p) {
+        const i0 = Math.max(0, atOrBefore(p.t, P(b.as_of) - 3 * 365 * DAY));
+        const sv = s('svg', { 'aria-hidden': 'true' }, tr.lastChild);
+        spark(sv, p.t.slice(i0), p.v.slice(i0), { w: 80, h: 26, color: b.color, width: 1.8 });
+      }
     }
+    if (!(WORLD && WORLD.realRates(grid))) F.f.classList.replace('c7', 'c12');
+    if (WORLD) WORLD.policyPaths(grid, banks, DATA.pboc_cutover);
 
     /* The global rate cycle */
     const F2 = figure(grid, {
-      span: 'c7', title: '',
+      span: 'c6', title: '',
       sub: `How many of the ${RC.banks} central banks in the BIS policy-rate data raised (up) or cut (down) rates each month. The GDP-weighted view sizes each move by the bank’s share of world GDP at purchasing-power parity, with moves capped at ${RC.weighted.cap_bp} bp a month.`,
       source: `BIS central bank policy rates, to ${fmtDate(through)}; IMF GDP weights (${RC.weighted.gdp_year})`,
       csv: () => csv('rate-cycle', ['month', 'hikes', 'cuts', 'reporting', 'hikes_bp_weighted', 'cuts_bp_weighted'], RC.hikes.map((x, i) => [iso(monthT(i)).slice(0, 7), x, RC.cuts[i], RC.reporting[i], RC.weighted.hikes_bp[i], RC.weighted.cuts_bp[i]])),

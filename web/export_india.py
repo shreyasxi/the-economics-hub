@@ -233,9 +233,23 @@ def valuations() -> dict:
 
 
 def rotation(folder: Path) -> dict:
+    """Twelve-month sector returns from the published chart, and the same NSE snapshot's
+    one-week changes from the rotation store, used only when both share every closing level."""
+    from data import paths
     j = sidecar(folder, "23_india_sector_rotation_12m_benchmark.json")
-    return {"asof": j["observation_date"], "from": j["year_ago_date"], "basis": j["return_type"],
-            "rows": [{"name": r["label"], "v": r["return_pct"], "last": r["last"]} for r in j["rows"]]}
+    week, week_from = {}, None
+    try:
+        status = json.loads((paths.NSE_ROTATION_DIR / "status.json").read_text())
+        snap = json.loads((paths.NSE_ROTATION_DIR / "raw" / f"{status['sha256']}.json").read_text())["changes"]
+        if all(r["index"] in snap and abs(snap[r["index"]]["last"] - r["last"]) < 1e-6 for r in j["rows"]):
+            week = {k: v["change_pct"] for k, v in snap.items()}
+            week_from = datetime.strptime(snap[j["rows"][0]["index"]]["week_ago_date"], "%d-%b-%Y").date().isoformat()
+        else:
+            problems.append("NIFTY sector week: the stored NSE snapshot is not the one behind the 12-month chart")
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"NIFTY sector week: {e}")
+    return {"asof": j["observation_date"], "from": j["year_ago_date"], "week_from": week_from, "basis": j["return_type"],
+            "rows": [{"name": r["label"], "v": r["return_pct"], "w": week.get(r["index"]), "last": r["last"]} for r in j["rows"]]}
 
 
 def equity_matrix(folder: Path) -> dict:

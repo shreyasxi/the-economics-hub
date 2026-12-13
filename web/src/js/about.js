@@ -30,7 +30,7 @@
       '<b>The Economics Hub</b> is the newsletter that goes with Monetaria: essays on Substack that connect the data here to the themes behind it.',
       N.posts.length ? `${cap(PG.word(N.posts.length))} essays to start with` : 'The Economics Hub on Substack');
     const bar = h('div', { class: 'c12 nlbar' }, grid);
-    bar.innerHTML = `${ext('Subscribe on Substack', N.url, 'fsub')} ${ext('All essays', N.archive, 'nlall')}`;
+    bar.innerHTML = `${ext('Subscribe on Substack', N.url, 'subbtn')} ${ext('All essays', N.archive, 'nlall')}`;
     if (!N.posts.length) return;
     const shelf = h('div', { class: 'c12 essays' }, grid);
     shelf.innerHTML = N.posts.map(p => {

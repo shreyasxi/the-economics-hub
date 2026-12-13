@@ -253,6 +253,44 @@ def main() -> None:
         {"id": "beta", "name": "High beta ÷ low volatility", "pair": "SPHB ÷ SPLV", **payload(hb, 5)} if hb is not None else None,
     ] if r]
 
+    print("S&P 500 sectors")
+    # The eleven SPDR sector ETFs, as the weekly generator charts them; Yahoo's closes are
+    # dividend-adjusted, so these are total returns. SPY is the benchmark mark.
+    SECTOR_ETFS = [("XLK", "Technology"), ("XLF", "Financials"), ("XLV", "Health care"),
+                   ("XLY", "Consumer discretionary"), ("XLC", "Communication services"), ("XLI", "Industrials"),
+                   ("XLP", "Consumer staples"), ("XLE", "Energy"), ("XLU", "Utilities"), ("XLRE", "Real estate"),
+                   ("XLB", "Materials")]
+
+    def horizons(px: pd.Series) -> tuple[dict, dict]:
+        end = px.index[-1]
+        marks = {"w": end - pd.Timedelta(days=7), "m3": end - pd.DateOffset(months=3),
+                 "ytd": pd.Timestamp(end.year - 1, 12, 31), "y": end - pd.DateOffset(years=1)}
+        out, dates = {}, {}
+        for k, when in marks.items():
+            prior = px[px.index <= when]
+            if prior.empty or (when - prior.index[-1]).days > 7:
+                out[k] = None
+                continue
+            out[k] = sig((px.iloc[-1] / prior.iloc[-1] - 1) * 100, 4)
+            dates[k] = prior.index[-1].strftime("%Y-%m-%d")
+        return out, dates
+
+    spy = yahoo(yf, "SPY", period="2y")
+    sector_rows, missing = [], []
+    for ticker, name in SECTOR_ETFS:
+        px = yahoo(yf, ticker, period="2y")
+        if px is None or len(px) < 260:
+            missing.append(name)
+            continue
+        r, _ = horizons(px)
+        sector_rows.append({"ticker": ticker, "name": name, "as_of": px.index[-1].strftime("%Y-%m-%d"), **r})
+    if missing:
+        problems.append(f"S&P 500 sectors without two years of prices: {', '.join(missing)}")
+    if spy is not None and len(sector_rows) >= 9:
+        bench, anchors = horizons(spy)
+        data["us_sectors"] = {"as_of": spy.index[-1].strftime("%Y-%m-%d"), "from": anchors,
+                              "bench": {"name": "S&P 500", **bench}, "rows": sector_rows}
+
     print("Assets JSON")
     keep = ("id", "label", "group", "currency", "source", "source_url", "instrument_or_index", "ticker_or_series",
             "return_method", "latest_date", "latest_level", "returns", "anchor_dates", "off_high", "high_date",
@@ -294,6 +332,35 @@ def main() -> None:
                           "next": nm["end"].isoformat() if nm and nm["end"] >= TODAY else None})
     except Exception as e:  # noqa: BLE001
         problems.append(f"RBI Sentinel database: {e}")
+    # Each bank's policy-rate path, weekly from 2015: the World pipeline's own series
+    # (official daily data with each bank's latest announcement applied), so the
+    # paths end where the table does. A rate holds until the bank changes it, so
+    # a week without a new observation carries the last one, at most 45 days on.
+    print("Policy-rate paths")
+    try:
+        from fredapi import Fred
+        from data import paths
+        from data.processors import world_snapshot as ws
+        fred_api = Fred(api_key=FRED_API_KEY)
+        collector = ws._Collector()
+        rates_ = ws._policy_rates(lambda sid, st: fred_api.get_series(sid, observation_start=st).dropna().astype(float),
+                                  paths.RBI_SENTINEL_DB, TODAY, collector)
+        hist = {**rates_["series"], "IN": collector.run("RBI repo history", ws.read_rbi_repo_history, paths.RBI_SENTINEL_DB)}
+        area = {"fed": "US", "ecb": "EA", "boe": "UK", "boj": "JP", "pboc": "CN", "rbi": "IN"}
+        for b in banks:
+            hs = hist.get(area.get(b["id"], ""))
+            if hs is None or len(hs) == 0:
+                problems.append(f"Policy-rate path for {b['short']}: no history")
+                continue
+            hs = clean_index(pd.Series(hs)).dropna()
+            hs = hs[hs.index >= "2015-01-01"]
+            weeks = pd.date_range(hs.index[0] - pd.Timedelta(days=6), CUTOFF, freq="W-FRI")
+            wk = hs.resample("W-FRI").last().reindex(weeks).ffill(limit=None)
+            wk = wk[wk.index <= hs.index[-1] + pd.Timedelta(days=45)].dropna()
+            b["path"] = payload(wk, 4)
+        data["pboc_cutover"] = ws.PBOC_POLICY_RATE_CUTOVER.isoformat()
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"Policy-rate paths: {e}")
     data["central_banks"] = banks
     data["rate_cycle"] = world["rate_cycle"]
     data["calendar"] = world.get("calendar", [])
