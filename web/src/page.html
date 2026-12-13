@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="claude:search" content="{{ search }}">
+<meta name="description" content="{{ description }}">
+<meta name="author" content="{{ author }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Monetaria">
+<meta property="og:title" content="{{ headline }}">
+<meta property="og:description" content="{{ description }}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('monetaria-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<style>
+{{ css }}
+</style>
+</head>
+<body data-desk="{{ desk }}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="wm" viewBox="{{ wordmark_viewbox }}">{{ wordmark }}</symbol></svg>
+<a class="sr" href="#sections">Skip to the charts</a>
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Monetaria</a>
+    <nav class="desks" aria-label="Editions">
+      {% for d in desks %}<a href="{{ d.href }}"{% if d.id == desk %} aria-current="page"{% endif %}>{{ d.name }}</a>{% endfor %}
+    </nav>
+    <div class="tools">
+      <span class="proto">Prototype</span>
+      <a class="tsub" href="{{ subscribe }}" target="_blank" rel="noopener">Subscribe</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <nav class="secnav" aria-label="Sections"><div class="wrap" id="secnav"></div></nav>
+</header>
+<main id="top">
+  <div class="wrap">
+    <div class="plate" id="plate">
+      <div class="nameplate">
+        <p class="title">Monetaria</p>
+        <div class="np-r">
+          <p class="motto">{{ motto }}</p>
+          <p class="byline">Researched and maintained by <a href="{{ author_url }}" target="_blank" rel="noopener">{{ author }}</a></p>
+        </div>
+      </div>
+      <div class="rules"></div>
+      <div class="dateline"><span id="dl-left">{{ dateline }}</span><span>{{ desk_name }}</span></div>
+    </div>
+    <div class="lead" id="lead">
+      <div>
+        <p class="kicker">{{ kicker }}</p>
+        <h1 id="headline">{{ headline }}</h1>
+        <p class="standfirst">{{ standfirst }}</p>
+      </div>
+      <aside class="inside" aria-label="In this edition">
+        <h2>{{ inside_title }}</h2>
+        <ol id="inside-list"></ol>
+      </aside>
+    </div>
+    <div class="kfigs" id="kfigs" aria-label="Key figures"></div>
+    <div id="sections"></div>
+    {% if notes_title %}<div class="method" id="notes">
+      <div class="secnum">Notes</div>
+      <div>
+        <h2>{{ notes_title }}</h2>
+        <ol id="method-list"></ol>
+      </div>
+    </div>{% endif %}
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    {{ footer }}
+    {% if footnote %}<p class="fnote">{{ footnote }}</p>{% endif %}
+    <svg class="wm" viewBox="{{ wordmark_viewbox }}" role="img" aria-label="The Economics Hub"><use href="#wm"/></svg>
+  </div>
+</footer>
+<script type="application/json" id="page-data">{{ data }}</script>
+<script type="application/json" id="edition-content">{{ content }}</script>
+<script>
+{{ charts_js }}
+</script>
+<script>
+{{ page_js }}
+</script>
+<script>
+{{ desk_js }}
+</script>
+</body>
+</html>
