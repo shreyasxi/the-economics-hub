@@ -208,30 +208,7 @@ window.WORLD = (() => {
     });
   }
 
-  /* ── Central banks: real policy rates, and policy-rate paths ── */
-  // Real policy rate: the policy rate less the latest year-on-year inflation, from the scoreboard.
-  function realRates(grid) {
-    const SB = W.scoreboard; if (!SB) return false;
-    const rows = SB.map(c => {
-      const pr = c.cells.policy_rate, cp = c.cells.cpi_yoy;
-      if (!pr || !cp || pr.value == null || cp.value == null) return null;
-      return { id: c.country, name: SHORT[c.label] || c.label, full: c.label, pol: pr.value, cpi: cp.value, per: cp.period, rr: pr.value - cp.value };
-    }).filter(Boolean);
-    if (rows.length < 3) return false;
-    const v = rows.slice().sort((a, b) => b.rr - a.rr), hi = v[0], lo = v[v.length - 1], below = v.filter(r => r.rr < 0).length;
-    const gap = r => r.rr >= 0 ? `${num(r.rr, 1)} points above inflation` : `${num(-r.rr, 1)} points below it`;
-    const inName = n => n === 'Euro area' ? 'the euro area' : /^United /.test(n) ? 'the ' + n : n;
-    const F = figure(grid, {
-      span: 'c5', title: `Policy is tightest in ${inName(hi.full)}, ${gap(hi)}, and loosest in ${inName(lo.full)}, ${lo.rr >= 0 ? num(lo.rr, 1) + ' points above' : gap(lo)}` + (below ? `; rates sit below inflation in ${word(below)} of the ${word(rows.length)}` : ''),
-      sub: 'Each economy’s policy rate less its latest year-on-year consumer price inflation: a rough gauge of how tight policy is. Above zero, the central bank is holding rates above inflation. Headline inflation as published (euro area: HICP), so a one-off swing in food or energy prices moves it. Hover a bar for the inflation month.',
-      source: 'Central banks; national statistics offices via FRED, OECD and Eurostat',
-      csv: () => csv('real-policy-rates', ['economy', 'policy_rate', 'cpi_yoy', 'cpi_month', 'real_rate'], rows.map(r => [r.full, r.pol, r.cpi, r.per, Math.round(r.rr * 100) / 100])),
-    });
-    bars(F.plot, {}).update(rows.map(r => ({ id: r.id, name: r.name, value: r.rr, label: signed(r.rr, 1) + ' pts', color: 'var(--s1)',
-      tip: `<b>${esc(r.full)}</b>` + kv('Policy rate', p2(r.pol)) + kv(`Inflation, ${monthName(ym(r.per))}`, p1(r.cpi)) + kv('Real policy rate', signed(r.rr, 2) + ' pts') })));
-    return true;
-  }
-
+  /* ── Central banks: policy-rate paths ── */
   // Each bank's policy rate since 2015, weekly, in the colours the table uses.
   function policyPaths(grid, banks, cutover) {
     const ser = banks.filter(b => b.path).map(b => ({ id: b.id, name: b.short, short: b.short, ...decode(b.path), color: b.color }));
@@ -528,5 +505,5 @@ window.WORLD = (() => {
     new ResizeObserver(draw).observe(root);
   }
 
-  return { europeSectors, cape, erp, realRates, policyPaths, globalYields, emBorrowing, ciss, cissDrivers, nfci, emDollar, supplyChain, worldEconomy, usEconomy, valuationsRisk };
+  return { europeSectors, cape, erp, policyPaths, globalYields, emBorrowing, ciss, cissDrivers, nfci, emDollar, supplyChain, worldEconomy, usEconomy, valuationsRisk };
 })();

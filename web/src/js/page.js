@@ -25,14 +25,12 @@ const PG = (() => {
 
   /* ── Scaffolding ─────────────────────────────────── */
   const inside = [];
-  let figN = 0, secN = 0;
+  let figN = 0;
   const main = () => document.getElementById('sections');
 
   function section(id, name, note, summary) {
-    secN++;
     const sec = h('section', { class: 'sec', id, 'aria-labelledby': id + '-h' }, main());
     const head = h('div', { class: 'sechead' }, sec);
-    h('div', { class: 'secnum' }, head, String(secN).padStart(2, '0'));
     h('h2', { id: id + '-h' }, head, name);
     const p = h('p', { class: 'secnote' }, head);
     if (note) p.innerHTML = note;
@@ -165,6 +163,11 @@ const PG = (() => {
     const m = document.getElementById('method-list');
     m.innerHTML = items.map(t => `<li>${t}</li>`).join('') +
       (problems && problems.length ? `<li class="problems">Left out this edition: ${problems.map(esc).join('; ')}.</li>` : '');
+    // The notes sit closed behind their heading; a link to #notes opens them.
+    const n = document.getElementById('method-count'), box = document.getElementById('method-box');
+    if (n) n.textContent = String(m.children.length);
+    const openIf = () => { if (box && location.hash === '#notes') box.open = true; };
+    openIf(); window.addEventListener('hashchange', openIf);
   }
 
   function navigation() {

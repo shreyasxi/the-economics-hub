@@ -25,9 +25,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "web"))
 
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from export_weekly import latest_dir, payload, sig  # noqa: E402
+from export_weekly import latest_dir, payload, sig, thin  # noqa: E402
 
 OUT = ROOT / "web" / "data" / "india.json"
 problems: list[str] = []
@@ -69,7 +70,13 @@ def monthly() -> dict:
                      ("credit", "india_bank_credit_yoy"), ("deposits", "india_deposit_growth_yoy"), ("m3", "india_m3_yoy"),
                      ("exports", "india_exports_usd_bn"), ("imports", "india_imports_usd_bn"),
                      ("trade_deficit", "india_trade_deficit_usd_bn"), ("fpi_nsdl", "india_fpi_net_inr_cr")]:
-        s = month_series(df, col)
+        rows = df
+        if key in ("cpi", "cpi_food"):
+            # Only rates the store marks as official or checked manual entries: the unmarked
+            # 2023 headline rows are not MoSPI's year-on-year rates and stay out.
+            flags = df["source_flags"].map(lambda f: (json.loads(f or "{}") if isinstance(f, str) else {}).get(col))
+            rows = df[flags.notna()]
+        s = month_series(rows, col)
         if s:
             out[key] = s
     mtd = df.dropna(subset=["india_fpi_mtd_inr_cr"]).tail(1)
@@ -113,13 +120,6 @@ def investment() -> dict:
     g = pd.read_csv(paths.GMD_INVESTMENT_CSV)
     g = g[g.ISO3 == "IND"].dropna(subset=["finv_GDP"]).sort_values("year")
     return payload(pd.Series(g.finv_GDP.values, index=pd.to_datetime(g.year.astype(str) + "-01-01")), 4)
-
-
-def youth() -> dict:
-    from data import paths
-    p = pd.read_csv(paths.MOSPI_PLFS_CSV)
-    p = p[(p.sector == "Urban") & (p.gender == "Persons") & (p.indicator == "UR")]
-    return {g: month_series(p[p.age_group == g], "value_pct") for g in ("15–29", "15+")}
 
 
 # ── Inflation ────────────────────────────────────────────────────────────────
@@ -170,7 +170,7 @@ def money_market() -> dict:
     f["net_liquidity_injection_cr"] = pd.to_numeric(f["net_liquidity_injection_cr"], errors="coerce")
     avg = liquidity_average(f).dropna()
     return {"call": s("call_rate"), "treps": s("treps_rate"), "mrepo": s("market_repo_rate"),
-            "repo": s("repo_rate"), "sdf": s("sdf_rate"), "msf": s("msf_rate"),
+            "repo": s("repo_rate"),
             "liq": payload(num("net_liquidity_injection_cr") / 100_000, 5),
             "liq_avg": payload(avg, 5), "source_url": f.source_url.iloc[-1]}
 
@@ -221,7 +221,7 @@ def volatility() -> dict:
     p, _ = load_risk_premium()
     p = p.dropna(subset=["realized_vol_pct"])
     return {k: payload(p[c], 5) for k, c in [("nifty", "nifty50_close"), ("vix", "india_vix_close"),
-                                              ("rv", "realized_vol_pct"), ("dd", "drawdown_pct")]}
+                                              ("rv", "realized_vol_pct")]}
 
 
 def valuations() -> dict:
@@ -293,6 +293,166 @@ def equity_matrix(folder: Path) -> dict:
     return {"asof": j["as_of"], "method": j["return_method"], "note": j.get("methodology_note"), "groups": groups}
 
 
+# ── Bonds: the 10-year, the 91-day bill and the repo rate ────────────────────
+DBIE_COLS = {"g10": "10-Year G-Sec Yield (FBIL) (%)", "b91": "91-Day Treasury Bill (Primary) Yield (%)",
+             "repo": "Policy Repo Rate (%)"}
+
+
+def fred_client():
+    from config.settings import FRED_API_KEY
+    from data.fetchers.fred_fetcher import FredFetcher
+    return FredFetcher(api_key=FRED_API_KEY)
+
+
+def bonds() -> dict:
+    """Weekly yields from the RBI's DBIE workbook (the 10-year from FBIL, the 91-day bill at
+    the primary auction). The repo rate steps on each MPC decision date, from the RBI Sentinel
+    archive, and runs to the latest money-market day."""
+    from data.paths import DBIE_WORKBOOK, RBI_SENTINEL_DB
+    from data.processors.world_snapshot import read_rbi_repo_history
+    from data.fetchers.rbi_money_market import read_rows
+    df = pd.read_excel(DBIE_WORKBOOK, sheet_name="Weekly", header=3)
+    missing = [c for c in ["Period", *DBIE_COLS.values()] if c not in df.columns]
+    if missing:
+        raise ValueError(f"DBIE Weekly sheet has no {missing}: RBI changed the layout")
+    idx = pd.to_datetime(df["Period"], errors="coerce")
+    col = {}
+    for k, c in DBIE_COLS.items():
+        s = pd.Series(pd.to_numeric(df[c], errors="coerce").values, index=idx)
+        col[k] = s[s.index.notna()].dropna().sort_index()
+    g10, b91 = col["g10"], col["b91"]
+
+    dec = read_rbi_repo_history(RBI_SENTINEL_DB).sort_index().astype(float)
+    on = lambda t: float(dec[dec.index <= t].iloc[-1])
+    start = g10.index[0]
+    if dec.index[0] > start:
+        raise ValueError("RBI Sentinel decisions start after the DBIE yields")
+    # The DBIE sheet's own repo column must agree with the decisions on every week.
+    off = [t for t, v in col["repo"].items() if t >= start and abs(v - on(t)) > 1e-9]
+    if off:
+        problems.append(f"bonds: DBIE repo differs from MPC decisions on {len(off)} weeks, first {off[0].date()}")
+    mm = pd.DataFrame(read_rows())
+    last_day = max(g10.index[-1], dec.index[-1], pd.to_datetime(mm["date"]).max())
+    pts = [(start, on(start))]
+    for t, v in dec[dec.index > start].items():
+        if v != pts[-1][1]:
+            pts += [(t - pd.Timedelta(days=1), pts[-1][1]), (t, v)]
+    pts.append((last_day, pts[-1][1]))
+    repo = pd.Series([v for _, v in pts], index=pd.DatetimeIndex([t for t, _ in pts]))
+    repo = repo[~repo.index.duplicated(keep="last")]
+    return {"g10": payload(g10, 4), "b91": payload(b91, 4), "repo": payload(repo, 4),
+            "decisions": [{"t": t.strftime("%Y-%m-%d"), "v": sig(v, 4)} for t, v in dec.items()],
+            "source_url": "https://data.rbi.org.in/DBIE/"}
+
+
+# ── Nifty valuations: earnings against re-rating, and the mid/small-cap premium ──
+VAL_INDICES = {"n": "Nifty 50", "m": "Nifty Midcap 150", "s": "Nifty Smallcap 250"}
+BASIS_CHANGE = "2021-03-31"   # NSE Indices: P/E on consolidated earnings from 31 March 2021
+
+
+def nse_month_ends() -> pd.DataFrame:
+    """Close and P/E of the Nifty 50, Midcap 150 and Smallcap 250 from the stored official NSE
+    daily index files (archives.nseindia.com ind_close_all), the last file of each month."""
+    from data.paths import NSE_VALUATIONS_DIR
+    rows = []
+    for d in sorted((NSE_VALUATIONS_DIR / "sources").iterdir()):
+        f = d / "raw.csv"
+        if not f.exists():
+            continue
+        x = pd.read_csv(f)
+        x.columns = [c.strip() for c in x.columns]
+        names = x["Index Name"].astype(str).str.strip()
+        for k, name in VAL_INDICES.items():
+            r = x[names == name]
+            if len(r):
+                rows.append({"date": pd.to_datetime(r.iloc[0]["Index Date"], format="%d-%m-%Y"), "k": k,
+                             "close": pd.to_numeric(r.iloc[0]["Closing Index Value"], errors="coerce"),
+                             "pe": pd.to_numeric(r.iloc[0]["P/E"], errors="coerce")})
+    f = pd.DataFrame(rows).drop_duplicates(["date", "k"], keep="last")
+    last = f.groupby([f.date.dt.to_period("M"), "k"]).date.transform("max")
+    return f[f.date == last].sort_values("date")
+
+
+def nifty_valuation() -> dict:
+    """P/Es of the Nifty 50, Midcap 150 and Smallcap 250 at each month-end since NSE moved index
+    P/Es to consolidated earnings."""
+    f = nse_month_ends()
+    pe = {k: f[(f.k == k) & (f.date >= pd.Timestamp(BASIS_CHANGE))].set_index("date").pe.dropna() for k in VAL_INDICES}
+    return {"basis_change": BASIS_CHANGE, "pe": {k: payload(s[s > 0], 4) for k, s in pe.items()},
+            "source_url": "https://archives.nseindia.com/content/indices/"}
+
+
+# ── Drawdowns: the Nifty 50, Next 50, Midcap 150 and Smallcap 250 ─────────────
+DD_INDICES = {"n50": "nifty-50", "nn50": "nifty-next-50", "m150": "nifty-midcap-150", "s250": "niftysmallcap250"}
+DD_NAMES = {"n50": "Nifty 50", "nn50": "Nifty Next 50", "m150": "Nifty Midcap 150", "s250": "Nifty Smallcap 250"}
+
+
+def drawdowns() -> dict:
+    """Each index's fall from its highest close of the past 252 sessions, daily, from the stored
+    official NSE gross total-return histories the India matrix uses, checked the same way."""
+    from config.india_equity_matrix import INDICES
+    from data.fetchers.india_equity_tri import DEFAULT_PATH
+    from data.processors.india_equity_matrix import validate_series
+    snap = json.loads(Path(DEFAULT_PATH).read_text())
+    specs, entries = {x["id"]: x for x in INDICES}, {e["id"]: e for e in snap["series"]}
+    out = {}
+    for k, sid in DD_INDICES.items():
+        x = validate_series(entries[sid], specs[sid], snap["as_of"])
+        dd = (x / x.rolling(252, min_periods=252).max() - 1) * 100
+        out[k] = {"name": DD_NAMES[k], "dd": payload(dd.dropna(), 4)}
+    return {"asof": snap["as_of"], "basis": snap["return_method"], "series": out}
+
+
+# ── NIFTY downside skew: put against call implied volatility ──────────────────
+def downside_skew() -> dict:
+    """The dashboard's weekly NIFTY option skew (30-day, 25-delta put less call implied volatility,
+    from NSE F&O bhavcopies) over its three-year window. Only dates with both a skew and an
+    official Nifty 50 close count, as in the dashboard."""
+    from data.processors.nse_nifty_downside_skew import HISTORY_MONTHS, load_nifty_close_history, load_skew
+    daily, meta = load_skew()
+    nifty = load_nifty_close_history()
+    daily = daily.loc[daily.index.intersection(nifty.index)].sort_index()
+    last = daily.index[-1]
+    if (pd.Timestamp(date.today()) - last).days > 10:
+        raise ValueError(f"the latest matched skew, {last.date()}, is more than ten days old")
+    daily = daily.loc[daily.index >= last - pd.DateOffset(months=HISTORY_MONTHS)]
+    weekly = daily.groupby(daily.index.to_period("W-FRI"), sort=True).tail(1)
+    if len(weekly) < 140:
+        raise ValueError(f"only {len(weekly)} complete weeks of skew")
+    if not np.isfinite(weekly["downside_skew_pp"].to_numpy(dtype=float)).all():
+        raise ValueError("the skew has gaps")
+    return {"skew": payload(weekly["downside_skew_pp"], 4), "put": payload(weekly["put_iv_25_30d_pct"], 4),
+            "call": payload(weekly["call_iv_25_30d_pct"], 4), "months": HISTORY_MONTHS,
+            "method": meta.get("calculation_version")}
+
+
+# ── The rupee against its emerging-market peers ──────────────────────────────
+EM_PEERS = {"CNY": ("DEXCHUS", "Chinese yuan"), "KRW": ("DEXKOUS", "Korean won"), "TWD": ("DEXTAUS", "Taiwan dollar"),
+            "THB": ("DEXTHUS", "Thai baht"), "MYR": ("DEXMAUS", "Malaysian ringgit"), "BRL": ("DEXBZUS", "Brazilian real"),
+            "MXN": ("DEXMXUS", "Mexican peso"), "ZAR": ("DEXSFUS", "South African rand")}
+
+
+def rupee_peers() -> dict:
+    """Each currency's value in dollars (1 / units per dollar) from the Federal Reserve's H.10
+    noon rates on FRED, on the days every rate is published. The basket is the equal-weighted
+    geometric mean of the eight peers, so its change over any window is the average of theirs
+    in logs."""
+    fr = fred_client()
+    raw = {"INR": fr.fetch_series("DEXINUS", period_years=16)}
+    for c, (sid, _) in EM_PEERS.items():
+        raw[c] = fr.fetch_series(sid, period_years=16)
+    df = pd.DataFrame({c: pd.to_numeric(s, errors="coerce") for c, s in raw.items()}).dropna()
+    df.index = pd.to_datetime(df.index)
+    value = 1 / df
+    basket = np.exp(np.log(value[list(EM_PEERS)]).mean(axis=1))
+    t1 = df.index[-1]
+    j = df.index.searchsorted(t1 - pd.DateOffset(years=1))
+    y1 = {c: sig(100 * (value[c].iloc[-1] / value[c].iloc[j] - 1), 4) for c in ["INR", *EM_PEERS]}
+    return {"rupee": payload(thin(value["INR"]), 6), "basket": payload(thin(basket), 6), "per_usd": sig(df["INR"].iloc[-1], 6),
+            "peers": [{"code": c, "name": n} for c, (_, n) in EM_PEERS.items()],
+            "y1": y1, "y1_from": df.index[j].strftime("%Y-%m-%d")}
+
+
 # ── Public finances ──────────────────────────────────────────────────────────
 def public_finances() -> dict:
     import generate_india as gi
@@ -310,10 +470,31 @@ def public_finances() -> dict:
                      "fd_be": sig(be["Fiscal Deficit"].iloc[0] / 100_000, 4) if len(be) and pd.notna(be["Fiscal Deficit"].iloc[0]) else None}
     gst = load_gst_growth()
     interest, interest_months = load_interest_data()
-    return {"cag": years, "gst": [{"m": r.month, "gross": int(r.gross_gst_crore), "net": int(r.net_gst_crore),
+    return {"cag": years, "financing": deficit_financing(gi), "gst": [{"m": r.month, "gross": int(r.gross_gst_crore), "net": int(r.net_gst_crore),
                                    "gross_yoy": sig(r.gross_yoy, 4), "net_yoy": sig(r.net_yoy, 4)} for r in gst.itertuples()],
             "interest": [{"fy": r.fy, "status": r.status, "share": sig(r.interest_share, 4)} for r in interest.itertuples()],
             "interest_ytd": [{"m": r.month, "share": sig(r.interest_share, 4)} for r in interest_months.itertuples()]}
+
+
+def deficit_financing(gi) -> dict | None:
+    """How the latest fiscal year's deficit is financed, year to date at each month and in the Budget
+    Estimate, from the checked financing rows of the CGA monthly accounts (the dashboard's own groups).
+    A blank row within a group counts as zero: the load checks prove the rest add up to the total."""
+    fin = gi.load_cag_financing()
+    if fin.empty:
+        return None
+    fy = fin["FY"].max()
+    rows = fin[fin["FY"] == fy]
+    months = rows[~rows["Month"].isin(["BE", "RE"])]
+    months = months.iloc[sorted(range(len(months)), key=lambda i: gi._fiscal_sort_key(fy, months["Month"].iloc[i]))]
+    budget = rows[rows["Month"] == "BE"]
+
+    def one(r, label):
+        parts = [sig(sum(0.0 if pd.isna(r[c]) else float(r[c]) for c in cols) / 100_000, 4) for _, _, cols in gi.FINANCING_GROUPS]
+        return {"m": label, "parts": parts, "deficit": sig((float(r["fin_external"]) + float(r["fin_domestic"])) / 100_000, 4)}
+    return {"fy": fy, "groups": [g[0] for g in gi.FINANCING_GROUPS],
+            "months": [one(r, r["Month"].split("-")[0]) for _, r in months.iterrows()],
+            "budget": one(budget.iloc[0], "BE") if len(budget) else None}
 
 
 # ── Consumer confidence ──────────────────────────────────────────────────────
@@ -346,7 +527,6 @@ def main() -> None:
     attempt("iip_industries", iip_industries)
     attempt("gva", gva)
     attempt("investment", investment)
-    attempt("youth", youth)
     attempt("cpi_contrib", cpi_contributions)
     attempt("cpi_items", lambda: cpi_items(folder))
     attempt("expectations", expectations)
@@ -359,6 +539,11 @@ def main() -> None:
     attempt("valuations", valuations)
     attempt("rotation", lambda: rotation(folder))
     attempt("matrix", lambda: equity_matrix(folder))
+    attempt("bonds", bonds)
+    attempt("nifty_val", nifty_valuation)
+    attempt("drawdowns", drawdowns)
+    attempt("skew", downside_skew)
+    attempt("rupee_em", rupee_peers)
     attempt("fiscal", public_finances)
     attempt("consumer", lambda: consumers(folder))
     soe = folder / "soe.json"

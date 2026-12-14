@@ -53,6 +53,30 @@ def wordmark() -> tuple[str, str]:
     return viewbox, re.sub(r"\s+", " ", body).strip()
 
 
+def portrait() -> str | None:
+    """The author's photo for the About page: web/src/img/author.jpg, cropped to a
+    head-and-shoulders 4:5 portrait, resized and inlined as a data URI. The crop is
+    set in fractions of the photo, so a replacement photo framed the same way works."""
+    src = WEB / "src" / "img" / "author.jpg"
+    if not src.exists():
+        return None
+    import base64
+    import io
+
+    from PIL import Image, ImageOps
+
+    im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    w, h = im.size
+    cw = round(w * 0.78)
+    ch = min(round(cw * 5 / 4), h)
+    left = round((w - cw) * 0.48)
+    top = round(h * 0.05)
+    im = im.crop((left, top, left + cw, min(top + ch, h))).resize((400, 500), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=84, optimize=True, progressive=True)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
 def token_css() -> str:
     """CSS custom properties for both themes, straight from design/tokens.json."""
     tok = json.loads((ROOT / "design" / "tokens.json").read_text())
@@ -141,7 +165,7 @@ def weekly_page(data: dict) -> dict:
                      f"Markets, rates, credit, central banks and the world economy for the week to {long_date(friday)}: interactive charts from Monetaria."),
         standfirst=(content.get("standfirst") or "") if own else "",
         dateline=f"Week to Friday {long_date(friday)}", desk_name="Global", kicker="This week",
-        motto="Markets, central banks and the world economy, every Saturday",
+        motto="Independent research on global markets, central banks and the world economy",
         notes_title="How these figures are made",
         footnote="",
         search="Monetaria Global, a markets and world-economy research note with interactive charts of equities, Treasury and global yields, credit spreads, "
@@ -159,7 +183,7 @@ def india_page(data: dict) -> dict:
         description=f"Growth, inflation, money and liquidity, the rupee, equity markets, public finances and consumer "
                     f"confidence in India: interactive charts from official RBI, MoSPI, NSE and CAG data, {edition} edition.",
         standfirst="", dateline=f"{edition} edition", desk_name="India", kicker="India this month",
-        motto="Growth, prices, money, markets and public finances, every month",
+        motto="Independent research on India’s economy, markets and public finances",
         notes_title="Where these figures come from",
         footnote="",
         search="Monetaria India, a monthly research note on the Indian economy with interactive charts of PMI, industrial "
@@ -215,6 +239,8 @@ def main() -> None:
         for key, name in desk.get("extra", {}).items():
             if (WEB / "data" / name).exists():
                 data[key] = json.loads((WEB / "data" / name).read_text())
+        if desk["id"] == "about":
+            data["portrait"] = portrait()
         meta = builders[desk["id"]](data)
         page = template.render(
             desk=desk["id"], desks=available, desk_js="\n".join((WEB / "src" / "js" / f).read_text() for f in desk["js"]),

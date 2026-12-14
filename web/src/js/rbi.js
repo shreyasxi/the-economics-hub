@@ -5,7 +5,7 @@
    executive summary and the live test log. Every sentence that quotes a number
    is computed here from that data. */
 (() => {
-  const { h, esc, signed, num, P, fmtDate, fmtMonth, iso, segmented, line, bars, columns, placeTip, csv, MON } = MC;
+  const { h, esc, signed, num, P, fmtDate, fmtMonth, iso, segmented, line, bars, placeTip, csv, MON } = MC;
   const { MONTHS, word, cap, OfN, longDate, section, figure, chips } = PG;
   const D = PG.data();
   const C = D.cycles.slice().sort((a, b) => a.cycle < b.cycle ? -1 : 1);
@@ -14,7 +14,6 @@
 
   /* ── Words ───────────────────────────────────────── */
   const DOC = { res: 'Resolution', min: 'Minutes', gov: 'Governor’s Statement' };
-  const DOC_SHORT = { res: 'Resolution', min: 'Minutes', gov: 'Governor' };
   const DIM = {
     inflation_stance: ['Inflation concern', '−1 unconcerned · +1 alarmed', 'more alarmed', 'less concerned'],
     growth_stance: ['Growth assessment', '−1 worried about growth · +1 confident', 'more confident', 'more concerned'],
@@ -208,7 +207,128 @@
     grid.summary(`${cap(c.action)}${c.action === 'hold' ? '' : ' ' + Math.abs(c.bps) + ' bp'}, tone ${sg(c.score)}`);
   }
 
-  /* ── 02 What the language foretells ──────────────── */
+  /* ── 02 Follow the RBI ───────────────────────────── */
+  // Titles, dates and links read from rbi.org.in when the edition is built; the
+  // documents themselves stay on the RBI's site.
+  function follow() {
+    const R = D.follow;
+    if (!R || !R.releases) return;
+    const KIND = { policy: ['Policy and liquidity', '--s1'], reports: ['Reports and surveys', '--s2'], data: ['Data releases', '--s3'], rules: ['Regulation', '--s4'] };
+    const now = Date.now();
+    const days = d => Math.floor((now - P(d)) / 864e5);
+    const ago = d => { const n = days(d); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 45 ? `${n} days ago` : n < 548 ? `${Math.round(n / 30.44)} months ago` : `${num(n / 365.25, 1)} years ago`; };
+    const short = d => { const x = new Date(P(d)); return `${x.getUTCDate()} ${MON[x.getUTCMonth()]}`; };
+    const out = (label, url, cls) => safeUrl(url) ? `<a class="${cls || ''}" href="${esc(url)}" target="_blank" rel="noopener">${label}<span class="ext" aria-hidden="true">↗</span></a>` : '';
+    const nWord = (n, one, many) => `${n === 1 ? 'one' : n < 10 ? word(n) : num(n, 0)} ${n === 1 ? one : many}`;
+    const meet = C[N].cycle, since = r => r.date > meet;
+    const rel = R.releases, sp = R.speeches;
+
+    // The section's lede: what the RBI has put out since the latest meeting.
+    const after = rel.filter(since), spAfter = sp.filter(since);
+    const parts = [
+      spAfter.length && nWord(spAfter.length, 'speech', 'speeches'),
+      ...['reports', 'data', 'rules', 'policy'].map(k => { const n = after.filter(r => r.kind === k).length; return n && nWord(n, { reports: 'report or survey', data: 'data release', rules: 'regulatory notice', policy: 'policy or liquidity notice' }[k], { reports: 'reports and surveys', data: 'data releases', rules: 'regulatory notices', policy: 'policy and liquidity notices' }[k]); }),
+    ].filter(Boolean);
+    const newest = [...rel, ...sp].sort((a, b) => a.date < b.date ? 1 : -1)[0];
+    const lede = parts.length
+      ? `Since the policy meeting of ${longDate(T[N])}, the RBI has published ${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0]}. Titles and links are read from rbi.org.in each time this page is rebuilt; every document opens on the RBI’s own site.`
+      : `Nothing beyond routine operations has been published since the policy meeting of ${longDate(T[N])}. Titles and links are read from rbi.org.in each time this page is rebuilt.`;
+    const grid = section('follow', 'Follow the RBI', lede, newest ? `Latest ${short(newest.date)}` : '');
+
+    // Flagship publications.
+    const fl = (R.flagships || []).slice();
+    if (fl.length) {
+      const NAME = { mpr: 'the Monetary Policy Report', fsr: 'the Financial Stability Report', bulletin: 'the Bulletin', annual: 'the Annual Report', surveys: 'the forward-looking surveys', bop: 'the balance of payments', banking: 'the Trend and Progress report', states: 'State Finances' };
+      const WHAT = { mpr: 'the forecasts and analysis behind the rate decisions', fsr: 'risks to the banks, markets and the wider financial system', bulletin: 'opens with the RBI staff’s State of the Economy', annual: 'the RBI’s year: its balance sheet, policy record and agenda', surveys: 'consumer confidence, households’ inflation expectations and the business outlook', bop: 'the current account, capital flows and reserves', banking: 'the condition of India’s banks, in depth', states: 'the states’ budgets, deficits and debt' };
+      const recent = fl.filter(f => days(f.date) <= 31).sort((a, b) => a.date < b.date ? 1 : -1);
+      const names = recent.map(f => NAME[f.id] || f.name);
+      const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+      const top = fl.slice().sort((a, b) => a.date < b.date ? 1 : -1)[0];
+      const S = figure(grid, {
+        span: 'c12', title: recent.length ? `${cap(recent.length === 1 ? 'one' : word(recent.length))} of the RBI’s ${word(fl.length)} flagship publications came out in the past month: ${list}`
+          : `None of the RBI’s ${word(fl.length)} flagship publications came out in the past month; the latest was ${NAME[top.id] || top.name}, on ${longDate(P(top.date))}`,
+        sub: 'The publications that set out how the RBI reads the economy, each with its latest edition and the RBI’s schedule for it; <b>New</b> marks one out in the past 14 days.<br>' +
+          fl.map(f => `<b>${esc(f.name)}</b>: ${WHAT[f.id] || ''}.`).join('<br>'),
+        source: 'Reserve Bank of India: press releases and publications',
+        csv: () => csv('rbi-flagship-publications', ['publication', 'edition', 'released', 'schedule', 'page', 'pdf'], fl.map(f => [f.name, f.edition || '', f.date, f.cadence, f.url, f.pdf || ''])),
+      });
+      const shelf = h('div', { class: 'rf-shelf' }, S.plot);
+      shelf.innerHTML = fl.map(f => {
+        const fresh = days(f.date) <= 14;
+        return `<article class="rf-card${fresh ? ' fresh' : ''}">
+          <p class="rf-cad">${esc(f.cadence)}</p>
+          <h4 class="rf-name">${safeUrl(f.url) ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>` : esc(f.name)}</h4>
+          <p class="rf-ed">${fresh ? '<span class="rf-new">New</span>' : ''}${esc(f.edition ? f.edition + ' edition' : fmtMonth(P(f.date)) + ' round')}</p>
+          <p class="rf-when"><b>${fmtDate(P(f.date))}</b><span>${ago(f.date)}</span></p>
+          ${f.pdf ? `<p class="rf-links">${out('PDF', f.pdf, 'rf-l')}</p>` : ''}
+        </article>`;
+      }).join('');
+    }
+
+    // Press releases worth reading.
+    const A = figure(grid, {
+      span: 'c7', title: `Of the ${num(R.releases_seen, 0)} press releases the RBI issued in the past year, ${num(rel.length, 0)} are worth reading; the rest are routine auctions and operations`,
+      sub: 'Each press release is sorted by its title. <b>Policy and liquidity</b>: policy statements, minutes, open market operations, swaps and liquidity measures. <b>Reports and surveys</b>: the Bulletin, the flagship reports, surveys and working papers. <b>Data releases</b>: balance of payments, external debt, bank credit, money supply, lending rates and the like. <b>Regulation</b>: directions, drafts for comment and frameworks. Left out: daily market operations, auctions and their results, penalties, licences and co-operative bank notices.',
+      source: 'Reserve Bank of India, press releases',
+      csv: () => csv('rbi-press-releases', ['date', 'kind', 'title', 'page', 'pdf'], rel.map(r => [r.date, KIND[r.kind][0], r.title, r.url, r.pdf || ''])),
+    });
+    let kind = 'all', query = '', shown = 12;
+    const tools = h('div', { class: 'rf-tools' }, A.controls);
+    const kinds = [['all', 'All', rel.length], ...Object.entries(KIND).map(([k, [name]]) => [k, name.split(' ')[0], rel.filter(r => r.kind === k).length])];
+    const seg = segmented(tools, kinds.map(([k, name, n]) => [k, `${name} ${n}`]), kind, k => { kind = k; shown = 12; draw(); }, 'Kind of release');
+    // Counts drop on phones (.lw), so the five buttons fit on one line.
+    [...seg.querySelectorAll('button')].forEach((b, i) => { b.innerHTML = `${kinds[i][1]}<span class="lw"> ${kinds[i][2]}</span>`; });
+    const search = h('input', { class: 'rf-search', type: 'search', placeholder: 'Search titles', 'aria-label': 'Search press release titles' }, tools);
+    search.addEventListener('input', () => { query = search.value.trim().toLowerCase(); shown = 12; draw(); });
+    const list = h('ol', { class: 'rf-feed' }, A.plot);
+    const more = h('button', { class: 'rf-more', type: 'button' }, A.plot);
+    more.addEventListener('click', () => { shown += 12; draw(); });
+    function draw() {
+      const rows = rel.filter(r => (kind === 'all' || r.kind === kind) && (!query || r.title.toLowerCase().includes(query)));
+      let month = '';
+      list.innerHTML = rows.slice(0, shown).map(r => {
+        const m = fmtMonth(P(r.date)), headRow = m !== month ? `<li class="rf-month">${m}</li>` : '';
+        month = m;
+        const [name, col] = KIND[r.kind];
+        return `${headRow}<li class="rf-item"><time datetime="${r.date}">${short(r.date)}</time><div>
+          ${out(esc(r.title), r.url, 'rf-t')}
+          <span class="rf-meta"><i style="--c:var(${col})"></i>${name}${since(r) ? '<em>Since the meeting</em>' : ''}${r.pdf ? out(`PDF${r.kb ? ' · ' + (r.kb >= 1000 ? num(r.kb / 1024, 1) + ' MB' : r.kb + ' KB') : ''}`, r.pdf, 'rf-pdf') : ''}</span></div></li>`;
+      }).join('') || '<li class="rf-none">No release matches.</li>';
+      const left = rows.length - shown;
+      more.hidden = left <= 0;
+      more.textContent = `Show ${Math.min(12, left)} more of ${left}`;
+    }
+    draw();
+
+    // Speeches.
+    const yr = sp.filter(s => days(s.date) <= 365), gov = yr.filter(s => s.role === 'Governor');
+    const lastGov = sp.find(s => s.role === 'Governor');
+    const B = figure(grid, {
+      span: 'c5', title: `The Governor gave ${gov.length < 10 ? word(gov.length) : gov.length} of the RBI’s ${yr.length} speeches in the past year${lastGov ? `, the latest on ${short(lastGov.date)}` : ''}`,
+      sub: 'Speeches by the Governor and Deputy Governors, newest first. Speakers, roles and occasions are read from each speech’s title; where the title does not name them, the page shows only what it does.',
+      source: 'Reserve Bank of India, speeches',
+      csv: () => csv('rbi-speeches', ['date', 'speaker', 'role', 'title', 'occasion', 'page', 'pdf'], sp.map(s => [s.date, s.who || '', s.role || '', s.title, s.at || '', s.url, s.pdf || ''])),
+    });
+    let who = 'all', shownS = 8;
+    segmented(B.controls, [['all', 'All'], ['Governor', 'Governor'], ['Deputy Governor', 'Deputy Governors']], who, k => { who = k; shownS = 8; drawS(); }, 'Speaker');
+    const slist = h('ol', { class: 'rf-talks' }, B.plot);
+    const smore = h('button', { class: 'rf-more', type: 'button' }, B.plot);
+    smore.addEventListener('click', () => { shownS += 8; drawS(); });
+    function drawS() {
+      const rows = sp.filter(s => who === 'all' || s.role === who);
+      slist.innerHTML = rows.slice(0, shownS).map(s => `<li class="${s.role === 'Governor' ? 'gov' : ''}">
+        <time datetime="${s.date}">${fmtDate(P(s.date))}</time>
+        ${out(esc(s.title), s.url, 'rf-t')}
+        <span class="rf-who">${s.who ? `<b>${esc(s.who)}</b>${s.role ? ', ' + esc(s.role) : ''}` : s.role ? `<b>${esc(s.role)}</b>` : ''}${s.at ? `<span> · ${esc(s.at)}</span>` : ''}</span>
+      </li>`).join('') || '<li class="rf-none">No speech matches.</li>';
+      const left = rows.length - shownS;
+      smore.hidden = left <= 0;
+      smore.textContent = `Show ${Math.min(8, left)} more of ${left}`;
+    }
+    drawS();
+  }
+
+  /* ── 03 What the language foretells ──────────────── */
   const ACT = [{ k: 'hike', name: 'Hike', color: '--s4', text: '--paper' }, { k: 'hold', name: 'Hold', color: '--c1', text: '--ink' }, { k: 'cut', name: 'Cut', color: '--s3', text: '--paper' }];
   // Meetings where the policy rate turned: the first move against the direction of the last one.
   const pivots = (() => {
@@ -224,7 +344,6 @@
     });
     return out;
   })();
-  const minority = c => c.vote ? +String(c.vote).split(/[–-]/)[1] : null;
 
   function splitBars(root, rows) {
     const box = h('div', { class: 'split' }, root);
@@ -293,52 +412,11 @@
       tip: `<b>${cap(C[x.i].action)} of ${Math.abs(C[x.i].bps)} bp, ${fmtDate(T[x.i])}</b>` + kv('Tone turned', x.lead ? `${meetingName(C[x.j])} (${sg(C[x.j].score)})` : 'at the same meeting') + (x.lead ? kv('Lead', `${x.lead} meeting${x.lead > 1 ? 's' : ''}, about ${months(x)} month${months(x) === 1 ? '' : 's'}`) : '') + kv('Tone at the pivot', sg(C[x.i].score)),
     })));
 
-    /* C. Real repo rate on the MPC's own inflation projection. */
-    const k0 = C.findIndex(x => x.facts && x.facts.cpi);
-    if (k0 >= 0) {
-      const R = C.slice(k0), rv = R.map(x => x.facts && x.facts.cpi ? +(x.repo - x.facts.cpi.v).toFixed(2) : null);
-      const iL = rv.length - 1, xNow = rv[iL];
-      const back = rv.slice(Math.max(0, iL - 6), iL), pk = Math.max(...back.filter(v => v != null)), pkI = Math.max(0, iL - 6) + back.indexOf(pk);
-      const hikesSince = R.slice(pkI + 1).filter(x => x.action === 'hike').length;
-      const missing = R.filter((x, i) => rv[i] == null).length;
-      const D_ = figure(grid, {
-        span: 'c6', title: pk - xNow >= 0.5 ? `On the MPC’s own forecast, the real repo rate is ${num(xNow, 2)}%, down from ${num(pk, 2)}% in ${meetingName(R[pkI])}${hikesSince ? ` despite ${word(hikesSince)} hike${hikesSince > 1 ? 's' : ''}` : ''}` : `On the MPC’s own forecast, the real repo rate is ${num(xNow, 2)}%`,
-        sub: `The repo rate minus the MPC’s projection of consumer-price inflation for the current fiscal year, at each meeting: the real rate policy intends, on its own numbers. The line is the repo rate.${missing ? ` Blank where the meeting’s projection is not in the archive (${missing} meeting${missing > 1 ? 's' : ''}).` : ''}`,
-        source: 'RBI monetary policy statements; RBI Sentinel',
-        csv: () => csv('rbi-ex-ante-real-repo', ['meeting', 'repo_pct', 'cpi_projection_pct', 'fiscal_year', 'real_repo_pct'], R.map((x, i) => [x.cycle, x.repo, x.facts && x.facts.cpi ? x.facts.cpi.v : '', x.facts && x.facts.cpi ? x.facts.cpi.fy : '', rv[i] ?? ''])),
-      });
-      columns(D_.plot, {
-        cats: R.map((x, i) => ({ label: i === 0 || new Date(P(x.cycle)).getUTCFullYear() !== new Date(P(R[i - 1].cycle)).getUTCFullYear() ? String(new Date(P(x.cycle)).getUTCFullYear()) : '', tip: `Meeting of ${fmtDate(P(x.cycle))}` + (x.facts && x.facts.cpi ? ` · CPI projection ${num(x.facts.cpi.v, 1)}% (${fyShort(x.facts.cpi.fy)})` : '') })),
-        series: [{ name: 'Real repo rate', v: rv }], sign: ['--s1', '--s2'], signNames: ['Real repo rate above zero', 'Below zero'],
-        overlay: [{ name: 'Repo rate', color: '--s4', kind: 'line', v: R.map(x => x.repo) }], legendOverlay: true,
-        fmt: v => num(v, 2) + '%', yfmt: v => v + '%', tick: (i, cs) => cs[i].label && !cs.slice(Math.max(0, i - 3), i).some(x => x.label) ? cs[i].label : null,
-      });
-    }
-
-    /* D. Dissent, and whether it has told anything about the next move. */
-    const mins = C.map(minority);
-    const after = (f) => { let n = 0, m = 0; for (let i = 0; i < N; i++) if (mins[i] != null && f(mins[i])) { n++; if (C[i + 1].action !== 'hold') m++; } return [m, n]; };
-    const [ms, ns] = after(v => v > 0), [mu, nu] = after(v => v === 0);
-    const split = mins.filter(v => v > 0).length, last12 = mins.slice(-12).filter(v => v > 0).length;
-    const ps = ms / ns * 100, pu = mu / nu * 100, alike = Math.abs(ps - pu) < 10;
-    const E = figure(grid, {
-      span: 'c6', title: alike ? `A split vote has not signalled a move: rates changed at the next meeting ${num(ps, 0)}% of the time after one, ${num(pu, 0)}% after a unanimous vote` : `Rates changed at the next meeting ${num(ps, 0)}% of the time after a split vote, against ${num(pu, 0)}% after a unanimous one`,
-      sub: `Dissenting votes on the repo decision at each meeting, out of six. The MPC split at ${split} of ${C.length} meetings, ${last12} of the last 12. The Minutes say which way each dissenter leaned; the vote count alone does not.`,
-      source: 'RBI monetary policy resolutions; RBI Sentinel',
-      csv: () => csv('rbi-mpc-dissent', ['meeting', 'vote', 'dissenting_votes', 'decision', 'next_decision'], C.map((x, i) => [x.cycle, x.vote || '', mins[i] ?? '', x.action, i < N ? C[i + 1].action : ''])),
-    });
-    columns(E.plot, {
-      cats: C.map((x, i) => ({ label: i === 0 || new Date(T[i]).getUTCFullYear() !== new Date(T[i - 1]).getUTCFullYear() ? String(new Date(T[i]).getUTCFullYear()) : '', tip: `Meeting of ${fmtDate(T[i])}: ${x.action === 'hold' ? 'hold' : x.action + ' ' + Math.abs(x.bps) + ' bp'}${x.vote ? ', ' + x.vote : ''}` })),
-      series: [{ name: 'Dissenting votes', color: '--s6', v: mins }],
-      fmt: v => `${v} dissent${v === 1 ? '' : 's'}`, yfmt: v => Number.isInteger(v) ? String(v) : '', tick: (i, cs, every) => cs[i].label && (i === 0 || every < 3 || new Date(T[i]).getUTCFullYear() % 2 === 0) ? cs[i].label : null,
-      height: W => Math.round(Math.max(220, Math.min(300, W * 0.5))),
-    });
-
     grid.note(`<b>After a ${cur ? now : 'hawkish'} meeting the RBI’s next move was ${now === 'dovish' ? 'a cut or a hold' : 'a hike or a hold'} ${now === 'dovish' ? dove.cut + dove.hold : hawk.hike + hawk.hold} times in ${now === 'dovish' ? nD : nH}</b>, and the tone turned before the rate at ${word(early)} of ${word(pivots.length)} pivots. A record, not a forecast: ${pairs.length} meetings is a short history.`);
     grid.summary(`Next move against the tone: ${against} of ${pairs.length}`);
   }
 
-  /* ── 03 Tone over time ───────────────────────────── */
+  /* ── 04 Tone over time ───────────────────────────── */
   function history() {
     const grid = section('tone', 'Tone and rates since 2016', '', '');
     const sc = C.filter(c => c.score != null), st = sc.map(c => P(c.cycle)), sv = sc.map(c => c.score);
@@ -354,7 +432,9 @@
     C.forEach((c, i) => { if (i) { repoT.push(T[i] - 1); repoV.push(C[i - 1].repo); } repoT.push(T[i]); repoV.push(c.repo); });
     const byT = new Map(T.map((t, i) => [t, C[i]]));
     const L = line(F.plot, {
-      range: '5Y', aria: 'RBI Sentinel tone and the repo rate', height: W => Math.round(Math.max(360, Math.min(470, W * 0.8))),
+      range: '5Y', aria: 'RBI Sentinel tone and the repo rate',
+      // Beside the two stacked sub-dimension figures, the chart grows to their height.
+      height: W => innerWidth > 900 ? Math.round(Math.max(470, Math.min(720, W * 1.12))) : Math.round(Math.max(360, Math.min(470, W * 0.8))),
       endLabel: (r, q, f0, small, p) => `${small ? r.short || r.name : r.name} ${p.fmt(q)}`,
       tipNote: null,
       tipfmt: (v, raw, p) => p.fmt(v),
@@ -366,26 +446,10 @@
     });
     segmented(F.controls, [['3Y', '3Y'], ['5Y', '5Y'], ['MAX', 'Since 2016']], '5Y', k => L.setRange(k), 'Range');
     h('div', { class: 'ckey' }, F.controls).innerHTML = '<span><i class="dot" style="--c:var(--s4)"></i>Meeting with a hike</span><span><i class="dot" style="--c:var(--s3)"></i>Meeting with a cut</span>';
-    const dimNote = dimLatest(grid);
+    const side = h('div', { class: 'c5 fstack' }, grid);
+    const dimNote = dimLatest(side);
+    dimHistory(side);
 
-    // By document.
-    const docSeries = ['res', 'min', 'gov'].map((k, j) => {
-      const rows = C.map((c, i) => [T[i], c[k]]).filter(x => x[1] != null);
-      return { id: k, name: DOC_SHORT[k], t: rows.map(x => x[0]), v: rows.map(x => x[1]), color: ['--s1', '--s2', '--s3'][j] };
-    });
-    const gaps = C.filter(c => c.res != null && c.gov != null).map(c => Math.abs(c.res - c.gov));
-    const avgGap = gaps.reduce((a, b) => a + b, 0) / gaps.length;
-    const G = figure(grid, {
-      span: 'c6', title: `The Resolution and the Governor’s Statement differ by ${num(avgGap, 2)} points on average; the Minutes carry the most weight`,
-      sub: 'Tone of each document at every meeting. The Minutes, published about two weeks after the decision, record each member’s view and often read differently from the Resolution.',
-      source: 'RBI; RBI Sentinel',
-      csv: () => csv('rbi-sentinel-documents', ['meeting', 'resolution', 'minutes', 'governor'], C.map(c => [c.cycle, c.res, c.min, c.gov])),
-    });
-    const L2 = line(G.plot, { range: '3Y', aria: 'Tone by document', legend: false, endLabel: (r, q, f0, small, p) => `${r.name} ${p.fmt(q)}`,
-      panels: [{ fmt: sg, yfmt: v => num(v, 1), base: 0, series: docSeries }] });
-    segmented(G.controls, [['3Y', '3Y'], ['5Y', '5Y'], ['MAX', 'Since 2016']], '3Y', k => L2.setRange(k), 'Range');
-    chips(G.controls, docSeries.map(r => ({ id: r.id, name: r.name, color: r.color })), (id, on) => L2.toggle(id, on));
-    dimHistory(grid);
     const hikes = C.filter(c => c.action === 'hike').length, cuts = C.filter(c => c.action === 'cut').length, holds = C.length - hikes - cuts;
     grid.note(`<b>${C.length} meetings since ${meetingName(C[0])}</b>: ${hikes} hikes, ${cuts} cuts and ${holds} holds. ${dimNote}`);
     grid.summary(`${C.length} meetings scored`);
@@ -430,7 +494,7 @@
     chips(G.controls, series.map(r => ({ id: r.id, name: r.name, color: r.color, off: off.includes(r.id) })), (id, on) => L.toggle(id, on));
   }
 
-  /* ── 04 Archive ──────────────────────────────────── */
+  /* ── 05 Archive ──────────────────────────────────── */
   function archive() {
     const grid = section('archive', 'Archive of every meeting', '', '');
     const years = [...new Set(C.map(c => c.cycle.slice(0, 4)))];
@@ -495,7 +559,7 @@
     grid.summary(`${C.length} meetings since ${new Date(T[0]).getUTCFullYear()}`);
   }
 
-  /* ── 05 Live test ────────────────────────────────── */
+  /* ── 06 Live test ────────────────────────────────── */
   function live() {
     const rows = D.live || [];
     if (!rows.length) return;
@@ -527,6 +591,8 @@
       'The five sub-dimensions are scored on the same −1 to +1 scale and weighted across documents in the same way.',
       'Decisions, votes, stances, projections and the next meeting date are read from the documents by pattern matching. Where a pattern does not match, the page shows a dash rather than a guess.',
       'The executive summary and takeaways are the ones stored when each meeting was scored; the takeaways are assembled from stored facts and scores.',
+      'Follow the RBI is read from rbi.org.in each time this page is rebuilt (every weekday evening and on Saturdays): the press-release and speech archives for this year and last, and the Monetary Policy Report’s page. Only titles, dates and links are kept; each document opens on the RBI’s site.',
+      'Press releases are sorted by their titles into four kinds. Daily market operations, auctions and their results, penalties, licences and co-operative bank notices are left out as routine. Each flagship card shows the newest edition found; speakers and occasions are read from each speech’s title.',
       'Scores are quantitative estimates for research. They are not investment advice.',
     ], D.problems);
   }
@@ -535,6 +601,7 @@
   lead();
   keyFigures();
   latest();
+  follow();
   signals();
   history();
   archive();

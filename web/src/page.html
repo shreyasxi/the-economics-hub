@@ -65,11 +65,10 @@
     <div class="kfigs" id="kfigs" aria-label="Key figures"></div>
     <div id="sections"></div>
     {% if notes_title %}<div class="method" id="notes">
-      <div class="secnum">Notes</div>
-      <div>
-        <h2>{{ notes_title }}</h2>
+      <details class="mdet" id="method-box">
+        <summary><h2>{{ notes_title }}</h2><span class="mtog"><span class="mshow">Show</span><span class="mhide">Hide</span> <span id="method-count"></span> notes<i aria-hidden="true"></i></span></summary>
         <ol id="method-list"></ol>
-      </div>
+      </details>
     </div>{% endif %}
   </div>
 </main>
