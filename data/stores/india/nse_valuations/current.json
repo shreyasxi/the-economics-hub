@@ -126,27 +126,36 @@
   },
   "attempts": [
     {
-      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_13122026.csv",
-      "requested_date": "2026-12-13",
-      "retrieved_at": "2026-12-12T23:38:19.041180+00:00",
+      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_14122026.csv",
+      "requested_date": "2026-12-14",
+      "retrieved_at": "2026-12-14T10:55:06.173135+00:00",
       "http_status": 404,
       "content_type": "text/html;charset=UTF-8",
-      "sha256": "6ab6fa15c0097a6bf3726c4b638d63d09dad9ee9e9d1e0dea298f4345bd29d26",
+      "sha256": "9672dcc059a6e425543542cd21e78b9254df91b9886b6edd48894bd2acf1594a",
+      "outcome": "archive_not_found"
+    },
+    {
+      "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_13122026.csv",
+      "requested_date": "2026-12-13",
+      "retrieved_at": "2026-12-14T10:55:06.609821+00:00",
+      "http_status": 404,
+      "content_type": "text/html;charset=UTF-8",
+      "sha256": "9672dcc059a6e425543542cd21e78b9254df91b9886b6edd48894bd2acf1594a",
       "outcome": "archive_not_found"
     },
     {
       "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_12122026.csv",
       "requested_date": "2026-12-12",
-      "retrieved_at": "2026-12-12T23:38:19.380366+00:00",
+      "retrieved_at": "2026-12-14T10:55:06.940042+00:00",
       "http_status": 404,
       "content_type": "text/html;charset=UTF-8",
-      "sha256": "6ab6fa15c0097a6bf3726c4b638d63d09dad9ee9e9d1e0dea298f4345bd29d26",
+      "sha256": "9672dcc059a6e425543542cd21e78b9254df91b9886b6edd48894bd2acf1594a",
       "outcome": "archive_not_found"
     },
     {
       "source_url": "https://archives.nseindia.com/content/indices/ind_close_all_11122026.csv",
       "requested_date": "2026-12-11",
-      "retrieved_at": "2026-12-12T23:38:19.661928+00:00",
+      "retrieved_at": "2026-12-14T10:55:07.269815+00:00",
       "http_status": 200,
       "content_type": "text/csv",
       "sha256": "00382710d3edf87016067e86d225550ba6c8c8bd15ea0162728f476bfcace8a3",

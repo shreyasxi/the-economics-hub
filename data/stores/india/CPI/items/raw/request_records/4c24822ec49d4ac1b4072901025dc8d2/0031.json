@@ -1,0 +1,21 @@
+{
+  "http_status": 200,
+  "kind": "api",
+  "observation_months": [
+    "2026-10"
+  ],
+  "query": {
+    "Format": "JSON",
+    "base_year": "2024",
+    "limit": 100,
+    "month_code": 10,
+    "page": 1,
+    "sector_code": 3,
+    "series": "Current",
+    "state_code": 1,
+    "year": "2026"
+  },
+  "retrieved_at_utc": "2026-12-14T10:57:04.350524+00:00",
+  "sha256": "c3a0906630c06e6af30d9da088449a6c21bb2c2ddd11bb115b44ee61e2fa9049",
+  "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+}

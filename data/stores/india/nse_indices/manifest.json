@@ -3,12 +3,12 @@
   "source_url": "https://www.niftyindices.com/reports/historical-data",
   "index_variant": "price return; excludes dividends",
   "requested_start": "2016-10-04",
-  "requested_end": "2026-12-12",
+  "requested_end": "2026-12-13",
   "base_date": "2016-10-04",
   "last_date": "2026-12-11",
   "matched_dates": 2526,
   "unmatched_dates": [],
-  "imported_at": "2026-12-12T23:34:47.687392+00:00",
+  "imported_at": "2026-12-14T10:51:40.555652+00:00",
   "sources": [
     {
       "role": "smallcap",
@@ -1570,12 +1570,10 @@
     }
   ],
   "refresh": {
-    "started_at": "2026-12-12T23:34:40.750605+00:00",
-    "requested_start": "2026-11-25",
-    "requested_end": "2026-12-12",
+    "started_at": "2026-12-14T10:51:34.902024+00:00",
+    "requested_start": "2026-11-27",
+    "requested_end": "2026-12-13",
     "received_dates": [
-      "2026-11-25",
-      "2026-11-26",
       "2026-11-27",
       "2026-11-30",
       "2026-12-01",
@@ -1593,7 +1591,8 @@
       "2026-11-29",
       "2026-12-05",
       "2026-12-06",
-      "2026-12-12"
+      "2026-12-12",
+      "2026-12-13"
     ],
     "status": "validated_with_unavailable_reports",
     "unresolved_report_dates": [
@@ -1624,7 +1623,8 @@
       "2026-11-29",
       "2026-12-05",
       "2026-12-06",
-      "2026-12-12"
+      "2026-12-12",
+      "2026-12-13"
     ]
   },
   "signal_path": "signals/9e8ccbed6cbb28245baee2d596b75a93c3154a128029dcbf27a194ac1406106e.csv",
