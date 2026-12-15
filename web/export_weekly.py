@@ -602,8 +602,9 @@ def cftc(dataset: str, codes: list[str], fields: list[str]) -> pd.DataFrame:
 
 
 def liquidity(data: dict, yf, fr) -> None:
-    """US net liquidity against the S&P 500, dollar-funding stress (Fed swap lines and the
-    New York Fed's repo operations), the repo rate against interest on reserves, and
+    """US net liquidity against the S&P 500, bank reserves against Fedwire payments, the
+    repo and fed funds rates against interest on reserves, dollar-funding stress (Fed swap
+    lines and the New York Fed's repo operations), the volume of Treasury repo, and
     speculative positioning from the CFTC's Commitments of Traders."""
     print("Liquidity, funding and positioning")
     import requests
@@ -656,14 +657,47 @@ def liquidity(data: dict, yf, fr) -> None:
     except Exception as e:  # noqa: BLE001
         problems.append(f"New York Fed repo operations: {e}; the repo chart is left out")
 
-    # SOFR less the interest rate on reserve balances (IOER before IORB replaced it on 29 July 2021).
-    sofr, iorb, ioer = fred(fr, "SOFR", 10), fred(fr, "IORB", 10), fred(fr, "IOER", 10)
-    if sofr is not None and iorb is not None and ioer is not None:
+    # Bank reserves at the Fed: the weekly level, and each month's average as a share of the
+    # average day's Fedwire Funds payments, from January 2015, the first month Fedwire publishes.
+    res = fred(fr, "WRESBAL", 13)
+    try:
+        if res is None:
+            raise ValueError("FRED WRESBAL is missing")
+        from charts.world_charts.banking_liquidity import weighted_monthly_reserves
+        from data.fetchers.fedwire import fetch_monthly
+        pay = fetch_monthly()
+        if (pd.Timestamp(TODAY) - pay.index[-1].end_time.normalize()).days > 80:
+            raise ValueError(f"Fedwire's latest month is {pay.index[-1]}, too old to publish")
+        mon = weighted_monthly_reserves(res[res.index.dayofweek == 2])
+        ratio = (100 * mon / pay).dropna().sort_index()
+        # The Fed's own published readings: a gap above 2 points means the method has drifted.
+        for month, expected in (("2022-06", 75), ("2025-03", 71)):
+            got = ratio.get(pd.Period(month, freq="M"))
+            if got is not None and abs(got - expected) > 2:
+                raise ValueError(f"{month} reads {got:.1f}%, against the Fed's {expected}%")
+        ratio.index = ratio.index.to_timestamp(how="end").normalize()
+        level = res[res.index >= ratio.index[0] - pd.DateOffset(months=1)] / 1e6       # US$ trillion
+        out["reserves"] = {"source": "FRED WRESBAL (Federal Reserve H.4.1); Federal Reserve Financial Services, Fedwire Funds monthly statistics",
+                           "level": payload(level, 5), "ratio": payload(ratio, 4)}
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"Bank reserves: {e}; the reserves chart is left out")
+
+    # SOFR and the fed funds rate less the interest rate on reserve balances (IOER before IORB
+    # replaced it on 29 July 2021), each day, from SOFR's first day in April 2018.
+    sofr, effr, iorb, ioer = fred(fr, "SOFR", 10), fred(fr, "EFFR", 10), fred(fr, "IORB", 10), fred(fr, "IOER", 10)
+    if sofr is not None and effr is not None and iorb is not None and ioer is not None:
         ior = pd.concat([ioer[ioer.index < iorb.index[0]], iorb])
         spread = ((sofr - ior.reindex(sofr.index)) * 100).dropna().round(1)
-        out["sofr_iorb"] = {"source": "FRED SOFR, IORB, IOER", "iorb_start": iorb.index[0].strftime("%Y-%m-%d"), **payload(spread, 4)}
+        fspread = ((effr - ior.reindex(effr.index)) * 100).dropna().round(1)
+        out["sofr_iorb"] = {"source": "FRED SOFR, EFFR, IORB, IOER", "iorb_start": iorb.index[0].strftime("%Y-%m-%d"), **payload(spread, 4)}
+        out["effr_iorb"] = payload(fspread[fspread.index >= spread.index[0]], 4)
     else:
-        problems.append("SOFR less IORB: a FRED series is missing; the chart is left out")
+        problems.append("SOFR and EFFR less IORB: a FRED series is missing; the chart is left out")
+
+    # The daily volume of overnight Treasury repo behind SOFR, US$ billion.
+    vol = fred(fr, "SOFRVOL", 10)
+    if vol is not None:
+        out["repo_volume"] = {"source": "FRED SOFRVOL (Federal Reserve Bank of New York)", **payload(vol, 5)}
 
     # Commitments of Traders: net positions as a share of open interest, and their 3-year z-scores.
     try:

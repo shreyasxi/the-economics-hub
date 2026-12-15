@@ -7,10 +7,24 @@
 <meta name="claude:search" content="{{ search }}">
 <meta name="description" content="{{ description }}">
 <meta name="author" content="{{ author }}">
-<meta property="og:type" content="article">
+<link rel="canonical" href="{{ url }}">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Monetaria">
-<meta property="og:title" content="{{ headline }}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:title" content="{{ share_title }}">
 <meta property="og:description" content="{{ description }}">
+{% if image %}<meta property="og:image" content="{{ image }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ image_alt }}">
+<meta name="twitter:image:alt" content="{{ image_alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ image }}">
+{% else %}<meta name="twitter:card" content="summary">
+{% endif %}<meta name="twitter:title" content="{{ share_title }}">
+<meta name="twitter:description" content="{{ description }}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +54,7 @@
 </header>
 <main id="top">
   <div class="wrap">
-    <div class="plate" id="plate">
+    {% if masthead %}<div class="plate" id="plate">
       <div class="nameplate">
         <p class="title">Monetaria</p>
         <div class="np-r">
@@ -50,10 +64,10 @@
       </div>
       <div class="rules"></div>
       <div class="dateline"><span id="dl-left">{{ dateline }}</span><span>{{ desk_name }}</span></div>
-    </div>
-    <div class="lead" id="lead">
+    </div>{% endif %}
+    <div class="lead{% if not masthead %} bare{% endif %}" id="lead">
       <div>
-        <p class="kicker">{{ kicker }}</p>
+        {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
         <h1 id="headline">{{ headline }}</h1>
         <p class="standfirst">{{ standfirst }}</p>
       </div>

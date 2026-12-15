@@ -7,8 +7,10 @@ already reads, so the two sites say the same thing:
   the grouped data sources;
 - config/analysis.py: the Substack address and the pinned essays;
 - data/processors/substack.py: the newsletter's posts, read from Substack's
-  public archive (or its feed). If Substack cannot be reached the page still
-  builds, with links to the newsletter and no essay cards.
+  public archive (or its feed). Substack refuses GitHub's servers, so each
+  successful read is saved to web/src/newsletter.json, which is committed; a
+  run that cannot reach Substack uses that saved list. With neither, the page
+  still builds, with links to the newsletter and no essay cards.
 
     PYTHONPATH=. .venv/bin/python web/export_about.py
 """
@@ -37,9 +39,24 @@ METHOD_NAMES = {
 }
 
 
+# Substack refuses GitHub's servers (403 on the archive and the feed alike), so the
+# workflow cannot read the posts itself. Whenever a run can, the list is saved here and
+# committed; a run that cannot uses the last saved list instead of showing no essays.
+SAVED = WEB / "src" / "newsletter.json"
+
+
 def essays() -> dict:
     base = analysis.SUBSTACK_URL.rstrip("/")
     posts, problem = substack.fetch_posts(base)
+    if posts:
+        saved = [{**p, "date": p["date"].isoformat()} for p in posts]
+        if not SAVED.exists() or json.loads(SAVED.read_text()) != saved:
+            SAVED.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n")
+            print(f"Saved {len(saved)} posts to {SAVED.relative_to(ROOT)}: commit it so the live site has them")
+    elif SAVED.exists():
+        posts = [{**p, "date": date.fromisoformat(p["date"])} for p in json.loads(SAVED.read_text())]
+        print(f"Substack: {problem}; using the {len(posts)} posts saved in {SAVED.relative_to(ROOT)}")
+        problem = None
     cards = substack.shelf(posts, analysis.PINNED, date.today(), analysis.NEW_FOR_DAYS) if posts else []
     return {
         "url": base + "/",

@@ -392,23 +392,6 @@ window.WORLD = (() => {
         panels: [{ fmt: v => '$' + num(v, 2) + 'T', yfmt: v => '$' + v + 'T', series: [{ id: 'a', name: 'Total assets', short: 'Assets', t: a.t, v: a.v, color: '--s1' }] }],
       });
     }
-    const BL = W.bank_liquidity;
-    if (BL) {
-      const ef = dec(BL.effr_avg), so = dec(BL.sofr_avg), ra = dec(BL.ratio), x = last(ra);
-      lineFig(grid, {
-        title: `Bank reserves equal ${p1(x)} of daily Fedwire payments, ${x >= 65 ? 'above' : 'below'} the 65% that Fed research links to scarcity`,
-        sub: 'Are reserves becoming scarce? Reserves held at the Fed as a share of average daily Fedwire payments, monthly. The 65% line is a research estimate, not a fixed threshold.',
-        source: `Federal Reserve (H.4.1 and Fedwire), via FRED · ${fmtMonth(lastT(ra))}`, file: 'us-reserves-to-payments', tipDate: fmtMonth,
-        panels: [{ fmt: p1, yfmt: v => v + '%', thresholds: [{ v: 65, label: '65% research estimate', left: true }], series: [{ id: 'ra', name: 'Reserves', t: ra.t, v: ra.v, color: '--s3' }] }],
-      });
-      lineFig(grid, {
-        title: `Overnight repo (SOFR) runs ${num(Math.abs(last(so)), 1)} bp ${last(so) >= 0 ? 'above' : 'below'} the rate the Fed pays on reserves; fed funds ${num(Math.abs(last(ef)), 1)} bp ${last(ef) >= 0 ? 'above' : 'below'}`,
-        sub: 'Overnight borrowing rates minus interest on reserve balances (IORB), basis points, 20-business-day averages. Repo trading above IORB is a sign reserves are getting tight.',
-        source: 'New York Fed (SOFR, EFFR); Federal Reserve (IORB); via FRED', file: 'us-overnight-funding', ranges: [['1Y', '1Y'], ['3Y', '3Y'], ['MAX', '5Y']],
-        panels: [{ fmt: v => signed(v, 1) + ' bp', yfmt: v => num(v, 0), base: 0, series: [
-          { id: 'sofr', name: 'SOFR', t: so.t, v: so.v, color: '--s4' }, { id: 'effr', name: 'EFFR', t: ef.t, v: ef.v, color: '--s1' }] }],
-      });
-    }
     grid.note(note);
     grid.summary(UI ? `US CPI ${num(UI.headline.filter(v => v != null).slice(-1)[0], 1)}%` : 'US economy');
   }

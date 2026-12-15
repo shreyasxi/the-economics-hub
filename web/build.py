@@ -21,6 +21,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -33,6 +34,12 @@ from config import resources  # noqa: E402
 
 AUTHOR = "Shreyas Urgunde"
 AUTHOR_URL = "https://shreyasxi.github.io/"
+SITE_URL = "https://shreyasxi.github.io/the-economics-hub/"
+# What a shared link to the site shows (WhatsApp, LinkedIn, X, Slack, a browser's share sheet).
+SITE_TITLE = "Monetaria | Global macro, markets and RBI policy"
+SITE_DESCRIPTION = "An automated platform that tracks key global macro indicators and the RBI’s monetary policy sentiment."
+# The image a shared link shows, drawn by social_card.py and committed; copied into dist.
+SOCIAL_CARD = WEB / "src" / "img" / "social.png"
 STREAMLIT_URL = "https://monetaria.streamlit.app/"
 # The Streamlit footer's "Email me" link, in the footer's Connect column. The
 # owner chose to show it (13 Dec 2026); set False to take it off.
@@ -160,12 +167,11 @@ def weekly_page(data: dict) -> dict:
     friday = date.fromisoformat(data["edition"]["week_to"])
     headline = content.get("headline") if own and content.get("headline") else "The week in markets"
     return dict(
-        title=f"{headline} | Monetaria Global", headline=headline, content=content,
-        description=(content.get("standfirst") if own and content.get("standfirst") else
-                     f"Markets, rates, credit, central banks and the world economy for the week to {long_date(friday)}: interactive charts from Monetaria."),
+        # The home page: a shared link shows the site, not the week's headline.
+        title=SITE_TITLE, headline=headline, content=content, description=SITE_DESCRIPTION,
         standfirst=(content.get("standfirst") or "") if own else "",
         dateline=f"Week to Friday {long_date(friday)}", desk_name="Global", kicker="This week",
-        motto="Independent research on global markets, central banks and the world economy",
+        motto="Automated tracking of key developments in global markets, central banks and the world economy",
         notes_title="How these figures are made",
         footnote="",
         search="Monetaria Global, a markets and world-economy research note with interactive charts of equities, Treasury and global yields, credit spreads, "
@@ -197,6 +203,7 @@ def rbi_page(data: dict) -> dict:
     d = date.fromisoformat(last["cycle"])
     return dict(
         title=f"RBI Sentinel, MPC meeting of {long_date(d)} | Monetaria", headline="RBI Sentinel", content={},
+        share_title="RBI Sentinel | Monetaria",
         description="The hawkish or dovish tone of every RBI Monetary Policy Committee document since October 2016, scored "
                     "and set against each rate decision, with an archive of every meeting.",
         standfirst="", dateline=f"Latest MPC meeting {long_date(d)}", desk_name="RBI Sentinel", kicker="RBI Sentinel",
@@ -216,8 +223,8 @@ def about_page(data: dict) -> dict:
         standfirst=f"A global macro and cross-asset monitor, researched and maintained by {AUTHOR}. It follows markets, "
                    "the world economy, India and the tone of every RBI policy meeting since 2016, and sits behind "
                    "The Economics Hub newsletter.",
-        dateline="About this project", desk_name="About", kicker="About",
-        motto="What Monetaria is, how it is made, and who makes it",
+        # No masthead on About: the page opens on its own title.
+        masthead=False, dateline="", desk_name="About", kicker="", motto="",
         notes_title="", footnote="", inside="On this page",
         search=f"About Monetaria, a global macro and cross-asset monitor by {AUTHOR}: the project in the author's words, "
                "The Economics Hub newsletter on Substack, the methods behind each page, and a guide to the data sources used "
@@ -245,9 +252,13 @@ def main() -> None:
         page = template.render(
             desk=desk["id"], desks=available, desk_js="\n".join((WEB / "src" / "js" / f).read_text() for f in desk["js"]),
             title=html.escape(meta["title"]), headline=html.escape(meta["headline"]),
+            share_title=html.escape(meta.get("share_title", meta["title"])),
+            url=SITE_URL + ("" if desk["href"] == "index.html" else desk["href"]),
+            image=SITE_URL + SOCIAL_CARD.name if SOCIAL_CARD.exists() else "",
+            image_alt=html.escape(f"Monetaria. {SITE_DESCRIPTION} Researched and maintained by {AUTHOR}."),
             description=html.escape(meta["description"]), standfirst=html.escape(meta["standfirst"]),
             dateline=html.escape(meta["dateline"]), desk_name=html.escape(meta["desk_name"]),
-            kicker=html.escape(meta["kicker"]), motto=html.escape(meta["motto"]),
+            kicker=html.escape(meta["kicker"]), motto=html.escape(meta["motto"]), masthead=meta.get("masthead", True),
             notes_title=html.escape(meta["notes_title"]), footnote=html.escape(meta.get("footnote", "")),
             search=html.escape(meta["search"]), footer=footer_html(available), inside_title=html.escape(meta.get("inside", "In this edition")),
             author=html.escape(AUTHOR), author_url=AUTHOR_URL, subscribe=resources.FOOTER_SUBSCRIBE,
@@ -259,6 +270,8 @@ def main() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page)
         print(f"Wrote {out.relative_to(ROOT)} ({out.stat().st_size / 1024:.0f} KB)")
+    if SOCIAL_CARD.exists():
+        shutil.copyfile(SOCIAL_CARD, WEB / "dist" / SOCIAL_CARD.name)
 
 
 if __name__ == "__main__":

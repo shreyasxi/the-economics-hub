@@ -17,7 +17,7 @@
   function about() {
     const grid = section('about', 'The project', '', 'Why Monetaria exists, in the author’s words');
     const prose = h('div', { class: 'c8 ab-prose' }, grid);
-    prose.innerHTML = D.intro.map((p, i) => `<p${i ? '' : ' class="ab-lede"'}>${p}</p>`).join('');
+    prose.innerHTML = D.intro.map(p => `<p>${p}</p>`).join('');
     const card = h('aside', { class: 'c4 ab-card', 'aria-label': 'About the author' }, grid);
     const want = ['Academic website', 'LinkedIn', 'GitHub', 'System architecture', 'Source code'];
     const links = want.map(l => D.links.find(x => x.label === l)).filter(Boolean);
@@ -27,7 +27,8 @@
       : `<div class="ab-mono" aria-hidden="true">${initials}</div>`;
     card.innerHTML = `${photo}
       <p class="ab-k">Researched and maintained by</p><p class="ab-name">${AUTHOR}</p>
-      <p class="ab-role">Builds and runs Monetaria, from the data pipeline to the charts, and writes The Economics Hub newsletter on Substack.</p>
+      <p class="ab-cred">MSc Finance, Warwick Business School</p>
+      <p class="ab-role">Beyond macroeconomics, my work focuses on empirical finance, econometrics, and applied economic analysis.</p>
       <div class="ab-links">${links.map(x => ext(x.label, x.url, 'ab-pill')).join('')}</div>`;
   }
 

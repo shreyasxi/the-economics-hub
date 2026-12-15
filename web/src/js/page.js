@@ -185,8 +185,10 @@ const PG = (() => {
     }, { rootMargin: '-30% 0px -60% 0px' });
     for (const x of inside) io.observe(document.getElementById(x.id));
     const bar = document.getElementById('topbar');
-    const plateIO = new IntersectionObserver(es => bar.classList.toggle('past', !es[0].isIntersecting), { rootMargin: '-60px 0px 0px 0px' });
-    plateIO.observe(document.querySelector('.nameplate'));
+    // The small wordmark shows once the nameplate scrolls away, and always on a page without one.
+    const plate = document.querySelector('.nameplate');
+    if (plate) new IntersectionObserver(es => bar.classList.toggle('past', !es[0].isIntersecting), { rootMargin: '-60px 0px 0px 0px' }).observe(plate);
+    else bar.classList.add('past');
   }
 
   function theme() {

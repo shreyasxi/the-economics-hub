@@ -6,8 +6,8 @@ Two sources, both the World dashboard's own:
   supply chain pressure, European sectors, euro-area systemic stress and US
   financial conditions;
 - the fetchers and calculations generate_macro.py uses for the rest: US
-  inflation by category, the labour market, the Fed's balance sheet, bank
-  liquidity, the CFNAI, emerging-market borrowing costs and currencies, US
+  inflation by category, the labour market, the Fed's balance sheet, the
+  CFNAI, emerging-market borrowing costs and currencies, US
   equity valuations, country risk premiums and the OECD leading indicators.
 
 Nothing is estimated or filled in. A dataset that fails is left out and listed
@@ -194,16 +194,6 @@ def from_fetchers() -> None:
         bs = engine.get_transformed("fed_balance_sheet") / 1_000_000
         return {"assets": payload(bs, 5), "qe": ["2020-03-01", "2022-03-01"], "qt": ["2022-06-01", "2025-12-01"]}
     attempt("fed_balance_sheet", balance_sheet)
-
-    def bank_liquidity():
-        from charts.world_charts.banking_liquidity import prepare
-        from data.fetchers.fedwire import fetch_monthly
-        spreads, averages, ratio, start, today = prepare(
-            *(engine.fetch_raw(k) for k in ("us_effr", "us_sofr", "us_iorb", "us_reserves")), fedwire=fetch_monthly())
-        return {"effr": payload(spreads["EFFR"], 4), "sofr": payload(spreads["SOFR"], 4),
-                "effr_avg": payload(averages["EFFR"].dropna(), 4), "sofr_avg": payload(averages["SOFR"].dropna(), 4),
-                "ratio": payload(ratio, 4)}
-    attempt("bank_liquidity", bank_liquidity)
 
     def cfnai():
         from charts.world_charts.cfnai import prepare

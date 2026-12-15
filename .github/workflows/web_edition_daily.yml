@@ -2,7 +2,9 @@ name: Web Edition (daily)
 
 # Rebuilds the Monetaria web edition (https://shreyasxi.github.io/the-economics-hub/)
 # every weekday evening, after the US close, and on Saturday after the weekly,
-# India and World runs have published that week's edition.
+# India and World runs have published that week's edition. GitHub can start a
+# scheduled run hours late or drop it, so a second run about three hours later rebuilds
+# the site again; if the first one ran, the second only repeats it.
 #
 # GitHub runs schedules only from the default branch, so this file lives on main.
 # The build itself lives with the web edition's code, in web_edition.yml on
@@ -13,8 +15,9 @@ name: Web Edition (daily)
 
 on:
   schedule:
-    - cron: '30 22 * * 1-5'   # weekdays, after the US close (21:00 UTC in winter, 20:00 in summer)
-    - cron: '0 13 * * 6'      # Saturday, after Weekly (06:00), India (08:00) and World (10:00)
+    - cron: '30 22 * * 1-5'   # weekdays, after the US close (21:00 UTC in winter, 20:00 in summer): 04:00 IST
+    - cron: '47 1 * * 2-6'    # the backup, three hours later: 07:17 IST, Tuesday to Saturday
+    - cron: '0 13 * * 6'      # Saturday, after Weekly (06:00), India (08:00) and World (10:00): 18:30 IST
   workflow_dispatch:
 
 permissions:

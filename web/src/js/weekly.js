@@ -1402,7 +1402,22 @@
     };
     const N = LQ.netliq && Object.fromEntries(LQ.netliq.series.map(r => [r.id, decode(r)]));
     const SW = LQ.swaps && decode(LQ.swaps), RP = LQ.repo && decode(LQ.repo), SO = LQ.sofr_iorb && decode(LQ.sofr_iorb);
+    const EF = LQ.effr_iorb && decode(LQ.effr_iorb), VOL = LQ.repo_volume && decode(LQ.repo_volume);
+    const RS = LQ.reserves && { ratio: decode(LQ.reserves.ratio), level: decode(LQ.reserves.level) };
     const CT = LQ.cot;
+    // Where the latest reserves reading stands: the lowest (or highest) since the last month
+    // that was as low (or high), when that is more than a year back; else against a year earlier.
+    const standing = r => {
+      const n = r.v.length - 1, x = r.v[n];
+      let lo = -1, hi = -1;
+      for (let i = n - 1; i >= 0 && (lo < 0 || hi < 0); i--) { if (lo < 0 && r.v[i] <= x) lo = i; if (hi < 0 && r.v[i] >= x) hi = i; }
+      if (lo < 0) return `the lowest since the series began in ${monthName(r.t[0])}`;
+      if (hi < 0) return `the highest since the series began in ${monthName(r.t[0])}`;
+      if (r.t[n] - r.t[lo] > 366 * DAY) return `the lowest since ${monthName(r.t[lo])}`;
+      if (r.t[n] - r.t[hi] > 366 * DAY) return `the highest since ${monthName(r.t[hi])}`;
+      const y = r.v[Math.max(0, atOrBefore(r.t, anchor(r.t[n], '1Y')))];
+      return `against ${a1(y)}% a year earlier`;
+    };
     // Each market's name inside a sentence.
     const NAMEIN = { spx: 'the S&P 500', ust: 'Treasuries', dxy: 'the dollar index', jpy: 'the yen', wti: 'crude oil', gold: 'gold' };
     const MK = CT ? CT.markets.map(m => ({ ...m, pct: decode(m.pct), z: decode(m.z) })) : [];
@@ -1415,6 +1430,7 @@
       const y1 = N.net.v[Math.max(0, atOrBefore(N.net.t, anchor(lastT(N.net), '1Y')))];
       parts.push(`<b>US net liquidity was $${num(netNow / 1000, 2)} trillion on ${longDay(lastT(N.net))}</b>, ${bn(Math.abs(netNow - y1))} ${netNow >= y1 ? 'more' : 'less'} than a year earlier.`);
     }
+    if (RS) parts.push(`Bank reserves covered ${a1(lastV(RS.ratio))}% of a day’s Fedwire payments in ${MONTHS[new Date(lastT(RS.ratio)).getUTCMonth()]}, ${standing(RS.ratio)}.`);
     if (SW && RP) parts.push(`Foreign central banks owed ${bn(lastV(SW))} on the Fed’s swap lines on ${longDay(lastT(SW))}, and banks borrowed ${bn(lastV(RP))} from its repo facility on ${longDay(lastT(RP))}.`);
     const zNow = MK.map(m => ({ m, z: lastV(m.z) })).sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
     if (zNow.length) parts.push(`Of six futures markets, speculators’ positioning is most stretched in ${NAMEIN[zNow[0].m.id]}, ${signed(zNow[0].z, 1)} standard deviations from its three-year average.`);
@@ -1491,7 +1507,61 @@
       retitle2();
     }
 
-    /* 3–4. Dollar-funding stress: swap lines and the repo facility. */
+    /* 3–4. Are reserves still ample? Their quantity against payments, and their price. */
+    if (RS) {
+      const ra = RS.ratio, lv = RS.level, t1 = lastT(ra);
+      const ilo = ra.v.indexOf(Math.min(...ra.v)), ihi = ra.v.indexOf(Math.max(...ra.v));
+      const i19 = ra.t.findIndex(t => iso(t).startsWith('2019-09'));
+      const F = figure(grid, {
+        span: 'c7',
+        title: `Bank reserves covered ${a1(lastV(ra))}% of a day’s Fedwire payments in ${monthName(t1)}, ${standing(ra)}; they stood at $${num(lastV(lv), 2)} trillion on ${fmtDay(lastT(lv))}`,
+        sub: `Are reserves becoming scarce? Banks settle payments with one another in reserves, the money they hold at the Fed, so the amount they need grows with the payments they make. <b>Top</b>: each month’s average reserves as a share of the average day’s payments over Fedwire, the Fed’s own payment system, from ${monthName(ra.t[0])}, when its monthly figures begin. <b>Bottom</b>: reserves in US$ trillion, the average of each week to Wednesday. As the share falls, banks have less room to spare and start to bid up overnight rates, which the chart beside this one tracks.${i19 >= 0 ? ` In September 2019 the share fell to ${a1(ra.v[i19])}% and repo rates spiked, and the Fed began adding reserves again.` : ''}`,
+        source: `FRED WRESBAL (Federal Reserve H.4.1); Federal Reserve Financial Services, Fedwire Funds statistics · reserves to ${fmtDate(lastT(lv))}, payments to ${monthName(t1)}`,
+        csv: seriesCsv('us-bank-reserves', [{ ...ra, name: 'Reserves, % of average daily Fedwire payments' }, { ...lv, name: 'Reserve balances, US$ tn' }], 'value'),
+      });
+      const chart = line(F.plot, {
+        end: lastT(lv), range: 'MAX',
+        panels: [
+          { h: 1.2, label: 'Reserves as a share of a day’s Fedwire payments', fmt: v => a1(v) + '%', yfmt: v => num(v, 0) + '%',
+            series: [{ ...ra, id: 'ra', name: 'Share of a day’s payments', short: '', color: '--s3', width: 2 }],
+            dots: [ilo, ihi].filter(i => i < ra.v.length - 1).map(i => ({ t: ra.t[i], v: ra.v[i], color: '--s3', label: `${i === ilo ? 'Low' : 'Peak'} ${a1(ra.v[i])}%, ${fmtMonth(ra.t[i])}`, below: i === ilo })) },
+          { h: 1, label: 'Reserve balances, US$ trillion', fmt: v => '$' + num(v, 2) + 'tn', yfmt: v => '$' + num(v, 1) + 'tn',
+            series: [{ ...lv, id: 'lv', name: 'Reserves', short: '', color: '--s1', width: 1.8 }] },
+        ],
+        height: W => Math.round(Math.max(400, Math.min(470, W * 0.7))),
+        tipDate: t => fmtDate(t),
+        endLabel: (r, v, f, small, p) => p.fmt(v),
+      });
+      segmented(F.controls, [['1Y', '1Y'], ['3Y', '3Y'], ['5Y', '5Y'], ['10Y', '10Y'], ['MAX', `Since ${yr(ra.t[0])}`]], 'MAX', k => chart.setRange(k), 'Range');
+    }
+    if (SO) {
+      const y1 = yr(lastT(SO)), days = y => SO.t.filter((t, i) => yr(t) === y && SO.v[i] > 0).length;
+      const gap = v => v > 0 ? `${a0(v)} bp above` : v < 0 ? `${a0(v)} bp below` : 'level with';
+      const s1 = lastV(SO), e1 = EF && lastV(EF);
+      // The median gap of the fed funds rate in a span of days.
+      const med = (t0, t1) => { const a = EF.v.filter((v, i) => EF.t[i] > t0 && EF.t[i] <= t1).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; };
+      const mThen = EF && med(Date.UTC(y1 - 3, 11, 31), Date.UTC(y1 - 2, 11, 31)), mNow = EF && med(anchor(lastT(EF), '3M'), lastT(EF));
+      const F = figure(grid, {
+        span: 'c5',
+        title: `SOFR was ${gap(s1)} the Fed’s rate on reserves on ${fmtDay(lastT(SO))}${EF ? `, fed funds ${gap(e1)}${lastT(EF) !== lastT(SO) ? ` on ${fmtDay(lastT(EF))}` : ''}` : ''}; SOFR has been above on ${days(y1)} days this year, against ${days(y1 - 1)} in ${y1 - 1} and ${days(y1 - 2)} in ${y1 - 2}`,
+        sub: `Two overnight rates less the interest the Fed pays banks on their reserves (IORB; IOER before ${fmtDate(P(LQ.sofr_iorb.iorb_start))}), in basis points, each business day. <b>SOFR</b> is the rate on overnight loans backed by Treasuries; the <b>fed funds rate</b>, the Fed’s policy target, is the rate on unsecured overnight loans to banks. While reserves are plentiful, lenders that cannot earn IORB themselves, money funds and the Federal Home Loan Banks among them, lend below it, so both rates sit under IORB. When they climb towards it or above, cash has grown scarce enough that banks would rather lend it than hold reserves: the sign that reserves are no longer ample, which the Fed watches in deciding how far to shrink its balance sheet.${mThen != null && mNow != null ? ` Fed funds traded a median ${signed(mThen, 0)} bp from IORB in ${y1 - 2}, against ${signed(mNow, 0)} bp over the past three months.` : ''} Shaded: SOFR above IORB. In September 2019 SOFR reached ${num(Math.max(...SO.v), 0)} bp above, which the full range shows.`,
+        source: `FRED (SOFR and EFFR, New York Fed; IORB and IOER, Federal Reserve) · daily, to ${fmtDate(lastT(SO))}`,
+        csv: seriesCsv('overnight-rates-less-iorb', [{ ...SO, name: 'SOFR less IORB, bp' }, ...(EF ? [{ ...EF, name: 'EFFR less IORB, bp' }] : [])], 'value'),
+      });
+      const chart = line(F.plot, {
+        end: lastT(SO), range: '3Y',
+        panels: [{ h: 1, label: 'Less interest on reserves, basis points', base: 0, fmt: v => signed(v, 0) + ' bp', yfmt: v => (v > 0 ? '+' : '') + num(v, 0),
+          zones: [{ lo: 0, color: '--loss', opacity: 0.07, label: 'Above: reserves scarce', at: 'top' }],
+          series: [{ ...SO, id: 'so', name: 'SOFR', short: 'SOFR', color: '--s6', width: 1.1, fill: ['--loss', null], fillOpacity: 0.22 },
+            ...(EF ? [{ ...EF, id: 'ef', name: 'Fed funds', short: 'Fed funds', color: '--s1', width: 2.4 }] : [])] }],
+        height: W => Math.round(Math.max(400, Math.min(470, W * 0.98))),
+        tipDate: t => fmtDate(t),
+        endLabel: (r, v, f, small) => small ? signed(v, 0) : `${r.short} ${signed(v, 0)} bp`,
+      });
+      segmented(F.controls, [['6M', '6M'], ['1Y', '1Y'], ['3Y', '3Y'], ['MAX', `Since ${yr(SO.t[0])}`]], '3Y', k => chart.setRange(k));
+    }
+
+    /* 5–6. Dollar-funding stress: swap lines and the repo facility. */
     if (SW) {
       const pk = [...LQ.swaps.peaks].sort((a, b) => b.v - a.v).slice(0, 2).sort((a, b) => P(a.t) - P(b.t));
       const F = figure(grid, {
@@ -1542,7 +1612,7 @@
       segmented(F.controls, [['1Y', '1Y'], ['3Y', '3Y'], ['MAX', `Since ${yr(RP.t[0])}`]], 'MAX', k => chart.setRange(k));
     }
 
-    /* 5–6. The Treasury basis trade, and the price of repo cash. */
+    /* 7–8. The Treasury basis trade, and the repo that funds it. */
     if (CT) {
       const lev = decode(CT.basis.lev), am = decode(CT.basis.am);
       const l1 = lastV(lev), ilo = lev.v.indexOf(Math.min(...lev.v)), a1 = lastV(am);
@@ -1567,29 +1637,32 @@
       });
       segmented(F.controls, [['3Y', '3Y'], ['5Y', '5Y'], ['10Y', '10Y'], ['MAX', `Since ${yr(lev.t[0])}`]], 'MAX', k => chart.setRange(k));
     }
-    if (SO) {
-      const y1 = yr(lastT(SO)), days = y => SO.t.filter((t, i) => yr(t) === y && SO.v[i] > 0).length;
-      const s1 = lastV(SO);
+    if (VOL) {
+      const v1 = lastV(VOL), t1 = lastT(VOL), ipk = VOL.v.indexOf(Math.max(...VOL.v));
+      // The average day over the past month, against the same month a year earlier: single days jump at month-ends.
+      const avg = (a, b) => { const x = VOL.v.filter((v, i) => VOL.t[i] > a && VOL.t[i] <= b); return x.reduce((p, q) => p + q, 0) / x.length; };
+      const mNow = avg(anchor(t1, '1M'), t1), t0 = anchor(t1, '1Y'), mThen = avg(anchor(t0, '1M'), t0), g = (mNow / mThen - 1) * 100;
       const F = figure(grid, {
         span: 'c5',
-        title: `SOFR was ${a0(s1)} bp ${s1 > 0 ? 'above' : s1 < 0 ? 'below' : 'level with'} the Fed’s rate on reserves on ${fmtDay(lastT(SO))}; it has been above on ${days(y1)} days this year, against ${days(y1 - 1)} in ${y1 - 1} and ${days(y1 - 2)} in ${y1 - 2}`,
-        sub: `The overnight rate on loans backed by Treasuries (SOFR) less the interest the Fed pays banks on their reserves (IORB; IOER before ${fmtDate(P(LQ.sofr_iorb.iorb_start))}), in basis points. While reserves are plentiful, banks lend cash in repo for less than the Fed pays them, so SOFR sits below IORB. When SOFR climbs above it, cash has grown scarce enough that banks would rather lend it out than hold reserves: the sign that reserves are no longer ample, which the Fed watches in deciding how far to shrink its balance sheet. Shaded: SOFR above IORB. In September 2019 the gap reached ${num(Math.max(...SO.v), 0)} bp, which the full range shows.`,
-        source: `FRED (SOFR, New York Fed; IORB and IOER, Federal Reserve) · daily, to ${fmtDate(lastT(SO))}`,
-        csv: seriesCsv('sofr-less-iorb', [{ ...SO, name: 'SOFR less IORB, bp' }], 'value'),
+        title: `Overnight repo against Treasuries averaged ${bn(mNow)} a day over the past month, ${a0(g)}% ${g >= 0 ? 'more' : 'less'} than a year earlier; ` +
+          (ipk === VOL.v.length - 1 ? `${fmtDay(t1)} was a record, ${bn(v1)}` : `the record day was ${bn(VOL.v[ipk])}, on ${fmtDate(VOL.t[ipk])}`),
+        sub: `The value of overnight repo loans against Treasury collateral that the New York Fed uses to set SOFR, each business day, US$ billion: tri-party repo, the Fixed Income Clearing Corporation’s general collateral repo, and bilateral repo it clears. Money market funds are the main lenders. The borrowers are dealers and, through them, hedge funds financing the Treasuries they hold, among them the cash leg of the basis trade in the chart beside this one, so its growth is one measure of the leverage in the Treasury market. The first day, ${fmtDate(VOL.t[0])}, counted ${bn(VOL.v[0])}.`,
+        source: `FRED SOFRVOL (Federal Reserve Bank of New York) · business days, to ${fmtDate(t1)}`,
+        csv: seriesCsv('sofr-repo-volume', [{ ...VOL, name: 'Volume behind SOFR, US$ bn' }], 'value'),
       });
       const chart = line(F.plot, {
-        end: lastT(SO), range: '3Y',
-        panels: [{ h: 1, label: 'SOFR less interest on reserves, basis points', base: 0, fmt: v => signed(v, 0) + ' bp', yfmt: v => (v > 0 ? '+' : '') + num(v, 0),
-          zones: [{ lo: 0, color: '--loss', opacity: 0.07, label: 'Above: reserves scarce', at: 'top' }],
-          series: [{ ...SO, id: 'so', name: 'SOFR less IORB', short: '', color: '--s6', width: 1.6, fill: ['--loss', null], fillOpacity: 0.22 }] }],
-        height: W => Math.round(Math.max(340, Math.min(440, W * 0.86))),
+        end: t1, range: 'MAX',
+        panels: [{ h: 1, label: 'Overnight Treasury repo, US$ billion a day', base: 0, fmt: bn, yfmt: bnTick, domain: vs => [0, Math.max(...vs) * 1.08 || 1],
+          series: [{ ...VOL, id: 'vol', name: 'Repo volume', short: '', color: '--s3', width: 1.4, fill: ['--s3', null], fillOpacity: 0.14 }],
+          dots: ipk === VOL.v.length - 1 ? [] : [{ t: VOL.t[ipk], v: VOL.v[ipk], color: '--s3', label: `Record ${bn(VOL.v[ipk])}` }] }],
+        height: W => Math.round(Math.max(340, Math.min(440, W * 0.88))),
         tipDate: t => fmtDate(t),
-        endLabel: (r, v) => signed(v, 0) + ' bp',
+        endLabel: (r, v) => bn(v),
       });
-      segmented(F.controls, [['6M', '6M'], ['1Y', '1Y'], ['3Y', '3Y'], ['MAX', `Since ${yr(SO.t[0])}`]], '3Y', k => chart.setRange(k));
+      segmented(F.controls, [['1Y', '1Y'], ['3Y', '3Y'], ['MAX', `Since ${yr(VOL.t[0])}`]], 'MAX', k => chart.setRange(k));
     }
 
-    /* 7–8. Speculative positioning: where each market stands, and its history. */
+    /* 9–10. Speculative positioning: where each market stands, and its history. */
     if (MK.length) {
       const asOf = P(CT.as_of);
       const SHORT = { spx: 'S&P 500', ust: 'Treasuries', dxy: 'Dollar', jpy: 'Yen', wti: 'Crude', gold: 'Gold' };
@@ -1807,7 +1880,7 @@
       'Credit spreads are ICE BofA option-adjusted spreads, published on FRED with three years of history only. The excess bond premium and its recession probability are the Federal Reserve Board’s monthly update; bank lending standards are the net share of banks tightening in the Fed’s quarterly Senior Loan Officer Opinion Survey, dated by FRED to the quarter of the survey.',
       ...(HIST ? ['Correlations are Pearson correlations of weekly log returns, Saturday to Friday, of the scoreboard’s total-return series in US dollars, over trailing windows of 13, 26 or 52 weeks; a window missing more than a tenth of its weeks is left blank. The band marks the correlation a window that short exceeds by chance 1 time in 20 when the true correlation is zero.'] : []),
       'Defensives against cyclicals: equal-weighted baskets of the SPDR sector ETFs, rebalanced daily (the mean of each day’s returns), as in the Weekly edition’s chart; rebasing the ratio at any date gives the baskets started on that date. The 26-week average covers 130 sessions.',
-      ...(DATA.liquidity ? ['Net liquidity is the Fed’s total assets (FRED WALCL) less the Treasury General Account (WTREGEN) and the overnight reverse repo facility (RRPONTSYD), each Wednesday: the reverse repo on the latest day in the seven days to that Wednesday, the S&P 500 its close on or before it. It starts in September 2013, when the facility’s daily data begin, rather than read the gaps before as zero. Swap lines are FRED SWPT, Wednesday levels. Repo is the New York Fed’s repo operations, amount outstanding on each operation day, from its Markets Data API: temporary operations until 28 July 2021, the Standing Repo Facility since. SOFR less IORB uses IOER before IORB replaced it on 29 July 2021. Positioning comes from the CFTC’s futures-only Commitments of Traders, positions on Tuesdays: leveraged funds (Traders in Financial Futures) for the S&P 500, Treasuries, the dollar index and the yen, managed money (Disaggregated) for WTI and gold. The net position is long less short as a share of open interest; Treasury contracts are summed at face value. The z-score compares it with the mean and standard deviation of the latest 156 weekly reports, this one included.'] : []),
+      ...(DATA.liquidity ? ['Net liquidity is the Fed’s total assets (FRED WALCL) less the Treasury General Account (WTREGEN) and the overnight reverse repo facility (RRPONTSYD), each Wednesday: the reverse repo on the latest day in the seven days to that Wednesday, the S&P 500 its close on or before it. It starts in September 2013, when the facility’s daily data begin, rather than read the gaps before as zero. Swap lines are FRED SWPT, Wednesday levels. Repo is the New York Fed’s repo operations, amount outstanding on each operation day, from its Markets Data API: temporary operations until 28 July 2021, the Standing Repo Facility since. Bank reserves are FRED WRESBAL, the average of each week to Wednesday; for the share of payments, each month’s reserves are the average over its days (a week spanning two months is split between them, and a month with a missing week is left out), divided by the average daily value of Fedwire Funds transfers that Federal Reserve Financial Services publishes each month. SOFR and the fed funds rate less IORB use IOER before IORB replaced it on 29 July 2021. Repo volume is FRED SOFRVOL, the volume behind each day’s SOFR. Positioning comes from the CFTC’s futures-only Commitments of Traders, positions on Tuesdays: leveraged funds (Traders in Financial Futures) for the S&P 500, Treasuries, the dollar index and the yen, managed money (Disaggregated) for WTI and gold. The net position is long less short as a share of open interest; Treasury contracts are summed at face value. The z-score compares it with the mean and standard deviation of the latest 156 weekly reports, this one included.'] : []),
       `The rate cycle counts moves by the ${DATA.rate_cycle.banks} central banks in the BIS policy-rate data; the weighted view uses PPP GDP weights for ${DATA.rate_cycle.weighted.gdp_year} and caps each bank's move at ${DATA.rate_cycle.weighted.cap_bp} bp a month.`,
       ...(WORLD ? [
         'World figures come from the monthly World edition (' + esc(DATA.world.edition.month) + '): OECD, ECB, Chicago Fed, New York Fed, Federal Reserve, BLS, BEA, Robert Shiller and Aswath Damodaran. Monthly series stop at their latest release, so they can trail the week.',
