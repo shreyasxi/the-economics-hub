@@ -1,0 +1,141 @@
+name: Web Edition
+
+# Builds the interactive Monetaria web edition (web/) and publishes it to
+# GitHub Pages: https://shreyasxi.github.io/the-economics-hub/
+#
+# The code comes from the redesign branch; the data (assets/ and data/stores/)
+# comes from main, which the existing weekly, India and RBI workflows keep
+# current. The preview therefore shows the same numbers as the live Streamlit
+# dashboard while the redesign stays off main.
+#
+# Runs on every push to the redesign branch, and every weekday evening and
+# Saturday through web_edition_daily.yml on main, which calls this file: GitHub
+# runs schedules only from the default branch. Market series run to the latest
+# completed session; the NSE stores behind the India market charts are refreshed
+# in the runner first (never committed), so those run to the latest session too.
+# "Run workflow" on Web Edition (daily) under Actions rebuilds it by hand.
+#
+# One-time setting: Settings -> Environments -> github-pages -> Deployment
+# branches and tags must allow redesign/monetaria-site (only main is allowed by
+# default), and Settings -> Pages -> Source must be "GitHub Actions".
+
+on:
+  push:
+    branches: [redesign/monetaria-site]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      code_ref:
+        description: "Branch holding the web edition's code"
+        type: string
+        default: redesign/monetaria-site
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # Called from main's schedule, github.sha is main's: take the web edition's branch.
+          ref: ${{ inputs.code_ref || github.sha }}
+          fetch-depth: 1
+
+      - name: Take the latest data from main
+        run: |
+          git fetch --depth=1 origin main
+          git checkout FETCH_HEAD -- assets data/stores
+          echo "Data as of main $(git rev-parse --short FETCH_HEAD)"
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt jinja2
+
+      # The India workflow refreshes these on Saturdays only. Each step can fail
+      # on its own (NSE is sometimes slow); the export then uses the stored data
+      # from main and says so under the page's notes.
+      - name: Refresh NSE India VIX and Nifty 50 history
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          PYTHONPATH: "."
+        run: python -m data.fetchers.nse_options_risk_premium
+
+      - name: Refresh NSE institutional flows
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PYTHONPATH: "."
+        run: python -m data.fetchers.nse_institutional_flows
+
+      - name: Refresh NSE gross total-return indices
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          PYTHONPATH: "."
+        run: python -m data.fetchers.india_equity_tri
+
+      - name: Refresh NSE sector snapshot
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PYTHONPATH: "."
+        run: python -m data.fetchers.nse_sector_rotation
+
+      - name: Refresh NSE sector valuations
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PYTHONPATH: "."
+        run: python -m data.fetchers.nse_valuations.collector --update
+
+      - name: Export page data
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          PYTHONPATH: "."
+          MPLBACKEND: Agg
+        run: |
+          python web/export_weekly.py
+          python web/export_world.py
+          python web/export_india.py
+          python web/export_rbi.py
+          python web/export_about.py
+
+      - name: Build pages
+        env:
+          PYTHONPATH: "."
+        run: python web/build.py
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload web/dist
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
