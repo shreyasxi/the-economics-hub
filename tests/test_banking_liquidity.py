@@ -199,7 +199,7 @@ def test_world_page_renders_monitor_in_us_section_with_insights(tmp_path):
     script = '''import streamlit as st
 from pathlib import Path
 from datetime import datetime
-from charts.loader import clean_title as _chart_title
+from charts.loader import chart_key, clean_title as _chart_title
 from config.insights import get_insight
 def _chart_anchor(path): pass
 def _anchor(*args): return '-'.join(args)
@@ -214,7 +214,8 @@ def _calendar_html(*args): return ''
 def _scoreboard_html(*args): return ''
 '''
     script += f"def get_charts(subdir): return [Path({str(path)!r})], '2026-10'\n"
-    script += '\n\n'.join(functions[name] for name in ('_render_chart', '_render_grid', 'page_world'))
+    script += '\n\n'.join(functions[name] for name in (
+        '_chart_source_reference', '_render_chart', '_render_grid', 'page_world'))
     script += '\npage_world()\n'
     app = AppTest.from_string(script).run()
     assert not app.exception
