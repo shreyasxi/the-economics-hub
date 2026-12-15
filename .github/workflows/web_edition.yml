@@ -29,7 +29,6 @@ on:
       - 'data/inputs/**'
       - 'data/50 Macroeconomic Indicators.xlsx'
       - 'data/stores/india/india_macro.db'
-      - 'data/stores/world/world_manual.csv'
       - '.github/workflows/web_edition.yml'
   workflow_dispatch:
   workflow_call:

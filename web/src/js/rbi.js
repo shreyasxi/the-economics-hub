@@ -8,6 +8,7 @@
   const { h, esc, signed, num, P, fmtDate, fmtMonth, iso, segmented, line, bars, placeTip, csv, MON } = MC;
   const { MONTHS, word, cap, OfN, longDate, section, figure, chips } = PG;
   const D = PG.data();
+  const CONTENT = PG.content();     // the written headline and standfirst, when there is one
   const C = D.cycles.slice().sort((a, b) => a.cycle < b.cycle ? -1 : 1);
   const N = C.length - 1;
   const T = C.map(c => P(c.cycle));
@@ -155,13 +156,15 @@
     const j = toneSince(N);
     const toneBit = c.score == null ? '' : j === -1 ? `; its language is the most ${dir(c.score)} in the archive` : j != null && N - j > 2 ? `; its language is the most ${dir(c.score)} since ${meetingName(C[j])}` : `; its language reads ${dir(c.score)}`;
     const head = `The RBI ${c.action === 'hold' ? 'holds' : c.action === 'hike' ? 'raises' : 'cuts'} the repo rate${c.action === 'hold' ? ' at' : ' ' + Math.abs(c.bps || 0) + ' bp to'} ${num(c.repo, 2)}%${toneBit}`;
-    document.getElementById('headline').textContent = head;
-    document.title = `${head} | Monetaria RBI Sentinel`;
+    if (!CONTENT.headline) {
+      document.getElementById('headline').textContent = head;
+      document.title = `${head} | Monetaria RBI Sentinel`;
+    }
     const sf = [`At its meeting ending ${longDate(T[N])}, the Monetary Policy Committee ${decidedRepo(c)}${c.vote ? ` by a ${c.vote} vote` : ''}.`];
     if (c.score != null) sf.push(`The Sentinel scores the meeting’s language at ${sg(c.score)} on a scale from −1 (dovish) to +1 (hawkish)` + (p && p.score != null ? `, against ${sg(p.score)} in ${MONTHS[new Date(T[N - 1]).getUTCMonth()]}.` : '.'));
     const f = c.facts || {};
     if (f.cpi) sf.push(`The MPC projects ${fyShort(f.cpi.fy)} inflation at ${num(f.cpi.v, 1)}%` + (f.gdp ? ` and growth at ${num(f.gdp.v, 1)}%.` : '.'));
-    document.querySelector('.standfirst').textContent = sf.join(' ');
+    if (!CONTENT.standfirst) document.querySelector('.standfirst').textContent = sf.join(' ');
   }
 
   /* ── Key figures ─────────────────────────────────── */

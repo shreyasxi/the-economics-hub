@@ -31,6 +31,7 @@ ROOT = WEB.parent
 sys.path.insert(0, str(ROOT))
 
 from config import resources  # noqa: E402
+from web.lead import global_headline  # noqa: E402
 
 AUTHOR = "Shreyas Urgunde"
 AUTHOR_URL = "https://shreyasxi.github.io/"
@@ -159,16 +160,23 @@ def long_date(d: date) -> str:
     return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
 
 
+def written(page: str) -> dict:
+    """The owner's own words for a page while web/content/headlines.json has some in date, else nothing: the
+    headline then comes from the data (lead.py for Global, the page's script for India and RBI Sentinel)."""
+    path = WEB / "content" / "headlines.json"
+    own = (json.loads(path.read_text()) if path.exists() else {}).get(page) or {}
+    if own.get("headline") and (own.get("until") or "") >= date.today().isoformat():
+        return {"headline": own["headline"], "standfirst": own.get("standfirst") or ""}
+    return {}
+
+
 def weekly_page(data: dict) -> dict:
-    content_path = WEB / "content" / "weekly.json"
-    content = json.loads(content_path.read_text()) if content_path.exists() else {}
-    own = content.get("edition") == data["edition"]["weekly"]
+    content = written("weekly")
     friday = date.fromisoformat(data["edition"]["week_to"])
-    headline = content.get("headline") if own and content.get("headline") else "The week in markets"
     return dict(
         # The home page: a shared link shows the site, not the week's headline.
-        title=SITE_TITLE, headline=headline, content=content, description=SITE_DESCRIPTION,
-        standfirst=(content.get("standfirst") or "") if own else "",
+        title=SITE_TITLE, headline=content.get("headline") or global_headline(data), content=content, description=SITE_DESCRIPTION,
+        standfirst=content.get("standfirst", ""),
         dateline=f"Week to Friday {long_date(friday)}", desk_name="Global", kicker="This week",
         motto="Automated tracking of key developments in global markets, central banks and the world economy",
         notes_title="How these figures are made",
@@ -183,11 +191,13 @@ def weekly_page(data: dict) -> dict:
 def india_page(data: dict) -> dict:
     month = date.fromisoformat(data["edition"]["month"] + "-01")
     edition = f"{MONTHS[month.month - 1]} {month.year}"
+    content = written("india")
     return dict(
-        title=f"India, {edition} | Monetaria", headline=f"The Indian economy, {edition}", content={},
+        title=f"{content.get('headline', f'India, {edition}')} | Monetaria India", headline=content.get("headline", f"The Indian economy, {edition}"), content=content,
+        share_title="India | Monetaria",
         description=f"Growth, inflation, money and liquidity, the rupee, equity markets, public finances and consumer "
                     f"confidence in India: interactive charts from official RBI, MoSPI, NSE and CAG data, {edition} edition.",
-        standfirst="", dateline=f"{edition} edition", desk_name="India", kicker="India this month",
+        standfirst=content.get("standfirst", ""), dateline=f"{edition} edition", desk_name="India", kicker="India this month",
         motto="Independent research on India’s economy, markets and public finances",
         notes_title="Where these figures come from",
         footnote="",
@@ -200,12 +210,13 @@ def india_page(data: dict) -> dict:
 def rbi_page(data: dict) -> dict:
     last = data["cycles"][-1]
     d = date.fromisoformat(last["cycle"])
+    content = written("rbi")
     return dict(
-        title=f"RBI Sentinel, MPC meeting of {long_date(d)} | Monetaria", headline="RBI Sentinel", content={},
+        title=f"{content.get('headline', f'MPC meeting of {long_date(d)}')} | Monetaria RBI Sentinel", headline=content.get("headline", "RBI Sentinel"), content=content,
         share_title="RBI Sentinel | Monetaria",
         description="The hawkish or dovish tone of every RBI Monetary Policy Committee document since October 2016, scored "
                     "and set against each rate decision, with an archive of every meeting.",
-        standfirst="", dateline=f"Latest MPC meeting {long_date(d)}", desk_name="RBI Sentinel", kicker="RBI Sentinel",
+        standfirst=content.get("standfirst", ""), dateline=f"Latest MPC meeting {long_date(d)}", desk_name="RBI Sentinel", kicker="RBI Sentinel",
         motto="The tone of every Monetary Policy Committee document since 2016",
         notes_title="How the Sentinel scores the RBI",
         footnote="RBI Sentinel scores are quantitative estimates of the language, for research.",

@@ -8,7 +8,7 @@
 
   const { MONTHS, word, cap, ofN, OfN, list, longDate, longDay, monthName, pct, bp, section, figure, chips, seriesCsv } = PG;
   const DATA = PG.data();
-  const CONTENT = PG.content();
+  const CONTENT = PG.content();     // the written headline and standfirst, when there is one
   // Charts run to the latest close (the page is rebuilt each weekday evening); the lead and
   // the edition's own text stay with the week to Friday.
   const WEEK_END = P(DATA.edition.week_to);
@@ -56,9 +56,7 @@
     if (ct && ch) parts.push(`The 10-year Treasury yield ${ct.diff >= 0 ? 'rose' : 'fell'} ${a0(ct.diff * 100)} bp to ${ct.v1.toFixed(2)}%, and high-yield spreads ${ch.diff >= 0 ? 'widened' : 'narrowed'} ${a0(ch.diff)} bp to ${num(ch.v1)} bp.`);
     const cb = brent && change(brent, '1W', WEEK_END), cd = dxy && change(dxy, '1W', WEEK_END);
     if (cb && cd) parts.push(`Brent ${cb.pct >= 0 ? 'rose' : 'fell'} ${a1(cb.pct)}% and the dollar index ${cd.pct >= 0 ? 'rose' : 'fell'} ${a1(cd.pct)}%.`);
-    const own = CONTENT.edition === DATA.edition.weekly;
-    el.querySelector('h1').textContent = own && CONTENT.headline ? CONTENT.headline : 'The week in markets';
-    el.querySelector('.standfirst').textContent = own && CONTENT.standfirst ? CONTENT.standfirst : parts.join(' ');
+    if (!CONTENT.standfirst) el.querySelector('.standfirst').textContent = parts.join(' ');
   }
 
   /* Key figures: value, weekly change, and a year of closes to scrub through. */
@@ -1883,6 +1881,7 @@
       ...(DATA.liquidity ? ['Net liquidity is the Fed’s total assets (FRED WALCL) less the Treasury General Account (WTREGEN) and the overnight reverse repo facility (RRPONTSYD), each Wednesday: the reverse repo on the latest day in the seven days to that Wednesday, the S&P 500 its close on or before it. It starts in September 2013, when the facility’s daily data begin, rather than read the gaps before as zero. Swap lines are FRED SWPT, Wednesday levels. Repo is the New York Fed’s repo operations, amount outstanding on each operation day, from its Markets Data API: temporary operations until 28 July 2021, the Standing Repo Facility since. Bank reserves are FRED WRESBAL, the average of each week to Wednesday; for the share of payments, each month’s reserves are the average over its days (a week spanning two months is split between them, and a month with a missing week is left out), divided by the average daily value of Fedwire Funds transfers that Federal Reserve Financial Services publishes each month. SOFR and the fed funds rate less IORB use IOER before IORB replaced it on 29 July 2021. Repo volume is FRED SOFRVOL, the volume behind each day’s SOFR. Positioning comes from the CFTC’s futures-only Commitments of Traders, positions on Tuesdays: leveraged funds (Traders in Financial Futures) for the S&P 500, Treasuries, the dollar index and the yen, managed money (Disaggregated) for WTI and gold. The net position is long less short as a share of open interest; Treasury contracts are summed at face value. The z-score compares it with the mean and standard deviation of the latest 156 weekly reports, this one included.'] : []),
       `The rate cycle counts moves by the ${DATA.rate_cycle.banks} central banks in the BIS policy-rate data; the weighted view uses PPP GDP weights for ${DATA.rate_cycle.weighted.gdp_year} and caps each bank's move at ${DATA.rate_cycle.weighted.cap_bp} bp a month.`,
       ...(WORLD ? [
+        ...(DATA.world.real_rates ? ['Real policy rates are each central bank’s policy rate (BIS, carried to today with moves announced since; the middle of the Fed’s target range) less the latest year-on-year consumer price inflation. The year-ago figure uses the rate twelve months ago and inflation in the same month a year earlier. China’s row uses the overnight reverse repo rate and has no year-ago figure, because the PBoC changed its operating rate in between.'] : []),
         'World figures come from the monthly World edition (' + esc(DATA.world.edition.month) + '): OECD, ECB, Chicago Fed, New York Fed, Federal Reserve, BLS, BEA, Robert Shiller and Aswath Damodaran. Monthly series stop at their latest release, so they can trail the week.',
         'Global inflation uses each economy’s published year-on-year CPI rate; breadth is an unweighted count of economies. US CPI contributions use not-seasonally-adjusted indices and the BLS relative-importance weights.',
         'Equity risk premiums are Damodaran’s: the S&P 500 implied premium monthly, and country premiums from his July update. The regional average is GDP-weighted.',

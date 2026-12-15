@@ -7,6 +7,7 @@
     segmented, line, bars, columns, spark, csv, MON, DAY } = MC;
   const { MONTHS, word, cap, ofN, OfN, list, longDate, monthName, pct, pp, bp, ym, section, figure, chips } = PG;
   const D = PG.data();
+  const CONTENT = PG.content();     // the written headline and standfirst, when there is one
 
   /* ── Data helpers ────────────────────────────────── */
   const dec = r => (r && r.d0 ? decode(r) : null);
@@ -68,12 +69,22 @@
     const parts = [];
     const c = S.cpi;
     if (c) {
-      const a = last(c), b = prev(c);
-      parts.push(`Inflation ${a > b + 0.05 ? 'rises' : a < b - 0.05 ? 'eases' : 'holds'} at ${num(a, 1)}%`.replace('rises at', 'rises to').replace('eases at', 'eases to'));
+      // The RBI's band is 2% to 6%. Crossing either edge is the news of the month.
+      const a = +last(c).toFixed(1), b = +prev(c).toFixed(1), to = `to ${num(a, 1)}%`;
+      parts.push(a > 6 && b <= 6 ? `Inflation rises above the RBI’s 6% limit, ${to}` : a <= 6 && b > 6 ? `Inflation falls back inside the RBI’s band, ${to}`
+        : a < 2 && b >= 2 ? `Inflation falls below the RBI’s 2% floor, ${to}` : a >= 2 && b < 2 ? `Inflation climbs back inside the RBI’s band, ${to}`
+          : a > b ? `Inflation rises ${to}` : a < b ? `Inflation eases ${to}` : `Inflation holds at ${num(a, 1)}%`);
     }
-    if (move && lastT(repo) - move.t < 75 * DAY) parts.push(`the RBI ${move.d > 0 ? 'raises' : 'cuts'} its repo rate to ${num(move.v, 2)}%`);
+    // The RBI's decision for two weeks after a meeting; otherwise the week's news from the markets.
+    const dc = (D.bonds && D.bonds.decisions) || [], d1 = dc[dc.length - 1], d0 = dc[dc.length - 2];
+    const wk = ((D.flows && D.flows.weekly) || []).filter(r => r.complete), f = wk[wk.length - 1];
+    const usual = wk.length > 8 ? Math.sqrt(wk.slice(0, -1).reduce((s, r) => s + r.fpi * r.fpi, 0) / (wk.length - 1)) : Infinity;
+    const nifty = D.rotation && (D.rotation.rows || []).find(r => r.name === 'NIFTY 50');
+    if (d1 && d0 && repo && lastT(repo) - P(d1.t) < 14 * DAY) parts.push(d1.v === d0.v ? `the RBI holds its repo rate at ${num(d1.v, 2)}%` : `the RBI ${d1.v > d0.v ? 'raises' : 'cuts'} its repo rate to ${num(d1.v, 2)}%`);
+    else if (f && Math.abs(f.fpi) >= usual) parts.push(`foreign investors ${f.fpi > 0 ? 'buy' : 'sell'} a net ₹${num(Math.abs(f.fpi), 0)} crore of equities in a week`);
+    else if (nifty && nifty.w != null) parts.push(`the Nifty 50 ${nifty.w >= 0 ? 'rises' : 'falls'} ${num(Math.abs(nifty.w), 1)}% in a week`);
     else if (repo) parts.push(`the repo rate stays at ${num(last(repo), 2)}%`);
-    if (parts.length) {
+    if (parts.length && !CONTENT.headline) {
       const head = cap(parts.join('; '));
       document.getElementById('headline').textContent = head;
       document.title = `${head} | Monetaria India`;
@@ -86,7 +97,7 @@
     if (g && pmi) sf.push(`Industrial output grew ${p1(last(g))} from a year earlier in ${mon(lastT(g))}, and the composite PMI was ${num(last(pmi), 1)} in ${mon(lastT(pmi))}.`);
     const res = dec(D.external && D.external.reserves);
     if (res) sf.push(`Foreign-exchange reserves stood at ${usd(last(res))} on ${longDate(lastT(res))}.`);
-    document.querySelector('.standfirst').textContent = sf.join(' ');
+    if (!CONTENT.standfirst) document.querySelector('.standfirst').textContent = sf.join(' ');
   }
 
   /* ── Key figures ─────────────────────────────────── */
@@ -128,6 +139,57 @@
       PG.tile(box, { label: 'Nifty 50', t: nifty.t.slice(i0), v: nifty.v.slice(i0), fmt: v => num(v, 0),
         change: [...(d ? [PG.changeLine(d.pct >= 0 ? 'up' : 'dn', pct(d.pct), '1D')] : []), c ? PG.changeLine(c.pct >= 0 ? 'up' : 'dn', pct(c.pct), '1W') : ''] });
     }
+  }
+
+  /* ── The RBI's monthly briefing: quoted, never summarised ─ */
+  function briefing() {
+    const B = D.rbi_briefing;
+    if (!B) return;
+    const month = m => MONTHS[+m.slice(5, 7) - 1];
+    const grid = section('rbi-briefing', 'RBI monthly briefing',
+      `RBI staff’s <b>State of the Economy</b> for ${monthName(ym(B.month))}, published on ${longDate(P(B.published))}. Every sentence is quoted from the article; its views are its authors’, not the RBI’s.`,
+      `${month(B.month)} Bulletin`);
+    const block = (span, title) => {
+      const el = h('div', { class: `fx brief ${span}` }, grid);
+      h('h3', { class: 'ftitle' }, h('div', { class: 'fhead' }, el), title);
+      return el;
+    };
+    const two = B.changes && B.changes.length;
+    const a = block(two ? 'c5' : 'c12', 'The month in brief');
+    h('blockquote', { class: 'brief-q', cite: B.url }, a, B.summary);
+    if (B.conclusion && B.conclusion.length) {
+      const more = h('details', { class: 'brief-more' }, a);
+      h('summary', {}, more, 'Read its conclusion');
+      for (const t of B.conclusion) h('p', {}, more, t);
+    }
+    if (/^https:\/\/([\w-]+\.)*rbi\.org\.in\//i.test(B.url)) {
+      h('a', { class: 'docl', href: B.url, target: '_blank', rel: 'noopener' }, a).innerHTML = 'Read the full article on rbi.org.in <span aria-hidden="true">↗</span>';
+    }
+    if (!two) return;
+    // One topic open at a time, this month beside last; the others keep this month's opening lines in view.
+    const now = month(B.month), was = month(B.compared_with);
+    const figures = t => esc(t).replace(/(?:US\$ ?|₹ ?)?\d[\d,]*(?:\.\d+)? (?:per cent|basis points|bps|(?:lakh )?crore|million|billion|trillion)/g, '<b>$&</b>');
+    const b = block('c7', `Topic by topic, compared with ${was}`);
+    const box = h('div', { class: 'bt' }, b);
+    box.innerHTML = B.changes.map((c, i) => `<div class="bt-item">
+      <h4><button type="button" id="bt-${i}" aria-controls="bt-${i}-text"><span class="bt-t">${esc(c.topic)}</span><span class="bt-p" aria-hidden="true">${esc(c.now)}</span><svg class="bt-x" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 4.2 6 8l3.8-3.8"/></svg></button></h4>
+      <div class="bt-body" id="bt-${i}-text" role="region" aria-labelledby="bt-${i}"><div class="bt-in">
+        <div class="now"><span class="bt-m">${now}</span><p>${figures(c.now)}</p></div>
+        <div class="was"><span class="bt-m">${was}</span><p>${figures(c.before)}</p></div>
+      </div></div></div>`).join('');
+    const items = [...box.children];
+    const open = k => items.forEach((el, i) => {
+      el.classList.toggle('on', i === k);
+      el.querySelector('button').setAttribute('aria-expanded', String(i === k));
+    });
+    items.forEach((el, i) => el.querySelector('button').addEventListener('click', ev => {
+      // In one column a taller topic may close above this one: hold the chosen row where it was on screen.
+      const btn = ev.currentTarget, y = btn.getBoundingClientRect().top;
+      const hold = () => { const d = btn.getBoundingClientRect().top - y; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' }); };
+      open(el.classList.contains('on') ? -1 : i);
+      if (matchMedia('(max-width: 900px)').matches) { hold(); requestAnimationFrame(hold); }
+    }));
+    open(0);
   }
 
   /* ── 01 Growth and activity ───────────────────────── */
@@ -192,7 +254,7 @@
 
   function iipTable(grid, X) {
     const F = figure(grid, {
-      span: 'c12', title: `${cap(word(X.breadth.expanding))} of ${X.breadth.total} manufacturing industries grew from a year earlier in ${monthName(ym(X.latest))}`,
+      span: 'c12', title: `${X.breadth.expanding === X.breadth.total ? `All ${X.breadth.total}` : `${cap(word(X.breadth.expanding))} of ${X.breadth.total}`} manufacturing industries grew from a year earlier in ${monthName(ym(X.latest))}`,
       sub: `Output by industry, % change from a year earlier. Rows are sorted by the latest month; read across a row to tell steady growth from a one-month jump. Base ${esc(X.base)}; the latest month is a ${esc(String(X.status).toLowerCase())}. Click a month to sort by it.`,
       source: 'MoSPI, index of industrial production by industry',
       csv: () => csv('india-iip-industries', ['industry', 'nic', ...X.months], X.rows.map(r => [r.name, r.nic, ...r.v])),
@@ -983,6 +1045,7 @@
   /* ── Notes ───────────────────────────────────────── */
   function method() {
     PG.notes([
+      ...(D.rbi_briefing ? ['The RBI briefing quotes the article’s opening paragraph, its conclusion and the first sentence of each section. Only pointers to its charts are removed, and words the RBI’s page splits with a stray hyphen are rejoined. Figures are put in bold here, not in the article. The article is written by RBI staff and says that its views are theirs and do not represent the RBI’s.'] : []),
       'Every figure reads the same stored, validated official data as the India dashboard, through its own loaders. Nothing is estimated or filled in: a gap in a source stays a gap.',
       'Inflation: headline and food use the official published rates, base 2012 to December 2025 and base 2024 from January 2026, and only months the India database marks as official or checked; its unmarked headline rows for March to December 2023 are not MoSPI’s year-on-year rates and are left out. The contribution chart uses its own verified base-2024 store, so its total can differ slightly from the published rate.',
       'Industrial production is MoSPI’s General index, base 2022–23, published from April 2023; earlier figures on a different base are not joined to it.',
@@ -1001,6 +1064,7 @@
   PG.theme();
   lead();
   keyFigures();
+  briefing();
   growth();
   inflation();
   money();

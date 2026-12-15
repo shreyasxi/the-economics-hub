@@ -518,6 +518,20 @@ def consumers(folder: Path) -> dict:
     return out
 
 
+def rbi_briefing() -> dict:
+    """The newest saved State of the Economy briefing. One India run can miss the article, so an
+    earlier edition folder may hold it; past the Streamlit page's age limit it is not shown."""
+    from config.soe_settings import MAX_EDITION_AGE_DAYS
+    saved = [json.loads(p.read_text()) for p in (ROOT / "assets" / "india").glob("*/soe.json")]
+    if not saved:
+        raise ValueError("no saved edition")
+    b = max(saved, key=lambda x: (x["month"], x["fetched_at"]))
+    age = (date.today() - date.fromisoformat(b["published"])).days
+    if age > MAX_EDITION_AGE_DAYS:
+        raise ValueError(f"the newest saved edition is {b['month']}, published {age} days ago")
+    return {k: b[k] for k in ("month", "published", "url", "summary", "conclusion", "changes", "compared_with")}
+
+
 def main() -> None:
     folder = latest_dir(ROOT / "assets" / "india")
     data["edition"] = {"month": folder.name, "exported": date.today().isoformat(),
@@ -546,9 +560,7 @@ def main() -> None:
     attempt("rupee_em", rupee_peers)
     attempt("fiscal", public_finances)
     attempt("consumer", lambda: consumers(folder))
-    soe = folder / "soe.json"
-    if soe.exists():
-        attempt("soe", lambda: json.loads(soe.read_text()))
+    attempt("rbi_briefing", rbi_briefing)
     data["problems"] = problems
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False))

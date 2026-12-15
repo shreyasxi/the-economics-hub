@@ -1,14 +1,17 @@
 """Export the data behind the World sections of the Monetaria web edition's Global page.
 
 Two sources, both the World dashboard's own:
-- the published World snapshot (assets/macro/<month>/world_snapshot.json): the
-  six-economy scoreboard, global inflation breadth, government bond yields,
-  supply chain pressure, European sectors, euro-area systemic stress and US
-  financial conditions;
+- the published World snapshot (assets/macro/<month>/world_snapshot.json):
+  global inflation breadth, government bond yields, supply chain pressure,
+  European sectors, euro-area systemic stress and US financial conditions;
 - the fetchers and calculations generate_macro.py uses for the rest: US
   inflation by category, the labour market, the Fed's balance sheet, the
   CFNAI, emerging-market borrowing costs and currencies, US
   equity valuations, country risk premiums and the OECD leading indicators.
+
+Real policy rates put the two together: the BIS's policy rate for each economy
+less its latest consumer price inflation. No figure on this page is entered by
+hand, so the World dashboard's manual PMIs are not read here.
 
 Nothing is estimated or filled in. A dataset that fails is left out and listed
 under "problems"; the page then leaves that figure out.
@@ -60,8 +63,6 @@ def months_payload(s: pd.Series, digits: int = 5) -> dict:
 
 # ── From the published snapshot ───────────────────────────────────────────
 def from_snapshot(snap: dict) -> None:
-    attempt("scoreboard", lambda: snap["scoreboard"])
-
     def breadth():
         ib = snap["inflation_breadth"]
         rows = []
@@ -266,6 +267,88 @@ def from_fetchers() -> None:
     attempt("oecd_cli", oecd_cli)
 
 
+# Economies in the real-rates table: {BIS area: (OECD code, name)}. Argentina, Russia and Saudi Arabia are
+# the G20 members left out: the first two lack a current policy rate or CPI, and the riyal is pegged.
+REAL_RATE_AREAS = {
+    "US": ("USA", "United States"), "XM": ("EA", "Euro area"), "GB": ("GBR", "United Kingdom"), "JP": ("JPN", "Japan"),
+    "CA": ("CAN", "Canada"), "AU": ("AUS", "Australia"), "CH": ("CHE", "Switzerland"), "SE": ("SWE", "Sweden"),
+    "NO": ("NOR", "Norway"), "PL": ("POL", "Poland"), "CN": ("CHN", "China"), "IN": ("IND", "India"),
+    "KR": ("KOR", "South Korea"), "ID": ("IDN", "Indonesia"), "BR": ("BRA", "Brazil"), "MX": ("MEX", "Mexico"),
+    "ZA": ("ZAF", "South Africa"), "TR": ("TUR", "Türkiye")}
+SNAPSHOT_BANKS = {"US": "fed", "XM": "ecb", "GB": "boe", "JP": "boj"}      # announced moves the BIS has yet to post
+SCOREBOARD_CPI = {"EA": "EA", "GBR": "UK", "JPN": "JP", "IND": "IN", "CHN": "CN"}
+REAL_RATE_STALE_DAYS = 75          # a policy rate last reported longer ago than this is left out
+
+
+def real_rates(snap: dict) -> dict:
+    """Policy rate less the latest year-on-year CPI inflation, now and a year earlier, for each economy.
+
+    Policy rates are the BIS's daily series (the middle of the Fed's target range), carried to today with
+    the moves the banks have announced since the BIS last posted. China is the exception: the BIS reports
+    its loan prime rate, so the row uses the PBoC's overnight reverse repo rate from the snapshot and has
+    no year-ago comparison, because the PBoC changed its operating rate in between. Inflation is the latest
+    month published by the OECD or, where that is newer, by the national source the snapshot already reads.
+    """
+    from data.paths import RBI_SENTINEL_DB
+    from data.processors.world_snapshot import extend_series, fetch_bis_policy, read_rbi_repo_history
+    today = pd.Timestamp.today().normalize()
+    bis = fetch_bis_policy((today - pd.DateOffset(years=2)).strftime("%Y-%m-%d"))
+    banks = {b["id"]: b for b in snap["central_banks"]}
+    cells = {r["country"]: (r.get("cells") or {}).get("cpi_yoy") or {} for r in snap["scoreboard"]}
+    inflation = {r["code"]: dict(zip(r["m"], r["v"])) for r in data["inflation_breadth"]["rows"]}
+    if data.get("us_inflation"):
+        u = data["us_inflation"]
+        inflation["USA"] = {**inflation.get("USA", {}), **{m: v for m, v in zip(u["months"], u["headline"]) if v is not None}}
+    for code, cc in SCOREBOARD_CPI.items():
+        x = cells.get(cc, {})
+        if x.get("value") is not None and x.get("status") == "ok" and not x.get("manual"):
+            inflation.setdefault(code, {}).setdefault(x["period"], x["value"])
+
+    rows, left_out = [], []
+    for area, (code, name) in REAL_RATE_AREAS.items():
+        cpi = inflation.get(code) or {}
+        if not cpi:
+            left_out.append(f"{name} (no inflation)")
+            continue
+        month = max(cpi)
+        before = f"{int(month[:4]) - 1}{month[4:]}"
+        if area == "CN":
+            b = banks.get("pboc") or {}
+            if b.get("rate") is None:
+                left_out.append(f"{name} (no policy rate)")
+                continue
+            rate, as_of, old, what = float(b["rate"]), b["as_of"], None, "Overnight reverse repo rate"
+        else:
+            s = bis.get(area)
+            if s is None or s.dropna().empty:
+                left_out.append(f"{name} (no policy rate)")
+                continue
+            s = s.dropna().sort_index()
+            if area == "IN":
+                s = extend_series(s, read_rbi_repo_history(RBI_SENTINEL_DB).sort_index().astype(float))
+            elif area in SNAPSHOT_BANKS:
+                mv = (banks.get(SNAPSHOT_BANKS[area]) or {}).get("last_move")
+                if mv and pd.Timestamp(mv["date"]) > s.index[-1]:
+                    s = pd.concat([s, pd.Series([float(s.iloc[-1]) + mv["bps"] / 100], index=[pd.Timestamp(mv["date"])])])
+            if (today - s.index[-1]).days > REAL_RATE_STALE_DAYS:
+                left_out.append(f"{name} (policy rate last reported {s.index[-1]:%Y-%m-%d})")
+                continue
+            year_ago = s[s.index <= today - pd.DateOffset(years=1)]
+            rate, as_of, what = float(s.iloc[-1]), s.index[-1].strftime("%Y-%m-%d"), None
+            old = float(year_ago.iloc[-1]) if len(year_ago) else None
+        real = rate - cpi[month]
+        prior = old - cpi[before] if old is not None and before in cpi else None
+        rows.append({"code": code, "name": name, "rate": sig(rate, 5), "as_of": as_of, "what": what,
+                     "rate_1y": sig(old, 5), "cpi": sig(cpi[month], 4), "month": month, "cpi_1y": sig(cpi.get(before), 4),
+                     "real": round(real, 2), "real_1y": None if prior is None else round(prior, 2),
+                     "chg": None if prior is None else round(real - prior, 2) + 0.0})
+    if len(rows) < 12:
+        raise ValueError(f"only {len(rows)} economies have a policy rate and inflation")
+    if left_out:
+        problems.append("real_rates: no row for " + "; ".join(left_out))
+    return {"rows": sorted(rows, key=lambda r: -r["real"]), "source": "BIS central bank policy rates; RBI; PBoC; OECD, Eurostat and BLS consumer prices"}
+
+
 def main() -> None:
     folder = latest_dir(ROOT / "assets" / "macro")
     snap = json.loads((folder / "world_snapshot.json").read_text())
@@ -273,6 +356,7 @@ def main() -> None:
                        "exported": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     from_snapshot(snap)
     from_fetchers()
+    attempt("real_rates", lambda: real_rates(snap))
     data["problems"] = problems
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False))

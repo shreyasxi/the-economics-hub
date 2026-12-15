@@ -250,31 +250,44 @@ window.WORLD = (() => {
 
   /* ── The world economy ───────────────────────────── */
   const SHORT = { 'United States': 'US', 'United Kingdom': 'UK', 'South Korea': 'Korea', 'Korea': 'Korea', 'South Africa': 'S. Africa' };
-  const SB_COLS = [['mfg_pmi', 'PMI', v => num(v, 1)], ['cpi_yoy', 'Inflation', p1], ['unemployment', 'Jobless', p1],
-    ['ten_year', '10-year', p2], ['policy_rate', 'Policy', p2], ['fx_ytd', 'FX, YTD', v => pct(v, 1)]];
+
+  // Real policy rates: the policy rate less inflation, for each economy, with the bar drawn inside the table.
+  function realRates(grid, RR) {
+    const rows = RR.rows, n = rows.length;
+    const below = rows.filter(r => r.real < 0), known = rows.filter(r => r.chg != null);
+    const fell = known.slice().sort((x, y) => x.chg - y.chg)[0];
+    const poss = r => r.name.endsWith('s') ? `${theEcon(r.name)}’` : `${theEcon(r.name)}’s`;
+    const pts = v => `${num(Math.abs(v), 1)} points`;
+    const F = figure(grid, {
+      span: 'c7', title: `Policy rates are below inflation in ${word(below.length)} of ${n} economies; ${poss(fell)} real rate has fallen ${pts(fell.chg)} in a year, the most`,
+      sub: 'The real policy rate is the central bank’s rate less the latest consumer price inflation: how tight money is once rising prices are taken into account. Above zero, cash held at the policy rate keeps its purchasing power; below zero, it loses some, however high the headline rate looks. The bar is the real rate now and the hollow dot is a year ago. Hover a row for the dates.',
+      source: RR.source,
+      csv: () => csv('real-policy-rates', ['economy', 'policy_rate', 'policy_rate_as_of', 'inflation', 'inflation_month', 'real_rate', 'real_rate_year_ago', 'change'], rows.map(r => [r.name, r.rate, r.as_of, r.cpi, r.month, r.real, r.real_1y ?? '', r.chg ?? ''])),
+    });
+    const all = rows.flatMap(r => [r.real, r.real_1y]).filter(v => v != null);
+    const lo = Math.min(0, ...all), hi = Math.max(0, ...all), x = v => (v - lo) / (hi - lo) * 100;
+    const t = h('table', { class: 'rr' }, F.plot);
+    t.innerHTML = '<thead><tr><th>Economy</th><th>Policy rate</th><th>Inflation</th><th class="rb">Real policy rate</th><th>1-year change</th></tr></thead>';
+    const body = h('tbody', {}, t);
+    const SORT = { real: (p, q) => q.real - p.real, chg: (p, q) => (p.chg ?? 99) - (q.chg ?? 99), rate: (p, q) => q.rate - p.rate };
+    const draw = k => {
+      body.innerHTML = rows.slice().sort(SORT[k]).map(r => {
+        const neg = r.real < 0, w0 = x(Math.min(0, r.real)), w1 = x(Math.max(0, r.real));
+        const tip = `${r.name}: ${r.what ? r.what.toLowerCase() : 'policy rate'} ${p2(r.rate)} on ${fmtDate(P(r.as_of))}, inflation ${p1(r.cpi)} in ${monthName(ym(r.month))}` + (r.real_1y != null ? `. A year earlier: ${p2(r.rate_1y)} and ${p1(r.cpi_1y)}` : '');
+        return `<tr title="${esc(tip)}"><td class="nm">${esc(r.name)}</td><td>${p2(r.rate)}</td><td>${p1(r.cpi)}</td>`
+          + `<td class="rb"><div class="rbw"><span class="rbar"><i class="z" style="left:${x(0)}%"></i><i class="b${neg ? ' n' : ''}" style="left:${w0}%;width:${Math.max(0.6, w1 - w0)}%"></i>${r.real_1y != null ? `<i class="o" style="left:${x(r.real_1y)}%"></i>` : ''}</span><b class="${neg ? 'dn' : ''}">${signed(r.real, 1)}</b></div></td>`
+          + `<td>${r.chg == null ? '<span class="na">–</span>' : signed(r.chg, 1)}</td></tr>`;
+      }).join('');
+    };
+    segmented(F.controls, [['real', 'Tightest'], ['chg', 'Biggest fall'], ['rate', 'Policy rate']], 'real', draw, 'Sort');
+    draw('real');
+    return { below, n };
+  }
+  const theEcon = n => /^(United|Euro)/.test(n) ? 'the ' + (n === 'Euro area' ? 'euro area' : n) : n;
+
   function worldEconomy() {
     const grid = section('world', 'The world economy', '', '');
-    const SB = W.scoreboard;
-    if (SB) {
-      const hiInf = SB.filter(c => c.cells.cpi_yoy && c.cells.cpi_yoy.value != null).sort((a, b) => b.cells.cpi_yoy.value - a.cells.cpi_yoy.value);
-      const F = figure(grid, {
-        span: 'c7', title: hiInf.length ? `${hiInf[0].label} has the highest inflation of the six, ${p1(hiInf[0].cells.cpi_yoy.value)}; ${hiInf[hiInf.length - 1].label} the lowest, ${p1(hiInf[hiInf.length - 1].cells.cpi_yoy.value)}` : 'Six economies at a glance',
-        sub: 'The latest reading for each economy, with the change from the previous month below it. PMI: manufacturing purchasing managers’ index (50 divides growth from contraction). Jobless: unemployment rate. FX: the currency against the dollar this year; for the US, the dollar index. Euro-area 10-year is the German Bund. Hover a cell for its date and source.',
-        source: 'FRED, OECD, Eurostat, national statistics offices, central banks, Yahoo Finance; PMIs entered by hand',
-        csv: () => csv('six-economies', ['economy', ...SB_COLS.map(c => c[0]), ...SB_COLS.map(c => c[0] + '_period')], SB.map(c => [c.label, ...SB_COLS.map(([k]) => c.cells[k] ? c.cells[k].value : ''), ...SB_COLS.map(([k]) => c.cells[k] ? c.cells[k].period : '')])),
-      });
-      F.controls.remove();
-      const wrap = h('div', { class: 'mxwrap' }, F.plot);
-      const t = h('table', { class: 'sb' }, wrap);
-      t.innerHTML = `<thead><tr><th>Economy</th>${SB_COLS.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead>`;
-      h('tbody', {}, t).innerHTML = SB.map(c => `<tr><td class="nm">${esc(c.label)}</td>` + SB_COLS.map(([k, , f]) => {
-        const x = c.cells[k];
-        if (!x || x.value == null || x.status === 'missing') return '<td class="na">–</td>';
-        const val = x.display ? esc(x.display) + '%' : f(x.value);
-        const ch = x.change != null && k !== 'fx_ytd' ? `<small class="${x.change > 0 ? 'u' : x.change < 0 ? 'd' : ''}">${x.change > 0 ? '▲' : x.change < 0 ? '▼' : ''} ${k === 'ten_year' ? bp(x.change * 100) : signed(x.change, k === 'mfg_pmi' ? 1 : 2)}</small>` : '';
-        return `<td title="${esc(String(x.period || ''))} · ${esc(x.source || '')}"><b>${val}</b>${ch}${x.label && x.label !== 'vs USD' ? `<small>${esc(x.label)}</small>` : ''}</td>`;
-      }).join('') + '</tr>').join('');
-    }
+    const rr = W.real_rates ? realRates(grid, W.real_rates) : null;
     const CL = W.oecd_cli;
     if (CL && CL.rows.length) {
       const PH = { Expansion: '--s3', Recovery: '--s1', Downturn: '--s2', Slowdown: '--s4' };
@@ -297,7 +310,7 @@ window.WORLD = (() => {
     if (W.inflation_breadth) inflationBreadth(grid, W.inflation_breadth);
     const B = W.inflation_breadth && W.inflation_breadth.breadth;
     grid.note(B ? `<b>Inflation rose in ${B.rising} of ${B.matched} economies</b> over the three months to ${monthName(ym(B.month))}, and eased in ${B.easing}.` : '');
-    grid.summary(B ? `Inflation up in ${B.rising} of ${B.matched} economies` : 'Six economies');
+    grid.summary(B ? `Inflation up in ${B.rising} of ${B.matched} economies` : rr ? `Policy rates below inflation in ${word(rr.below.length)} of ${rr.n}` : 'The world economy');
   }
 
   function inflationBreadth(grid, IB) {
