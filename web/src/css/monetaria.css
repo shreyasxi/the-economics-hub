@@ -57,10 +57,9 @@ button { font: inherit; color: inherit; }
 .desks a:hover { color: var(--ink); background: var(--wash); }
 .desks a[aria-current="page"] { color: var(--paper); background: var(--ink); }
 .top .tools { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
-.proto { font-size: 12px; font-weight: 500; color: var(--mut); border: 1px solid var(--rule2); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
 .theme { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule2); background: none; cursor: pointer; display: grid; place-items: center; }
 .theme svg { width: 16px; height: 16px; }
-@media (max-width: 640px) { .proto, .top .brand { display: none; } .desks a { padding: 7px 10px; font-size: 13.5px; } .top .wrap { gap: 10px; } }
+@media (max-width: 640px) { .top .brand { display: none; } .desks a { padding: 7px 10px; font-size: 13.5px; } .top .wrap { gap: 10px; } }
 
 .secnav { border-top: 1px solid var(--grid); }
 .secnav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }

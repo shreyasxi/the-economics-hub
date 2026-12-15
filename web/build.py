@@ -40,7 +40,6 @@ SITE_TITLE = "Monetaria | Global macro, markets and RBI policy"
 SITE_DESCRIPTION = "An automated platform that tracks key global macro indicators and the RBI’s monetary policy sentiment."
 # The image a shared link shows, drawn by social_card.py and committed; copied into dist.
 SOCIAL_CARD = WEB / "src" / "img" / "social.png"
-STREAMLIT_URL = "https://monetaria.streamlit.app/"
 # The Streamlit footer's "Email me" link, in the footer's Connect column. The
 # owner chose to show it (13 Dec 2026); set False to take it off.
 SHOW_EMAIL = True
@@ -126,7 +125,7 @@ def footer_html(available: list[dict]) -> str:
     """The footer on every page: brand and tagline, three columns of links, and the legal line."""
     cols = dict(resources.FOOTER_COLUMNS)
     sections = [_link(d["name"], d["href"], internal=True) for d in available]
-    sections.append(_link("Live dashboard", STREAMLIT_URL))
+    sections.append(_link("Live dashboard", SITE_URL, internal=True))
     project = []
     for label, href in cols.get("The project", []):
         if href.startswith("/research"):          # Streamlit's Research & About page lives on About here
