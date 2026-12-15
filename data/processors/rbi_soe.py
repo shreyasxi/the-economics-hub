@@ -26,6 +26,7 @@ import logging
 from urllib.parse import urljoin, urlparse
 import re
 import time
+from collections import Counter
 from dataclasses import dataclass, asdict
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -41,6 +42,10 @@ from config.soe_settings import (
 )
 
 log = logging.getLogger(__name__)
+
+MONTHS = ["January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"]
+
 
 class SoeError(Exception):
     """The article could not be found, read or trusted."""
@@ -281,6 +286,27 @@ def _clean(node) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def mend_split_words(text: str, page: str) -> str:
+    """
+    Rejoin words RBI's page carries split, left over from the printed columns.
+
+    The November 2026 article reads "pres-sures" and "In-dian" on the web page
+    itself. A pair is joined only when the article prints it split once, prints
+    the whole word at least twice, and never prints the second piece by itself.
+    RBI's own hyphens ("south-west", "range-bound") fail one of these tests.
+    """
+    article = _article_table(page).get_text(" ", strip=True).lower()
+    counts = Counter(re.findall(r"[a-z]+(?:-[a-z]+)*", article))
+
+    def join(m: re.Match) -> str:
+        first, second = m.groups()
+        split = (counts[m.group(0).lower()] == 1 and counts[(first + second).lower()] >= 2
+                 and not counts[second])
+        return first + second if split else m.group(0)
+
+    return re.sub(r"(?<![\w-])([A-Za-z]+)-([a-z]+)(?![\w-])", join, text)
+
+
 def parse_summary(page: str) -> str:
     """
     The article's opening summary: RBI's own account of the month, verbatim.
@@ -369,7 +395,7 @@ def parse_topics(page: str) -> dict[str, str]:
             continue
         sentence = re.sub(CHART_REFERENCE, "", summary_sentences(text)[0]).strip()
         if len(sentence.split()) >= CHANGES_MIN_WORDS:
-            topics[label] = sentence
+            topics[label] = mend_split_words(sentence, page)
     return topics
 
 
@@ -405,7 +431,7 @@ def parse_briefing(page: str, edition: Edition) -> dict:
         "month": edition.month,
         "published": published.isoformat(),
         "url": (_soup(page).find("meta", attrs={"name": "soe-source"}) or {}).get("content", edition.url),
-        "summary": parse_summary(page),
-        "conclusion": parse_conclusion(page),
+        "summary": mend_split_words(parse_summary(page), page),
+        "conclusion": [mend_split_words(p, page) for p in parse_conclusion(page)],
         "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     }

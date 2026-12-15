@@ -80,15 +80,22 @@ class ActivityWorkflowTests(unittest.TestCase):
 
     def test_workflow_fetch_skip_flags_and_source_persistence(self):
         text = WORKFLOW.read_text()
-        for step, module in [('mospi-iip-industries', 'mospi_iip_industries'), ('mospi-plfs', 'mospi_plfs_monthly')]:
+        for step, module, gate in [('mospi-iip-industries', 'mospi_iip_industries', 'iip-industry-contracts'),
+                                   ('mospi-plfs', 'mospi_plfs_monthly', 'plfs-contracts')]:
             block = text.split(f'        id: {step}\n', 1)[1].split('\n      - name:', 1)[0]
-            self.assertIn("github.event.inputs.skip_fetch != 'true' && steps.india-activity-contracts.outcome == 'success'", block)
+            self.assertIn(f"github.event.inputs.skip_fetch != 'true' && steps.{gate}.outcome == 'success'", block)
+            self.assertIn(f"steps.{gate}.outcome == 'failure'", text)
             self.assertIn('continue-on-error: true', block)
             self.assertIn(f'python -m data.fetchers.{module}', block)
             self.assertIn(f"steps.{step}.outcome != 'success' && github.event.inputs.skip_fetch != 'true'", text)
         for source in ['MOSPI_IIP_CSV', 'MOSPI_PLFS_CSV', 'MOSPI_SOURCES_DIR']:
             self.assertIn(source, text.split('      - name: Commit and push charts', 1)[1])
-        self.assertIn("test_mospi_activity*.py", text)
+        # Each source has its own check: a failing unemployment test must not hold back industry output.
+        checks = {gate: text.split(f'        id: {gate}\n', 1)[1].split('\n      - name:', 1)[0]
+                  for gate in ('iip-industry-contracts', 'plfs-contracts')}
+        self.assertIn('IIPIndustriesTests', checks['iip-industry-contracts'])
+        self.assertNotIn('PLFSMonthlyTests', checks['iip-industry-contracts'])
+        self.assertIn('PLFSMonthlyTests', checks['plfs-contracts'])
 
 
 if __name__ == '__main__':

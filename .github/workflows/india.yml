@@ -152,17 +152,28 @@ jobs:
           PYTHONPATH: "."
         run: python -m data.fetchers.rbi_liquidity
 
-      - name: Verify official IIP industry and monthly PLFS contracts
-        id: india-activity-contracts
+      # Separate checks, so a problem with one source cannot hold back the other.
+      - name: Verify official IIP industry contracts
+        id: iip-industry-contracts
         continue-on-error: true
         env:
           PYTHONPATH: "."
           MPLBACKEND: Agg
-        run: python -m unittest discover -s tests -p 'test_mospi_activity*.py'
+        run: >-
+          python -m unittest tests.test_mospi_activity.IIPIndustriesTests
+          tests.test_mospi_activity.SharedAndUITests tests.test_mospi_activity_workflow
+
+      - name: Verify official monthly PLFS contracts
+        id: plfs-contracts
+        continue-on-error: true
+        env:
+          PYTHONPATH: "."
+          MPLBACKEND: Agg
+        run: python -m unittest tests.test_mospi_activity.PLFSMonthlyTests
 
       - name: Refresh official MoSPI IIP manufacturing industries
         id: mospi-iip-industries
-        if: ${{ github.event.inputs.skip_fetch != 'true' && steps.india-activity-contracts.outcome == 'success' }}
+        if: ${{ github.event.inputs.skip_fetch != 'true' && steps.iip-industry-contracts.outcome == 'success' }}
         continue-on-error: true
         timeout-minutes: 15
         env:
@@ -171,7 +182,7 @@ jobs:
 
       - name: Refresh official MoSPI monthly PLFS unemployment
         id: mospi-plfs
-        if: ${{ github.event.inputs.skip_fetch != 'true' && steps.india-activity-contracts.outcome == 'success' }}
+        if: ${{ github.event.inputs.skip_fetch != 'true' && steps.plfs-contracts.outcome == 'success' }}
         continue-on-error: true
         timeout-minutes: 15
         env:
@@ -431,7 +442,8 @@ jobs:
           GVA_TEST: ${{ steps.gva-contracts.outcome }}
           IIP_TEST: ${{ steps.iip-contracts.outcome }}
           TRADE_TEST: ${{ steps.trade-contracts.outcome }}
-          ACTIVITY_TEST: ${{ steps.india-activity-contracts.outcome }}
+          IIP_INDUSTRY_TEST: ${{ steps.iip-industry-contracts.outcome }}
+          PLFS_TEST: ${{ steps.plfs-contracts.outcome }}
           SOE_TEST: ${{ steps.soe-contracts.outcome }}
           SURVEY_TEST: ${{ steps.rbi-survey-contracts.outcome }}
           NSE_INDEX_TEST: ${{ steps.nse-indices-contracts.outcome }}
@@ -449,7 +461,7 @@ jobs:
         run: |
           for result in \
             "MoSPI GVA:$GVA_TEST" "MoSPI General IIP:$IIP_TEST" "India trade:$TRADE_TEST" \
-            "MoSPI activity:$ACTIVITY_TEST" "RBI State of the Economy:$SOE_TEST" \
+            "MoSPI IIP industries:$IIP_INDUSTRY_TEST" "MoSPI PLFS:$PLFS_TEST" "RBI State of the Economy:$SOE_TEST" \
             "RBI surveys:$SURVEY_TEST" "NSE indices:$NSE_INDEX_TEST" "NSE TRI:$NSE_TRI_TEST" \
             "NSE rotation:$NSE_ROTATION_TEST" "NSE valuations:$NSE_VALUATION_TEST" \
             "India equity matrix:$EQUITY_MATRIX_TEST" "CPI:$CPI_TEST" "CPI items:$CPI_ITEM_TEST" \
@@ -477,8 +489,8 @@ jobs:
           GVA_UPDATE_FAILED: ${{ (steps.india-fetch.outcome != 'success' && github.event.inputs.skip_fetch != 'true') || steps.gva-contracts.outcome == 'failure' }}
           IIP_UPDATE_FAILED: ${{ (steps.mospi-iip.outcome != 'success' && github.event.inputs.skip_fetch != 'true') || steps.iip-contracts.outcome == 'failure' }}
           IIP_MANUAL_FALLBACK: ${{ github.event.inputs.manual_iip_fallback == 'true' }}
-          IIP_INDUSTRIES_UPDATE_FAILED: ${{ (steps.mospi-iip-industries.outcome != 'success' && github.event.inputs.skip_fetch != 'true') || steps.india-activity-contracts.outcome == 'failure' }}
-          PLFS_UPDATE_FAILED: ${{ (steps.mospi-plfs.outcome != 'success' && github.event.inputs.skip_fetch != 'true') || steps.india-activity-contracts.outcome == 'failure' }}
+          IIP_INDUSTRIES_UPDATE_FAILED: ${{ (steps.mospi-iip-industries.outcome != 'success' && github.event.inputs.skip_fetch != 'true') || steps.iip-industry-contracts.outcome == 'failure' }}
+          PLFS_UPDATE_FAILED: ${{ (steps.mospi-plfs.outcome != 'success' && github.event.inputs.skip_fetch != 'true') || steps.plfs-contracts.outcome == 'failure' }}
           NSE_RISK_UPDATE_FAILED: ${{ steps.nse-risk.outcome != 'success' && github.event.inputs.skip_fetch != 'true' }}
           NSE_OPTIONS_RISK_UPDATE_FAILED: ${{ steps.nse-options-risk.outcome != 'success' && github.event.inputs.skip_fetch != 'true' }}
           NSE_DOWNSIDE_SKEW_UPDATE_FAILED: ${{ steps.nse-downside-skew.outcome != 'success' && github.event.inputs.skip_fetch != 'true' }}
@@ -581,11 +593,12 @@ jobs:
               echo "::warning title=India survey chart omitted::$NAME did not produce both its image and audit file."
             fi
           done
-          rm -f "assets/india/$MONTH_FOLDER/soe.json"
+          # One failed reading keeps this month's last briefing, which shows its own date.
+          # The next month's folder starts without one.
           if [ -f "output/india/$MONTH_FOLDER/soe.json" ]; then
             cp "output/india/$MONTH_FOLDER/soe.json" "assets/india/$MONTH_FOLDER/"
           else
-            echo "No soe.json: this edition publishes without the State of the Economy briefing."
+            echo "::warning title=RBI briefing not refreshed::This run could not read the State of the Economy article; the last saved one is kept."
           fi
           echo "Charts in assets/india/$MONTH_FOLDER/:"
           ls "assets/india/$MONTH_FOLDER/"

@@ -165,6 +165,23 @@ def test_an_unreadable_previous_edition_leaves_the_briefing_without_a_comparison
     assert compare_editions(fixture("2026-08"), "2026-08", fixture("2026-08"), "2026-08") == []
 
 
+def test_words_split_by_the_printed_columns_are_rejoined():
+    """RBI's own hyphens stay: only a one-off split of a word the article prints whole is joined."""
+    from data.processors.rbi_soe import mend_split_words
+
+    page = ('<table><tr><td><b>State of the Economy</b></td></tr><tr><td><p>Persistent pres-sures. Price pressures '
+            'eased; cost pressures did not. The southwest monsoon, a southwest wind and the west. South-west rain. '
+            'Yields were range-bound, then rangebound.</p></td></tr></table>')
+    assert mend_split_words("Persistent pres-sures", page) == "Persistent pressures"
+    assert mend_split_words("South-west rain", page) == "South-west rain"            # "west" is a word here
+    assert mend_split_words("range-bound yields", page) == "range-bound yields"      # printed whole only once
+
+
+def test_one_failed_reading_does_not_remove_the_last_briefing():
+    """On 28 November 2026 a single failed reading deleted the saved briefing for a week."""
+    workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/india.yml").read_text()
+    assert 'rm -f "assets/india/$MONTH_FOLDER/soe.json"' not in workflow
+    assert 'cp "output/india/$MONTH_FOLDER/soe.json" "assets/india/$MONTH_FOLDER/"' in workflow
 
 
 if __name__ == "__main__":
