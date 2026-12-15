@@ -1,11 +1,11 @@
-# Monetaria web edition (prototype)
+# Monetaria web edition
 
-A static, interactive edition of Monetaria, with four pages: Global, India, RBI
-Sentinel and About, built beside the Streamlit app rather than in place of it. Nothing in `app.py`, the generators or the other workflows
-reads from this folder, and the live dashboard is unchanged.
+Monetaria's public site: a static, interactive edition with four pages, Global,
+India, RBI Sentinel and About. It lives on `main` beside the Streamlit app and
+reads the same data. Nothing in `app.py`, the generators or the data workflows
+reads from this folder.
 
-Preview: <https://shreyasxi.github.io/the-economics-hub/>, built from the
-`redesign/monetaria-site` branch.
+Site: <https://shreyasxi.github.io/the-economics-hub/>
 
 The charts are drawn in the browser from data, not from PNG files. Readers can
 hover for exact values, change the time range and the lines rebase, re-rank bars
@@ -33,22 +33,26 @@ straight from disk. `web/data/` and `web/dist/` are not tracked.
 
 ## Publishing
 
-`.github/workflows/web_edition.yml` builds the pages and publishes `web/dist/` to
-GitHub Pages. It runs this branch's code on `main`'s data: before exporting, it
-copies `assets/` and `data/stores/` from `main`, which the weekly, India and RBI
-workflows keep current, then refreshes the NSE stores behind the India market
-charts in the runner (never committed). A failed export stops the run, and the
-last good version stays up.
+`.github/workflows/web_edition.yml` builds the pages from `main` and publishes
+`web/dist/` to GitHub Pages. Before exporting, it refreshes the NSE stores behind
+the India market charts in the runner (never committed). A failed export stops the
+run, and the last good version stays up.
 
-It runs on every push to `redesign/monetaria-site`, and on a schedule through
-`.github/workflows/web_edition_daily.yml` on `main`: weekdays at 22:30 UTC (04:00
-IST), after the US close, again at 01:47 UTC (07:17 IST) in case GitHub starts the
-first run late or drops it, and Saturdays at 13:00 UTC (18:30 IST), after the
-weekly, India and World runs. GitHub runs schedules only from `main`, so that file
-lives there and calls this branch's build. **Run workflow** on Web Edition (daily),
-under Actions, rebuilds by hand: run it after a data workflow you started yourself
-(India, say) has finished, and the site shows the new data about ten minutes later. The `github-pages` environment must allow this branch to
-deploy (Settings → Environments → github-pages → Deployment branches and tags).
+It runs:
+
+- **when you push to `main`** a change to the site's code (`web/`, `config/`,
+  `design/tokens.json`) or to a figure entered by hand: anything in `data/inputs/`,
+  the DBIE workbook, `india_macro.db` (PMI and the other series from
+  `india_manual_entry`) or `world_manual.csv`;
+- **on a schedule**, through `.github/workflows/web_edition_daily.yml`: weekdays at
+  22:30 UTC (04:00 IST), after the US close, again at 01:47 UTC (07:17 IST) in case
+  GitHub starts the first run late or drops it, and Saturdays at 13:00 UTC (18:30
+  IST), after the weekly, India and World runs;
+- **by hand**: Actions → Web Edition (daily) → **Run workflow**. Do this after a data
+  workflow you started yourself (India, say) has finished. The data workflows'
+  own commits do not start a rebuild.
+
+The site shows the new data about ten minutes after a run starts.
 
 ### Daily and weekly
 

@@ -3,32 +3,36 @@ name: Web Edition
 # Builds the interactive Monetaria web edition (web/) and publishes it to
 # GitHub Pages: https://shreyasxi.github.io/the-economics-hub/
 #
-# The code comes from the redesign branch; the data (assets/ and data/stores/)
-# comes from main, which the existing weekly, India and RBI workflows keep
-# current. The preview therefore shows the same numbers as the live Streamlit
-# dashboard while the redesign stays off main.
+# Everything comes from main: the code (web/), the figures entered by hand
+# (data/inputs/, the DBIE workbook, the manual series) and the data the weekly,
+# India, World and RBI workflows publish (assets/ and data/stores/). So the site
+# and the Streamlit dashboard always read the same numbers.
 #
-# Runs on every push to the redesign branch, and every weekday evening and
-# Saturday through web_edition_daily.yml on main, which calls this file: GitHub
-# runs schedules only from the default branch. Market series run to the latest
-# completed session; the NSE stores behind the India market charts are refreshed
-# in the runner first (never committed), so those run to the latest session too.
-# "Run workflow" on Web Edition (daily) under Actions rebuilds it by hand.
+# Runs when the site's code or a hand-entered figure is pushed to main, and every
+# weekday evening and Saturday through web_edition_daily.yml, which calls this
+# file. The data workflows' own commits do not start it (GitHub does not let one
+# workflow's push start another); the daily run picks those up. Market series run
+# to the latest completed session; the NSE stores behind the India market charts
+# are refreshed in the runner first (never committed), so those run to the latest
+# session too. Run either workflow by hand from Actions to rebuild at any time.
 #
-# One-time setting: Settings -> Environments -> github-pages -> Deployment
-# branches and tags must allow redesign/monetaria-site (only main is allowed by
-# default), and Settings -> Pages -> Source must be "GitHub Actions".
+# Settings -> Pages -> Source must be "GitHub Actions".
 
 on:
   push:
-    branches: [redesign/monetaria-site]
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '!web/README.md'
+      - 'design/tokens.json'
+      - 'config/**'
+      - 'data/inputs/**'
+      - 'data/50 Macroeconomic Indicators.xlsx'
+      - 'data/stores/india/india_macro.db'
+      - 'data/stores/world/world_manual.csv'
+      - '.github/workflows/web_edition.yml'
   workflow_dispatch:
   workflow_call:
-    inputs:
-      code_ref:
-        description: "Branch holding the web edition's code"
-        type: string
-        default: redesign/monetaria-site
 
 permissions:
   contents: read
@@ -47,15 +51,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          # Called from main's schedule, github.sha is main's: take the web edition's branch.
-          ref: ${{ inputs.code_ref || github.sha }}
+          # The tip of the branch, not the commit that queued the run: a data
+          # workflow may have published while this one waited.
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
-
-      - name: Take the latest data from main
-        run: |
-          git fetch --depth=1 origin main
-          git checkout FETCH_HEAD -- assets data/stores
-          echo "Data as of main $(git rev-parse --short FETCH_HEAD)"
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -68,7 +67,7 @@ jobs:
 
       # The India workflow refreshes these on Saturdays only. Each step can fail
       # on its own (NSE is sometimes slow); the export then uses the stored data
-      # from main and says so under the page's notes.
+      # and says so under the page's notes.
       - name: Refresh NSE India VIX and Nifty 50 history
         continue-on-error: true
         timeout-minutes: 15

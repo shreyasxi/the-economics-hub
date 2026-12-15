@@ -6,10 +6,8 @@ name: Web Edition (daily)
 # scheduled run hours late or drop it, so a second run about three hours later rebuilds
 # the site again; if the first one ran, the second only repeats it.
 #
-# GitHub runs schedules only from the default branch, so this file lives on main.
-# The build itself lives with the web edition's code, in web_edition.yml on
-# redesign/monetaria-site; this file only calls it. It reads main's data and
-# commits nothing, so the Streamlit dashboard is untouched.
+# The build itself is in web_edition.yml; this file only calls it on a schedule.
+# It commits nothing, so the Streamlit dashboard is untouched.
 #
 # "Run workflow" on this workflow, under Actions, rebuilds the site by hand.
 
@@ -27,7 +25,5 @@ permissions:
 
 jobs:
   web:
-    uses: shreyasxi/the-economics-hub/.github/workflows/web_edition.yml@redesign/monetaria-site
-    with:
-      code_ref: redesign/monetaria-site
+    uses: ./.github/workflows/web_edition.yml
     secrets: inherit
