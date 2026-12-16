@@ -127,6 +127,13 @@ section.sec { padding-top: 64px; }
 
 /* ── Figure ──────────────────────────────────────────── */
 figure.fx { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+/* Two figures to be read against each other: their plots share a baseline, whatever the length of their
+   titles and legends, and they stay side by side until a phone's width. */
+.matched { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; }
+.matched > .fx { grid-column: auto; grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+.matched .plot { display: flex; flex-direction: column; justify-content: flex-end; }
+@media (max-width: 900px) { .matched { column-gap: 28px; } }
+@media (max-width: 680px) { .matched { grid-template-columns: minmax(0, 1fr); row-gap: 48px; } .matched > .fx { display: flex; grid-row: auto; } }
 .fx .fhead { border-top: 1px solid var(--rule); padding-top: 10px; }
 .fnum { font: 500 13px var(--sans); color: var(--mut); text-decoration: none; }
 .fnum:hover { color: var(--acc); }
@@ -144,6 +151,7 @@ figure.fx { margin: 0; display: flex; flex-direction: column; min-width: 0; }
 .fablab { margin: 0 0 6px; font: 600 11px var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--mut); }
 .fabody { font-size: 14px; line-height: 1.55; color: var(--ink2); text-wrap: pretty; }
 .fabody b { color: var(--ink); }
+.fabody ol { margin: 7px 0 8px; padding-left: 19px; }
 @media print { .finfo { display: none; } .fabout { position: static; visibility: visible; opacity: 1; transform: none; box-shadow: none; border: 0; padding: 4px 0 0; width: auto; } .fablab { display: none; } }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 14px 0 2px; min-height: 30px; }
 .seg { display: inline-flex; border: 1px solid var(--rule2); border-radius: 999px; padding: 2px; gap: 2px; }
@@ -381,6 +389,8 @@ table.mx.comp { min-width: 520px; }
 .ckey i { width: 11px; height: 11px; border-radius: 2px; background: var(--c); flex: none; }
 .ckey i.dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--paper); }
 .ckey i.ln { width: 16px; height: 3px; border-radius: 2px; }
+.ckey .kln { width: 36px; height: 12px; flex: none; stroke: var(--c); }
+.ckey .kln .e { stroke: color-mix(in oklab, var(--c) 62%, var(--edge)); }
 .ckey i.tick { width: 3px; height: 13px; border-radius: 1.5px; background: var(--ink); }
 .ckey i.dia { width: 8px; height: 8px; border-radius: 1px; background: var(--paper); box-shadow: inset 0 0 0 1.8px var(--ink); transform: rotate(45deg); margin: 0 2px; }
 

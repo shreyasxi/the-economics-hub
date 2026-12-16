@@ -393,7 +393,10 @@
           { id: 'treps', name: 'TREPS', t: treps.t, v: treps.v, color: '--s2', width: 2.2 },
           { id: 'mrepo', name: 'Market repo', short: 'Mkt repo', t: mrepo.t, v: mrepo.v, color: '--s3', width: 2.2 }] }],
       });
-      liquidity(grid, M);
+      const pair = D.liq_ops ? h('div', { class: 'matched' }, grid) : grid;
+      const twin = liquidityTwin(M);
+      liquidity(pair, M, twin);
+      liquidityOps(pair, twin);
       grid.summary(`Call rate ${bp(gap)} against repo`);
     }
     if (S.credit && S.deposits) {
@@ -408,6 +411,7 @@
         ] }],
       });
     }
+    shortFunding(grid);
     bondFigures(grid);
     const TB = D.tbills;
     if (TB && TB['91'] && repo) {
@@ -443,8 +447,8 @@
     const bpF = v => signed(v, 0) + ' bp';
     lineFig(grid, {
       span: 'c7', title: `The 10-year yield was ${p2(x)} on ${longDate(t)}, ${s} bp above the repo rate and ${s >= avg ? 'wider' : 'narrower'} than its ${num(avg, 0)} bp average since ${y0}${after}`,
-      sub: `The 10-year government bond yield (FBIL’s benchmark) and the 91-day Treasury bill’s yield at the RBI’s weekly auction, from the RBI’s DBIE, with the repo rate, which steps on the day of each MPC decision. The lower panel is the 10-year less the repo rate: the extra yield the bond market asks to lend to the government for ten years rather than overnight. It widens when investors expect rates to rise or worry about government borrowing, and narrows when they expect cuts. The dashed line is its average since ${y0}.`,
-      source: `RBI DBIE (FBIL 10-year, 91-day bill auctions); RBI MPC decisions · weekly, to ${fmtDate(t)}`,
+      sub: `The 10-year government bond yield (FBIL’s benchmark) and the 91-day Treasury bill’s yield at the RBI’s weekly auction, with the repo rate, which steps on the day of each MPC decision. The lower panel is the 10-year less the repo rate: the extra yield the bond market asks to lend to the government for ten years rather than overnight. It widens when investors expect rates to rise or worry about government borrowing, and narrows when they expect cuts. The dashed line is its average since ${y0}.`,
+      source: `RBI DBIE and Weekly Statistical Supplement (FBIL 10-year, 91-day bill auctions); RBI MPC decisions · weekly, to ${fmtDate(t)}`,
       file: 'india-10y-repo-91d', fmt: p2, ranges: rng, range: 'MAX', tipDate: fmtDate,
       panels: [
         { h: 1.5, label: 'Yields and the repo rate', fmt: p2, yfmt: v => num(v, 1) + '%', series: [
@@ -625,25 +629,160 @@
     });
   }
 
-  function liquidity(grid, M) {
-    const L = decode(M.liq), A = decode(M.liq_avg);
-    const avgAt = new Map(A.t.map((t, i) => [t, A.v[i]]));
+  // Net liquidity and the RBI's daily operations are drawn as a matched pair: the same days, height and scale,
+  // with cash taken in above zero. (The RBI publishes the net figure with the opposite sign.)
+  const turned = r => { const d = decode(r); return { ...d, v: d.v.map(v => -v) }; };
+  // Labels that would run into a neighbour are dropped: a month with only a few days showing, and every
+  // other month where the plot is narrow (`every` is the kit's spacing between labels, in days).
+  const pairTick = (i, c, every) => !i || c.length - i < c.length * 0.045 || (every > 45 && new Date(c[i].t).getUTCMonth() % 2) ? null : monthTick(i, c);
+  const pairHeight = W => Math.round(Math.max(310, Math.min(420, W * 0.7)));
+  const PAIR_LABEL = 'Taken in from banks (+), lent to banks (−), ₹ lakh crore';
+  function liquidityTwin(M) {
+    const L = turned(M.liq), O = D.liq_ops && Object.fromEntries(['sdf', 'vrrr', 'vrr', 'msf', 'net'].map(k => [k, decode(D.liq_ops[k])]));
+    const t = Math.max(lastT(L), O ? lastT(O.net) : 0);
+    return k => {
+      const from = k === 'MAX' ? L.t[0] : anchor(t, k) + DAY, days = [];
+      for (let d = from; d <= t; d += DAY) days.push(d);
+      const inside = r => r.v.filter((_, i) => r.t[i] >= from);
+      const taken = O ? O.sdf.t.map((d, i) => d >= from ? O.sdf.v[i] + O.vrrr.v[i] : 0) : [], lent = O ? O.vrr.t.map((d, i) => d >= from ? O.vrr.v[i] + O.msf.v[i] : 0) : [];
+      const net = O ? inside(O.net) : [];
+      return { days, min: Math.min(0, ...inside(L), ...net, ...lent.map(v => -v)), max: Math.max(...inside(L), ...net, ...taken) };
+    };
+  }
+  function liquidity(grid, M, twin) {
+    const L = turned(M.liq), A = turned(M.liq_avg);
+    const at = new Map(L.t.map((t, i) => [t, L.v[i]])), avgAt = new Map(A.t.map((t, i) => [t, A.v[i]]));
     const x = last(L), t = lastT(L);
+    // Under ₹0.15 lakh crore is less than the figure's usual move from one day to the next: neither a surplus nor a shortage.
+    const title = Math.abs(x) < 0.15 ? `Banks’ cash was close to balance on ${longDate(t)}: the RBI ${x > 0 ? 'absorbed' : 'injected'} a net ${cr(Math.abs(x) * 1e5)}`
+      : x > 0 ? `Banks had surplus cash: the RBI absorbed ${lcr(x)} on ${longDate(t)}` : `Banks were short of cash: the RBI injected ${lcr(x)} on ${longDate(t)}`;
     const F = figure(grid, {
-      span: 'c6', title: x < 0 ? `Banks had surplus cash: the RBI absorbed ${lcr(x)} on ${longDate(t)}` : `Banks were short of cash: the RBI injected ${lcr(x)} on ${longDate(t)}`,
-      sub: 'Net liquidity the RBI added (+) or absorbed (−) through its operations, ₹ lakh crore, daily. Injection meets a shortage of cash in the banking system; absorption takes up a surplus. The line is the average of 20 weekdays.',
+      span: 'c6', title,
+      sub: 'Whether banks have more cash than they need or less, read from what the RBI does about it each day: it absorbs a surplus (above the line) and injects cash to meet a shortage (below it). The figure counts every operation still running, not only that day’s. The line is the average of 20 weekdays.',
       source: 'RBI, money market operations',
-      csv: () => csv('india-banking-liquidity', ['date', 'net_injection_lakh_cr', 'avg_20_weekdays'], L.t.map((tt, i) => [iso(tt), L.v[i], avgAt.get(tt) ?? ''])),
+      csv: () => csv('india-banking-liquidity', ['date', 'net_absorption_lakh_cr', 'avg_20_weekdays'], L.t.map((tt, i) => [iso(tt), L.v[i], avgAt.get(tt) ?? ''])),
     });
     const cut = k => {
-      const i0 = k === 'MAX' ? 0 : Math.max(0, atOrBefore(L.t, anchor(t, k)) + 1);
-      const ts = L.t.slice(i0);
-      return [ts.map(tt => ({ t: tt, label: fmtDay(tt), tip: fmtDate(tt) })), [{ name: 'Net injection', v: L.v.slice(i0) }], [{ name: '20-weekday average', color: '--s1', kind: 'line', v: ts.map(tt => avgAt.get(tt) ?? null) }]];
+      const { days, min, max } = twin(k);
+      return [days.map(d => ({ t: d, label: fmtDay(d), tip: fmtDate(d) })), [{ name: 'Net', v: days.map(d => at.get(d) ?? null) }],
+        [{ name: '20-weekday average', color: '--s1', kind: 'line', v: days.map(d => avgAt.get(d) ?? null) }], { min, max }];
     };
-    const [c0, s0, o0] = cut('6M');
-    const C = columns(F.plot, { cats: c0, series: s0, overlay: o0, sign: ['--s4', '--s3'], signNames: ['Injection: cash shortage', 'Absorption: cash surplus'], legendOverlay: true, fmt: v => (v >= 0 ? '+' : '−') + num(Math.abs(v), 2), yfmt: v => num(v, 1), label: '₹ lakh crore',
-      tick: monthTick });
-    segmented(F.controls, [['3M', '3M'], ['6M', '6M'], ['1Y', '1Y'], ['MAX', 'Max']], '6M', k => C.set(...cut(k)), 'Range');
+    const [c0, s0, o0, scale] = cut('1Y');
+    const C = columns(F.plot, { cats: c0, series: s0, overlay: o0, ...scale, packed: true, sign: ['--s3', '--s4'], signNames: ['Net taken in: cash surplus', 'Net lent: cash shortage'], legendOverlay: true, fmt: v => (v >= 0 ? '+' : '−') + num(Math.abs(v), 2), yfmt: v => num(v, 0), label: PAIR_LABEL,
+      height: pairHeight, tick: pairTick });
+    segmented(F.controls, [['3M', '3M'], ['6M', '6M'], ['1Y', '1Y'], ['MAX', 'Max']], '1Y', k => C.set(...cut(k)), 'Range');
+  }
+
+  /* ── What the RBI used each day: cash taken in above the line, cash lent below ── */
+  function liquidityOps(grid, twin) {
+    const O = D.liq_ops;
+    if (!O) return;
+    const net = decode(O.net), t = lastT(net);
+    const kinds = [
+      { id: 'sdf', name: 'Standing deposit facility (SDF)', key: 'Deposit facility (SDF)', color: '--s3', dir: 1 },
+      { id: 'vrrr', name: 'Variable rate reverse repo (VRRR)', key: 'Reverse repo (VRRR)', color: '--s1', dir: 1 },
+      { id: 'vrr', name: 'Variable rate repo (VRR)', key: 'Repo (VRR)', color: '--s4', dir: -1 },
+      { id: 'msf', name: 'Marginal standing facility (MSF)', key: 'Marginal facility (MSF)', color: '--s2', dir: -1 },
+    ].map(k => { const r = decode(O[k.id]); return { ...k, at: new Map(r.t.map((tt, i) => [tt, r.v[i]])) }; });
+    const netAt = new Map(net.t.map((tt, i) => [tt, net.v[i]]));
+    // Every calendar day, so a day the RBI did not publish shows as a gap.
+    const days = [];
+    for (let d = net.t[0]; d <= t; d += DAY) days.push(d);
+
+    const fortnight = days.slice(-14).filter(d => netAt.has(d));
+    const used = id => fortnight.map(d => kinds.find(k => k.id === id).at.get(d));
+    const avg = id => used(id).reduce((a, b) => a + b, 0) / fortnight.length;
+    const on = id => used(id).filter(v => v > 0).length;
+    const span = id => `on ${word(on(id))} of the ${fortnight.length} days to ${longDate(t)}`;
+    const parked = `${lcr(avg('sdf'))} a day`;
+    const title = avg('vrr') > avg('vrrr') && on('vrr') >= 3 ? `The RBI lent to banks at repo auctions ${span('vrr')}, while banks parked ${parked} with it`
+      : avg('vrrr') > avg('vrr') && on('vrrr') >= 3 ? `The RBI drained cash through reverse repo auctions ${span('vrrr')}, on top of the ${parked} banks parked with it`
+      : `Banks parked ${parked} with the RBI in the two weeks to ${longDate(t)}, and its auctions were little used`;
+    const amount = v => (v < 0 ? '−' : '+') + num(Math.abs(v), 2);
+    const F = figure(grid, {
+      span: 'c6', title,
+      sub: `Which tools the RBI uses to steer banks’ cash, day by day. The net figure says whether banks have too much cash or too little; the tools say how the RBI is answering, and whether some banks are short while others have plenty.
+        <ol><li><b>SDF</b>: banks leave spare cash with the RBI overnight, at their own choice.</li>
+        <li><b>VRRR</b>: the RBI takes in more cash at auction.</li>
+        <li><b>VRR</b>: the RBI lends cash at auction.</li>
+        <li><b>MSF</b>: banks borrow overnight at a penalty rate, usually as a last resort.</li></ol>
+        Cash taken in is drawn above the line and cash lent below it. Each day shows that day’s operations only, so an auction that runs over several days counts once, on the day it was held; the net liquidity chart also counts those still running. The black line is the RBI’s own net figure. It includes outright bond purchases and sales and the RBI’s standing liquidity facilities, so on some days it differs from the sum of the colours.`,
+      source: `RBI Weekly Statistical Supplement, issue of ${fmtDate(P(O.release))}`,
+      csv: () => csv('india-rbi-liquidity-operations', ['date', ...kinds.map(k => `${k.id}_lakh_cr`), 'net_absorption_lakh_cr'],
+        net.t.map((tt, i) => [iso(tt), ...kinds.map(k => k.at.get(tt)), net.v[i]])),
+    });
+    let shown = [];
+    const cut = k => {
+      const { days: ds, min, max } = twin(k);
+      shown = ds;
+      return [shown.map(d => ({ t: d, label: fmtDay(d), tip: fmtDate(d) })),
+        kinds.map(q => ({ id: q.id, name: q.key, color: q.color, v: shown.map(d => q.at.has(d) ? q.dir * q.at.get(d) : null) })),
+        [{ name: 'Net', color: '--ink', kind: 'line', thin: true, v: shown.map(d => netAt.get(d) ?? null) }], { min, max }];
+    };
+    const [cats, series, overlay, scale] = cut('1Y');
+    const row = (color, name, v) => `<div class="r"><i style="background:var(${color})"></i><span>${esc(name)}</span><em>${amount(v)}</em></div>`;
+    const C = columns(F.plot, {
+      cats, series, overlay, ...scale, packed: true, aria: title, tick: pairTick, yfmt: v => num(v, 0),
+      label: PAIR_LABEL, height: pairHeight,
+      tip: i => {
+        const d = shown[i];
+        if (!netAt.has(d)) return `<b>${fmtDate(d)}</b><div class="m">${d > t ? 'Not published yet' : 'Not published'}</div>`;
+        return `<b>${fmtDate(d)}</b>` + kinds.filter(k => k.at.get(d) >= 0.005).map(k => row(k.color, k.name, k.dir * k.at.get(d))).join('') + row('--ink', 'Net', netAt.get(d));
+      },
+    });
+    segmented(F.controls, [['3M', '3M'], ['6M', '6M'], ['1Y', '1Y']], '1Y', k => C.set(...cut(k)), 'Range');
+  }
+
+  /* ── Who is borrowing short: what each raised in the month, and the change on a year over it ── */
+  function shortFunding(grid) {
+    const X = D.funding;
+    if (!X) return;
+    const who = [
+      { k: 'tb', name: 'Government T-bills', end: 'Government', short: 'T-bills', say: 'the government', color: '--s1', dash: '0.1 7.5' },
+      { k: 'cd', name: 'Bank CDs', end: 'Banks', short: 'CDs', say: 'banks', color: '--s2', dash: '9 8.5' },
+      { k: 'cp', name: 'Corporate CP', end: 'Companies', short: 'CP', say: 'companies', color: '--s3' },
+    ].map(w => {
+      const raised = decode(X[w.k].raised), yoy = decode(X[w.k].yoy), at = r => new Map(r.t.map((t, i) => [t, r.v[i]]));
+      return { ...w, yoy, raisedAt: at(raised), yoyAt: at(yoy), first: raised.t[0] };
+    });
+    const t = Math.max(...who.map(w => lastT(w.yoy)));
+    const months = (a, b) => { const out = []; for (let d = new Date(a); d <= b; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) out.push(+d); return out; };
+
+    const [a, b, c] = who.slice().sort((x, y) => Math.abs(last(y.yoy)) - Math.abs(last(x.yoy)));
+    const by = w => { const n = Math.round(Math.abs(last(w.yoy))); return n ? `${n}% ${last(w.yoy) > 0 ? 'more' : 'less'}` : 'the same'; };
+    const title = `${cap(a.say)} ${a.k === 'tb' ? 'is' : 'are'} raising ${by(a).replace('the same', 'as much')} short-term money ${by(a) === 'the same' ? 'as' : 'than'} a year ago, ${b.say} ${by(b)} and ${c.say} ${by(c)}`;
+    const ends = [...new Set(who.map(w => lastT(w.yoy)))].sort().map(e => `${list(who.filter(w => lastT(w.yoy) === e).map(w => w.short))} to ${fmtMonth(e)}`);
+    const F = figure(grid, {
+      span: 'c6', title,
+      sub: `Who is borrowing for less than a year, and whether they are raising more than they were. Banks tend to sell more CDs when deposits fall short of lending, and companies more commercial paper when it costs less than a bank loan.
+        <ol><li><b>Treasury bills</b>: sold by the government at weekly auctions, for 91, 182 and 364 days.</li>
+        <li><b>Certificates of deposit (CDs)</b>: tradable deposits sold by banks.</li>
+        <li><b>Commercial paper (CP)</b>: short-term notes sold by companies, finance companies included.</li></ol>
+        The lines are the change on a year earlier, on the left scale; the pale bars are what each raised in the month, on the right. Each line takes the latest three months together, because single months jump about: issuance surges at quarter-ends, and three months always hold exactly one. Some of the money only replaces paper falling due. Both scales share the zero line.`,
+      source: `RBI Bulletin, weekly supplement and bill auctions · ${ends.join(', ')}`,
+      csv: () => csv('india-short-term-funding', ['month', ...who.map(w => `${w.k}_raised_lakh_cr`), ...who.map(w => `${w.k}_3m_change_on_year_pct`)],
+        months(Math.min(...who.map(w => w.first)), t).map(m => [iso(m).slice(0, 7), ...who.map(w => w.raisedAt.get(m) ?? ''), ...who.map(w => w.yoyAt.get(m) ?? '')])),
+    });
+    let shown = [];
+    const tight = () => window.innerWidth < 560;     // a phone: short names
+    const cut = k => {
+      const all = months(Math.min(...who.map(w => w.yoy.t[0])), t);
+      shown = k === 'MAX' ? all : all.slice(-12);
+      const pick = at => shown.map(m => at.get(m) ?? null);
+      return [monthCats(shown), who.map(w => ({ name: w.name, color: w.color, v: pick(w.raisedAt) })), null,
+        { lines: { label: 'Lines: change on a year', yfmt: v => num(v, 0) + '%', end: (r, q) => `${tight() ? r.short : r.end} ${pct(q, 0)}`,
+          series: who.map(w => ({ end: w.end, short: w.short, color: w.color, dash: w.dash, v: pick(w.yoyAt) })) } }];
+    };
+    const [cats, series, , more] = cut('1Y');
+    const C = columns(F.plot, {
+      cats, series, ...more, mode: 'group', aria: title, label: 'Bars: ₹ lakh crore', yfmt: v => String(+v.toFixed(2)),
+      height: W => Math.round(Math.max(310, Math.min(420, W * 0.7))),
+      tip: i => `<b>${fmtMonth(shown[i])}</b>` + who.filter(w => w.raisedAt.has(shown[i])).map(w => {
+        const q = w.yoyAt.get(shown[i]);
+        return `<div class="r"><i style="background:var(${w.color})"></i><span>${esc(w.name)}</span><em>₹${num(w.raisedAt.get(shown[i]), 2)}${q == null ? '' : ` · ${pct(q, 0)}`}</em></div>`;
+      }).join('') + '<div class="m">₹ lakh crore in the month · three-month change on a year</div>',
+    });
+    segmented(F.controls, [['1Y', '1Y'], ['MAX', 'Max']], '1Y', k => C.set(...cut(k)), 'Range');
   }
 
   /* ── 04 External sector ───────────────────────────── */
@@ -685,7 +824,7 @@
     const cab = decode(X.cab), std = decode(X.std);
     const q = t => { const d = new Date(t); const fyq = Math.floor(((d.getUTCMonth() + 9) % 12) / 3) + 1; const fy = d.getUTCMonth() >= 3 ? d.getUTCFullYear() : d.getUTCFullYear() - 1; return `Q${fyq} ${fy}-${String(fy + 1).slice(2)}`; };
     lineFig(grid, {
-      span: 'c5', title: `The current account ${last(cab) < 0 ? 'deficit' : 'surplus'} was ${num(Math.abs(last(cab)), 1)}% of GDP in ${q(lastT(cab))}; short-term debt is ${p1(last(std))} of reserves`,
+      span: 'c5', title: `The current account ${last(cab) < 0 ? 'deficit' : 'surplus'} was ${num(Math.abs(last(cab)), 1)}% of GDP in ${q(lastT(cab))}; short-term debt was ${p1(last(std))} of reserves at end-${mon(lastT(std))}`,
       sub: 'Current-account balance as a share of quarterly GDP, and external debt due within a year (original maturity) as a share of reserves.',
       source: 'RBI; Department of Economic Affairs', file: 'india-external-vulnerability', tipDate: t => `Quarter to ${fmtDate(t)}`, ranges: [['5Y', '5Y'], ['MAX', 'Max']],
       panels: [
@@ -1049,9 +1188,11 @@
       'Every figure reads the same stored, validated official data as the India dashboard, through its own loaders. Nothing is estimated or filled in: a gap in a source stays a gap.',
       'Inflation: headline and food use the official published rates, base 2012 to December 2025 and base 2024 from January 2026, and only months the India database marks as official or checked; its unmarked headline rows for March to December 2023 are not MoSPI’s year-on-year rates and are left out. The contribution chart uses its own verified base-2024 store, so its total can differ slightly from the published rate.',
       'Industrial production is MoSPI’s General index, base 2022–23, published from April 2023; earlier figures on a different base are not joined to it.',
-      'Banking liquidity keeps the RBI’s own sign: injection (+) meets a cash shortage, absorption (−) takes up a surplus. The average uses 20 weekdays and is left blank where a weekday is missing.',
+      'Banking liquidity is the RBI’s net figure turned round, so that absorption, which takes up a surplus, is above zero and injection, which meets a shortage, is below. The average uses 20 weekdays and is left blank where a weekday is missing.',
+      ...(D.liq_ops ? ['RBI liquidity operations are the daily amounts in Table 8 of its Weekly Statistical Supplement, with its net figure turned round in the same way.'] : []),
+      ...(D.funding ? ['Short-term funding is gross issuance in months reported in full, and the lines compare the latest three months with the same three a year earlier. Until November 2025 the RBI reported CDs by fortnights ending on alternate Fridays, which do not add up to calendar months, so the change for CDs compares the amount raised per day covered. The RBI published CDs for both 12 and 15 December 2025, which overlap, and only the second is counted.'] : []),
       'Equity returns: the index table uses NSE gross total-return indices in rupees; sector rotation uses price indices, without dividends. Valuation percentiles use completed month-ends only.',
-      'Bonds: the 10-year yield (FBIL) and the 91-day bill’s primary-auction yield come from the weekly sheet of the RBI’s DBIE workbook, which is refreshed by hand; the repo rate steps on each MPC decision date from the RBI Sentinel archive, and the sheet’s own repo column is checked against it.',
+      'Bonds: the 10-year yield (FBIL) and the 91-day bill’s primary-auction yield come from the weekly sheet of the RBI’s DBIE workbook, which is refreshed by hand, and, for the weeks after it, from the RBI’s Weekly Statistical Supplement, to two decimals; the two are checked against each other where they overlap. The repo rate steps on each MPC decision date from the RBI Sentinel archive, and the RBI’s own weekly repo column is checked against it.',
       'Import cover divides month-end reserves (the last weekly reading of the month) by the average of the past twelve months of goods imports, and is left out for any month without twelve consecutive months of imports.',
       'The rupee and its peers use the Federal Reserve’s H.10 noon buying rates, on days every rate is published. The peer basket is the geometric mean of eight currencies’ values in dollars, equally weighted.',
       'Mid- and small-cap valuations use NSE’s daily index files, the last of each month. NSE moved index P/Es from standalone to consolidated earnings on 31 March 2021 (press release of 23 February 2021), so the premium chart starts on that date.',

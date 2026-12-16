@@ -175,6 +175,69 @@ def money_market() -> dict:
             "liq_avg": payload(avg, 5), "source_url": f.source_url.iloc[-1]}
 
 
+def liquidity_operations() -> dict:
+    """What the RBI used each day to manage banks' cash, ₹ lakh crore, over the dashboard chart's
+    twelve months. `net` is the RBI's own net figure turned round: absorption above zero."""
+    from charts.india_charts.india_liquidity_operations import liquidity_operations_data
+    from data.fetchers.rbi_liquidity import read_rows
+    f = liquidity_operations_data(read_rows()).dropna(subset=["net_injection_cr"])
+    cols = {"sdf": f.sdf_cr, "vrrr": f.variable_rate_reverse_repo_cr, "vrr": f.variable_rate_repo_cr,
+            "msf": f.msf_cr, "net": -f.net_injection_cr}
+    return {**{k: payload(v, 6) for k, v in cols.items()},
+            "release": f"{f.release_date.iloc[-1]:%Y-%m-%d}", "source_url": f.source_url.iloc[-1]}
+
+
+CD_HALF_MONTHS = pd.Timestamp("2025-12-01")   # CDs reported by calendar half-month from here, by fortnight before
+
+
+def funding_by_borrower(rows: pd.DataFrame) -> dict:
+    """Short-term money each borrower raised by month, ₹ lakh crore (`raised`), and the change on a year
+    earlier of the latest three months together, % (`yoy`). Single months are too uneven to compare: issuance
+    jumps at quarter-ends, and three months always hold exactly one. Only months reported in full count, in
+    one unbroken run.
+
+    The RBI moved CDs from fortnights ending on alternate Fridays to calendar half-months in December 2025.
+    It published both 12 and 15 December; the first overlaps the second and is dropped. Three months of
+    fortnights cover 84 or 98 days, not a quarter, so the change for CDs compares the amount raised per day
+    covered."""
+    rows = rows.assign(date=pd.to_datetime(rows.date), fetched=pd.to_datetime(rows.fetched_at.str[:10]))
+    half_months = (rows.date.dt.day == 15) | rows.date.dt.is_month_end
+    rows = rows[~((rows.instrument == "CD") & (rows.date >= CD_HALF_MONTHS) & ~half_months)]
+    rows = rows.assign(month=lambda x: x.date.dt.to_period("M"))
+    out = {}
+    for key, name in (("cp", "CP"), ("cd", "CD"), ("tb", "T-Bill")):
+        f = rows[rows.instrument == name].sort_values("date")
+        raised = pd.to_numeric(f.gross_issuance_cr).groupby(f.month).sum() / 100_000
+        if name == "T-Bill":   # weekly auctions: the first and the latest month may be part-covered
+            first, end = f.month.min(), f.month.max()
+            part = [first] if f.date.min().day > 7 else []
+            month_end = end.to_timestamp(how="end").normalize()
+            if f.date.max() + pd.Timedelta(days=8) <= month_end or f.fetched.max() <= month_end:
+                part.append(end)
+            raised = raised.drop(part)
+        else:                  # two reports a month
+            raised = raised[f.groupby("month").date.nunique() >= 2]
+        raised = raised.reindex(pd.period_range(raised.index.min(), raised.index.max(), freq="M"))
+        gaps = raised.index[raised.isna()]
+        if len(gaps):
+            raised = raised[raised.index > gaps[-1]]
+        pace = raised.rolling(3).sum()
+        if name == "CD":
+            covered = np.where(f.date < CD_HALF_MONTHS, 14, np.where(f.date.dt.day == 15, 15, f.date.dt.day - 15))
+            pace = pace / pd.Series(covered, index=f.month.values).groupby(level=0).sum().reindex(raised.index).rolling(3).sum()
+        yoy = ((pace / pace.shift(12) - 1) * 100).dropna()
+        if yoy.empty:
+            raise ValueError(f"{name}: too little history for a change on the year")
+        stamp = lambda x: pd.Series(x.values, index=x.index.to_timestamp())
+        out[key] = {"raised": payload(stamp(raised), 5), "yoy": payload(stamp(yoy), 4)}
+    return out
+
+
+def short_term_funding() -> dict:
+    from data.fetchers.india_short_term_funding import read_rows
+    return funding_by_borrower(pd.DataFrame(read_rows()))
+
+
 def tbills() -> dict:
     from data import paths
     f = pd.read_csv(paths.INDIA_SHORT_TERM_FUNDING_CSV, parse_dates=["date"])
@@ -304,10 +367,25 @@ def fred_client():
     return FredFetcher(api_key=FRED_API_KEY)
 
 
+def extend_yields(history: pd.Series, weekly: pd.Series) -> tuple[pd.Series, list]:
+    """The hand-downloaded DBIE history, then the weeks only the RBI's weekly supplement has.
+
+    The supplement prints two decimals and DBIE four, so on weeks in both they must agree to
+    the rounding. Weeks that do not are returned, and the supplement is then left out."""
+    weekly = weekly.dropna().sort_index()
+    both = history.index.intersection(weekly.index)
+    off = [t for t in both if abs(history[t] - weekly[t]) > 0.0051]
+    newer = weekly[weekly.index > history.index[-1]]
+    if off or newer.empty or both.empty:
+        return history, off
+    return pd.concat([history, newer]), []
+
+
 def bonds() -> dict:
     """Weekly yields from the RBI's DBIE workbook (the 10-year from FBIL, the 91-day bill at
-    the primary auction). The repo rate steps on each MPC decision date, from the RBI Sentinel
-    archive, and runs to the latest money-market day."""
+    the primary auction), carried on by its Weekly Statistical Supplement. The repo rate steps
+    on each MPC decision date, from the RBI Sentinel archive, and runs to the latest
+    money-market day."""
     from data.paths import DBIE_WORKBOOK, RBI_SENTINEL_DB
     from data.processors.world_snapshot import read_rbi_repo_history
     from data.fetchers.rbi_money_market import read_rows
@@ -320,6 +398,17 @@ def bonds() -> dict:
     for k, c in DBIE_COLS.items():
         s = pd.Series(pd.to_numeric(df[c], errors="coerce").values, index=idx)
         col[k] = s[s.index.notna()].dropna().sort_index()
+    from data import paths
+    with sqlite3.connect(f"file:{paths.INDIA_DB}?mode=ro", uri=True) as conn:
+        known = conn.execute("SELECT 1 FROM sqlite_master WHERE name='india_weekly_rates'").fetchone()
+        wss = (pd.read_sql_query("SELECT * FROM india_weekly_rates", conn, parse_dates=["week_ending"])
+               .set_index("week_ending") if known else None)
+    for k, c in (("g10", "gsec_10y"), ("b91", "tbill_91d"), ("repo", "repo")):
+        if wss is not None:
+            col[k], off = extend_yields(col[k], wss[c].astype(float))
+            if off:
+                problems.append(f"bonds: {c} differs between DBIE and the weekly supplement, first {off[0].date()}; "
+                                "weeks after the workbook left out")
     g10, b91 = col["g10"], col["b91"]
 
     dec = read_rbi_repo_history(RBI_SENTINEL_DB).sort_index().astype(float)
@@ -327,10 +416,10 @@ def bonds() -> dict:
     start = g10.index[0]
     if dec.index[0] > start:
         raise ValueError("RBI Sentinel decisions start after the DBIE yields")
-    # The DBIE sheet's own repo column must agree with the decisions on every week.
+    # The RBI's own weekly repo column must agree with the decisions on every week.
     off = [t for t, v in col["repo"].items() if t >= start and abs(v - on(t)) > 1e-9]
     if off:
-        problems.append(f"bonds: DBIE repo differs from MPC decisions on {len(off)} weeks, first {off[0].date()}")
+        problems.append(f"bonds: weekly repo differs from MPC decisions on {len(off)} weeks, first {off[0].date()}")
     mm = pd.DataFrame(read_rows())
     last_day = max(g10.index[-1], dec.index[-1], pd.to_datetime(mm["date"]).max())
     pts = [(start, on(start))]
@@ -546,6 +635,8 @@ def main() -> None:
     attempt("expectations", expectations)
     attempt("price_categories", price_categories)
     attempt("money", money_market)
+    attempt("liq_ops", liquidity_operations)
+    attempt("funding", short_term_funding)
     attempt("tbills", tbills)
     attempt("external", external)
     attempt("flows", flows)

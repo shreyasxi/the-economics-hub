@@ -680,16 +680,34 @@ const MC = (() => {
   /* ── Columns ─────────────────────────────────────────
      cats: [{label, tip}] in order; series: [{id, name, color, v: []}] aligned to cats.
      cfg.mode 'stack' (default) or 'group'; cfg.sign colours a single series by sign;
-     cfg.overlay: [{name, color, v, kind: 'dot'|'line'}]; cfg.faded(i) marks provisional
-     columns; cfg.fmt(v), cfg.yfmt(v), cfg.label (unit), cfg.thresholds [{v, label}],
-     cfg.tick(i, cats) → label or null, cfg.height(W). set(cats, series, overlay) redraws. */
+     cfg.overlay: [{name, color, v, kind: 'dot'|'line', thin}]; cfg.faded(i) marks provisional
+     columns; cfg.packed closes the gaps between a long run of daily stacks, so they read as areas; cfg.fmt(v), cfg.yfmt(v), cfg.label (unit), cfg.thresholds [{v, label}],
+     cfg.tick(i, cats) → label or null, cfg.height(W). set(cats, series, overlay, more) redraws, with any other cfg in `more`.
+     cfg.lines: {series: [{name, color, v, dash}], label, yfmt, end(series, last)} draws percentage lines
+     over pale columns, and the key shows each line as it is drawn. They read on the left, the columns on the right, and both scales share the zero
+     line and the gridlines. The columns must not be negative. */
+  function twinScale(top, lo, hi, maxN) {
+    // The steps that let the lines, then the columns, fill most of the height between shared gridlines.
+    const steps = [1, 2, 2.5, 5].flatMap(m => [-2, -1, 0, 1, 2, 3].map(e => m * 10 ** e));
+    let best = null;
+    for (const line of steps) for (const bar of steps) {
+      const up = Math.max(Math.ceil(hi / line - 1e-9), Math.ceil(top / bar - 1e-9), 1), down = Math.ceil(Math.max(0, -lo) / line - 1e-9);
+      if (up + down > maxN || up + down < 3) continue;
+      const score = hi / line / up + 0.5 * top / bar / up - 0.25 * (down - Math.max(0, -lo) / line) / (up + down);
+      if (!best || score > best.score) best = { line, bar, up, down, score };
+    }
+    return best;
+  }
+
   function columns(root, cfg) {
     const key = h('div', { class: 'ckey', 'aria-hidden': 'true' }, root);
     const svg = s('svg', { class: 'chart', role: 'img', tabindex: 0, 'aria-label': cfg.aria || '' }, root);
     function legend() {
       const items = (cfg.sign ? (cfg.signNames ? [[cfg.signNames[0], cfg.sign[0] || '--gain', 'sq'], [cfg.signNames[1], cfg.sign[1] || '--loss', 'sq']] : []) : cfg.series.length < 2 ? [] : cfg.series.map(r => [r.name, r.color, 'sq']))
         .concat((cfg.overlay || []).filter(o => cfg.series.length > 1 || cfg.legendOverlay).map(o => [o.name, o.color, o.kind === 'line' ? 'ln' : 'dot']));
-      key.innerHTML = items.map(([n, c, k]) => `<span><i class="${k}" style="--c:var(${c})"></i>${esc(n)}</span>`).join('');
+      const drawn = new Map((cfg.lines ? cfg.lines.series : []).map(r => [r.color, r.dash]));
+      const stroke = (c, w) => `<line x1="3" x2="33" y1="6" y2="6" stroke-linecap="round" stroke-width="${w}"${drawn.get(c) ? ` stroke-dasharray="${drawn.get(c)}"` : ''}/>`;
+      key.innerHTML = items.map(([n, c, k]) => `<span>${drawn.has(c) ? `<svg class="kln" viewBox="0 0 36 12" style="--c:var(${c})"><g class="e">${stroke(c, 4.4)}</g><g>${stroke(c, 2.9)}</g></svg>` : `<i class="${k}" style="--c:var(${c})"></i>`}${esc(n)}</span>`).join('');
       key.hidden = !items.length;
     }
     legend();
@@ -718,17 +736,27 @@ const MC = (() => {
       for (const th of cfg.thresholds || []) { lo = Math.min(lo, th.v); hi = Math.max(hi, th.v); }
       if (cfg.min != null) lo = Math.min(lo, cfg.min);
       if (cfg.max != null) hi = Math.max(hi, cfg.max);
-      const T = cfg.label ? 30 : 10, B = 26, R = cfg.right || 4, PW = W - R;
-      const sc = yScale(lo, hi + (hi - lo) * 0.04, Math.max(3, Math.round((H - T - B) / 52)));
+      const ln = cfg.lines, GUT = 30;     // the columns' own scale sits in a gutter beside them
+      const ends = ln ? ln.series.map(r => { let i = n - 1; while (i >= 0 && r.v[i] == null) i--; return { r, i, text: i < 0 ? '' : ln.end(r, r.v[i]) }; }).filter(e => e.i >= 0) : [];
+      const T = cfg.label ? 30 : 10, B = 26, R = ln ? GUT + 8 + Math.max(...ends.map(e => textWidth(e.text))) : cfg.right || 4, PW = W - R;
+      const vals = ln ? ln.series.flatMap(r => r.v.filter(v => v != null)) : [];
+      const tw = ln && twinScale(hi, Math.min(0, ...vals), Math.max(0, ...vals), Math.max(4, Math.round((H - T - B) / 44)));
+      const sc = tw ? { lo: -tw.down * tw.bar, hi: tw.up * tw.bar, ticks: Array.from({ length: tw.up + tw.down + 1 }, (_, i) => (i - tw.down) * tw.bar) }
+        : yScale(lo, hi + (hi - lo) * 0.04, Math.max(3, Math.round((H - T - B) / 52)));
       const y = v => H - B - (v - sc.lo) / (sc.hi - sc.lo) * (H - T - B);
-      if (cfg.label) s('text', { x: 0, y: 12, class: 'pl' }, svg).textContent = cfg.label;
+      const yl = v => y(v / tw.line * tw.bar);
+      if (cfg.label) s('text', { x: ln ? PW + GUT : 0, y: 12, class: 'pl', 'text-anchor': ln ? 'end' : 'start' }, svg).textContent = cfg.label;
+      if (ln) s('text', { x: 0, y: 12, class: 'pl' }, svg).textContent = ln.label;
       // Tick labels are raised above the bars once they are drawn, on their paper halo.
       const tks = [];
       for (const v of sc.ticks) {
         s('line', { x1: 0, x2: PW, y1: y(v), y2: y(v), style: 'stroke:var(--grid)' }, svg);
-        const tk = s('text', { x: 0, y: y(v) - 5, class: 'tk' }, svg); tk.textContent = (cfg.yfmt || String)(v); tks.push(tk);
+        const tk = s('text', { x: 0, y: y(v) - 5, class: 'tk' }, svg); tk.textContent = ln ? ln.yfmt(v / tw.bar * tw.line) : (cfg.yfmt || String)(v); tks.push(tk);
+        if (ln && v >= 0) s('text', { x: PW + GUT, y: y(v) + 4, class: 'tk', 'text-anchor': 'end' }, svg).textContent = (cfg.yfmt || String)(v);
       }
-      const band = PW / n, bw = Math.min(band * (group ? 0.84 : 0.72), group ? 44 : 30);
+      const band = PW / n, packed = cfg.packed && !group && band < 6;
+      const bw = packed ? band + 0.4 : Math.min(band * (group ? 0.84 : 0.72), group ? 44 : 30);
+      const edged = ser.length > 1 && !group && !packed;
       const cx = i => band * (i + 0.5);
       const g = s('g', {}, svg);
       for (let i = 0; i < n; i++) {
@@ -740,11 +768,29 @@ const MC = (() => {
           let a, b, x0, w;
           if (group) { w = bw / ser.length; x0 = cx(i) - bw / 2 + k * w; a = y(Math.max(0, v)); b = y(Math.min(0, v)); w = Math.max(1, w - (w > 4 ? 1.5 : 0)); }
           else { w = bw; x0 = cx(i) - bw / 2; if (v >= 0) { a = y(p + v); b = y(p); p += v; } else { a = y(q); b = y(q + v); q += v; } }
-          s('rect', { x: x0, y: a, width: w, height: Math.max(0.6, b - a), rx: w > 8 ? 1.5 : 0, style: `fill:var(${color});opacity:${faded ? 0.42 : 1}`,
-            stroke: ser.length > 1 && !group ? 'var(--paper)' : null, 'stroke-width': ser.length > 1 && !group ? 0.8 : null }, g);
+          s('rect', { x: x0, y: a, width: w, height: Math.max(0.6, b - a), rx: w > 8 ? 1.5 : 0, style: `fill:var(${color});opacity:${ln ? 0.3 : faded ? 0.42 : 1}`,
+            stroke: edged ? 'var(--paper)' : null, 'stroke-width': edged ? 0.8 : null }, g);
         });
       }
       s('line', { x1: 0, x2: PW, y1: y(0), y2: y(0), style: 'stroke:var(--ink2)' }, svg);
+      for (const r of ln ? ln.series : []) {
+        let d = '', pen = false;
+        r.v.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + `${cx(i).toFixed(1)},${yl(v).toFixed(1)}`; pen = true; });
+        const base = { d, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round', ...(r.dash ? { 'stroke-dasharray': r.dash } : {}) };
+        s('path', { ...base, 'stroke-width': 6.4, class: 'lhalo' }, svg);
+        s('path', { ...base, 'stroke-width': 4.4, style: `stroke:color-mix(in oklab, var(${r.color}) 62%, var(--edge))` }, svg);
+        s('path', { ...base, 'stroke-width': 2.9, style: `stroke:var(${r.color})` }, svg);
+      }
+      // The lines' end labels, nudged apart and tied back to a line that stops before the last column.
+      ends.forEach(e => { e.at = yl(e.r.v[e.i]); e.yy = e.at; });
+      ends.sort((a, b) => a.yy - b.yy).forEach((e, i) => { if (i) e.yy = Math.max(e.yy, ends[i - 1].yy + 17); });
+      const spill = ends.length ? ends[ends.length - 1].yy - (H - B + 4) : 0;
+      for (const e of ends) {
+        if (spill > 0) e.yy -= spill;
+        s('path', { d: `M${cx(e.i) + 6},${e.at} L${PW},${e.yy}`, fill: 'none', style: `stroke:var(${e.r.color});opacity:.55`, 'stroke-dasharray': '2 3' }, svg);
+        s('circle', { cx: cx(e.i), cy: e.at, r: 4.6, style: `fill:var(${e.r.color});stroke:var(--paper)`, 'stroke-width': 2 }, svg);
+        s('text', { x: PW + GUT + 8, y: e.yy + 4, class: 'el' }, svg).textContent = e.text;
+      }
       for (const tk of tks) svg.appendChild(tk);
       for (const th of cfg.thresholds || []) {
         s('line', { x1: 0, x2: PW, y1: y(th.v), y2: y(th.v), 'stroke-dasharray': '2 4', style: 'stroke:var(--mut)' }, svg);
@@ -757,9 +803,10 @@ const MC = (() => {
           o.v.forEach((v, i) => { if (v == null) { pen = false; return; } dd += (pen ? 'L' : 'M') + `${cx(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; nPts++; });
           if (nPts > 1) {
             const base = { d: dd, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
-            s('path', { ...base, 'stroke-width': 5.8, class: 'lhalo' }, svg);
-            s('path', { ...base, 'stroke-width': 3.9, style: `stroke:color-mix(in oklab, var(${o.color}) 62%, var(--edge))` }, svg);
-            s('path', { ...base, 'stroke-width': 2.4, style: `stroke:var(${o.color})` }, svg);
+            const w = o.thin ? (packed ? 1.2 : 1.7) : 2.4;
+            s('path', { ...base, 'stroke-width': o.thin ? w + 1.4 : w + 3.4, class: 'lhalo' }, svg);
+            if (!o.thin) s('path', { ...base, 'stroke-width': w + 1.5, style: `stroke:color-mix(in oklab, var(${o.color}) 62%, var(--edge))` }, svg);
+            s('path', { ...base, 'stroke-width': w, style: `stroke:var(${o.color})` }, svg);
           }
         } else o.v.forEach((v, i) => { if (v != null) s('circle', { cx: cx(i), cy: y(v), r: small ? 3 : 3.6, style: `fill:var(${o.color});stroke:var(--paper)`, 'stroke-width': 1.5 }, svg); });
       }
@@ -809,7 +856,7 @@ const MC = (() => {
     svg.addEventListener('blur', () => { if (state) { state.hl.style.opacity = 0; tip.classList.remove('on'); cur = null; } });
     new ResizeObserver(() => draw(false)).observe(root);
     onView(root, () => { seen = true; draw(true); });
-    return { set(cats, series, overlay) { cfg.cats = cats; cfg.series = series; if (overlay) cfg.overlay = overlay; legend(); draw(false); }, redraw: () => draw(false) };
+    return { set(cats, series, overlay, more) { Object.assign(cfg, more); cfg.cats = cats; cfg.series = series; if (overlay) cfg.overlay = overlay; legend(); draw(false); }, redraw: () => draw(false) };
   }
 
   /* ── Sparkline ───────────────────────────────────── */
