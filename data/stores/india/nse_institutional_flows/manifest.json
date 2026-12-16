@@ -1,37 +1,18 @@
 {
   "version": "nse_fpi_dii_cash_weekly_v1",
   "history_months": 6,
-  "source_note": "Six-month daily cash-market flow history; historical rows from the public archive, new rows from the provisional NSE daily endpoint.",
+  "source_note": "Six-month daily cash-market flow history from the validated public archive; used because NSE's daily API denied the collector. Latest available archive session is shown.",
   "sources": {
     "historical_archive": {
       "url": "https://indmarket.in/fii-dii-activity",
-      "retrieved_at": "2026-12-15T10:55:35.446557+00:00",
-      "path": "raw/2a31f974cc2ac921bc9e6997684e8e3a07c1398c0588e902b16fd5f416c04329.html",
-      "sha256": "2a31f974cc2ac921bc9e6997684e8e3a07c1398c0588e902b16fd5f416c04329",
-      "bytes": 640687
+      "retrieved_at": "2026-12-16T21:51:23.366969+00:00",
+      "path": "raw/f81f37dd7fb3692d53b87333c0ab58a62142526f46987c564c95b1f17d6fba52.html",
+      "sha256": "f81f37dd7fb3692d53b87333c0ab58a62142526f46987c564c95b1f17d6fba52",
+      "bytes": 651012
     }
   },
-  "nse_daily_snapshots": [
-    {
-      "date": "2026-12-14",
-      "url": "https://www.nseindia.in/api/fiidiiTradeReact",
-      "retrieved_at": "2026-12-15T10:55:35.446575+00:00",
-      "path": "raw/da035e951f7c10922792bc7ea87b08a434e86aec2d51d6169d63b90888b0430a.json",
-      "sha256": "da035e951f7c10922792bc7ea87b08a434e86aec2d51d6169d63b90888b0430a",
-      "bytes": 216
-    },
-    {
-      "date": "2026-12-15",
-      "url": "https://www.nseindia.in/api/fiidiiTradeReact",
-      "retrieved_at": "2026-12-16T06:41:50.556982+00:00",
-      "path": "raw/432be41614bb4586cc975b1872abb3eb82deecf3f543bfcd968665f6ae1132dc.json",
-      "sha256": "432be41614bb4586cc975b1872abb3eb82deecf3f543bfcd968665f6ae1132dc",
-      "bytes": 216
-    }
-  ],
+  "nse_daily_snapshots": [],
   "row_sources": {
-    "2026-06-15": "third_party_historical_archive",
-    "2026-06-16": "third_party_historical_archive",
     "2026-06-17": "third_party_historical_archive",
     "2026-06-18": "third_party_historical_archive",
     "2026-06-19": "third_party_historical_archive",
@@ -155,31 +136,14 @@
     "2026-12-09": "third_party_historical_archive",
     "2026-12-10": "third_party_historical_archive",
     "2026-12-11": "third_party_historical_archive",
-    "2026-12-14": "archive_cross_checked_against_nse",
-    "2026-12-15": "nse_official_daily_provisional"
+    "2026-12-14": "third_party_historical_archive",
+    "2026-12-15": "third_party_historical_archive",
+    "2026-12-16": "third_party_historical_archive"
   },
-  "refreshed_at": "2026-12-16T06:41:50.557585+00:00",
-  "first_date": "2026-06-15",
-  "last_date": "2026-12-15",
+  "refreshed_at": "2026-12-16T21:51:23.366979+00:00",
+  "first_date": "2026-06-17",
+  "last_date": "2026-12-16",
   "observations": [
-    {
-      "date": "2026-06-15",
-      "fpi_buy_cr": 15650.2,
-      "fpi_sell_cr": 15450.15,
-      "fpi_net_cr": 200.05,
-      "dii_buy_cr": 21080.9,
-      "dii_sell_cr": 17891.64,
-      "dii_net_cr": 3189.26
-    },
-    {
-      "date": "2026-06-16",
-      "fpi_buy_cr": 13887.15,
-      "fpi_sell_cr": 14636.33,
-      "fpi_net_cr": -749.18,
-      "dii_buy_cr": 13553.36,
-      "dii_sell_cr": 13553.3,
-      "dii_net_cr": 0.06
-    },
     {
       "date": "2026-06-17",
       "fpi_buy_cr": 14806.3,
@@ -1304,8 +1268,17 @@
       "dii_buy_cr": 11557.6,
       "dii_sell_cr": 14033.55,
       "dii_net_cr": -2475.95
+    },
+    {
+      "date": "2026-12-16",
+      "fpi_buy_cr": 15165.96,
+      "fpi_sell_cr": 13181.55,
+      "fpi_net_cr": 1984.41,
+      "dii_buy_cr": 16890.94,
+      "dii_sell_cr": 17317.3,
+      "dii_net_cr": -426.36
     }
   ],
-  "observations_path": "derived/305d1e594fd52c3ae9a008a35ce4b513711f99077c3fc8813ad3d1db37b7c06c.csv",
-  "observations_sha256": "305d1e594fd52c3ae9a008a35ce4b513711f99077c3fc8813ad3d1db37b7c06c"
+  "observations_path": "derived/e68b2dda10ca7035c1498b24f3cb80a5e3ca8e1a6774d62fe5bbd1cb74fc4123.csv",
+  "observations_sha256": "e68b2dda10ca7035c1498b24f3cb80a5e3ca8e1a6774d62fe5bbd1cb74fc4123"
 }
