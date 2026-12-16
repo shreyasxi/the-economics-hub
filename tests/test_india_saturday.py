@@ -227,6 +227,7 @@ class SaturdayTests(unittest.TestCase):
         with patch.object(gva,'fetch',side_effect=ValueError('official history revision')),\
              patch.object(fetcher,'fetch_trade_releases',return_value={}),\
              patch('data.fetchers.rbi_external.refresh_wss',return_value=[]),\
+             patch('data.fetchers.rbi_weekly_rates.refresh',side_effect=ValueError('offline')),\
              patch.object(fetcher,'init_db'),patch.object(fetcher,'fetch_repo_rate_current'),\
              patch.object(fetcher,'fetch_dbie_all',return_value=(independent,{})),\
              patch.object(fetcher,'_existing_flags',return_value={}),\

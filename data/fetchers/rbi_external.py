@@ -21,6 +21,7 @@ import calendar
 import csv
 import hashlib
 import io
+import logging
 import math
 import os
 import re
@@ -36,6 +37,7 @@ from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 
 BASE = 'https://www.rbi.org.in/Scripts/'
+log = logging.getLogger(__name__)
 from data.paths import DATA_DIR, RBI_WSS_CSV, RBI_REER_CSV, INDIA_EXTERNAL_CSV, INDIA_DB
 
 DATA = DATA_DIR
@@ -751,13 +753,20 @@ def collect_vulnerability(client, years=2):
             debt = merge_rows(debt, parse_debt(client.get(url), url), 'debt')
     # Supplement missing official quarters, and accept revised Table 5 observations
     # from newer DEA editions. Never replace a newer RBI release with an older PDF.
-    dea = discover_dea(client.get('https://dea.gov.in/reports-external-debt'))
-    for url, release in sorted(dea, key=lambda p:p[1]):
-        if release.year < current_year-years+1: continue
-        # Some archive entries are statements only; full Quarterly reports contain
-        # Table 5. Only those full reports satisfy this collector's contract.
-        if 'Statement' in url or 'Quarter' not in url: continue
-        debt = merge_rows(debt, parse_dea_pdf(client.get(url),url,release.isoformat()), 'debt')
+    # An unreachable DEA site must not hold back what the RBI has published: the
+    # refresh keeps every stored DEA observation, with its own dates. A DEA report
+    # that arrives but fails its contract still stops the refresh.
+    try:
+        dea = discover_dea(client.get('https://dea.gov.in/reports-external-debt'))
+        reports = [(url, release, client.get(url)) for url, release in sorted(dea, key=lambda p:p[1])
+                   # Some archive entries are statements only; full Quarterly reports contain
+                   # Table 5. Only those full reports satisfy this collector's contract.
+                   if release.year >= current_year-years+1 and 'Statement' not in url and 'Quarter' in url]
+    except requests.RequestException as exc:
+        log.warning('DEA external debt reports unavailable; using RBI releases only: %s', exc)
+        reports = []
+    for url, release, content in reports:
+        debt = merge_rows(debt, parse_dea_pdf(content,url,release.isoformat()), 'debt')
     if not cab or not debt: raise ExternalDataError('Both quarterly sources required')
     combined = merge_rows(cab, debt, 'debt')
     cutoff = quarter_end(current_year-years, 12)

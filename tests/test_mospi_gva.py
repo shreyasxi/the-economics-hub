@@ -24,6 +24,10 @@ class GvaTests(unittest.TestCase):
         self.history = gva.parse_history(self.history_blob, "https://www.mospi.gov.in/history.xlsx", "2026-08-31")
         self.latest = gva.parse_latest(self.latest_blob, self.entry, self.url)
         self.rows = gva.combine(self.history, self.latest)
+        # The workbook tests see no press note; PressNoteTests covers that path.
+        note = patch.object(gva, 'newer_press_note', return_value=[])
+        note.start()
+        self.addCleanup(note.stop)
 
     def test_official_levels_and_calendar_comparisons(self):
         self.assertEqual(len(self.rows), 17)

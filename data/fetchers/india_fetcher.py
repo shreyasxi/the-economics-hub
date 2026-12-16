@@ -772,7 +772,8 @@ def run_append(fred_api_key: Optional[str], dry_run: bool = False, *,
       Source 2b (jugaad)   — weekly FPI net flows → india_weekly.fpi_net_flows_usd_bn
       Source 3 (DBIE Excel)— historical monthly trade, FPI (net portfolio), credit, M3
       Source 3a (Commerce)— newest official monthly merchandise exports/imports
-      Source 4 (RBI WSS)   — weekly forex reserves in canonical CSV
+      Source 4 (RBI WSS)   — weekly forex reserves in canonical CSV; weekly bond and
+                             bill yields → india_weekly_rates
     """
     # Quarterly production data is fetched here; chart generation stays offline.
     gva_error = None
@@ -861,6 +862,14 @@ def run_append(fred_api_key: Optional[str], dry_run: bool = False, *,
             log.info("WSS reserves: %d canonical weekly observations", len(reserves))
         except Exception as exc:
             log.error("WSS refresh failed; canonical stored reserves preserved: %s", exc)
+        # Weekly bond and bill yields for the weeks the hand-downloaded DBIE workbook lacks.
+        if not dry_run:
+            from data.fetchers.rbi_weekly_rates import refresh as refresh_rates
+            try:
+                rates = refresh_rates()
+                log.info("WSS rates: %d weeks, to %s", len(rates), rates[-1]["week_ending"])
+            except Exception as exc:
+                log.error("WSS rates refresh failed; stored weeks preserved: %s", exc)
     else:
         log.warning('RBI WSS refresh skipped because external-source contract checks failed')
 

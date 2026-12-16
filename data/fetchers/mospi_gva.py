@@ -4,6 +4,10 @@ Run: python -m data.fetchers.mospi_gva [--dry-run] [--db PATH]
 Raw sources, previous observations and exact revision journals live beside the DB
 in gva/. A changed base, hierarchy, units, workbook contract or official Sources
 and Methods document requires review. Rendering remains offline.
+
+MoSPI can publish a quarter in its press note weeks before its data catalogue has
+the workbook. Until then the quarter is read from the press note's Statement 1, in
+whole ₹ crore; the workbook replaces it when it arrives.
 """
 from __future__ import annotations
 
@@ -36,6 +40,11 @@ SECTORS = ('Primary Sector', 'Secondary Sector', 'Tertiary Sector')
 LEVEL_KEYS = ('primary', 'secondary', 'tertiary', 'gva')
 PP_TOLERANCE = 1e-8
 LEVEL_TOLERANCE = 1e-6  # ₹ crore; Excel contains unrounded levels
+NOTE_LEVEL_TOLERANCE = 3.0  # ₹ crore; the press note rounds each level to a whole crore
+NOTE_PP_TOLERANCE = 1e-4
+CALENDAR_URL = 'https://www.mospi.gov.in/api/release-calender/fetch-all-release-calender-Web'
+NOTE_TITLE = re.compile(r'Statement \d+: Quarterly Estimates of GDP and Sectoral GVA at Basic Prices '
+                        r'for Q([1-4]), (20\d{2}-\d{2}) \(Constant Prices\)')
 # Strict production-side schema, including the published hierarchy.
 LABELS = (
     '1. Primary Sector', '1.1 Agriculture, Livestock, Forestry & Fishing',
@@ -93,11 +102,16 @@ def sector_block(rows, col):
     return block
 
 
-def observation(block, col, year, quarter, url, release):
+def from_note(row):
+    """Press-note levels are whole crores; every workbook is an .xlsx."""
+    return urlsplit(row['source_url']).path.lower().endswith('.pdf')
+
+
+def observation(block, col, year, quarter, url, release, tolerance=LEVEL_TOLERANCE):
     values = [number(row[col]) for row in block]
     require(all(v > 0 for v in values), 'non-positive GVA level')
     for total, children in ((0, (1, 2)), (3, (4, 5, 6)), (7, (8, 9, 10)), (11, (0, 3, 7))):
-        require(abs(values[total] - sum(values[j] for j in children)) <= LEVEL_TOLERANCE,
+        require(abs(values[total] - sum(values[j] for j in children)) <= tolerance,
                 f'sector levels do not reconcile: FY{year} Q{quarter}')
     return dict(quarter=fiscal_period(year, quarter), fiscal_year=year, fiscal_quarter=quarter,
                 **dict(zip(LEVEL_KEYS, (values[i] for i in BROAD_ROWS))),
@@ -159,6 +173,70 @@ def parse_latest(blob, entry, url):
     return result
 
 
+def parse_press_note(blob, url, release):
+    """Statement 1 of the quarterly GDP press note: three years of levels, then two of growth."""
+    import fitz
+    require(blob.startswith(b'%PDF-'), 'press note is not a PDF')
+    with fitz.open(stream=blob, filetype='pdf') as book:
+        pages = [page.get_text() for page in book]
+    found = [(text, match) for text in pages if (match := NOTE_TITLE.search(clean(text)))]
+    require(len(found) == 1, 'press note Statement 1 missing or repeated')
+    text, match = found[0]
+    q, first = int(match[1]), int(match[2][:4]) - 2
+    years = [f'{y}-{(y + 1) % 100:02d}' for y in range(first, first + 3)]
+    require(years[2] == match[2] and 'Values are (in ₹ Crore)' in clean(text)
+            and all(year in text for year in years), 'press note years/unit changed')
+    lines = [clean(line) for line in text.splitlines() if clean(line)]
+    heads = [f'Q{i}' for i in range(1, q + 1)] * 5
+    start = next((i for i in range(len(lines)) if lines[i:i + len(heads)] == heads), None)
+    require(start is not None, 'press note column headers changed')
+    block, label, values = [], [], []
+    for line in lines[start + len(heads):]:
+        if re.fullmatch(r'-?[\d,]+(?:\.\d+)?', line):
+            values.append(float(line.replace(',', '')))
+            if len(values) == len(heads):
+                block.append([' '.join(label)] + values)
+                label, values = [], []
+                if len(block) == len(LABELS):
+                    break
+        else:
+            require(not values, 'press note row is incomplete')
+            label.append(line)
+    require(tuple(row[0] for row in block) == LABELS, 'press note sector hierarchy changed')
+    # The published growth rates confirm that each column holds the year and quarter assumed.
+    for row in block:
+        for col in range(1, 2 * q + 1):
+            growth = 100 * (row[col + q] / row[col] - 1)
+            require(abs(growth - row[3 * q + col]) <= 0.051, f'press note growth does not match levels: {row[0]}')
+    return [observation(block, 1 + i * q + j, year, j + 1, url, release, NOTE_LEVEL_TOLERANCE)
+            for i, year in enumerate(years) for j in range(q)]
+
+
+def newer_press_note(post, get, records):
+    """Quarters, and revisions beyond rounding, in a press note newer than every workbook."""
+    latest = max(r['release_date'] for r in records)
+    notes = {}
+    for year in range(int(latest[:4]), datetime.now(timezone.utc).year + 1):
+        payload = post(CALENDAR_URL, dict(lang='en', page=1, limit=300, year=year)).json()
+        require(payload.get('success') is True and isinstance(payload.get('data'), list)
+                and payload['pagination']['totalPages'] <= 1, 'release calendar schema changed')
+        for item in payload['data']:
+            if re.search(r'Press Note.*Quarterly Estimates of (?:GDP|Gross Domestic Product)',
+                         clean(item['title']), re.I):
+                link = re.search(r'href="([^"]+\.pdf)"', item.get('description') or '')
+                path = item.get('doc_url') or (link and html.unescape(link[1]))
+                release = f"{item['year']:04d}-{item['month']:02d}-{item['day']:02d}"
+                if path and release > latest:
+                    notes[release] = official_url(path)
+    if not notes:
+        return []
+    release = max(notes)
+    stored = {r['quarter']: r for r in records}
+    return [row for row in parse_press_note(get(notes[release]).content, notes[release], release)
+            if row['quarter'] not in stored or any(
+                abs(row[k] - stored[row['quarter']][k]) > NOTE_LEVEL_TOLERANCE for k in LEVEL_KEYS)]
+
+
 def calculate(records):
     records = sorted(records, key=lambda r: r['quarter'])
     by_period = {(r['fiscal_year'], r['fiscal_quarter']): r for r in records}
@@ -175,7 +253,8 @@ def calculate(records):
         require(r['unit'] == 'INR crore' and r['source'] == 'MoSPI / NSO', 'source/unit metadata changed')
         datetime.strptime(r['release_date'], '%Y-%m-%d')
         require(all(math.isfinite(r[k]) and r[k] > 0 for k in LEVEL_KEYS), 'invalid levels')
-        require(abs(sum(r[k] for k in LEVEL_KEYS[:3]) - r['gva']) <= LEVEL_TOLERANCE, 'level reconciliation failed')
+        require(abs(sum(r[k] for k in LEVEL_KEYS[:3]) - r['gva'])
+                <= (NOTE_LEVEL_TOLERANCE if from_note(r) else LEVEL_TOLERANCE), 'level reconciliation failed')
         prior = by_period.get((f'{y-1}-{y % 100:02d}', q))
         require(prior is not None or y == 2022, 'missing exact year-earlier quarter')
         r['comparison_quarter'] = prior['quarter'] if prior else None
@@ -184,7 +263,9 @@ def calculate(records):
         for key in LEVEL_KEYS[:3]:
             r[key + '_pp'] = 100 * (r[key] - prior[key]) / prior['gva'] if prior else None
         if prior:
-            require(abs(sum(r[k+'_pp'] for k in LEVEL_KEYS[:3]) - r['headline_yoy']) <= PP_TOLERANCE,
+            rounded = from_note(r) or from_note(prior)
+            require(abs(sum(r[k+'_pp'] for k in LEVEL_KEYS[:3]) - r['headline_yoy'])
+                    <= (NOTE_PP_TOLERANCE if rounded else PP_TOLERANCE),
                     'contributions do not reconcile to headline growth')
     return records
 
@@ -198,7 +279,8 @@ def combine(history, latest, previous=()):
             if row['release_date'] < old['release_date']:
                 continue  # A newer full NAS vintage supersedes an older quarterly workbook.
             if row['release_date'] == old['release_date']:
-                require(all(abs(old[k]-row[k]) <= LEVEL_TOLERANCE for k in LEVEL_KEYS),
+                tolerance = NOTE_LEVEL_TOLERANCE if from_note(old) else LEVEL_TOLERANCE
+                require(all(abs(old[k]-row[k]) <= tolerance for k in LEVEL_KEYS),
                         'same-vintage official workbooks disagree; review required')
         records[row['quarter']] = dict(row)
     return calculate(list(records.values()))
@@ -431,6 +513,15 @@ def fetch(dry_run=False, db=DB_PATH):
             entry, url = discover_latest(get)
             records = combine(parse_history(get(history['url']).content, history['url'], history['release']),
                               parse_latest(get(url).content, entry, url), previous)
+            # The workbooks are complete on their own, so a missing or changed press note costs only its quarter.
+            try:
+                note = newer_press_note(post, get, records)
+            except (ValueError, KeyError, TypeError, requests.RequestException) as exc:
+                LOG.warning('Newer GDP press note not used: %s', exc)
+                note = []
+            if note:
+                LOG.info('Press note of %s supplies %s', note[0]['release_date'], ', '.join(r['quarter'] for r in note))
+                records = combine(records, note)
             require({r['quarter'] for r in previous} <= {r['quarter'] for r in records}, 'new fetch drops stored quarters')
             old = {r['quarter']:r for r in previous}
             require(all(r['quarter'] not in old or r['release_date'] >= old[r['quarter']]['release_date'] for r in records),

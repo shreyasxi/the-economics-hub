@@ -5,6 +5,11 @@ Bulletin archive, then reads its official Treasury-bill auction, CD and CP
 tables. The stored rows retain the observation date, Bulletin release date,
 and source-table URL so later charts can explain their coverage.
 
+The Bulletin runs three to seven weeks behind. Until it catches up, the same
+figures are read from the RBI's earlier releases: each week's "Treasury Bills:
+Full Auction Result" press release, and the CD and CP tables of the Weekly
+Statistical Supplement. A later Bulletin replaces them.
+
 Run:
     python -m data.fetchers.india_short_term_funding --months 28
 """
@@ -28,7 +33,10 @@ import requests
 import pdfplumber
 from bs4 import BeautifulSoup
 
-from data.fetchers.rbi_external import leaf_tables, table_grid
+from data.fetchers.rbi_external import (
+    BASE as RBI_SCRIPTS, OfficialClient, discover_wss_releases, leaf_tables, links_matching,
+    parse_date, publication_date, soup_for, table_grid,
+)
 from data.paths import INDIA_SHORT_TERM_FUNDING_CSV
 
 BASE = "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx"
@@ -432,6 +440,110 @@ def _auction_rows(page: BeautifulSoup, release: date, url: str) -> list[dict]:
     raise FundingDataError("T-bill auction table is missing or changed")
 
 
+def _amount(value: str) -> float:
+    """A press-release amount in ₹ crore; a dash or 'Nil' means nothing was accepted."""
+    if re.fullmatch(r"-+|nil\.?", value.strip(), re.I):
+        return 0.0
+    if not re.fullmatch(r"[\d,]+(?:\.\d+)?", value.strip()):
+        raise FundingDataError(f"Unreadable auction amount: {value!r}")
+    return float(value.replace(",", ""))
+
+
+def _auction_result_rows(page: BeautifulSoup, url: str) -> list[dict]:
+    """One week's 91, 182 and 364-day auctions, from the RBI's full-result press release.
+
+    The RBI publishes it on the day of the auction. The total issue is the competitive
+    and non-competitive bids accepted, as in the Bulletin's auction table.
+    """
+    release = publication_date(page)
+    grids = [table_grid(t) for t in leaf_tables(page) if "Notified Amount" in t.get_text()]
+    if len(grids) != 1:
+        raise FundingDataError("Auction result table is missing or ambiguous")
+    grid = grids[0]
+    if not any("₹ crore" in cell for cell in grid[0]):
+        raise FundingDataError("Auction result unit changed")
+    heads = [row for row in grid if row[0] == "Auction Results"]
+    tenors = [(col, m[1]) for col, cell in enumerate(heads[0] if len(heads) == 1 else [])
+              if (m := re.fullmatch(r"(\d{2,3})-Day", cell))]
+    if not tenors:
+        raise FundingDataError("Auction result tenors are missing")
+
+    def row_of(heading: str, label: str) -> list[str]:
+        numeral = next((r[0] for r in grid if r[1] == heading), None)
+        found = [r for r in grid if r[0] == numeral and r[1].startswith(label)]
+        if len(found) != 1:
+            raise FundingDataError(f"Auction result row changed: {heading} {label}")
+        return found[0]
+
+    notified = row_of("Notified Amount", "Notified Amount")
+    bids = row_of("Competitive Bids Received", "(ii) Amount")
+    accepted = row_of("Competitive Bids Accepted", "(ii) Amount")
+    other = row_of("Non-Competitive Bids Accepted", "(ii) Amount")
+    rows = []
+    for col, tenor in tenors:
+        total = round(_amount(accepted[col]) + _amount(other[col]), 3)
+        cut_off = {m[1] for r in grid if (m := re.search(r"YTM:\s*([\d.]+)\s*%", r[col]))}
+        if len(cut_off) > 1 or (total and not cut_off):
+            raise FundingDataError("Auction cut-off yield is missing or ambiguous")
+        rate = float(cut_off.pop()) if cut_off else None
+        values = dict(
+            date=release.isoformat(), instrument="T-Bill", tenor_days=tenor,
+            gross_issuance_cr=total, outstanding_cr=None, rate_low_pct=rate, rate_high_pct=rate,
+            notified_cr=_amount(notified[col]), bids_received_cr=_amount(bids[col]),
+            release_date=release.isoformat(), source_url=url,
+            fetched_at=datetime.now(timezone.utc).isoformat(),
+        )
+        _validate_row(values)
+        rows.append(values)
+    return rows
+
+
+def _supplement_rows(page: BeautifulSoup, instrument: str, url: str) -> list[dict]:
+    """The latest two half-months of CDs or CP, from the Weekly Statistical Supplement."""
+    release = publication_date(page)
+    grids = [table_grid(t) for t in leaf_tables(page) if "Amount Outstanding" in t.get_text()]
+    if len(grids) != 1:
+        raise FundingDataError(f"WSS {instrument} table is missing or ambiguous")
+    head, rows = grids[0][1], []
+    if [cell.lower() for cell in head] != [
+        "fortnight ended", "amount outstanding (₹ crore)", "amount issued (₹ crore)",
+        "rate of interest (per cent)",
+    ]:
+        raise FundingDataError(f"WSS {instrument} table columns changed: {head}")
+    for label, outstanding, issued, rates in grids[0][3:]:
+        low, high = _rate_range(rates)
+        values = dict(
+            date=parse_date(label).isoformat(), instrument=instrument, tenor_days="",
+            gross_issuance_cr=number(issued), outstanding_cr=number(outstanding),
+            rate_low_pct=low, rate_high_pct=high, notified_cr=None, bids_received_cr=None,
+            release_date=release.isoformat(), source_url=url,
+            fetched_at=datetime.now(timezone.utc).isoformat(),
+        )
+        _validate_row(values)
+        rows.append(values)
+    if not rows:
+        raise FundingDataError(f"WSS {instrument} table is empty")
+    return rows
+
+
+def _merge(merged: dict, rows: list[dict]) -> None:
+    """The latest publication wins; an unchanged row keeps its first fetch time."""
+    for row in rows:
+        key = _key(row)
+        previous = merged.get(key)
+        if previous is None or row["release_date"] >= previous["release_date"]:
+            if previous is not None and all(
+                row[field] == previous[field] for field in COLUMNS if field != "fetched_at"
+            ):
+                row["fetched_at"] = previous["fetched_at"]
+            merged[key] = row
+
+
+def _ordered(merged: dict) -> list[dict]:
+    return sorted(merged.values(), key=lambda row: (row["date"], row["instrument"],
+                                                    int(row["tenor_days"] or 0)))
+
+
 def _month_sequence(latest: str, count: int) -> list[str]:
     year, month = map(int, latest.split("-"))
     serial = year * 12 + month - 1
@@ -504,25 +616,72 @@ def collect_history(months: int = 28, path: Path = DEFAULT_PATH) -> list[dict]:
             except (FundingDataError, requests.RequestException) as exc:
                 log.warning("%s table unavailable for %s: %s", instrument, month, exc)
                 continue
-            for row in rows:
-                key = _key(row)
-                previous = merged.get(key)
-                if previous is None or row["release_date"] >= previous["release_date"]:
-                    if previous is not None and all(
-                        row[field] == previous[field] for field in COLUMNS if field != "fetched_at"
-                    ):
-                        row["fetched_at"] = previous["fetched_at"]
-                    merged[key] = row
+            _merge(merged, rows)
             retrieved += len(rows)
         log.info("Read RBI Bulletin %s (%s)", month, release.isoformat())
-    ordered = sorted(merged.values(), key=lambda row: (row["date"], row["instrument"],
-                                                         int(row["tenor_days"] or 0)))
+    ordered = _ordered(merged)
     if not ordered:
         raise FundingDataError("No valid RBI funding observations retrieved")
     _write_rows(ordered, path)
     if retrieved == 0:
         raise FundingDataError("No new observations retrieved; existing data retained")
     return ordered
+
+
+def collect_recent(path: Path = DEFAULT_PATH, client: OfficialClient | None = None,
+                   today: date | None = None, weeks: int = 6) -> list[dict]:
+    """Add what the RBI has released since its latest Bulletin.
+
+    Each source stands alone, so one changed page cannot hold back the others. Every
+    weekly issue repeats the last two half-months; six issues leave no gap between
+    the Bulletin's coverage and today's.
+    """
+    client = client or OfficialClient()
+    today = today or date.today()
+    merged = {_key(row): row for row in _read_existing(path)}
+    # The Bulletin prints more decimals than the weekly tables, so its figures stand.
+    final = {key for key, row in merged.items() if row["source_url"].startswith(BASE)}
+    press = RBI_SCRIPTS + "BS_PressReleaseDisplay.aspx"
+    failures = []
+
+    def attempt(name: str, read) -> None:
+        try:
+            _merge(merged, [row for row in read() if _key(row) not in final])
+        except (ValueError, requests.RequestException) as exc:
+            log.warning("%s unavailable; retaining existing observations: %s", name, exc)
+            failures.append(name)
+
+    def auctions(year: int, month: int) -> list[dict]:
+        listing = client.archive(press, year, month)
+        return [row for url in links_matching(listing, r"^Treasury Bills: Full Auction Result")
+                for row in _auction_result_rows(soup_for(client.get(url)), url)]
+
+    def supplement(instrument: str, title: str) -> list[dict]:
+        rows = []
+        for issue in issues:
+            links = links_matching(client.get(issue), title)
+            if len(links) != 1:
+                raise FundingDataError(f"WSS {instrument} link is missing or ambiguous: {issue}")
+            rows += _supplement_rows(soup_for(client.get(links[0])), instrument, links[0])
+        return sorted(rows, key=lambda row: row["release_date"])
+
+    months = _month_sequence(f"{today:%Y-%m}", 2)
+    for month in months:
+        attempt(f"T-bill auction results for {month}",
+                lambda: auctions(*map(int, month.split("-"))))
+    try:
+        issues = discover_wss_releases(client.get(RBI_SCRIPTS + "BS_viewWssExtract.aspx"), weeks)
+    except (ValueError, requests.RequestException) as exc:
+        log.warning("RBI weekly supplement unavailable; retaining existing observations: %s", exc)
+        failures += ["CD", "CP"]
+    else:
+        attempt("CD", lambda: supplement("CD", r"^Certificates of Deposit$"))
+        attempt("CP", lambda: supplement("CP", r"^Commercial Paper$"))
+    rows = _ordered(merged)
+    _write_rows(rows, path)
+    if len(failures) == len(months) + 2:
+        raise FundingDataError("No RBI release since the Bulletin could be read; existing data retained")
+    return rows
 
 
 def read_rows(path: Path = DEFAULT_PATH) -> list[dict]:
@@ -538,7 +697,15 @@ def main() -> None:
                         help="number of recent RBI monthly Bulletin editions to read")
     parser.add_argument("--path", type=Path, default=DEFAULT_PATH)
     args = parser.parse_args()
-    rows = collect_history(args.months, args.path)
+    # A late or changed Bulletin must not hold back the newer releases, or the reverse.
+    errors = []
+    for collect in (lambda: collect_history(args.months, args.path), lambda: collect_recent(args.path)):
+        try:
+            rows = collect()
+        except (ValueError, requests.RequestException) as exc:
+            errors.append(exc)
+    if errors:
+        raise errors[0]
     latest = max(row["date"] for row in rows)
     print(f"Saved {len(rows):,} validated observations through {latest} to {args.path}")
 

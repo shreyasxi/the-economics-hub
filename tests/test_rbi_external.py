@@ -223,8 +223,22 @@ class VulnerabilityTests(unittest.TestCase):
 
 
 class VulnerabilityBackfillTests(unittest.TestCase):
-    def test_complete_common_quarterly_coverage(self):
+    # These tests gate the scheduled RBI refresh, so a quarter published after they were
+    # written must pass: they check the archived history exactly, never where it ends.
+    LAST_COMMON_QUARTER='2026-06-30'
+    EVIDENCE_TO='2026-12-01'          # release date of the newest archived source
+
+    def archived(self):
+        return [r for r in ext.read_rows(ext.VULNERABILITY_PATH,'external') if r['date']<=self.LAST_COMMON_QUARTER]
+
+    def test_new_quarter_never_breaks_the_stored_run(self):
         rows=ext.read_rows(ext.VULNERABILITY_PATH,'external')
+        quarters=pd.period_range('2012Q2',pd.Period(rows[-1]['date'],'Q'),freq='Q')
+        self.assertEqual([r['date'] for r in rows],[str(q.end_time.date()) for q in quarters])
+        self.assertTrue(all(r['current_account_gdp_pct'] for r in rows[:-1]))
+
+    def test_complete_common_quarterly_coverage(self):
+        rows=self.archived()
         self.assertEqual((len(rows),rows[0]['date'],rows[-1]['date']),
                          (57,'2012-06-30','2026-06-30'))
         frame=regular_panel(rows,['current_account_gdp_pct','short_term_debt_reserves_pct'],
@@ -269,7 +283,9 @@ class VulnerabilityBackfillTests(unittest.TestCase):
         for row in rows:
             for kind,field,prefix in [('cab','current_account_gdp_pct','cab'),('debt','short_term_debt_reserves_pct','debt')]:
                 if not row[field]: continue
-                source=row[prefix+'_source_url'];name=names[source]
+                source=row[prefix+'_source_url']
+                if source not in names and row[prefix+'_release_date']>self.EVIDENCE_TO: continue
+                name=names[source]
                 if (source,kind) not in parsed:
                     if name.endswith('.pdf'):
                         release=SOURCES[name]['release_date']
@@ -319,7 +335,9 @@ class VulnerabilityBackfillTests(unittest.TestCase):
         from charts.style import EconStyle
         canonical_before=ext.VULNERABILITY_PATH.read_bytes()
         with tempfile.TemporaryDirectory() as folder, patch('charts.india_charts.india_external.EconStyle.save_chart') as save:
-            chart_vulnerability(folder)
+            store=Path(folder)/'external.csv'
+            ext.atomic_write(store,self.archived(),ext.EXT_COLUMNS,'external')
+            chart_vulnerability(folder,store)
             fig=save.call_args[0][0];left,right=fig.axes
             self.assertEqual(left.get_subplotspec().get_gridspec().get_geometry(),(1,2))
             self.assertTrue(left.get_shared_x_axes().joined(left,right))
