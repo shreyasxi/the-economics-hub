@@ -346,10 +346,24 @@ def fetch_nifty_sector_changes(index_names: list[str], *, include_snapshot=False
 # SOURCE 3: RBI DBIE — Local Excel File (manual drop)
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def _yoy_pct(series: pd.Series) -> pd.Series:
-    """YoY % change from a level series sorted oldest-first. Returns rounded floats."""
-    shifted = series.shift(12)
-    return ((series - shifted) / shifted.abs() * 100).round(4)
+def _yoy_by_date(levels: pd.Series) -> pd.Series:
+    """YoY % change of a fortnightly level, each date against the nearest one a year earlier.
+
+    The RBI reported by alternate Fridays until November 2025 and by calendar half-months
+    since, so a month's last reading can fall weeks from the same month's a year before.
+    Nearest dates reproduce the RBI's own published growth. Where two are equally near, the
+    RBI does not use one date twice in a row. Dates with nothing within eight days are left out.
+    """
+    levels = levels.dropna().sort_index()
+    growth, used = {}, None
+    for day, level in levels.items():
+        gaps = abs(levels.index - (day - pd.DateOffset(years=1)))
+        near = [base for base, gap in zip(levels.index, gaps) if gap == gaps.min() and gap <= pd.Timedelta(days=8)]
+        base = next((b for b in near if b != used), None) if len(near) > 1 else (near or [None])[0]
+        used = base
+        if base is not None:
+            growth[day] = round((level / levels[base] - 1) * 100, 4)
+    return pd.Series(growth, dtype=float)
 
 
 def _parse_period_monthly(raw: str) -> Optional[str]:
@@ -633,10 +647,13 @@ def fetch_latest_commerce_trade_release(today: Optional[date] = None,
     return None
 
 
-def fetch_dbie_fortnightly(source: Path) -> dict[str, dict]:
+def fetch_dbie_fortnightly(source: Path, newer: Optional[list[dict]] = None) -> dict[str, dict]:
     """
     Parse Fortnightly sheet: Bank Credit YoY, Deposit Growth YoY, M3 YoY.
-    Takes last fortnightly reading per calendar month, then calculates 12-month YoY.
+    Takes the last fortnightly reading per calendar month, against the nearest date a year earlier.
+
+    `newer` is the RBI weekly supplement's credit and deposits (rbi_bank_business), used only
+    for dates after the workbook's last, and only if the two agree on the dates they share.
     """
     try:
         df = pd.read_excel(source, sheet_name="Fortnightly", header=None)
@@ -644,35 +661,35 @@ def fetch_dbie_fortnightly(source: Path) -> dict[str, dict]:
         log.warning("Failed to read Fortnightly sheet: %s", e)
         return {}
 
-    data = df.iloc[4:].copy()
-    data = data[data.iloc[:, _FORTNIGHTLY_COLS["period"]].notna()].reset_index(drop=True)
-    data["_dt"] = pd.to_datetime(data.iloc[:, _FORTNIGHTLY_COLS["period"]], errors="coerce")
-    data = data[data["_dt"].notna()].copy()
-    data["_month"] = data["_dt"].dt.strftime("%Y-%m")
-    data["_credit"]   = pd.to_numeric(data.iloc[:, _FORTNIGHTLY_COLS["credit"]],   errors="coerce")
-    data["_deposits"] = pd.to_numeric(data.iloc[:, _FORTNIGHTLY_COLS["deposits"]], errors="coerce")
-    data["_m3"]       = pd.to_numeric(data.iloc[:, _FORTNIGHTLY_COLS["m3"]],       errors="coerce")
-
-    monthly = data.sort_values("_dt").groupby("_month").last().reset_index()
-    monthly = monthly.sort_values("_month").reset_index(drop=True)
-
-    credit_yoy   = _yoy_pct(monthly["_credit"])
-    deposits_yoy = _yoy_pct(monthly["_deposits"])
-    m3_yoy       = _yoy_pct(monthly["_m3"])
-
+    data = df.iloc[4:]
+    days = pd.to_datetime(data.iloc[:, _FORTNIGHTLY_COLS["period"]], errors="coerce")
+    data = data[days.notna()]
+    days = pd.DatetimeIndex(days[days.notna()])
     results: dict[str, dict] = {}
-    for i, month in enumerate(monthly["_month"]):
-        row: dict = {}
-        if pd.notna(credit_yoy.iloc[i]):
-            row["india_bank_credit_yoy"] = float(credit_yoy.iloc[i])
-        if pd.notna(deposits_yoy.iloc[i]):
-            row["india_deposit_growth_yoy"] = float(deposits_yoy.iloc[i])
-        if pd.notna(m3_yoy.iloc[i]):
-            row["india_m3_yoy"] = float(m3_yoy.iloc[i])
-        if row:
-            row["_sources"] = {k: "dbie_excel_fortnightly" for k in row}
-            results[month] = _reject_implausible(month, row)
+    for column, name in (("india_bank_credit_yoy", "credit"), ("india_deposit_growth_yoy", "deposits"),
+                         ("india_m3_yoy", "m3")):
+        levels = pd.Series(pd.to_numeric(data.iloc[:, _FORTNIGHTLY_COLS[name]], errors="coerce").values,
+                           index=days).dropna().sort_index()
+        origin = {}
+        supplement = {pd.Timestamp(r["date"]): r for r in newer or []} if name != "m3" else {}
+        shared = [d for d in supplement if d in levels.index]
+        # The RBI revises these levels by up to about 0.15% between the two publications.
+        off = [d for d in shared if abs(supplement[d][f"{name}_cr"] / levels[d] - 1) > 0.005]
+        if off or (supplement and not shared):
+            log.error("RBI weekly supplement not used for %s: %s", name,
+                      f"differs from the workbook on {off[0].date()}" if off else "no date in common with the workbook")
+        else:
+            origin = {d: r for d, r in supplement.items() if d > levels.index[-1]}
+            levels = pd.concat([levels, pd.Series({d: r[f"{name}_cr"] for d, r in origin.items()}, dtype=float)])
+        growth = _yoy_by_date(levels)
+        for day, value in growth.groupby(growth.index.strftime("%Y-%m")).tail(1).items():
+            row = results.setdefault(day.strftime("%Y-%m"), {"_sources": {}})
+            row[column] = float(value)
+            row["_sources"][column] = (
+                f"rbi_wss:as_of={day:%Y-%m-%d}:published={origin[day]['release_date']}:{origin[day]['source_url']}"
+                if day in origin else f"dbie_excel_fortnightly:as_of={day:%Y-%m-%d}")
 
+    results = {month: _reject_implausible(month, results[month]) for month in sorted(results)}
     log.info("DBIE Fortnightly sheet: %d months parsed", len(results))
     return results
 
@@ -734,7 +751,8 @@ def fetch_dbie_all(dry_run: bool = False) -> tuple[dict[str, dict], dict[str, di
     for month, vals in fetch_dbie_monthly(DBIE_EXCEL_LOCAL).items():
         monthly_data.setdefault(month, {}).update(vals)
 
-    for month, vals in fetch_dbie_fortnightly(DBIE_EXCEL_LOCAL).items():
+    from data.fetchers.rbi_bank_business import read_rows as read_bank_business
+    for month, vals in fetch_dbie_fortnightly(DBIE_EXCEL_LOCAL, read_bank_business(DB_PATH)).items():
         monthly_data.setdefault(month, {}).update(vals)
 
     # Legacy parser retained for audits; production reserves come from WSS.
@@ -773,7 +791,8 @@ def run_append(fred_api_key: Optional[str], dry_run: bool = False, *,
       Source 3 (DBIE Excel)— historical monthly trade, FPI (net portfolio), credit, M3
       Source 3a (Commerce)— newest official monthly merchandise exports/imports
       Source 4 (RBI WSS)   — weekly forex reserves in canonical CSV; weekly bond and
-                             bill yields → india_weekly_rates
+                             bill yields → india_weekly_rates; bank credit and deposits
+                             by fortnight → india_bank_business
     """
     # Quarterly production data is fetched here; chart generation stays offline.
     gva_error = None
@@ -793,6 +812,15 @@ def run_append(fred_api_key: Optional[str], dry_run: bool = False, *,
 
     # Source 2a: jugaad-data repo rate (diagnostic only)
     fetch_repo_rate_current(dry_run=dry_run)
+
+    # Bank credit and deposits for the fortnights the hand-downloaded DBIE workbook lacks.
+    if include_wss and not dry_run:
+        from data.fetchers.rbi_bank_business import refresh as refresh_bank_business
+        try:
+            business = refresh_bank_business()
+            log.info("WSS bank business: %d dates, to %s", len(business), business[-1]["date"])
+        except Exception as exc:
+            log.error("WSS bank business refresh failed; stored dates preserved: %s", exc)
 
         # Source 3: DBIE Excel
     dbie_monthly, forex_weekly = fetch_dbie_all(dry_run=dry_run)

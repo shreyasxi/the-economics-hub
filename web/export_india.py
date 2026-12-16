@@ -15,6 +15,7 @@ listed under "problems"; the page then leaves that figure out.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import sys
 import warnings
@@ -79,6 +80,13 @@ def monthly() -> dict:
         s = month_series(rows, col)
         if s:
             out[key] = s
+    # The reporting date behind the latest bank credit figure: mid-month until the month-end one is out.
+    bank = df.dropna(subset=["india_bank_credit_yoy"]).tail(1)
+    if len(bank):
+        flag = json.loads(bank.iloc[0]["source_flags"] or "{}").get("india_bank_credit_yoy", "")
+        day = re.search(r"as_of=(\d{4}-\d{2}-\d{2})", flag)
+        if day:
+            out["credit_asof"] = day[1]
     mtd = df.dropna(subset=["india_fpi_mtd_inr_cr"]).tail(1)
     if len(mtd):
         r = mtd.iloc[0]

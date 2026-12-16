@@ -400,10 +400,11 @@
       grid.summary(`Call rate ${bp(gap)} against repo`);
     }
     if (S.credit && S.deposits) {
-      const c = last(S.credit), d = last(S.deposits), t = lastT(S.credit);
+      const c = last(S.credit), d = last(S.deposits), t = lastT(S.credit), asof = D.monthly.credit_asof && P(D.monthly.credit_asof);
       lineFig(grid, {
-        span: 'c6', title: `Bank credit grew ${p1(c)} in the year to ${mon(t)}, ${c > d ? 'outpacing' : 'lagging'} deposits at ${p1(d)}`,
-        sub: 'Year-on-year growth of scheduled commercial banks’ credit and aggregate deposits.', source: 'RBI, Database on Indian Economy',
+        span: 'c6', title: `Bank credit grew ${p1(c)} in the year to ${asof ? longDate(asof).replace(/ \d{4}$/, '') : mon(t)}, ${c > d ? 'outpacing' : 'lagging'} deposits at ${p1(d)}`,
+        sub: 'Year-on-year growth of scheduled commercial banks’ credit and aggregate deposits, at the last reporting date of each month. Each date is compared with the nearest one a year earlier, as the RBI does. When credit grows faster than deposits for long, banks have to raise money elsewhere, for instance by selling certificates of deposit.',
+        source: `RBI, Database on Indian Economy and Weekly Statistical Supplement${asof ? ` · to ${fmtDate(asof)}` : ''}`,
         file: 'india-credit-deposits', fmt: p1, tipDate: fmtMonth, ranges: ALL, range: '5Y',
         panels: [{ fmt: p1, yfmt: v => v + '%', series: [
           { id: 'c', name: 'Credit', t: S.credit.t, v: S.credit.v, color: '--s1', width: 2.2 },
@@ -1191,6 +1192,7 @@
       'Banking liquidity is the RBI’s net figure turned round, so that absorption, which takes up a surplus, is above zero and injection, which meets a shortage, is below. The average uses 20 weekdays and is left blank where a weekday is missing.',
       ...(D.liq_ops ? ['RBI liquidity operations are the daily amounts in Table 8 of its Weekly Statistical Supplement, with its net figure turned round in the same way.'] : []),
       ...(D.funding ? ['Short-term funding is gross issuance in months reported in full, and the lines compare the latest three months with the same three a year earlier. Until November 2025 the RBI reported CDs by fortnights ending on alternate Fridays, which do not add up to calendar months, so the change for CDs compares the amount raised per day covered. The RBI published CDs for both 12 and 15 December 2025, which overlap, and only the second is counted.'] : []),
+      'Bank credit and deposits take the last reporting date of each month and compare it with the nearest reporting date a year earlier, as the RBI does in its own growth rates. The levels come from the RBI’s Database on Indian Economy and, for dates it has not been updated to, from the Weekly Statistical Supplement.',
       'Equity returns: the index table uses NSE gross total-return indices in rupees; sector rotation uses price indices, without dividends. Valuation percentiles use completed month-ends only.',
       'Bonds: the 10-year yield (FBIL) and the 91-day bill’s primary-auction yield come from the weekly sheet of the RBI’s DBIE workbook, which is refreshed by hand, and, for the weeks after it, from the RBI’s Weekly Statistical Supplement, to two decimals; the two are checked against each other where they overlap. The repo rate steps on each MPC decision date from the RBI Sentinel archive, and the RBI’s own weekly repo column is checked against it.',
       'Import cover divides month-end reserves (the last weekly reading of the month) by the average of the past twelve months of goods imports, and is left out for any month without twelve consecutive months of imports.',
