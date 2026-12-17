@@ -1,7 +1,7 @@
 {
   "version": "nse_fpi_dii_cash_weekly_v1",
   "history_months": 6,
-  "source_note": "Six-month daily cash-market flow history from the validated public archive; used because NSE's daily API denied the collector. Latest available archive session is shown.",
+  "source_note": "Six-month daily cash-market flow history; historical rows from the public archive, new rows from the provisional NSE daily endpoint.",
   "sources": {
     "historical_archive": {
       "url": "https://indmarket.in/fii-dii-activity",
@@ -11,7 +11,16 @@
       "bytes": 651012
     }
   },
-  "nse_daily_snapshots": [],
+  "nse_daily_snapshots": [
+    {
+      "date": "2026-12-17",
+      "url": "https://www.nseindia.in/api/fiidiiTradeReact",
+      "retrieved_at": "2026-12-17T18:32:31.029147+00:00",
+      "path": "raw/383e56ffdd5f53e56ef443a98f00dcb49c7d0ee11ff1f33f5fe788df4bedca36.json",
+      "sha256": "383e56ffdd5f53e56ef443a98f00dcb49c7d0ee11ff1f33f5fe788df4bedca36",
+      "bytes": 216
+    }
+  ],
   "row_sources": {
     "2026-06-17": "third_party_historical_archive",
     "2026-06-18": "third_party_historical_archive",
@@ -138,11 +147,12 @@
     "2026-12-11": "third_party_historical_archive",
     "2026-12-14": "third_party_historical_archive",
     "2026-12-15": "third_party_historical_archive",
-    "2026-12-16": "third_party_historical_archive"
+    "2026-12-16": "third_party_historical_archive",
+    "2026-12-17": "nse_official_daily_provisional"
   },
-  "refreshed_at": "2026-12-16T21:51:23.366979+00:00",
+  "refreshed_at": "2026-12-17T18:32:31.029673+00:00",
   "first_date": "2026-06-17",
-  "last_date": "2026-12-16",
+  "last_date": "2026-12-17",
   "observations": [
     {
       "date": "2026-06-17",
@@ -1277,8 +1287,17 @@
       "dii_buy_cr": 16890.94,
       "dii_sell_cr": 17317.3,
       "dii_net_cr": -426.36
+    },
+    {
+      "date": "2026-12-17",
+      "fpi_buy_cr": 14220.8,
+      "fpi_sell_cr": 12748.14,
+      "fpi_net_cr": 1472.66,
+      "dii_buy_cr": 15790.01,
+      "dii_sell_cr": 14439.52,
+      "dii_net_cr": 1350.49
     }
   ],
-  "observations_path": "derived/e68b2dda10ca7035c1498b24f3cb80a5e3ca8e1a6774d62fe5bbd1cb74fc4123.csv",
-  "observations_sha256": "e68b2dda10ca7035c1498b24f3cb80a5e3ca8e1a6774d62fe5bbd1cb74fc4123"
+  "observations_path": "derived/f3b9e91f1d1da4c5c40fc18774be25d4040847aabd4f3b6cadad3d2fa319e2d5.csv",
+  "observations_sha256": "f3b9e91f1d1da4c5c40fc18774be25d4040847aabd4f3b6cadad3d2fa319e2d5"
 }
