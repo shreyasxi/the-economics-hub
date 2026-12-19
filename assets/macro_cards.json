@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T11:29:16.712776+00:00",
+  "generated_at": "2026-12-19T13:53:38.120778+00:00",
   "editions": {
     "weekly": "assets/weekly/2026-12-19",
     "macro": "assets/macro/2026-12",
@@ -84,11 +84,11 @@
     },
     "india_activity": {
       "state": "Expanding",
-      "evidence": "Oct 2026: manufacturing PMI 54.7, services 55.8 (-0.4 and +0.6 points; momentum diverging). Sep 2026 IIP grew 6.7% YoY, versus 7.8% previously. Sep 2026: 17/23 manufacturing industries expanded YoY, and growth accelerated in 10/23.",
+      "evidence": "Nov 2026: manufacturing PMI 55.7, services 56.0 (+1.0 and +0.2 points; both gaining momentum). Oct 2026 IIP grew 13.2% YoY, versus 6.3% previously. Oct 2026: 23/23 manufacturing industries expanded YoY, and growth accelerated in 20/23.",
       "metrics": [],
       "context": "",
       "conclusion": "Both PMI surveys indicate expansion in activity.",
-      "observation_date": "2026-10-01"
+      "observation_date": "2026-11-01"
     },
     "india_inflation": {
       "state": "Broadening",
@@ -326,9 +326,7 @@
       }
     }
   },
-  "refresh_errors": {
-    "india_activity": "FileNotFoundError"
-  },
+  "refresh_errors": {},
   "commodity_inputs": {
     "as_of": "2026-12-18",
     "rows": {

@@ -1,0 +1,381 @@
+{
+  "api_request_count": 16,
+  "base_year": "2024",
+  "completed_at_utc": "2026-12-19T13:50:50.542736+00:00",
+  "data_page_count": 15,
+  "observation_months": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "request_record_count": 16,
+  "requests": [
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [],
+      "query": {
+        "base_year": "2024",
+        "level": "Group",
+        "series_code": "Current"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:46.488617+00:00",
+      "sha256": "92b55ab9ce80930300f07d1b8c8f6f4a2323cc43b5ae5fd0fd012890128d4954",
+      "url": "https://api.mospi.gov.in/api/cpi/getCpiFilterByLevelAndBaseYear"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0",
+        "limit": 100,
+        "page": 1,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:46.717637+00:00",
+      "sha256": "be43d573102e2fad8fd88582126e2dd28800c06c93d58200937a75e3de85dcf6",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-10"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 10,
+        "page": 1,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:47.003136+00:00",
+      "sha256": "c3a0906630c06e6af30d9da088449a6c21bb2c2ddd11bb115b44ee61e2fa9049",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-10"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 10,
+        "page": 2,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:47.276616+00:00",
+      "sha256": "6277d271dc12c0b12de2dd3111a6f449df45b3c510a14c6a5231caed964f4a4f",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-10"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 10,
+        "page": 3,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:47.545589+00:00",
+      "sha256": "a73384152b624d03e9514464cfcf90afdc7dff00fe77899851bdec82fc4b8e89",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-10"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 10,
+        "page": 4,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:47.813636+00:00",
+      "sha256": "d0ba64b7230c4f01d53654ad4cdc51560584292b6be6c9dafdb45da96f273c81",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-10"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 10,
+        "page": 5,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:48.087493+00:00",
+      "sha256": "3568c3ee7ea938c6f3dd5708f46becd7e3bd40410d0bf8b6fd6a63c9b2cfaff2",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-10"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 10,
+        "page": 6,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:48.360344+00:00",
+      "sha256": "33ce12a64b6c76e71b97906e8581c112681381cbe13aa2546d5bbb98a59f30f7",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-10"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 10,
+        "page": 7,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:48.622911+00:00",
+      "sha256": "290486c461ed316125ff13a011f3c868b9b14d67a151f6aecf2da5dee1a054ff",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-11"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 11,
+        "page": 1,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:48.896060+00:00",
+      "sha256": "5c4afac45e6783b90dadfde51f9fce18ccb5279a685f2b22e675cc999e7e061c",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-11"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 11,
+        "page": 2,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:49.164555+00:00",
+      "sha256": "d67f91b5330c1fde9ea3acdf9f6a2a8b65159e552ec99fe6d245060fc2816c39",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-11"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 11,
+        "page": 3,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:49.434923+00:00",
+      "sha256": "6c4d7e9508843eaa2033322e5d54b9f03f783882e19c8731ba08cbbcf650821d",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-11"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 11,
+        "page": 4,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:49.705266+00:00",
+      "sha256": "408023f55ca753738b20f6fbaf81580e40c2a30bf5e3bede932230ff5e3ad982",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-11"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 11,
+        "page": 5,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:49.973195+00:00",
+      "sha256": "dcdc5a5b4727336c23d9410e64b4b4c22af67d18e0149ee2d1a746c718d46c35",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-11"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 11,
+        "page": 6,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:50.243942+00:00",
+      "sha256": "eef185000401b70444c8d850cd4d91b4c80f5a7420b678b634cb278467488342",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    },
+    {
+      "http_status": 200,
+      "kind": "api",
+      "observation_months": [
+        "2026-11"
+      ],
+      "query": {
+        "Format": "JSON",
+        "base_year": "2024",
+        "division_code": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+        "limit": 100,
+        "month_code": 11,
+        "page": 7,
+        "sector_code": 3,
+        "series": "Current",
+        "state_code": 1,
+        "year": "2026"
+      },
+      "retrieved_at_utc": "2026-12-19T13:50:50.505144+00:00",
+      "sha256": "2cdb97dcf49c28a6f108e48205e24bfcc9b79845d58c6bcf92b0a8838e2fab1d",
+      "url": "https://api.mospi.gov.in/api/cpi/getCPIData"
+    }
+  ],
+  "retrieval_id": "2d81a8b6ce5c4b088d049d8c033d24c2",
+  "sector_code": 3,
+  "series": "Current",
+  "started_at_utc": "2026-12-19T13:50:43.868414+00:00",
+  "state_code": 1,
+  "status_note": "API exposes no provisional/final or vintage field",
+  "success": true
+}

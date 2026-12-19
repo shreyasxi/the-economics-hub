@@ -8,22 +8,10 @@
   },
   "weekly_date_calendar": "Official NSE / NIFTY Indices NIFTY 50 daily closes",
   "legacy_underlying_source": "NIFTY 50 official historical index closes",
-  "requested_end": "2026-12-11",
-  "retained_start": "2023-12-11",
-  "refreshed_at": "2026-12-14T10:51:50.401459+00:00",
+  "requested_end": "2026-12-18",
+  "retained_start": "2023-12-18",
+  "refreshed_at": "2026-12-19T13:47:25.056399+00:00",
   "sources": [
-    {
-      "date": "2023-12-15",
-      "url": "https://archives.nseindia.com/content/historical/DERIVATIVES/2023/DEC/fo15DEC2023bhav.csv.zip",
-      "archive_format": "legacy",
-      "archive_sha256": "91d0509a054e2425d1e63ab695af6cf88495fb1ed3e169be2f69807e2659f6d9",
-      "archive_bytes": 786134,
-      "rows": 891,
-      "retrieved_at": "2026-11-06T12:13:14.152285+00:00",
-      "subset_path": "raw/03067a829e3710bb646deee90f4997dfc9ebdbfe7269718604944487ec4db8db.csv",
-      "subset_sha256": "03067a829e3710bb646deee90f4997dfc9ebdbfe7269718604944487ec4db8db",
-      "subset_bytes": 53844
-    },
     {
       "date": "2023-12-22",
       "url": "https://archives.nseindia.com/content/historical/DERIVATIVES/2023/DEC/fo22DEC2023bhav.csv.zip",
@@ -1829,7 +1817,7 @@
       "archive_sha256": "e2032e4bf577e65cc92a8948ba4c8ebd9a7433d5fc587b5b70f79b088f7f6880",
       "archive_bytes": 1209798,
       "rows": 1312,
-      "retrieved_at": "2026-12-14T10:51:49.057874+00:00",
+      "retrieved_at": "2026-12-19T13:47:21.629393+00:00",
       "subset_path": "raw/0345531fbb5f39382552eab3dab11805961d9dc2bf10dae3ae45fa2cf422650f.csv",
       "subset_sha256": "0345531fbb5f39382552eab3dab11805961d9dc2bf10dae3ae45fa2cf422650f",
       "subset_bytes": 78140
@@ -1841,14 +1829,25 @@
       "archive_sha256": "87714c182541bd0a9298d472f071aa66b060de356932aa2bd943991d8f8390dd",
       "archive_bytes": 1275360,
       "rows": 1230,
-      "retrieved_at": "2026-12-14T10:51:49.795352+00:00",
+      "retrieved_at": "2026-12-19T13:47:23.313692+00:00",
       "subset_path": "raw/46a2f612ec990421de4dcf39211cdab36c5a1e5181e40240209197586dbaa811.csv",
       "subset_sha256": "46a2f612ec990421de4dcf39211cdab36c5a1e5181e40240209197586dbaa811",
       "subset_bytes": 73392
+    },
+    {
+      "date": "2026-12-18",
+      "url": "https://archives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261218_F_0000.csv.zip",
+      "archive_format": "udiff",
+      "archive_sha256": "3196adf7623ac643b5d1f18c3a1f078a0392df3f032aa93fee2232d80607e6bb",
+      "archive_bytes": 1360906,
+      "rows": 1148,
+      "retrieved_at": "2026-12-19T13:47:24.103060+00:00",
+      "subset_path": "raw/03d1bacee0ef6ced9c3855113b109daacb177d1722a0267eeaab60cea8054748.csv",
+      "subset_sha256": "03d1bacee0ef6ced9c3855113b109daacb177d1722a0267eeaab60cea8054748",
+      "subset_bytes": 69396
     }
   ],
   "source_dates": [
-    "2023-12-15",
     "2023-12-22",
     "2023-12-29",
     "2024-01-05",
@@ -2004,10 +2003,11 @@
     "2026-11-20",
     "2026-11-27",
     "2026-12-04",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-18"
   ],
-  "last_option_date": "2026-12-11",
-  "option_contract_rows": 147267,
-  "observations_path": "derived/63de314ab4a613a4126b3bc375176354f47e9292ba8c30b1ab38bd2966c4a544.csv",
-  "observations_sha256": "63de314ab4a613a4126b3bc375176354f47e9292ba8c30b1ab38bd2966c4a544"
+  "last_option_date": "2026-12-18",
+  "option_contract_rows": 147524,
+  "observations_path": "derived/f6e8c7a57c728c699156d797e3750cfd85df4ab2bbc6253933afe120ebcded71.csv",
+  "observations_sha256": "f6e8c7a57c728c699156d797e3750cfd85df4ab2bbc6253933afe120ebcded71"
 }
