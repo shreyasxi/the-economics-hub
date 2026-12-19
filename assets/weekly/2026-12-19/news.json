@@ -1,0 +1,159 @@
+{
+ "generated_at": "2026-12-19 11:28 UTC",
+ "reads": {
+  "count": 15,
+  "first": "2026-12-12 20:04 UTC"
+ },
+ "headlines": {
+  "from": "2026-12-12",
+  "to": "2026-12-19",
+  "world": {
+   "items": [
+    {
+     "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+     "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+     "publisher": "CNBC",
+     "date": "2026-12-17",
+     "theme": "Central banks",
+     "also": [
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 8
+    },
+    {
+     "title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+     "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+     "publisher": "CNBC",
+     "date": "2026-12-18",
+     "theme": "Energy & commodities",
+     "also": [
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 4
+    },
+    {
+     "title": "US stocks to shake off AI jitters with double-digit gains in 2027, say Wall Street banks",
+     "url": "https://www.ft.com/content/4349e327-add7-47de-bdfe-8de83ab09af1?syn-25a6b1a6=1",
+     "publisher": "Financial Times",
+     "date": "2026-12-14",
+     "theme": "Markets",
+     "also": [
+      "CNBC",
+      "Bloomberg"
+     ],
+     "days": 3
+    },
+    {
+     "title": "EU and UK close to steel tariffs deal, says Brussels trade negotiator",
+     "url": "https://www.ft.com/content/eda016ec-f37c-49dc-9dff-201f8d81d844?syn-25a6b1a6=1",
+     "publisher": "Financial Times",
+     "date": "2026-12-16",
+     "theme": "Trade & tariffs",
+     "also": [
+      "CNBC",
+      "Bloomberg"
+     ],
+     "days": 2
+    },
+    {
+     "title": "Eight Risks for the Global Economy in 2027",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-14/eight-risks-for-the-global-economy-in-2027",
+     "publisher": "Bloomberg",
+     "date": "2026-12-14",
+     "theme": "Growth & jobs",
+     "also": [
+      "CNBC"
+     ],
+     "days": 3
+    }
+   ],
+   "publishers": [
+    "BBC News",
+    "CNBC",
+    "Financial Times",
+    "Bloomberg"
+   ],
+   "unavailable": [
+    "The Guardian"
+   ]
+  },
+  "india": {
+   "items": [
+    {
+     "title": "Rupee trips to 92.09 against US dollar as Fed rate hike bets lift greenback",
+     "url": "https://www.thehindubusinessline.com/markets/forex/rupee-trips-to-9209-against-us-dollar-as-fed-rate-hike-bets-lift-greenback/article71822098.ece",
+     "publisher": "BusinessLine",
+     "date": "2026-12-16",
+     "theme": "Central banks",
+     "also": [
+      "Mint",
+      "Business Standard"
+     ],
+     "days": 5
+    },
+    {
+     "title": "India-US interim trade deal: An explainer",
+     "url": "https://www.thehindubusinessline.com/economy/india-us-interim-trade-deal-an-explainer/article71816229.ece",
+     "publisher": "BusinessLine",
+     "date": "2026-12-15",
+     "theme": "Trade & tariffs",
+     "also": [
+      "Mint",
+      "Business Standard"
+     ],
+     "days": 4
+    },
+    {
+     "title": "Weekly policy watch: Inflation data, India-EU trade deal, PMI in focus",
+     "url": "https://www.business-standard.com/economy/news/inflation-data-india-eu-trade-deal-fta-pmi-forex-reserves-modi-visit-cpi-126121400204_1.html",
+     "publisher": "Business Standard",
+     "date": "2026-12-14",
+     "theme": "Inflation",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 3
+    },
+    {
+     "title": "Trade deals with US, EU, Canada will propel economy to new heights: PM Modi",
+     "url": "https://www.business-standard.com/economy/news/trade-deals-with-us-eu-canada-will-propel-economy-to-new-heights-pm-modi-126121800071_1.html",
+     "publisher": "Business Standard",
+     "date": "2026-12-18",
+     "theme": "Growth & jobs",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 2
+    },
+    {
+     "title": "Will Nifty hit 29,500 level in 2027? Jefferies sees Indian stocks outperforming emerging markets - Know full details",
+     "url": "https://www.livemint.com/market/stock-market-news/will-nifty-hit-29-500-level-in-2027-jefferies-sees-indian-stocks-outperforming-emerging-markets-know-full-details-11797428815381.html",
+     "publisher": "Mint",
+     "date": "2026-12-16",
+     "theme": "Markets",
+     "also": [
+      "Business Standard",
+      "BusinessLine"
+     ],
+     "days": 2
+    }
+   ],
+   "publishers": [
+    "Mint",
+    "Business Standard",
+    "BusinessLine"
+   ],
+   "unavailable": [
+    "The Indian Express"
+   ]
+  }
+ },
+ "problems": [
+  "The Guardian feed (https://www.theguardian.com/business/economics/rss): HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/economics/rss",
+  "The Indian Express feed (https://indianexpress.com/section/business/economy/feed/): HTTPError: 403 Client Error: Forbidden for url: https://indianexpress.com/section/business/economy/feed/"
+ ]
+}
