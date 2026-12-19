@@ -2,11 +2,11 @@
   "schema_version": 1,
   "sector": "Forest Materials",
   "as_of": "2026-09-30",
-  "collected_at": "2026-11-21T16:29:29.200453+00:00",
+  "collected_at": "2026-12-19T14:34:41.252791+00:00",
   "window_start": "2026-05-15",
   "ownership_as_of": "2026-09-30",
   "flows_as_of": "2026-11-15",
-  "flows_checked_through": "2026-11-15",
+  "flows_checked_through": "2026-12-15",
   "universe_scope": "Forest Materials members of NIFTY Total Market and NIFTY Microcap 250; verified subset of NSE listings. BSE-only and other non-members are excluded.",
   "universe_complete": false,
   "kind": "sector",
@@ -231,7 +231,48 @@
     }
   ],
   "price_date": "2026-09-30",
-  "failures": [],
+  "failures": [
+    {
+      "stage": "sector_flows",
+      "identity": "2026-06-30",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-07-31",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-08-31",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-09-30",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-10-31",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-11-30",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-12-15",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "filings",
+      "identity": "JKPAPER",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JKPAPER"
+    }
+  ],
   "sources": [
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548416_15102025114307_WEB.xml",
@@ -259,11 +300,6 @@
       "sha256": "ce914d84de4c3cf7f547f27d5beeff6c2178f7f17df935c2c8388dfe077626d6"
     },
     {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JKPAPER",
-      "file": "sources/filings-JKPAPER.json",
-      "sha256": "7211e3f3bdc3c1e3732c46df579010eb94f8187dc37e696c82ba70167d64ff0a"
-    },
-    {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftymicrocap250_list.csv",
       "file": "sources/niftymicrocap250.csv",
       "sha256": "ad062c848e55c453490b0d51d6b96dab525c5984924980acd552c9b85fcadd78"
@@ -271,7 +307,7 @@
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
       "file": "sources/niftytotalmarket.csv",
-      "sha256": "3a1bc40095103cd46900e3b40b6279898682799ec469500ec34e06de93b2c98e"
+      "sha256": "285cb48ff48e33d02a3b7eeb158a39dbe08dfd1a2bd599b44d4570f8b2952f62"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_May312026.html",
@@ -281,27 +317,27 @@
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_June302026.html",
       "file": "sources/nsdl-2026-06-30.html",
-      "sha256": "a96d1a0101315e74b9d48b6731dd62c985c9aee25c3c4803897cb7a2215a34c0"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Jul312026.html",
       "file": "sources/nsdl-2026-07-31.html",
-      "sha256": "b6c480ae55a41fc840f3910a02885ebb73a9e59d3e6513043c38c7a8229ce228"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Aug312026.html",
       "file": "sources/nsdl-2026-08-31.html",
-      "sha256": "e3eaf4974f08d1751d77d072e9375cba10b4d9ce1ce5165ec8b8979b759e6a64"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html",
       "file": "sources/nsdl-2026-09-30.html",
-      "sha256": "e5571d43029a894efdf0a9240bcdd8cfbcb3d155f56ea0ea0977a29f09be37aa"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html",
       "file": "sources/nsdl-2026-10-31.html",
-      "sha256": "2f3b2ba0fb76e3a543b3a58448c7a2b7dbfc89f995b1303e299fe3ee4be88665"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html",
@@ -309,10 +345,20 @@
       "sha256": "145936c49660920f1c7bd5553ebbb9601c951eebb17c4cffc2242b7cb07c7094"
     },
     {
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
+      "file": "sources/nsdl-2026-11-30.html",
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+    },
+    {
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
+      "file": "sources/nsdl-2026-12-15.html",
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+    },
+    {
       "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
       "file": "sources/prices-2026-09-30.zip",
       "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
     }
   ],
-  "digest": "7fefe75479d4f63a6e9851c9c453d7d51bd0d91f0023058b431a15e93cca28a9"
+  "digest": "2bfd92a3a84847f3273e0d2c4863db9fb38eef5296ff7db669ce5ab1734714a3"
 }

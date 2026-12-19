@@ -2,11 +2,11 @@
   "schema_version": 1,
   "sector": "Financial Services",
   "as_of": "2026-09-30",
-  "collected_at": "2026-11-21T16:27:37.213159+00:00",
+  "collected_at": "2026-12-19T14:34:35.148546+00:00",
   "window_start": "2026-05-15",
   "ownership_as_of": "2026-09-30",
   "flows_as_of": "2026-11-15",
-  "flows_checked_through": "2026-11-15",
+  "flows_checked_through": "2026-12-15",
   "universe_scope": "Financial Services members of NIFTY Total Market and NIFTY Microcap 250; verified subset of NSE listings. BSE-only and other non-members are excluded.",
   "universe_complete": false,
   "kind": "sector",
@@ -10021,74 +10021,624 @@
   "price_date": "2026-09-30",
   "failures": [
     {
-      "stage": "holding",
-      "identity": "CANBK:2025-09-30",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "sector_flows",
+      "identity": "2026-06-30",
+      "error": "NSDL report date mismatch"
     },
     {
-      "stage": "holding",
-      "identity": "CANBK:2025-12-31",
-      "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.in/corporate/xbrl/-"
+      "stage": "sector_flows",
+      "identity": "2026-07-31",
+      "error": "NSDL report date mismatch"
     },
     {
-      "stage": "holding",
-      "identity": "FIVESTAR:2026-03-31",
-      "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.in/corporate/xbrl/-"
+      "stage": "sector_flows",
+      "identity": "2026-08-31",
+      "error": "NSDL report date mismatch"
     },
     {
-      "stage": "holding",
-      "identity": "ICICILIFE:2025-09-30",
-      "error": "Filing symbol mismatch"
+      "stage": "sector_flows",
+      "identity": "2026-09-30",
+      "error": "NSDL report date mismatch"
     },
     {
-      "stage": "holding",
-      "identity": "ICICILIFE:2025-12-31",
-      "error": "Filing symbol mismatch"
+      "stage": "sector_flows",
+      "identity": "2026-10-31",
+      "error": "NSDL report date mismatch"
     },
     {
-      "stage": "holding",
-      "identity": "ICICILIFE:2026-03-31",
-      "error": "Filing symbol mismatch"
+      "stage": "sector_flows",
+      "identity": "2026-11-30",
+      "error": "NSDL report date mismatch"
     },
     {
-      "stage": "holding",
-      "identity": "ICICILIFE:2026-06-30",
-      "error": "Filing symbol mismatch"
+      "stage": "sector_flows",
+      "identity": "2026-12-15",
+      "error": "NSDL report date mismatch"
     },
     {
-      "stage": "holding",
-      "identity": "ICICILIFE:2026-09-30",
-      "error": "Filing symbol mismatch"
+      "stage": "filings",
+      "identity": "360ONE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=360ONE"
     },
     {
-      "stage": "holding",
-      "identity": "INDUSINDBK:2025-09-30",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "filings",
+      "identity": "AAVAS",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=AAVAS"
     },
     {
-      "stage": "holding",
-      "identity": "INDUSINDBK:2025-12-31",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "filings",
+      "identity": "AADHARHFC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=AADHARHFC"
     },
     {
-      "stage": "holding",
-      "identity": "INDUSINDBK:2026-03-31",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "filings",
+      "identity": "ABCAPITAL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=ABCAPITAL"
     },
     {
-      "stage": "holding",
-      "identity": "INDUSINDBK:2026-06-30",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "filings",
+      "identity": "ABSLAMC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=ABSLAMC"
     },
     {
-      "stage": "holding",
-      "identity": "INDUSINDBK:2026-09-30",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "filings",
+      "identity": "AIIL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=AIIL"
     },
     {
-      "stage": "holding",
-      "identity": "NORTHARC:2025-09-30",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "filings",
+      "identity": "ANGELONE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=ANGELONE"
+    },
+    {
+      "stage": "filings",
+      "identity": "ANANDRATHI",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=ANANDRATHI"
+    },
+    {
+      "stage": "filings",
+      "identity": "APTUS",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=APTUS"
+    },
+    {
+      "stage": "filings",
+      "identity": "AUBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=AUBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "BAJAJFINSV",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=BAJAJFINSV"
+    },
+    {
+      "stage": "filings",
+      "identity": "AXISBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=AXISBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "BAJAJHFL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=BAJAJHFL"
+    },
+    {
+      "stage": "filings",
+      "identity": "BAJAJHLDNG",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=BAJAJHLDNG"
+    },
+    {
+      "stage": "filings",
+      "identity": "BAJFINANCE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=BAJFINANCE"
+    },
+    {
+      "stage": "filings",
+      "identity": "BANDHANBNK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=BANDHANBNK"
+    },
+    {
+      "stage": "filings",
+      "identity": "BANKBARODA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=BANKBARODA"
+    },
+    {
+      "stage": "filings",
+      "identity": "BANKINDIA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=BANKINDIA"
+    },
+    {
+      "stage": "filings",
+      "identity": "BSE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=BSE"
+    },
+    {
+      "stage": "filings",
+      "identity": "CAMS",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CAMS"
+    },
+    {
+      "stage": "filings",
+      "identity": "CANBK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CANBK"
+    },
+    {
+      "stage": "filings",
+      "identity": "CANFINHOME",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CANFINHOME"
+    },
+    {
+      "stage": "filings",
+      "identity": "CANHLIFE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CANHLIFE"
+    },
+    {
+      "stage": "filings",
+      "identity": "CENTRALBK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CENTRALBK"
+    },
+    {
+      "stage": "filings",
+      "identity": "CDSL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CDSL"
+    },
+    {
+      "stage": "filings",
+      "identity": "CGCL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CGCL"
+    },
+    {
+      "stage": "filings",
+      "identity": "CHOICEIN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CHOICEIN"
+    },
+    {
+      "stage": "filings",
+      "identity": "CHOLAFIN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CHOLAFIN"
+    },
+    {
+      "stage": "filings",
+      "identity": "CHOLAHLDNG",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CHOLAHLDNG"
+    },
+    {
+      "stage": "filings",
+      "identity": "CRAMC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CRAMC"
+    },
+    {
+      "stage": "filings",
+      "identity": "CREDITACC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CREDITACC"
+    },
+    {
+      "stage": "filings",
+      "identity": "CRISIL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CRISIL"
+    },
+    {
+      "stage": "filings",
+      "identity": "CSBBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CSBBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "CUB",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=CUB"
+    },
+    {
+      "stage": "filings",
+      "identity": "DCBBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=DCBBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "EDELWEISS",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=EDELWEISS"
+    },
+    {
+      "stage": "filings",
+      "identity": "EQUITASBNK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=EQUITASBNK"
+    },
+    {
+      "stage": "filings",
+      "identity": "FEDFINA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=FEDFINA"
+    },
+    {
+      "stage": "filings",
+      "identity": "FEDERALBNK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=FEDERALBNK"
+    },
+    {
+      "stage": "filings",
+      "identity": "FIVESTAR",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=FIVESTAR"
+    },
+    {
+      "stage": "filings",
+      "identity": "GROWW",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=GROWW"
+    },
+    {
+      "stage": "filings",
+      "identity": "GICRE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=GICRE"
+    },
+    {
+      "stage": "filings",
+      "identity": "HDBFS",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=HDBFS"
+    },
+    {
+      "stage": "filings",
+      "identity": "HDFCBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HDFCBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "HDFCAMC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=HDFCAMC"
+    },
+    {
+      "stage": "filings",
+      "identity": "HDFCLIFE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=HDFCLIFE"
+    },
+    {
+      "stage": "filings",
+      "identity": "ICICIAMC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ICICIAMC"
+    },
+    {
+      "stage": "filings",
+      "identity": "ICICIBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ICICIBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "HUDCO",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=HUDCO"
+    },
+    {
+      "stage": "filings",
+      "identity": "ICICIGI",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ICICIGI"
+    },
+    {
+      "stage": "filings",
+      "identity": "ICICILIFE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ICICILIFE"
+    },
+    {
+      "stage": "filings",
+      "identity": "HOMEFIRST",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=HOMEFIRST"
+    },
+    {
+      "stage": "filings",
+      "identity": "IDBI",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IDBI"
+    },
+    {
+      "stage": "filings",
+      "identity": "IEX",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IEX"
+    },
+    {
+      "stage": "filings",
+      "identity": "IFCI",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IFCI"
+    },
+    {
+      "stage": "filings",
+      "identity": "IDFCFIRSTB",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=IDFCFIRSTB"
+    },
+    {
+      "stage": "filings",
+      "identity": "IIFL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IIFL"
+    },
+    {
+      "stage": "filings",
+      "identity": "INDUSINDBK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=INDUSINDBK"
+    },
+    {
+      "stage": "filings",
+      "identity": "IIFLCAPS",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IIFLCAPS"
+    },
+    {
+      "stage": "filings",
+      "identity": "IREDA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IREDA"
+    },
+    {
+      "stage": "filings",
+      "identity": "INDIANB",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=INDIANB"
+    },
+    {
+      "stage": "filings",
+      "identity": "IOB",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=IOB"
+    },
+    {
+      "stage": "filings",
+      "identity": "IRFC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=IRFC"
+    },
+    {
+      "stage": "filings",
+      "identity": "J&KBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=J%26KBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "JIOFIN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JIOFIN"
+    },
+    {
+      "stage": "filings",
+      "identity": "KARURVYSYA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=KARURVYSYA"
+    },
+    {
+      "stage": "filings",
+      "identity": "JMFINANCIL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=JMFINANCIL"
+    },
+    {
+      "stage": "filings",
+      "identity": "JSFB",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=JSFB"
+    },
+    {
+      "stage": "filings",
+      "identity": "KFINTECH",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=KFINTECH"
+    },
+    {
+      "stage": "filings",
+      "identity": "KISSHT",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=KISSHT"
+    },
+    {
+      "stage": "filings",
+      "identity": "KOTAKBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=KOTAKBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "LICHSGFIN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=LICHSGFIN"
+    },
+    {
+      "stage": "filings",
+      "identity": "LTF",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=LTF"
+    },
+    {
+      "stage": "filings",
+      "identity": "KTKBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=KTKBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "LICI",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=LICI"
+    },
+    {
+      "stage": "filings",
+      "identity": "M&MFIN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=M%26MFIN"
+    },
+    {
+      "stage": "filings",
+      "identity": "MANAPPURAM",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MANAPPURAM"
+    },
+    {
+      "stage": "filings",
+      "identity": "MAHABANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=MAHABANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "MFSL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MFSL"
+    },
+    {
+      "stage": "filings",
+      "identity": "MCX",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=MCX"
+    },
+    {
+      "stage": "filings",
+      "identity": "MUTHOOTFIN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MUTHOOTFIN"
+    },
+    {
+      "stage": "filings",
+      "identity": "NIACL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NIACL"
+    },
+    {
+      "stage": "filings",
+      "identity": "MOTILALOFS",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=MOTILALOFS"
+    },
+    {
+      "stage": "filings",
+      "identity": "NIVABUPA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NIVABUPA"
+    },
+    {
+      "stage": "filings",
+      "identity": "NAM-INDIA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=NAM-INDIA"
+    },
+    {
+      "stage": "filings",
+      "identity": "NUVAMA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NUVAMA"
+    },
+    {
+      "stage": "filings",
+      "identity": "NORTHARC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NORTHARC"
+    },
+    {
+      "stage": "filings",
+      "identity": "PAISALO",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PAISALO"
+    },
+    {
+      "stage": "filings",
+      "identity": "PAYTM",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PAYTM"
+    },
+    {
+      "stage": "filings",
+      "identity": "PFC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PFC"
+    },
+    {
+      "stage": "filings",
+      "identity": "PINELABS",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=PINELABS"
+    },
+    {
+      "stage": "filings",
+      "identity": "PNBHOUSING",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PNBHOUSING"
+    },
+    {
+      "stage": "filings",
+      "identity": "PIRAMALFIN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=PIRAMALFIN"
+    },
+    {
+      "stage": "filings",
+      "identity": "POLICYBZR",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=POLICYBZR"
+    },
+    {
+      "stage": "filings",
+      "identity": "RBLBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=RBLBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "PNB",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=PNB"
+    },
+    {
+      "stage": "filings",
+      "identity": "POONAWALLA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=POONAWALLA"
+    },
+    {
+      "stage": "filings",
+      "identity": "RECLTD",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=RECLTD"
+    },
+    {
+      "stage": "filings",
+      "identity": "RELIGARE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=RELIGARE"
+    },
+    {
+      "stage": "filings",
+      "identity": "SAMMAANCAP",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SAMMAANCAP"
+    },
+    {
+      "stage": "filings",
+      "identity": "SBFC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SBFC"
+    },
+    {
+      "stage": "filings",
+      "identity": "SBICARD",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SBICARD"
+    },
+    {
+      "stage": "filings",
+      "identity": "SBILIFE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SBILIFE"
+    },
+    {
+      "stage": "filings",
+      "identity": "SBIN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SBIN"
+    },
+    {
+      "stage": "filings",
+      "identity": "SHAREINDIA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SHAREINDIA"
+    },
+    {
+      "stage": "filings",
+      "identity": "SHRIRAMFIN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SHRIRAMFIN"
+    },
+    {
+      "stage": "filings",
+      "identity": "STARHEALTH",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=STARHEALTH"
+    },
+    {
+      "stage": "filings",
+      "identity": "SOUTHBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SOUTHBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "SUNDARMFIN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SUNDARMFIN"
+    },
+    {
+      "stage": "filings",
+      "identity": "TATACAP",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATACAP"
+    },
+    {
+      "stage": "filings",
+      "identity": "TATAINVEST",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATAINVEST"
+    },
+    {
+      "stage": "filings",
+      "identity": "TMB",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TMB"
+    },
+    {
+      "stage": "filings",
+      "identity": "UCOBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=UCOBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "UJJIVANSFB",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=UJJIVANSFB"
+    },
+    {
+      "stage": "filings",
+      "identity": "UNIONBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=UNIONBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "YESBANK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=YESBANK"
+    },
+    {
+      "stage": "filings",
+      "identity": "UTIAMC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=UTIAMC"
     }
   ],
   "sources": [
@@ -10591,11 +11141,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740350_16102026064848_WEB.xml",
       "file": "sources/CAMS-2026-09-30.xml.gz",
       "sha256": "ad2251e70dab48daf770669d1b4b0a30df89ce49dc79598488b6e308721b8f02"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1541052_04102025011512_WEB.xml",
-      "file": "sources/CANBK-2025-09-30.xml.gz",
-      "sha256": "ada6204eb3c25901a069a899d0d57835ad0cd3c73b2e7df8f50b371e609c0576"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1645570_02042026071027_WEB.xml",
@@ -11338,31 +11883,6 @@
       "sha256": "56bcb81b2f46e389ac102bd8c9fce4c5cd157c3c099d5c47511f5495d70facb4"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554443_20102025045544_WEB.xml",
-      "file": "sources/ICICILIFE-2025-09-30.xml.gz",
-      "sha256": "fec1973c43583900644e7a4e10845aa0607fa24891e7a319edc80744b6c61bb8"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1607365_21012026054505_WEB.xml",
-      "file": "sources/ICICILIFE-2025-12-31.xml.gz",
-      "sha256": "503cc19b751c2b3830cf794c143993ae8e06d50af03e9364908aa17a2b87310c"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1656759_21042026074845_WEB.xml",
-      "file": "sources/ICICILIFE-2026-03-31.xml.gz",
-      "sha256": "ca8ad3ca8d36e51d6d40d528adbe0505daaa5614391f8128fe3962516fcde982"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698883_21072026081048_WEB.xml",
-      "file": "sources/ICICILIFE-2026-06-30.xml.gz",
-      "sha256": "c9a41e2e8490261f1622b20c4856a50c4a197436b3434dea2304fa354e0ae292"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743528_21102026080538_WEB.xml",
-      "file": "sources/ICICILIFE-2026-09-30.xml.gz",
-      "sha256": "64f1a9566710c71d68687dcddde42a7e3615a88277685a2ddd1e7e7db6e32a18"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553694_18102025051835_WEB.xml",
       "file": "sources/IDBI-2025-09-30.xml.gz",
       "sha256": "f3607a10161fdf4d2ce4599bc81b7452bb74b07379a7f432da72f6c12d52e2da"
@@ -11536,31 +12056,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734139_08102026122540_WEB.xml",
       "file": "sources/INDIANB-2026-09-30.xml.gz",
       "sha256": "16fc9098f037c50970f119cafc7b962f7edeb6a16c8fda587469e1fa310f8c0c"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551898_17102025040607_WEB.xml",
-      "file": "sources/INDUSINDBK-2025-09-30.xml.gz",
-      "sha256": "fcf4098192e283c22dcdc468178280481451b4a5b13eda0f654b389bbe9b53b9"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1601138_14012026071223_WEB.xml",
-      "file": "sources/INDUSINDBK-2025-12-31.xml.gz",
-      "sha256": "d1cc43f3b1dbcc608ee8ee3f6b46384d1f7d3100e95768a3d2aa9836ffc3ccb9"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1655219_20042026052917_WEB.xml",
-      "file": "sources/INDUSINDBK-2026-03-31.xml.gz",
-      "sha256": "6e332ebe1186400fc777509fe4353282e73b1b4b7590a4bbea8f3cb666644c34"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695339_17072026045502_WEB.xml",
-      "file": "sources/INDUSINDBK-2026-06-30.xml.gz",
-      "sha256": "6924aca2c252f67a67fdc4ee5849dae5979b1aafec04c77aad2b5f7130ffef21"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739860_16102026033145_WEB.xml",
-      "file": "sources/INDUSINDBK-2026-09-30.xml.gz",
-      "sha256": "6cc1cda271701810320891ee655902da6b93f982b8c1d5649719768a8cef190a"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1586155_15122025072310_WEB.xml",
@@ -12146,11 +12641,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742972_21102026041814_WEB.xml",
       "file": "sources/NIVABUPA-2026-09-30.xml.gz",
       "sha256": "3a445f2a2f09b6c99cd019fd3697d921963760a8a87e782ea8a710525bd45a37"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1541174_04102025084738_WEB.xml",
-      "file": "sources/NORTHARC-2025-09-30.xml.gz",
-      "sha256": "0f05227566c01ceed1e4c5937a0ef50e4213629e5876f8e499dd7dce781c155a"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1599009_12012026060615_WEB.xml",
@@ -12933,591 +13423,6 @@
       "sha256": "8072ca54016eba10d10bb35af0f17237efad4e08ead5384b20a521a8d6130ff4"
     },
     {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=360ONE",
-      "file": "sources/filings-360ONE.json",
-      "sha256": "a0ce41793fc93cbc079364afe1257fd0ba29b26bf286d35211582c7958851571"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AADHARHFC",
-      "file": "sources/filings-AADHARHFC.json",
-      "sha256": "efef2a61142d242908aa96f8f56f1e7bee1ff9bbf02f7fe01eac68f262183f9d"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AAVAS",
-      "file": "sources/filings-AAVAS.json",
-      "sha256": "edb3db3d8adb53f43c1c8aa2f3aa206e8f746f4a9e1c6484c5a38a94d47da5b5"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ABCAPITAL",
-      "file": "sources/filings-ABCAPITAL.json",
-      "sha256": "b5927011547527da3d3e4d982a5005e83df5bb45d774f5097aae0e3e202ee830"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ABSLAMC",
-      "file": "sources/filings-ABSLAMC.json",
-      "sha256": "76d002e1abe51533057d84b2757e7294337438e9903919a85aef46f5f95bab52"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AIIL",
-      "file": "sources/filings-AIIL.json",
-      "sha256": "215d87a7403c4178e90247b1f73c5916caf1ed4c18e44844fa0f938163cfa39c"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ANANDRATHI",
-      "file": "sources/filings-ANANDRATHI.json",
-      "sha256": "e3632352856465fd18f978ce6197ff9b0c8177874e11f2d932559a595db6136c"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ANGELONE",
-      "file": "sources/filings-ANGELONE.json",
-      "sha256": "6e104fcad1d5a2310fa97dc01f5902ea7109170771f62a987fb4aee109b904a2"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=APTUS",
-      "file": "sources/filings-APTUS.json",
-      "sha256": "00504e164665330464e52602bc53543d7ec5a34e55f4dec2c3c92747ef040b57"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AUBANK",
-      "file": "sources/filings-AUBANK.json",
-      "sha256": "c86f3c0bb6ad24819abf10b9276160fbf86cf106da17292b6b45c28556ceaaa5"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AXISBANK",
-      "file": "sources/filings-AXISBANK.json",
-      "sha256": "495616b1764350f7637da3e328e6cf8bf38d4bb08ddd8e601ce26fc52d2d2fb4"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BAJAJFINSV",
-      "file": "sources/filings-BAJAJFINSV.json",
-      "sha256": "4fc5291a136e3044eb5d78ef1352f6300f33e58233e645328e66c4d26c25483d"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BAJAJHFL",
-      "file": "sources/filings-BAJAJHFL.json",
-      "sha256": "b22ce78ed658036083f84f18f1a80cd242d510e3016bfd1d09c6a8c2f426d206"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BAJAJHLDNG",
-      "file": "sources/filings-BAJAJHLDNG.json",
-      "sha256": "5092679ccb04ff44eac7ecd0ded39d30ba1e012b6894322ce75510f68b468546"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BAJFINANCE",
-      "file": "sources/filings-BAJFINANCE.json",
-      "sha256": "f3ccc592747fb7f6a8f5ac51c890cf06fa7e56913bef70d34b594ee1c1620e64"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BANDHANBNK",
-      "file": "sources/filings-BANDHANBNK.json",
-      "sha256": "6c25d6f949b4311ee83f61cc47325efdb653854b45e3fa44cd8cdda3c10bd59f"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BANKBARODA",
-      "file": "sources/filings-BANKBARODA.json",
-      "sha256": "5c42a74b62d212036d34b9260725d9db996846950932e313e7d453192a836c15"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BANKINDIA",
-      "file": "sources/filings-BANKINDIA.json",
-      "sha256": "0c218c8797a0cbff95288e1a67c4c64acca8064bf23c3ada5fc0274cbd57db9b"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BSE",
-      "file": "sources/filings-BSE.json",
-      "sha256": "074354aeef31d9ef64bbaefef5e387e001764d395230dfbcd769b457967ab9a9"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CAMS",
-      "file": "sources/filings-CAMS.json",
-      "sha256": "183b321dee744c361026e0516f6bf7202d8e6cbc3abab071917d66e9acee9c4f"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CANBK",
-      "file": "sources/filings-CANBK.json",
-      "sha256": "48cf7dcc531e06a9d96afe5aaa22bc04dd805e6b28336ab98869d2614e96846f"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CANFINHOME",
-      "file": "sources/filings-CANFINHOME.json",
-      "sha256": "287b349bdef13c149985963b7326391fb4befabd80f18bc91fd662ffe2f9c47c"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CANHLIFE",
-      "file": "sources/filings-CANHLIFE.json",
-      "sha256": "d2b8fbab91f6b2d898615599ffe78c5ed2be576a17450eafbcd9abb66bc476df"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CDSL",
-      "file": "sources/filings-CDSL.json",
-      "sha256": "0009f61189831de727b646077611dc2685bec12b98e74627ddfbae07cb9ed4ee"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CENTRALBK",
-      "file": "sources/filings-CENTRALBK.json",
-      "sha256": "19e4f98200a0a0b768e83676ab57561862d5f2e30b14ac81517cdac8ade3a307"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CGCL",
-      "file": "sources/filings-CGCL.json",
-      "sha256": "0f9e748e6ebd8505bda0ce730186d0af420932d231f73d99105af110be363fd5"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CHOICEIN",
-      "file": "sources/filings-CHOICEIN.json",
-      "sha256": "2a72447d2a42971a7a8d304ce7471daa729039b3b3bfb57f775395778f809ab1"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CHOLAFIN",
-      "file": "sources/filings-CHOLAFIN.json",
-      "sha256": "74b5aa32da3de1736f48e68b881ada06a19741b2e276262a4edabc3f0680f5f0"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CHOLAHLDNG",
-      "file": "sources/filings-CHOLAHLDNG.json",
-      "sha256": "4208aea64cc306320523596ba064876089b097f6b60da6c3a16c7e786ff4eac9"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CRAMC",
-      "file": "sources/filings-CRAMC.json",
-      "sha256": "744ea6cd093a47dd2d1d9ec9b92b8a05ab2c419fb57b60d94ce422c07fd67989"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CREDITACC",
-      "file": "sources/filings-CREDITACC.json",
-      "sha256": "79be220d1ac683fe4fdba9ed3ba355ee012ffbcddec6b33f87643bb6703b5996"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CRISIL",
-      "file": "sources/filings-CRISIL.json",
-      "sha256": "865250b9f997dd44add2d0e1ad974d942e77df4feb1d3e6b8897862ddf0b642e"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CSBBANK",
-      "file": "sources/filings-CSBBANK.json",
-      "sha256": "88af69672ffa7043e887cfa4e35d479a5c6867e09a21a3550f1c88516d2ac9eb"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CUB",
-      "file": "sources/filings-CUB.json",
-      "sha256": "1a16714d94ec47d3d437cf1b84d9d8095551190e6defa8ffe9f26475df239f79"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=DCBBANK",
-      "file": "sources/filings-DCBBANK.json",
-      "sha256": "b90b7a4643b35f91ec536aaa703e9f5c88eb31e50d3a70335750f72897ca7782"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=EDELWEISS",
-      "file": "sources/filings-EDELWEISS.json",
-      "sha256": "65125be396c30fd562eb7e585de7a0baff42fd0fa3442df2a63e8a42177b8029"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=EQUITASBNK",
-      "file": "sources/filings-EQUITASBNK.json",
-      "sha256": "e4502e8242bb315ffef408c6fc698d84bdd182a0d286beaa741ece319947ec23"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=FEDERALBNK",
-      "file": "sources/filings-FEDERALBNK.json",
-      "sha256": "9da01b6f15d1b8e47ce932073f65519ede385f8558ee3d41a057cd3c7e676080"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=FEDFINA",
-      "file": "sources/filings-FEDFINA.json",
-      "sha256": "9522dc6fb12b455c831afb983c161bc783944b04b66c5210dae10107e4955c7d"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=FIVESTAR",
-      "file": "sources/filings-FIVESTAR.json",
-      "sha256": "947648ee5fead0801019aa147e24328511cab9e3ab30a01c407e362178ad542f"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=GICRE",
-      "file": "sources/filings-GICRE.json",
-      "sha256": "54c54c8c1a259e7b7fd3e1c0049450bfc945958fe90d9834d7f7d4024dd434a5"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=GROWW",
-      "file": "sources/filings-GROWW.json",
-      "sha256": "e8c2ce25008d127a3a44f33031b50085140a94df6c85e0dc4a59a11904655fbd"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HDBFS",
-      "file": "sources/filings-HDBFS.json",
-      "sha256": "f7431f597323cc6cdac836e82c67ef2254b623e2776ba4accf219ae247e8f67a"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HDFCAMC",
-      "file": "sources/filings-HDFCAMC.json",
-      "sha256": "f66a5cfe86da3c674226ac7ca30edcbb6f4ae3900005e8ea869d0bcdf4b26881"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HDFCBANK",
-      "file": "sources/filings-HDFCBANK.json",
-      "sha256": "1106d26692b328ca3c00678a372d4155222d8d5f42e2e8356bc92013b49302f0"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HDFCLIFE",
-      "file": "sources/filings-HDFCLIFE.json",
-      "sha256": "35ebc07a98ba81ca51292ea5c86cc061836ec415529d937624f733e71bd71eaf"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HOMEFIRST",
-      "file": "sources/filings-HOMEFIRST.json",
-      "sha256": "28d26dc539d3963c7e6ca7792ebc13661e4f859099a5d963e49e7c5f78a2403e"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HUDCO",
-      "file": "sources/filings-HUDCO.json",
-      "sha256": "2a4a0b2e307a1605f56b2c90046a5e79e46b0844f4374fcb1a303e8e6f756123"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ICICIAMC",
-      "file": "sources/filings-ICICIAMC.json",
-      "sha256": "6c4ef3243337e538f02b0bc1f33a9629a6348c41ee10063a2b94ef080b56c1e4"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ICICIBANK",
-      "file": "sources/filings-ICICIBANK.json",
-      "sha256": "6939a18ff1fa9b65a1092b68d989c4fab3f2d8c0e6cc01ccb79a41c964e6b88b"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ICICIGI",
-      "file": "sources/filings-ICICIGI.json",
-      "sha256": "7d64a91f7520330cc5ed1e8bf8752696ff759f3e8d051a50882f7720516beae9"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ICICILIFE",
-      "file": "sources/filings-ICICILIFE.json",
-      "sha256": "2c513383094c56cfc8eee0bd1b64b05adc5debf70c97708f34e2fa316539843b"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IDBI",
-      "file": "sources/filings-IDBI.json",
-      "sha256": "46aefc6e9e671c67c3342a2037d1a6c81af0576971a6a18596b69a6483afc87e"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IDFCFIRSTB",
-      "file": "sources/filings-IDFCFIRSTB.json",
-      "sha256": "ce7f1408b442def7a178fee3f0669dee927c9ccf148b88d25480593a39bf4f02"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IEX",
-      "file": "sources/filings-IEX.json",
-      "sha256": "7dfb4468d9595fbe71b127a8747815193f638338b9004df3fbcb30ededa1e39a"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IFCI",
-      "file": "sources/filings-IFCI.json",
-      "sha256": "a02ddba78a9f5f5d3eab23d2120b6da6b7da5f73724be8dfa0a984dd9c06a412"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IIFL",
-      "file": "sources/filings-IIFL.json",
-      "sha256": "2baf136a107fb6e084000a9b6b49bdca5554e81c3d3710f6066d4402424be4c8"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IIFLCAPS",
-      "file": "sources/filings-IIFLCAPS.json",
-      "sha256": "647a1048c9da7b75cae237aa13bc82f9f6d0a55f39ad06838923dcd3434d4201"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=INDIANB",
-      "file": "sources/filings-INDIANB.json",
-      "sha256": "0624784726cc8e692fba5d291ae85661b73932465622852ef878ad657995941b"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=INDUSINDBK",
-      "file": "sources/filings-INDUSINDBK.json",
-      "sha256": "739d3e3bd83a4dd6cb4985e29abe0e125895427628e230fcd3f96e0aac5ce1a8"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IOB",
-      "file": "sources/filings-IOB.json",
-      "sha256": "31b2946501d6981155c5e0ae955fa89bf6d1d8d13f41767c6af5185d8802cc29"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IREDA",
-      "file": "sources/filings-IREDA.json",
-      "sha256": "a2007d834fe45c49ab4541ec0c1c2bad74229879569d2cb16e023199aa976f7e"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IRFC",
-      "file": "sources/filings-IRFC.json",
-      "sha256": "26b7b0d0ee8f819866a1731b4a01689180b2a8c7cd34a82005efbeda1c09619e"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=J%26KBANK",
-      "file": "sources/filings-J&KBANK.json",
-      "sha256": "25b1d356ebe3bf685ce5f9b8c45a360437b93aeb2ba019bc0fc68da10d81eacd"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JIOFIN",
-      "file": "sources/filings-JIOFIN.json",
-      "sha256": "d4b9c43c8b4b490643f742321a2ac63551b613d105b99f8acb1617324e9cec3a"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JMFINANCIL",
-      "file": "sources/filings-JMFINANCIL.json",
-      "sha256": "b1a512462af14f32a447d0663fb6a26a8f3a4d5ee08e944a38174cc932fe65a4"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JSFB",
-      "file": "sources/filings-JSFB.json",
-      "sha256": "178fff9cf2fe1146d07e91b1f8eb421955a327d20dcd8f5325c684e8da03c423"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=KARURVYSYA",
-      "file": "sources/filings-KARURVYSYA.json",
-      "sha256": "4bf2b759c204fd535728ff0b25b20b7905633b636a1c7ffb34f9e4314d605ddf"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=KFINTECH",
-      "file": "sources/filings-KFINTECH.json",
-      "sha256": "676de85dfe131567949b2d27701e98e418dd0b1feba7de6d0d81363f474a5f32"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=KISSHT",
-      "file": "sources/filings-KISSHT.json",
-      "sha256": "7251f25b266588db2b661a6e94918502b09cbec77f7723ee8837964098204d4e"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=KOTAKBANK",
-      "file": "sources/filings-KOTAKBANK.json",
-      "sha256": "3222bc3b87004dd7feb6b9d620ee4db6a8d7ca099534eab39ebb2f49aa9e687d"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=KTKBANK",
-      "file": "sources/filings-KTKBANK.json",
-      "sha256": "ea4c6650043b2cd68fbec77a2fae660b2700ac52ae6c05e512d7793390e03285"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=LICHSGFIN",
-      "file": "sources/filings-LICHSGFIN.json",
-      "sha256": "8df0c5062a123f10aee379fb84c798399b78516dfc36189b94a2518b86b49883"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=LICI",
-      "file": "sources/filings-LICI.json",
-      "sha256": "32aee0dd0b628943e9c12397e5e2a9af77eecb26c5b51e9ba74f48a5297133c8"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=LTF",
-      "file": "sources/filings-LTF.json",
-      "sha256": "47f6da14d057a8677e67a1674e33dc79f35e88f4f23850e8a8b1cff43be54116"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=M%26MFIN",
-      "file": "sources/filings-M&MFIN.json",
-      "sha256": "c0b73cf8c17185fe4210715272fd97b97b495e387e5cb9e967bb66a13405023b"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MAHABANK",
-      "file": "sources/filings-MAHABANK.json",
-      "sha256": "43e2dd195efea79ccbef683e1294c0c664eda9390e75babf78974381550ff949"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MANAPPURAM",
-      "file": "sources/filings-MANAPPURAM.json",
-      "sha256": "eee19b22e9a9f6b4b10bec7922a8322fa38333ad22a75e5348a443acc10656e1"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MCX",
-      "file": "sources/filings-MCX.json",
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MFSL",
-      "file": "sources/filings-MFSL.json",
-      "sha256": "5ce1b0d4a91305feb97e75eeba36a653ee517d94613b9006a70f7c21ebb9f82d"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MOTILALOFS",
-      "file": "sources/filings-MOTILALOFS.json",
-      "sha256": "0ecaccf4c47ddbc869e786081a198a8d0c78c1867db71731845ccea38cf9d736"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MUTHOOTFIN",
-      "file": "sources/filings-MUTHOOTFIN.json",
-      "sha256": "62c94f490ba3c10542904869854ab109f6848600a0b3823f25ae4b065c37288e"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NAM-INDIA",
-      "file": "sources/filings-NAM-INDIA.json",
-      "sha256": "e49b14a921b845d40496e778fc829500846227e00049c6a4514944659d23f568"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NIACL",
-      "file": "sources/filings-NIACL.json",
-      "sha256": "c861759c7595f6fec589064d6cb5db950fac748050cd27908d202dca882f41a8"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NIVABUPA",
-      "file": "sources/filings-NIVABUPA.json",
-      "sha256": "ad0d47b6d7efe7a541be9fd2de107c61fcd23d9eb96930d25f7f959d99dd4f31"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NORTHARC",
-      "file": "sources/filings-NORTHARC.json",
-      "sha256": "b2877495650854bde0cd800259219dddd2aa3f8d31c2737073102bfa8c65597c"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NUVAMA",
-      "file": "sources/filings-NUVAMA.json",
-      "sha256": "8e7b8b70b3dad367461364b89f02033b980b0df06a64294c272b157fb24f327a"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PAISALO",
-      "file": "sources/filings-PAISALO.json",
-      "sha256": "271a7616443962e4ab1b4e1ff361c3049fbab6b55cde3576fd409957562b9c97"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PAYTM",
-      "file": "sources/filings-PAYTM.json",
-      "sha256": "eb10abadf1e6d7eb978da5b707ccb17de6351b602c25aaf93cd620413d79d0f1"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PFC",
-      "file": "sources/filings-PFC.json",
-      "sha256": "9410d95b09875e29306fae4b3c3ba8d0c2291bad838bc645883f7264769390b3"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PINELABS",
-      "file": "sources/filings-PINELABS.json",
-      "sha256": "0352203337b6d60feecdc7a1f2dadacfcc759d18c2dc6b93184c317a3cbeb0f6"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PIRAMALFIN",
-      "file": "sources/filings-PIRAMALFIN.json",
-      "sha256": "1d48dcbb023710a4ed63daa86b503af2e975e59f99de5e1824f12a14a525baa3"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PNB",
-      "file": "sources/filings-PNB.json",
-      "sha256": "e506867398982ae17f3c18562748343193cb38f8fc46c1c64bffa05a22955a24"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PNBHOUSING",
-      "file": "sources/filings-PNBHOUSING.json",
-      "sha256": "8401b677b7007c7300370a6943b122a26dc8bf99d0361585ebf702010e8a45d3"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=POLICYBZR",
-      "file": "sources/filings-POLICYBZR.json",
-      "sha256": "30204ac3747c44e41a4e1d07ebfca3e6b7fed97bb805fe762b693263037b357f"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=POONAWALLA",
-      "file": "sources/filings-POONAWALLA.json",
-      "sha256": "88390d785b72153977a2520fff7cc3f0addaa37cbd522aa435e1f0856adb70ba"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=RBLBANK",
-      "file": "sources/filings-RBLBANK.json",
-      "sha256": "c62a14820fd4607cfd6f64bb67cd44380f595978646039afdc20880b7430b496"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=RECLTD",
-      "file": "sources/filings-RECLTD.json",
-      "sha256": "c9905a5862f34976f4c83590f27cbb8df57b90596a8226420f0ed10bece881c0"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=RELIGARE",
-      "file": "sources/filings-RELIGARE.json",
-      "sha256": "40d8f5cd49b9dfb6e7f5fdedfec32aadf780d01d4a162c0587ac56019ebea50c"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SAMMAANCAP",
-      "file": "sources/filings-SAMMAANCAP.json",
-      "sha256": "785651ac9ced67fea77e074244e3160f38c252053e207218a37869fe7e3858da"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SBFC",
-      "file": "sources/filings-SBFC.json",
-      "sha256": "2e0df0d48336332e91ded4d30de46d19bc59099d1c1e318e8565154b1e9b0f8f"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SBICARD",
-      "file": "sources/filings-SBICARD.json",
-      "sha256": "9dc862d8405003566183ef763939d94242f2a1f18172ebca3ebfe4a62c6ef256"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SBILIFE",
-      "file": "sources/filings-SBILIFE.json",
-      "sha256": "776fc925ef421dbe653de89bddd602c1dc8ac54183dc758e8ce9c08b6536cb70"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SBIN",
-      "file": "sources/filings-SBIN.json",
-      "sha256": "03b75ef1d98010c986565c6201af61ade2176bf85b1af8bae3d8fa1a1d18d0cf"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SHAREINDIA",
-      "file": "sources/filings-SHAREINDIA.json",
-      "sha256": "62493dc638c34a906d1edef844e5c247b1d7fb0109e3fa9b31b9a7c0ba4b8ea1"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SHRIRAMFIN",
-      "file": "sources/filings-SHRIRAMFIN.json",
-      "sha256": "1f37bfd55bbd1e0bc11febb9347192c65ecf1e1e483549068d8e5674f6a0f321"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SOUTHBANK",
-      "file": "sources/filings-SOUTHBANK.json",
-      "sha256": "ed6235401400ca5cc966e429893c58ab626790de4ab74350022b1e24e32c84bd"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=STARHEALTH",
-      "file": "sources/filings-STARHEALTH.json",
-      "sha256": "56281e4d9fd87d8eb508faa52834e78ad63b857f90ba5465c44c709aa337adb7"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SUNDARMFIN",
-      "file": "sources/filings-SUNDARMFIN.json",
-      "sha256": "8d488ae21e7b8a3641f8565f66c5567d404b492f3a8f4441e1a7434a5cc56491"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATACAP",
-      "file": "sources/filings-TATACAP.json",
-      "sha256": "051a15bee2f110fd295c51b4d7b3aeff17e80f05c205b228f18ce9405b9d0394"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATAINVEST",
-      "file": "sources/filings-TATAINVEST.json",
-      "sha256": "1180e183bfc62523f595d4300d32c8e01a7250d61e8a144c449793785f934957"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TMB",
-      "file": "sources/filings-TMB.json",
-      "sha256": "64cd4f476c48d3308ab3f6138ab4c0d952a8ac913df6f485dfef9887bdce34da"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=UCOBANK",
-      "file": "sources/filings-UCOBANK.json",
-      "sha256": "d13362eb7b476dfd3bd8f4695dad5f3a517bf895083cb0475d67fd6ce0b01a43"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=UJJIVANSFB",
-      "file": "sources/filings-UJJIVANSFB.json",
-      "sha256": "e40399957c85cb72f1ed942390a167e54b80bd728512c595b38f33e53b86b5a6"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=UNIONBANK",
-      "file": "sources/filings-UNIONBANK.json",
-      "sha256": "90d980ce65b67fafca9bad17df4ff77ade42f39cca5c1d89940017444875fea5"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=UTIAMC",
-      "file": "sources/filings-UTIAMC.json",
-      "sha256": "fec145729766ff7ecd857260f108c7d1e820dd7a0d089ae20fc3fec289b810b4"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=YESBANK",
-      "file": "sources/filings-YESBANK.json",
-      "sha256": "4182c50759911aa0ccc3c4aa29870fb8bce322f76bc9e5146a76aaeeeef1cafe"
-    },
-    {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftymicrocap250_list.csv",
       "file": "sources/niftymicrocap250.csv",
       "sha256": "ad062c848e55c453490b0d51d6b96dab525c5984924980acd552c9b85fcadd78"
@@ -13525,7 +13430,7 @@
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
       "file": "sources/niftytotalmarket.csv",
-      "sha256": "3a1bc40095103cd46900e3b40b6279898682799ec469500ec34e06de93b2c98e"
+      "sha256": "285cb48ff48e33d02a3b7eeb158a39dbe08dfd1a2bd599b44d4570f8b2952f62"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_May312026.html",
@@ -13535,27 +13440,27 @@
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_June302026.html",
       "file": "sources/nsdl-2026-06-30.html",
-      "sha256": "a96d1a0101315e74b9d48b6731dd62c985c9aee25c3c4803897cb7a2215a34c0"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Jul312026.html",
       "file": "sources/nsdl-2026-07-31.html",
-      "sha256": "b6c480ae55a41fc840f3910a02885ebb73a9e59d3e6513043c38c7a8229ce228"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Aug312026.html",
       "file": "sources/nsdl-2026-08-31.html",
-      "sha256": "e3eaf4974f08d1751d77d072e9375cba10b4d9ce1ce5165ec8b8979b759e6a64"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html",
       "file": "sources/nsdl-2026-09-30.html",
-      "sha256": "e5571d43029a894efdf0a9240bcdd8cfbcb3d155f56ea0ea0977a29f09be37aa"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html",
       "file": "sources/nsdl-2026-10-31.html",
-      "sha256": "2f3b2ba0fb76e3a543b3a58448c7a2b7dbfc89f995b1303e299fe3ee4be88665"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html",
@@ -13563,10 +13468,20 @@
       "sha256": "145936c49660920f1c7bd5553ebbb9601c951eebb17c4cffc2242b7cb07c7094"
     },
     {
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
+      "file": "sources/nsdl-2026-11-30.html",
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+    },
+    {
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
+      "file": "sources/nsdl-2026-12-15.html",
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+    },
+    {
       "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
       "file": "sources/prices-2026-09-30.zip",
       "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
     }
   ],
-  "digest": "e849f5941ddc527bd83381f56dc71698785c7d4d6557a7d86b315625a3bc2545"
+  "digest": "a301c3ba49d253d8090a07078526b7fd2b5aeb809675ab9e1f0e523c34b3eac0"
 }

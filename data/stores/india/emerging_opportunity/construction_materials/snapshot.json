@@ -2,11 +2,11 @@
   "schema_version": 1,
   "sector": "Construction Materials",
   "as_of": "2026-09-30",
-  "collected_at": "2026-11-21T16:25:22.127065+00:00",
+  "collected_at": "2026-12-19T14:34:25.390511+00:00",
   "window_start": "2026-05-15",
   "ownership_as_of": "2026-09-30",
   "flows_as_of": "2026-11-15",
-  "flows_checked_through": "2026-11-15",
+  "flows_checked_through": "2026-12-15",
   "universe_scope": "Construction Materials members of NIFTY Total Market and NIFTY Microcap 250; verified subset of NSE listings. BSE-only and other non-members are excluded.",
   "universe_complete": false,
   "kind": "sector",
@@ -1186,9 +1186,99 @@
   "price_date": "2026-09-30",
   "failures": [
     {
-      "stage": "holding",
-      "identity": "AMBUJACEM:2026-09-30",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "sector_flows",
+      "identity": "2026-06-30",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-07-31",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-08-31",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-09-30",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-10-31",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-11-30",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-12-15",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "filings",
+      "identity": "BIRLACORPN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=BIRLACORPN"
+    },
+    {
+      "stage": "filings",
+      "identity": "ACC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=ACC"
+    },
+    {
+      "stage": "filings",
+      "identity": "AMBUJACEM",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=AMBUJACEM"
+    },
+    {
+      "stage": "filings",
+      "identity": "DALBHARAT",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=DALBHARAT"
+    },
+    {
+      "stage": "filings",
+      "identity": "GRASIM",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=GRASIM"
+    },
+    {
+      "stage": "filings",
+      "identity": "INDIACEM",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=INDIACEM"
+    },
+    {
+      "stage": "filings",
+      "identity": "NUVOCO",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=NUVOCO"
+    },
+    {
+      "stage": "filings",
+      "identity": "JSWCEMENT",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=JSWCEMENT"
+    },
+    {
+      "stage": "filings",
+      "identity": "JKCEMENT",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=JKCEMENT"
+    },
+    {
+      "stage": "filings",
+      "identity": "RAMCOCEM",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=RAMCOCEM"
+    },
+    {
+      "stage": "filings",
+      "identity": "ULTRACEMCO",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=ULTRACEMCO"
+    },
+    {
+      "stage": "filings",
+      "identity": "SHREECEM",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=SHREECEM"
     }
   ],
   "sources": [
@@ -1236,11 +1326,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1690936_11072026015502_WEB.xml",
       "file": "sources/AMBUJACEM-2026-06-30.xml.gz",
       "sha256": "60efcf9277cede917e0c2f5bafa5e8eb3ba6cb4b3004b1cafac807373979ad7e"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1735122_09102026061302_WEB.xml",
-      "file": "sources/AMBUJACEM-2026-09-30.xml.gz",
-      "sha256": "76738f5c77c1ca77857621cefecdabbe73664219ad0a2e9c09053f10c5ba6f9a"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1547014_14102025113539_WEB.xml",
@@ -1493,66 +1578,6 @@
       "sha256": "e26ec9c37f0ee9b46f59bfb0351bd05bc35bee8115c099cce2d4cfb5ccde8366"
     },
     {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ACC",
-      "file": "sources/filings-ACC.json",
-      "sha256": "b6c250c227d3ea21b392528d1e75ce4c18ea5468435832a30dbf55264492a768"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AMBUJACEM",
-      "file": "sources/filings-AMBUJACEM.json",
-      "sha256": "8ea3f8a523b3de1011d1c32beb839db2d534ffe7723e313dd2d16a45a836a938"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BIRLACORPN",
-      "file": "sources/filings-BIRLACORPN.json",
-      "sha256": "f8d42652fb6406d52bcd43b37ba97a055b85b0c3d98b76c353ecf63dc4cb710f"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=DALBHARAT",
-      "file": "sources/filings-DALBHARAT.json",
-      "sha256": "ef8e6aef41a00acd97d654d84f3b03df426ebd0336765ba7b19d041d92695bd2"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=GRASIM",
-      "file": "sources/filings-GRASIM.json",
-      "sha256": "fcb7f21e1eda081d2385999f734b172c27eb7bfd64d94df72698f3a40419c6bf"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=INDIACEM",
-      "file": "sources/filings-INDIACEM.json",
-      "sha256": "400d9b813c4bc6d3069a76872b89fb6920163f16552218d86997edf7b2cfb5cf"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JKCEMENT",
-      "file": "sources/filings-JKCEMENT.json",
-      "sha256": "61277cd68bf332da5493ce2149e54ca1138520e6c42527ee064052fdf1072f9f"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JSWCEMENT",
-      "file": "sources/filings-JSWCEMENT.json",
-      "sha256": "c4626feeedb10ec9e6fc6b11c87297ce54c9e1265bd5db902de8d902ecd6ab31"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NUVOCO",
-      "file": "sources/filings-NUVOCO.json",
-      "sha256": "b359c375f7b39b956d7e0e66537983bc5a81fb149e028a6f722b04541f6e3684"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=RAMCOCEM",
-      "file": "sources/filings-RAMCOCEM.json",
-      "sha256": "0ff9bd062a654f694bd072a7272f098c5804fc7f7e7fd5af85c5b044399fd327"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SHREECEM",
-      "file": "sources/filings-SHREECEM.json",
-      "sha256": "d38457f2562e989470d5c8490e66df6c2d57d32d68b6c3661c613e58ac1c54cd"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ULTRACEMCO",
-      "file": "sources/filings-ULTRACEMCO.json",
-      "sha256": "9b009b7bd1e55501b986526eb49175dc9d9414b3336aac9ad38f47a41cc6c068"
-    },
-    {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftymicrocap250_list.csv",
       "file": "sources/niftymicrocap250.csv",
       "sha256": "ad062c848e55c453490b0d51d6b96dab525c5984924980acd552c9b85fcadd78"
@@ -1560,7 +1585,7 @@
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
       "file": "sources/niftytotalmarket.csv",
-      "sha256": "3a1bc40095103cd46900e3b40b6279898682799ec469500ec34e06de93b2c98e"
+      "sha256": "285cb48ff48e33d02a3b7eeb158a39dbe08dfd1a2bd599b44d4570f8b2952f62"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_May312026.html",
@@ -1570,27 +1595,27 @@
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_June302026.html",
       "file": "sources/nsdl-2026-06-30.html",
-      "sha256": "a96d1a0101315e74b9d48b6731dd62c985c9aee25c3c4803897cb7a2215a34c0"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Jul312026.html",
       "file": "sources/nsdl-2026-07-31.html",
-      "sha256": "b6c480ae55a41fc840f3910a02885ebb73a9e59d3e6513043c38c7a8229ce228"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Aug312026.html",
       "file": "sources/nsdl-2026-08-31.html",
-      "sha256": "e3eaf4974f08d1751d77d072e9375cba10b4d9ce1ce5165ec8b8979b759e6a64"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html",
       "file": "sources/nsdl-2026-09-30.html",
-      "sha256": "e5571d43029a894efdf0a9240bcdd8cfbcb3d155f56ea0ea0977a29f09be37aa"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html",
       "file": "sources/nsdl-2026-10-31.html",
-      "sha256": "2f3b2ba0fb76e3a543b3a58448c7a2b7dbfc89f995b1303e299fe3ee4be88665"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html",
@@ -1598,10 +1623,20 @@
       "sha256": "145936c49660920f1c7bd5553ebbb9601c951eebb17c4cffc2242b7cb07c7094"
     },
     {
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
+      "file": "sources/nsdl-2026-11-30.html",
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+    },
+    {
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
+      "file": "sources/nsdl-2026-12-15.html",
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+    },
+    {
       "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
       "file": "sources/prices-2026-09-30.zip",
       "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
     }
   ],
-  "digest": "bd2bf77a4bd633b5635eef63b8013a422219fc91645d9232fea67ca67e2ba200"
+  "digest": "6c7d0251dc202932fc286453a03a10a5862bbae6a98784eb8708ec48a34b8dba"
 }

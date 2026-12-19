@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scheduled Maintenance</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#f4edd3,#ece2ba,#f8f5e8);
+}
+
+.container{
+    width:90%;
+    max-width:850px;
+    text-align:center;
+    background:#ffffff;
+    border-radius:20px;
+    padding:30px;
+    border-top:8px solid #8B1C13;
+    border-bottom:5px solid #D4A017;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.logo img{
+    max-width:220px;
+    height:auto;
+    margin-bottom:15px;
+}
+
+.header-strip{
+    height:8px;
+    border-radius:10px;
+    margin-bottom:20px;
+    background:linear-gradient(
+        90deg,
+        #D4A017,
+        #8B1C13,
+        #D4A017
+    );
+}
+
+h1{
+    color:#8B1C13;
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+p{
+    color:#4d3a2d;
+    font-size:17px;
+    line-height:1.6;
+    margin-bottom:10px;
+}
+
+.window{
+    margin-top:15px;
+    background:#faf6e8;
+    border-left:6px solid #D4A017;
+    border-radius:12px;
+    padding:15px;
+    color:#8B1C13;
+    font-size:17px;
+    font-weight:600;
+    line-height:1.8;
+}
+
+.countdown{
+    margin-top:20px;
+    color:#8B1C13;
+    font-size:24px;
+    font-weight:600;
+}
+
+#timer{
+    display:block;
+    font-size:55px;
+    margin-top:10px;
+    color:#D4A017;
+    font-weight:700;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:#e5dbc1;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+.progress-bar{
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        #D4A017,
+        #E3BA41,
+        #8B1C13
+    );
+}
+
+.footer{
+    margin-top:20px;
+    color:#4d3a2d;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+
+    .container{
+        padding:20px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    #timer{
+        font-size:36px;
+    }
+
+    .logo img{
+        max-width:160px;
+    }
+
+    p{
+        font-size:15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <img src="/images/nsdl_logo.png" alt="NS" />
+    </div>
+
+    <div class="header-strip"></div>
+
+    <h1>Scheduled Maintenance in Progress</h1>
+
+    <p>
+        We are currently performing scheduled maintenance to enhance system performance, reliability and security.
+    </p>
+
+    <p>
+        Our team is working to restore services as quickly as possible. Thank you for your patience and understanding.
+    </p>
+
+    <div class="window">
+        <span id="maintenanceInfo"></span>
+    </div>
+
+    <div class="countdown">
+        Estimated Time Remaining
+        <span id="timer">00:00:00</span>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="footer">
+        Thank you for your understanding and cooperation.
+    </div>
+
+</div>
+
+<script>
+
+// ===================================
+// CHANGE ONLY THESE VALUES
+// ===================================
+
+const maintenanceStart = "2026-09-24T22:38:00";
+const maintenanceEnd   = "2026-09-24T22:40:00";
+
+// ===================================
+
+const startTime = new Date(maintenanceStart);
+const endTime = new Date(maintenanceEnd);
+
+document.getElementById("maintenanceInfo").innerHTML =
+    "Maintenance Started: <b>" +
+    startTime.toLocaleString("en-IN") +
+    "</b><br>" +
+    "Estimated Completion: <b>" +
+    endTime.toLocaleString("en-IN") +
+    "</b>";
+
+const totalSeconds =
+Math.floor((endTime - startTime) / 1000);
+
+function updateCountdown(){
+
+    const now = new Date();
+    const difference = endTime - now;
+
+    if(difference <= 0){
+
+        document.getElementById("timer").innerHTML =
+        "00:00:00";
+
+        document.getElementById("progressBar").style.width =
+        "0%";
+
+        return;
+    }
+
+    const secondsLeft =
+    Math.floor(difference / 1000);
+
+    const hours =
+    Math.floor(secondsLeft / 3600);
+
+    const minutes =
+    Math.floor((secondsLeft % 3600) / 60);
+
+    const seconds =
+    secondsLeft % 60;
+
+    document.getElementById("timer").innerHTML =
+        String(hours).padStart(2,'0') + ":" +
+        String(minutes).padStart(2,'0') + ":" +
+        String(seconds).padStart(2,'0');
+
+    const progress =
+    (secondsLeft / totalSeconds) * 100;
+
+    document.getElementById("progressBar").style.width =
+    progress + "%";
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+</script>
+
+</body>
+</html>

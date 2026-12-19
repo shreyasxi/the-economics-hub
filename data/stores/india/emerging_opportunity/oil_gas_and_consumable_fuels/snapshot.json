@@ -2,11 +2,11 @@
   "schema_version": 1,
   "sector": "Oil, Gas & Consumable Fuels",
   "as_of": "2026-09-30",
-  "collected_at": "2026-11-21T16:31:45.007823+00:00",
+  "collected_at": "2026-12-19T14:34:47.449339+00:00",
   "window_start": "2026-05-15",
   "ownership_as_of": "2026-09-30",
   "flows_as_of": "2026-11-15",
-  "flows_checked_through": "2026-11-15",
+  "flows_checked_through": "2026-12-15",
   "universe_scope": "Oil, Gas & Consumable Fuels members of NIFTY Total Market and NIFTY Microcap 250; verified subset of NSE listings. BSE-only and other non-members are excluded.",
   "universe_complete": false,
   "kind": "sector",
@@ -1696,19 +1696,134 @@
   "price_date": "2026-09-30",
   "failures": [
     {
-      "stage": "holding",
-      "identity": "GAIL:2025-09-30",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "sector_flows",
+      "identity": "2026-06-30",
+      "error": "NSDL report date mismatch"
     },
     {
-      "stage": "holding",
-      "identity": "GAIL:2025-12-31",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "sector_flows",
+      "identity": "2026-07-31",
+      "error": "NSDL report date mismatch"
     },
     {
-      "stage": "holding",
-      "identity": "GAIL:2026-03-31",
-      "error": "Total shares do not reconcile to reported category percentages"
+      "stage": "sector_flows",
+      "identity": "2026-08-31",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-09-30",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-10-31",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-11-30",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "sector_flows",
+      "identity": "2026-12-15",
+      "error": "NSDL report date mismatch"
+    },
+    {
+      "stage": "filings",
+      "identity": "AEGISVOPAK",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AEGISVOPAK"
+    },
+    {
+      "stage": "filings",
+      "identity": "AEGISLOG",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AEGISLOG"
+    },
+    {
+      "stage": "filings",
+      "identity": "ATGL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ATGL"
+    },
+    {
+      "stage": "filings",
+      "identity": "BHARATCOAL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BHARATCOAL"
+    },
+    {
+      "stage": "filings",
+      "identity": "BPCL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BPCL"
+    },
+    {
+      "stage": "filings",
+      "identity": "CASTROLIND",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CASTROLIND"
+    },
+    {
+      "stage": "filings",
+      "identity": "CHENNPETRO",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CHENNPETRO"
+    },
+    {
+      "stage": "filings",
+      "identity": "COALINDIA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=COALINDIA"
+    },
+    {
+      "stage": "filings",
+      "identity": "GAIL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=GAIL"
+    },
+    {
+      "stage": "filings",
+      "identity": "HINDPETRO",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HINDPETRO"
+    },
+    {
+      "stage": "filings",
+      "identity": "IOC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IOC"
+    },
+    {
+      "stage": "filings",
+      "identity": "MGL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MGL"
+    },
+    {
+      "stage": "filings",
+      "identity": "IGL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IGL"
+    },
+    {
+      "stage": "filings",
+      "identity": "MRPL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MRPL"
+    },
+    {
+      "stage": "filings",
+      "identity": "ONGC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ONGC"
+    },
+    {
+      "stage": "filings",
+      "identity": "PETRONET",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PETRONET"
+    },
+    {
+      "stage": "filings",
+      "identity": "OIL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=OIL"
+    },
+    {
+      "stage": "filings",
+      "identity": "RELIANCE",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=RELIANCE"
+    },
+    {
+      "stage": "filings",
+      "identity": "VOGL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=VOGL"
     }
   ],
   "sources": [
@@ -1901,21 +2016,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734270_08102026032238_WEB.xml",
       "file": "sources/COALINDIA-2026-09-30.xml.gz",
       "sha256": "81d9c213793d0a21e54e6adbd46d234d58fc2740451068dc71d7a57d7dc517d7"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548653_15102025022314_WEB.xml",
-      "file": "sources/GAIL-2025-09-30.xml.gz",
-      "sha256": "ef0556a0842bace481314e55b9d70598e1ed1f185c1207aca1be84219bc36fca"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1618952_05022026032533_WEB.xml",
-      "file": "sources/GAIL-2025-12-31.xml.gz",
-      "sha256": "f58e007d250932ed5abaf3f325379a70d311338cb5ac7679dcfffbf3f624bafa"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1648989_10042026060100_WEB.xml",
-      "file": "sources/GAIL-2026-03-31.xml.gz",
-      "sha256": "9ba3fb73c2aac58069237175c660a9c0d9b264fd2fb9c43eae2bbf67d4f6f24e"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697877_21072026123606_WEB.xml",
@@ -2163,101 +2263,6 @@
       "sha256": "460a05a7e60c1869e6ba4c4a2a7e400d1e6d2ae08f2e7aed77df72cb1791a2d5"
     },
     {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AEGISLOG",
-      "file": "sources/filings-AEGISLOG.json",
-      "sha256": "257a1723bc2f3ddb087f72c1e5f71fb8d40f7c899ba7fab9bd0dce868b546fc8"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AEGISVOPAK",
-      "file": "sources/filings-AEGISVOPAK.json",
-      "sha256": "a40e8ecc11a6350b6a392a08e6ab7b96d1801ccd90f6f33dae80009cc2a0b996"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ATGL",
-      "file": "sources/filings-ATGL.json",
-      "sha256": "c1110189702dbbc56cae006327f184461472d6310b7d5c78686ddfe2184bb810"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BHARATCOAL",
-      "file": "sources/filings-BHARATCOAL.json",
-      "sha256": "1063258e7b5b51da2b07c028fc768d89a0676235c4abe38d81e6ce2343a1c7d8"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BPCL",
-      "file": "sources/filings-BPCL.json",
-      "sha256": "77b848a00808969e16d91962c2765d7e6da7e03d8edf2d6b56a143c8e33f81e2"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CASTROLIND",
-      "file": "sources/filings-CASTROLIND.json",
-      "sha256": "e82369d176936d2fc0228aa6c269a81ba2b30b56c25de7200fca5f01c4ae3631"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CHENNPETRO",
-      "file": "sources/filings-CHENNPETRO.json",
-      "sha256": "b445c2f84ad967a95c8557902838231daa0c3881425fa5caca4c38c146e2bea5"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=COALINDIA",
-      "file": "sources/filings-COALINDIA.json",
-      "sha256": "8cd6679928550c6d150e0635778639b626df0bf6d428fbe043ff2fd2838268c1"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=GAIL",
-      "file": "sources/filings-GAIL.json",
-      "sha256": "cf8cacc07a289724cabc555ea6a4bb725832333580417e710b1a57aa5ab8603a"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HINDPETRO",
-      "file": "sources/filings-HINDPETRO.json",
-      "sha256": "3d71ffd7333402cf59b93dbd21cb6836952a12dcbc8ccc5fc35b8fb94e4cd67e"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IGL",
-      "file": "sources/filings-IGL.json",
-      "sha256": "72e08236af2a1de8835f05cb40e36487733f6cb52b7fe644a18d8183c7077ffa"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IOC",
-      "file": "sources/filings-IOC.json",
-      "sha256": "01799949b32646c666789063c69c6ee56e4d1ed4fa7189a3dd43ebb63349f4b0"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MGL",
-      "file": "sources/filings-MGL.json",
-      "sha256": "a62241529aaa4c680f1a6a6701a1788032e2aab22a4e314c89ea6eceeadf027c"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=MRPL",
-      "file": "sources/filings-MRPL.json",
-      "sha256": "c0e7c0ceb2e05f9acd89dd3790771cb879e2d5b645c2098eb25445ae22a2c036"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=OIL",
-      "file": "sources/filings-OIL.json",
-      "sha256": "1494aca23b4a2366bb9f8154eb866da559735bdb1718599a3d9993a2b63f59ff"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ONGC",
-      "file": "sources/filings-ONGC.json",
-      "sha256": "c29f7d75a146102d93b541de88e8b1a874912cada787910314c54ff7c4e0c256"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=PETRONET",
-      "file": "sources/filings-PETRONET.json",
-      "sha256": "725dbd42439a92fed782d3517251e5c4fb66bb0bafe1b2ae751d9bf9557bed50"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=RELIANCE",
-      "file": "sources/filings-RELIANCE.json",
-      "sha256": "48528aac7a25ef5ea74b47b2479c81d7e7ec8870bfd5b1fdd0e531079aca893b"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=VOGL",
-      "file": "sources/filings-VOGL.json",
-      "sha256": "bdea6e4d77f548146626d1639c65816c514afa150924eb731c9d11de5c8e1e58"
-    },
-    {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftymicrocap250_list.csv",
       "file": "sources/niftymicrocap250.csv",
       "sha256": "ad062c848e55c453490b0d51d6b96dab525c5984924980acd552c9b85fcadd78"
@@ -2265,7 +2270,7 @@
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
       "file": "sources/niftytotalmarket.csv",
-      "sha256": "3a1bc40095103cd46900e3b40b6279898682799ec469500ec34e06de93b2c98e"
+      "sha256": "285cb48ff48e33d02a3b7eeb158a39dbe08dfd1a2bd599b44d4570f8b2952f62"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_May312026.html",
@@ -2275,27 +2280,27 @@
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_June302026.html",
       "file": "sources/nsdl-2026-06-30.html",
-      "sha256": "a96d1a0101315e74b9d48b6731dd62c985c9aee25c3c4803897cb7a2215a34c0"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Jul312026.html",
       "file": "sources/nsdl-2026-07-31.html",
-      "sha256": "b6c480ae55a41fc840f3910a02885ebb73a9e59d3e6513043c38c7a8229ce228"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Aug312026.html",
       "file": "sources/nsdl-2026-08-31.html",
-      "sha256": "e3eaf4974f08d1751d77d072e9375cba10b4d9ce1ce5165ec8b8979b759e6a64"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html",
       "file": "sources/nsdl-2026-09-30.html",
-      "sha256": "e5571d43029a894efdf0a9240bcdd8cfbcb3d155f56ea0ea0977a29f09be37aa"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html",
       "file": "sources/nsdl-2026-10-31.html",
-      "sha256": "2f3b2ba0fb76e3a543b3a58448c7a2b7dbfc89f995b1303e299fe3ee4be88665"
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html",
@@ -2303,10 +2308,20 @@
       "sha256": "145936c49660920f1c7bd5553ebbb9601c951eebb17c4cffc2242b7cb07c7094"
     },
     {
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
+      "file": "sources/nsdl-2026-11-30.html",
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+    },
+    {
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
+      "file": "sources/nsdl-2026-12-15.html",
+      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+    },
+    {
       "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
       "file": "sources/prices-2026-09-30.zip",
       "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
     }
   ],
-  "digest": "7d383afff63a6a25fd13ec2498b9dfb914d23befb7f2e1e333b45adea4bae9db"
+  "digest": "2056815d211002c85dc92e53188647d561168be21239a5a636b1c9ac3e3ce389"
 }

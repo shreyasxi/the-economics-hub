@@ -2,7 +2,7 @@
   "schema_version": 1,
   "sector": "AI Catalysts",
   "as_of": "2026-09-30",
-  "collected_at": "2026-11-21T16:33:57.768318+00:00",
+  "collected_at": "2026-12-19T14:34:53.117673+00:00",
   "window_start": "2026-03-31",
   "ownership_as_of": "2026-09-30",
   "flows_as_of": null,
@@ -4245,7 +4245,163 @@
     }
   ],
   "price_date": "2026-09-30",
-  "failures": [],
+  "failures": [
+    {
+      "stage": "filings",
+      "identity": "ADANIENSOL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ADANIENSOL"
+    },
+    {
+      "stage": "filings",
+      "identity": "ADANIENT",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ADANIENT"
+    },
+    {
+      "stage": "filings",
+      "identity": "ADANIGREEN",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ADANIGREEN"
+    },
+    {
+      "stage": "filings",
+      "identity": "ADANIPOWER",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ADANIPOWER"
+    },
+    {
+      "stage": "filings",
+      "identity": "AMBER",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=AMBER"
+    },
+    {
+      "stage": "filings",
+      "identity": "BHARTIARTL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BHARTIARTL"
+    },
+    {
+      "stage": "filings",
+      "identity": "BLUESTARCO",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=BLUESTARCO"
+    },
+    {
+      "stage": "filings",
+      "identity": "CYIENT",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CYIENT"
+    },
+    {
+      "stage": "filings",
+      "identity": "HCLTECH",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HCLTECH"
+    },
+    {
+      "stage": "filings",
+      "identity": "HFCL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HFCL"
+    },
+    {
+      "stage": "filings",
+      "identity": "HINDALCO",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HINDALCO"
+    },
+    {
+      "stage": "filings",
+      "identity": "IDEA",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IDEA"
+    },
+    {
+      "stage": "filings",
+      "identity": "INDUSTOWER",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=INDUSTOWER"
+    },
+    {
+      "stage": "filings",
+      "identity": "JINDALSTEL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JINDALSTEL"
+    },
+    {
+      "stage": "filings",
+      "identity": "JSWENERGY",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JSWENERGY"
+    },
+    {
+      "stage": "filings",
+      "identity": "KPIL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=KPIL"
+    },
+    {
+      "stage": "filings",
+      "identity": "LT",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=LT"
+    },
+    {
+      "stage": "filings",
+      "identity": "NBCC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=NBCC"
+    },
+    {
+      "stage": "filings",
+      "identity": "NCC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=NCC"
+    },
+    {
+      "stage": "filings",
+      "identity": "NHPC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NHPC"
+    },
+    {
+      "stage": "filings",
+      "identity": "NTPC",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NTPC"
+    },
+    {
+      "stage": "filings",
+      "identity": "POWERGRID",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=POWERGRID"
+    },
+    {
+      "stage": "filings",
+      "identity": "REDINGTON",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=REDINGTON"
+    },
+    {
+      "stage": "filings",
+      "identity": "TATACOMM",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATACOMM"
+    },
+    {
+      "stage": "filings",
+      "identity": "TATAPOWER",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATAPOWER"
+    },
+    {
+      "stage": "filings",
+      "identity": "TATASTEEL",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATASTEEL"
+    },
+    {
+      "stage": "filings",
+      "identity": "TATATECH",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATATECH"
+    },
+    {
+      "stage": "filings",
+      "identity": "TEJASNET",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TEJASNET"
+    },
+    {
+      "stage": "filings",
+      "identity": "TORNTPOWER",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TORNTPOWER"
+    },
+    {
+      "stage": "filings",
+      "identity": "TTML",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TTML"
+    },
+    {
+      "stage": "filings",
+      "identity": "VOLTAS",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=VOLTAS"
+    }
+  ],
   "sources": [
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1547038_14102025114654_WEB.xml",
@@ -5450,77 +5606,37 @@
     {
       "url": "https://www.niftyindices.com/IndexConstituent/ind_niftyAICatalystslist.csv",
       "file": "sources/ai_catalysts.csv",
-      "sha256": "ac40e262485b6c4f67623f5de5d054c739f837d336e8afd04f5f977daade242d"
+      "sha256": "3b2e3f52231fc111df7043d191801ea988d986a3e43bff92f67be07caba95618"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ABB",
       "file": "sources/filings-ABB.json",
-      "sha256": "65b7fbf5827b0c2b52d3b940ac3c72eb0f84cc78e3ff8da4c26eb3a1b95d80f6"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ADANIENSOL",
-      "file": "sources/filings-ADANIENSOL.json",
-      "sha256": "bdaecfd2a0b9ff04a0cc209f066115d0d4366dcb9687991753d90623d2f75516"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ADANIENT",
-      "file": "sources/filings-ADANIENT.json",
-      "sha256": "caddd00f03434c8d45ad116f62fd56f761624f8e9561b27fdf67157f899b5b33"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ADANIGREEN",
-      "file": "sources/filings-ADANIGREEN.json",
-      "sha256": "ae8c2969c89c384d725be7f8a25e232b5c5fba397a7a8a9a606de6e18c767d9f"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ADANIPOWER",
-      "file": "sources/filings-ADANIPOWER.json",
-      "sha256": "7fbb9011e3e3d911c843b363b07fa1502a5a9a82be444dc7670b07f16f179ba1"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=AMBER",
-      "file": "sources/filings-AMBER.json",
-      "sha256": "ff2b145d62b2e8d5d89eff75e911fa4485cf1cb74c89fb846a4d152557f3176d"
+      "sha256": "323b465199d8cb3d3c3378e3c9247a8b97338d0421420566c0a62a0df73f6683"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=APARINDS",
       "file": "sources/filings-APARINDS.json",
-      "sha256": "70d45fe4a7c95235db75f3e619b6b10cfc1fe20d236bb361a120e1b34b51cc67"
+      "sha256": "a7d8abaf8cdbae62adc61b718351ebc62785f662266039d34a60796a0f7da698"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ARE%26M",
       "file": "sources/filings-ARE&M.json",
-      "sha256": "0bf0007cc97db816fb47b240ed5500812fe11f84765abd05130b9cdfdbd1c1d2"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BHARTIARTL",
-      "file": "sources/filings-BHARTIARTL.json",
-      "sha256": "e8c94fcb9ee312bcf080cb6a9c6850799c81668cea062294074578c596002fd1"
+      "sha256": "a399383d1b37a79e24221b13936e7769a8e7885892ac73b8846512048b2df3b6"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BHEL",
       "file": "sources/filings-BHEL.json",
-      "sha256": "b20a09bdd8c808836f09f923536e848ce8f8829c30c82e7ab74de35663b3a802"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BLUESTARCO",
-      "file": "sources/filings-BLUESTARCO.json",
-      "sha256": "7b036f1003496cc24fb9ad304bf2bb00511243860e3c3fdb1ac6cff81a9e71e5"
+      "sha256": "da5de625a0015a2acbd64f5e4b4110f4c1c6e4f38680f17c2d47f9d85b67eb2f"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CGPOWER",
       "file": "sources/filings-CGPOWER.json",
-      "sha256": "44bff21a97441bdc5d968cc1c3707a672ae54694388519c930fadeb676b5f71a"
+      "sha256": "89ded69e98964cb424467fa7a4732443f874abc3637942e526c57c15ffb90dca"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CUMMINSIND",
       "file": "sources/filings-CUMMINSIND.json",
-      "sha256": "11ad97e7011b692e6d207767bb263cec589ad97430b5df998050031b0d936abe"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CYIENT",
-      "file": "sources/filings-CYIENT.json",
-      "sha256": "bc5104fd7a3ade75acaa3f45e25c5de56627cff3a7903fbd023d30c640fdc24b"
+      "sha256": "ba2f95e4e498c7b1dcc8d4e3fc75efec051ea70cdd0a82d643c932eb34c8ab14"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=ENRIN",
@@ -5530,52 +5646,17 @@
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=EXIDEIND",
       "file": "sources/filings-EXIDEIND.json",
-      "sha256": "c799eaba5d8f7e1584288ae6e1a4649d7002da84966986eb745a706fe2a4d2b7"
+      "sha256": "f30ce8592077404a31578d8a8a49d1f4fc3ee8dd46078949d1f0deadafb171ea"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=GVT%26D",
       "file": "sources/filings-GVT&D.json",
-      "sha256": "6c94713051c20a2020fc45ddaa1c31b2822dd6b2eb4d6a935c3d091f4fe27687"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HCLTECH",
-      "file": "sources/filings-HCLTECH.json",
-      "sha256": "a0b5891acbb605dc836f4a83c2fe688956867246e90592f224ee47e047903411"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HFCL",
-      "file": "sources/filings-HFCL.json",
-      "sha256": "c4a4872ef3acda7476a09998ac89e4c80c7046faf1482d858fa789a777896f97"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=HINDALCO",
-      "file": "sources/filings-HINDALCO.json",
-      "sha256": "92a70798684004a344b49dbc8ac88f67bcad62215bbc25feb243038ff16dd16d"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=IDEA",
-      "file": "sources/filings-IDEA.json",
-      "sha256": "3bcdd5aee956e83d9fb6c43aeb2d387bbde25911bcafc9a35d2a8f312e6cab0e"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=INDUSTOWER",
-      "file": "sources/filings-INDUSTOWER.json",
-      "sha256": "11fb13b868f6ce3aef7570ad054d068e0c52533deefa3fe1d5af2abcd18ed13e"
+      "sha256": "85d4cfd549e09a445b6bd172db777c927fd3b9727014d4697ac51edaef09b776"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=INOXWIND",
       "file": "sources/filings-INOXWIND.json",
-      "sha256": "e2b14736f08737c578ba3d3f7594cb63aeb5e499c3eb0080864540318b1c5d4a"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JINDALSTEL",
-      "file": "sources/filings-JINDALSTEL.json",
-      "sha256": "19ecdbc7eb34c3f557b78c131277fdbf8409152da467568a623e0ad5c40deb6b"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=JSWENERGY",
-      "file": "sources/filings-JSWENERGY.json",
-      "sha256": "6cc592851596fda7d0015d8bbc83527adf98a92047f19a65171652ee7792b413"
+      "sha256": "6f0093057cf54be70c4b2abbe7ea5e30e37be88520c2fc1e85b8c793de79d360"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=KAYNES",
@@ -5585,112 +5666,32 @@
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=KEI",
       "file": "sources/filings-KEI.json",
-      "sha256": "1b34029050f08b88758b759f4ff7f633198b4972ac5331e32cb40ac2d0a6449e"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=KPIL",
-      "file": "sources/filings-KPIL.json",
-      "sha256": "7803c898fd9ff17b2ea0b249e33d6351caf7d4a9e7d8f6ea99ff65c2105a0faa"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=LT",
-      "file": "sources/filings-LT.json",
-      "sha256": "259a984223fb0347e21872bb03d472b71e60c4f1732e0b3091eedcfd060cb28f"
+      "sha256": "ed1f5666afabb0786fd5b829caf21f8a9d93564d595fe9ad2d665446cbadb0d8"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NAVINFLUOR",
       "file": "sources/filings-NAVINFLUOR.json",
-      "sha256": "40e606f93a3372af94d7bfee3a0a07ddebf2278581adac2c330e5a5510a7eba6"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NBCC",
-      "file": "sources/filings-NBCC.json",
-      "sha256": "226bf9a28911b024fc85534dff7453689c6997f378b4405f7900b2579ac52f8a"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NCC",
-      "file": "sources/filings-NCC.json",
-      "sha256": "0e8c8a993e624188ca5d98dc16e6698b993bef3d7ec64b9d2490ddbadf12588a"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NHPC",
-      "file": "sources/filings-NHPC.json",
-      "sha256": "5254b70fa6641a7c9719e908f0a1f921e96c8b3fa176f117505cb8d46058a126"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=NTPC",
-      "file": "sources/filings-NTPC.json",
-      "sha256": "c39cfdb42676ed124d3702bb44c2ae29486e556a699a6c4b817501a032295c44"
+      "sha256": "5ad3a5e6c514d80f9efb6250bd532689d002547cbb0acf9f1404bf4e6c0b37e7"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=POLYCAB",
       "file": "sources/filings-POLYCAB.json",
-      "sha256": "09ef9b3f455389cfb2fbcfe1b8cc5574e79d21cd5244f0f2daf05a64b8d568a0"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=POWERGRID",
-      "file": "sources/filings-POWERGRID.json",
-      "sha256": "09a49ca883b0eb965e655de74c97b6dbf49ca132e9bd96e519ee53117886ef87"
+      "sha256": "da9e0a8c686f3e236f68848ff8c53b777419ed8ab831fa8a6e584822cfcf7990"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=POWERINDIA",
       "file": "sources/filings-POWERINDIA.json",
-      "sha256": "e6017fdf335a06bf3e50d33cbe66326ff4d1d3bb61c3902880e507db09412373"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=REDINGTON",
-      "file": "sources/filings-REDINGTON.json",
-      "sha256": "39d4884c6558681f9f7fa797e7c52cbc03059d6093b7cadc72a9f8b2cde92cb6"
+      "sha256": "9b58bd6a2d2d46f195bbb9d256fd60d4244d3e50d9f72d31c01b39056f725040"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=SIEMENS",
       "file": "sources/filings-SIEMENS.json",
-      "sha256": "1aa07227ecd379a8be5fb7cf52893bc583c462edc7c6c261e87fc4252acfa435"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATACOMM",
-      "file": "sources/filings-TATACOMM.json",
-      "sha256": "4d76e21a68c2008a5924cbe033254d3ce3d547ffa0b801a579f88d5ef2f8c463"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATAPOWER",
-      "file": "sources/filings-TATAPOWER.json",
-      "sha256": "a99f39fa01ead7f66490c722ee2204cfadc6bdce864f30f31cb990c7c26cf9cd"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATASTEEL",
-      "file": "sources/filings-TATASTEEL.json",
-      "sha256": "0134eb650483ad9aeed1b3c7f3dada2fc4ded15453c22894ed644da0f9140b61"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TATATECH",
-      "file": "sources/filings-TATATECH.json",
-      "sha256": "c485b8ab91c9dbf42010e79b369bf794eb4454e7d5a132111c9012261e164ba1"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TEJASNET",
-      "file": "sources/filings-TEJASNET.json",
-      "sha256": "399ae8788ecc641c69e9f678f3abdc06dfd2b993118ca1d72715616291eb8d3a"
+      "sha256": "f548a1a37163ae364a673ca9f5384ca53d4b373a8527d1ffc8728bb5731e9dc6"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=THERMAX",
       "file": "sources/filings-THERMAX.json",
-      "sha256": "25715dc763d3a4ddf8fccea39c2793f4acb026b6a325049d2c0a4342b10a421c"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TORNTPOWER",
-      "file": "sources/filings-TORNTPOWER.json",
-      "sha256": "0ae22bba9a915768ac05a53ddeee9ea4c5af601213bd98403c805a0293928f90"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=TTML",
-      "file": "sources/filings-TTML.json",
-      "sha256": "bd0e7b4c6e7285a3173c3fd957ec0f6dc36e90be7c224c9341902b65fb3305b8"
-    },
-    {
-      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=VOLTAS",
-      "file": "sources/filings-VOLTAS.json",
-      "sha256": "e6923758c0f06eada0d0e7edb90a44f932799607ede6e6e0fcd77da8f36e9549"
+      "sha256": "254e10c04268a636d6cc5800699d87993200cd189e960f188c7d92928035ebd6"
     },
     {
       "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
@@ -5698,5 +5699,5 @@
       "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
     }
   ],
-  "digest": "728972e19def95e1b6aefcd5965d788f78df3d31e5f34529470341ca6b8a1106"
+  "digest": "ba004a49184a5fb099afa5d01ad3f6e91e49b398c725ab5d7eb8b03b92977a0b"
 }
