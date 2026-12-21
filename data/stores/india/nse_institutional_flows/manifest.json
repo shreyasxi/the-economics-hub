@@ -1,37 +1,27 @@
 {
   "version": "nse_fpi_dii_cash_weekly_v1",
   "history_months": 6,
-  "source_note": "Six-month daily cash-market flow history; historical rows from the public archive, new rows from the provisional NSE daily endpoint.",
+  "source_note": "Historical rows from the public archive; latest session uses the official NSE daily endpoint and is cross-checked when the archive has matching values.",
   "sources": {
     "historical_archive": {
       "url": "https://indmarket.in/fii-dii-activity",
-      "retrieved_at": "2026-12-16T21:51:23.366969+00:00",
-      "path": "raw/f81f37dd7fb3692d53b87333c0ab58a62142526f46987c564c95b1f17d6fba52.html",
-      "sha256": "f81f37dd7fb3692d53b87333c0ab58a62142526f46987c564c95b1f17d6fba52",
-      "bytes": 651012
+      "retrieved_at": "2026-12-21T21:46:04.115458+00:00",
+      "path": "raw/51d17432537e33b6535d6b4ba9343c0ddf0aa1556b96cbc270efe88f1de36334.html",
+      "sha256": "51d17432537e33b6535d6b4ba9343c0ddf0aa1556b96cbc270efe88f1de36334",
+      "bytes": 652225
     }
   },
   "nse_daily_snapshots": [
     {
-      "date": "2026-12-17",
+      "date": "2026-12-21",
       "url": "https://www.nseindia.in/api/fiidiiTradeReact",
-      "retrieved_at": "2026-12-17T18:32:31.029147+00:00",
-      "path": "raw/383e56ffdd5f53e56ef443a98f00dcb49c7d0ee11ff1f33f5fe788df4bedca36.json",
-      "sha256": "383e56ffdd5f53e56ef443a98f00dcb49c7d0ee11ff1f33f5fe788df4bedca36",
-      "bytes": 216
-    },
-    {
-      "date": "2026-12-18",
-      "url": "https://www.nseindia.in/api/fiidiiTradeReact",
-      "retrieved_at": "2026-12-18T18:14:19.047175+00:00",
-      "path": "raw/590cd0641ea12329bd36b652cf533fd8f75507ba438c01c899a4487420459533.json",
-      "sha256": "590cd0641ea12329bd36b652cf533fd8f75507ba438c01c899a4487420459533",
-      "bytes": 216
+      "retrieved_at": "2026-12-21T21:46:04.115472+00:00",
+      "path": "raw/a3530fb4074072f9a37cd47c4b7f923ff680684d3c617e8effbe80188312dcac.json",
+      "sha256": "a3530fb4074072f9a37cd47c4b7f923ff680684d3c617e8effbe80188312dcac",
+      "bytes": 218
     }
   ],
   "row_sources": {
-    "2026-06-18": "third_party_historical_archive",
-    "2026-06-19": "third_party_historical_archive",
     "2026-06-22": "third_party_historical_archive",
     "2026-06-23": "third_party_historical_archive",
     "2026-06-24": "third_party_historical_archive",
@@ -155,31 +145,14 @@
     "2026-12-14": "third_party_historical_archive",
     "2026-12-15": "third_party_historical_archive",
     "2026-12-16": "third_party_historical_archive",
-    "2026-12-17": "nse_official_daily_provisional",
-    "2026-12-18": "nse_official_daily_provisional"
+    "2026-12-17": "third_party_historical_archive",
+    "2026-12-18": "third_party_historical_archive",
+    "2026-12-21": "archive_cross_checked_against_nse"
   },
-  "refreshed_at": "2026-12-18T18:14:19.047606+00:00",
-  "first_date": "2026-06-18",
-  "last_date": "2026-12-18",
+  "refreshed_at": "2026-12-21T21:46:04.115603+00:00",
+  "first_date": "2026-06-22",
+  "last_date": "2026-12-21",
   "observations": [
-    {
-      "date": "2026-06-18",
-      "fpi_buy_cr": 14611.83,
-      "fpi_sell_cr": 15637.03,
-      "fpi_net_cr": -1025.2,
-      "dii_buy_cr": 16163.18,
-      "dii_sell_cr": 12646.37,
-      "dii_net_cr": 3516.81
-    },
-    {
-      "date": "2026-06-19",
-      "fpi_buy_cr": 31442.87,
-      "fpi_sell_cr": 26583.8,
-      "fpi_net_cr": 4859.07,
-      "dii_buy_cr": 18020.49,
-      "dii_sell_cr": 19180.13,
-      "dii_net_cr": -1159.64
-    },
     {
       "date": "2026-06-22",
       "fpi_buy_cr": 10082.08,
@@ -1304,8 +1277,17 @@
       "dii_buy_cr": 22763.41,
       "dii_sell_cr": 22914.2,
       "dii_net_cr": -150.79
+    },
+    {
+      "date": "2026-12-21",
+      "fpi_buy_cr": 13769.35,
+      "fpi_sell_cr": 23199.02,
+      "fpi_net_cr": -9429.67,
+      "dii_buy_cr": 21493.93,
+      "dii_sell_cr": 13839.29,
+      "dii_net_cr": 7654.64
     }
   ],
-  "observations_path": "derived/2defa9d3c1b2f097d76455165d0c598439e3a137096f90358f862fcf8b97dece.csv",
-  "observations_sha256": "2defa9d3c1b2f097d76455165d0c598439e3a137096f90358f862fcf8b97dece"
+  "observations_path": "derived/aa6440207fbcb99a4a3c7704f64f6fc68e59d62a6094002efe4e95f6a55056a6.csv",
+  "observations_sha256": "aa6440207fbcb99a4a3c7704f64f6fc68e59d62a6094002efe4e95f6a55056a6"
 }
