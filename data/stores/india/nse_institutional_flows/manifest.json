@@ -35,10 +35,17 @@
       "path": "raw/f5d197f222ab4aeebdd21b87dabf36e2af16448bb714149969e324212a02c661.json",
       "sha256": "f5d197f222ab4aeebdd21b87dabf36e2af16448bb714149969e324212a02c661",
       "bytes": 213
+    },
+    {
+      "date": "2026-12-24",
+      "url": "https://www.nseindia.in/api/fiidiiTradeReact",
+      "retrieved_at": "2026-12-24T19:37:20.878346+00:00",
+      "path": "raw/369b4787be9e57a965150bce11ca7f66a1d458b0b36247d15ed8d25409a19210.json",
+      "sha256": "369b4787be9e57a965150bce11ca7f66a1d458b0b36247d15ed8d25409a19210",
+      "bytes": 214
     }
   ],
   "row_sources": {
-    "2026-06-23": "third_party_historical_archive",
     "2026-06-24": "third_party_historical_archive",
     "2026-06-25": "third_party_historical_archive",
     "2026-06-29": "third_party_historical_archive",
@@ -164,21 +171,13 @@
     "2026-12-18": "third_party_historical_archive",
     "2026-12-21": "archive_cross_checked_against_nse",
     "2026-12-22": "nse_official_daily_provisional",
-    "2026-12-23": "nse_official_daily_provisional"
+    "2026-12-23": "nse_official_daily_provisional",
+    "2026-12-24": "nse_official_daily_provisional"
   },
-  "refreshed_at": "2026-12-23T19:39:41.584990+00:00",
-  "first_date": "2026-06-23",
-  "last_date": "2026-12-23",
+  "refreshed_at": "2026-12-24T19:37:20.878887+00:00",
+  "first_date": "2026-06-24",
+  "last_date": "2026-12-24",
   "observations": [
-    {
-      "date": "2026-06-23",
-      "fpi_buy_cr": 15396.07,
-      "fpi_sell_cr": 15378.21,
-      "fpi_net_cr": 17.86,
-      "dii_buy_cr": 16863.04,
-      "dii_sell_cr": 16182.83,
-      "dii_net_cr": 680.21
-    },
     {
       "date": "2026-06-24",
       "fpi_buy_cr": 16744.73,
@@ -1312,8 +1311,17 @@
       "dii_buy_cr": 12905.22,
       "dii_sell_cr": 12744.72,
       "dii_net_cr": 160.5
+    },
+    {
+      "date": "2026-12-24",
+      "fpi_buy_cr": 7177.25,
+      "fpi_sell_cr": 9032.4,
+      "fpi_net_cr": -1855.15,
+      "dii_buy_cr": 14492.91,
+      "dii_sell_cr": 12281.71,
+      "dii_net_cr": 2211.2
     }
   ],
-  "observations_path": "derived/f8638da8a9cbe03e756aecf3665fe1d0b442b831f8cfbb5d857b080ba2eb0700.csv",
-  "observations_sha256": "f8638da8a9cbe03e756aecf3665fe1d0b442b831f8cfbb5d857b080ba2eb0700"
+  "observations_path": "derived/ca1c1f05caff11b82b5c5a097e9cbdafb1dcc18b4ec4989298ab4f0087687b05.csv",
+  "observations_sha256": "ca1c1f05caff11b82b5c5a097e9cbdafb1dcc18b4ec4989298ab4f0087687b05"
 }
