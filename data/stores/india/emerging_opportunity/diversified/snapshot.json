@@ -2,10 +2,10 @@
   "schema_version": 1,
   "sector": "Diversified",
   "as_of": "2026-09-30",
-  "collected_at": "2026-12-19T14:34:31.992062+00:00",
-  "window_start": "2026-05-15",
+  "collected_at": "2026-12-26T15:15:29.984107+00:00",
+  "window_start": "2026-06-15",
   "ownership_as_of": "2026-09-30",
-  "flows_as_of": "2026-11-15",
+  "flows_as_of": "2026-12-15",
   "flows_checked_through": "2026-12-15",
   "universe_scope": "Diversified members of NIFTY Total Market and NIFTY Microcap 250; verified subset of NSE listings. BSE-only and other non-members are excluded.",
   "universe_complete": false,
@@ -18,26 +18,6 @@
     "2026-09-30"
   ],
   "flows": [
-    {
-      "date": "2026-05-31",
-      "start": "2026-05-16",
-      "equity_flow_cr": -14.0,
-      "equity_flow_usd_m": -1.0,
-      "end_equity_auc_cr": 3735.0,
-      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_May312026.html",
-      "opening_equity_auc_cr": 3787.0,
-      "flow_pct_opening_auc": -0.36968576709796674
-    },
-    {
-      "date": "2026-06-15",
-      "start": "2026-06-01",
-      "equity_flow_cr": -13.0,
-      "equity_flow_usd_m": -1.0,
-      "end_equity_auc_cr": 3630.0,
-      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_June302026.html",
-      "opening_equity_auc_cr": 3735.0,
-      "flow_pct_opening_auc": -0.34805890227576974
-    },
     {
       "date": "2026-06-30",
       "start": "2026-06-16",
@@ -124,7 +104,7 @@
       "equity_flow_cr": -16.0,
       "equity_flow_usd_m": -2.0,
       "end_equity_auc_cr": 3257.0,
-      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html",
+      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html",
       "opening_equity_auc_cr": 3626.0,
       "flow_pct_opening_auc": -0.441257584114727
     },
@@ -134,9 +114,29 @@
       "equity_flow_cr": -8.0,
       "equity_flow_usd_m": -1.0,
       "end_equity_auc_cr": 3574.0,
-      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html",
+      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
       "opening_equity_auc_cr": 3257.0,
       "flow_pct_opening_auc": -0.24562480810561868
+    },
+    {
+      "date": "2026-11-30",
+      "start": "2026-11-16",
+      "equity_flow_cr": -25.0,
+      "equity_flow_usd_m": -3.0,
+      "end_equity_auc_cr": 3452.0,
+      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
+      "opening_equity_auc_cr": 3574.0,
+      "flow_pct_opening_auc": -0.6994963626189143
+    },
+    {
+      "date": "2026-12-15",
+      "start": "2026-12-01",
+      "equity_flow_cr": -8.0,
+      "equity_flow_usd_m": -1.0,
+      "end_equity_auc_cr": 3433.0,
+      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
+      "opening_equity_auc_cr": 3452.0,
+      "flow_pct_opening_auc": -0.23174971031286212
     }
   ],
   "companies": [
@@ -230,48 +230,7 @@
     }
   ],
   "price_date": "2026-09-30",
-  "failures": [
-    {
-      "stage": "sector_flows",
-      "identity": "2026-06-30",
-      "error": "NSDL report date mismatch"
-    },
-    {
-      "stage": "sector_flows",
-      "identity": "2026-07-31",
-      "error": "NSDL report date mismatch"
-    },
-    {
-      "stage": "sector_flows",
-      "identity": "2026-08-31",
-      "error": "NSDL report date mismatch"
-    },
-    {
-      "stage": "sector_flows",
-      "identity": "2026-09-30",
-      "error": "NSDL report date mismatch"
-    },
-    {
-      "stage": "sector_flows",
-      "identity": "2026-10-31",
-      "error": "NSDL report date mismatch"
-    },
-    {
-      "stage": "sector_flows",
-      "identity": "2026-11-30",
-      "error": "NSDL report date mismatch"
-    },
-    {
-      "stage": "sector_flows",
-      "identity": "2026-12-15",
-      "error": "NSDL report date mismatch"
-    },
-    {
-      "stage": "filings",
-      "identity": "GODREJIND",
-      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporate-share-holdings-master?index=equities&symbol=GODREJIND"
-    }
-  ],
+  "failures": [],
   "sources": [
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552831_17102025074500_WEB.xml",
@@ -299,6 +258,11 @@
       "sha256": "ce3d7df129f882d7f92f0f8d6adc415b3f6d4f4974c205f1ce951238be7812c4"
     },
     {
+      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=GODREJIND",
+      "file": "sources/filings-GODREJIND.json",
+      "sha256": "01d062f577600fa80f273d2a8f8a7ad618a31c222cf108139dc6ec460d21415f"
+    },
+    {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftymicrocap250_list.csv",
       "file": "sources/niftymicrocap250.csv",
       "sha256": "ad062c848e55c453490b0d51d6b96dab525c5984924980acd552c9b85fcadd78"
@@ -306,52 +270,42 @@
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
       "file": "sources/niftytotalmarket.csv",
-      "sha256": "285cb48ff48e33d02a3b7eeb158a39dbe08dfd1a2bd599b44d4570f8b2952f62"
-    },
-    {
-      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_May312026.html",
-      "file": "sources/nsdl-2026-05-31.html",
-      "sha256": "ce3e045b4ed487b8fb5a898f4ac31f5f5d5bbdac712e33eaf9a36de9e56e4b3b"
+      "sha256": "72b162a580c2abbfc07be2515c5a1a510ffe7ec39b4fd509fd85e65763fd2fbd"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_June302026.html",
       "file": "sources/nsdl-2026-06-30.html",
-      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+      "sha256": "a96d1a0101315e74b9d48b6731dd62c985c9aee25c3c4803897cb7a2215a34c0"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Jul312026.html",
       "file": "sources/nsdl-2026-07-31.html",
-      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+      "sha256": "b6c480ae55a41fc840f3910a02885ebb73a9e59d3e6513043c38c7a8229ce228"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Aug312026.html",
       "file": "sources/nsdl-2026-08-31.html",
-      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+      "sha256": "e3eaf4974f08d1751d77d072e9375cba10b4d9ce1ce5165ec8b8979b759e6a64"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html",
       "file": "sources/nsdl-2026-09-30.html",
-      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+      "sha256": "e5571d43029a894efdf0a9240bcdd8cfbcb3d155f56ea0ea0977a29f09be37aa"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html",
       "file": "sources/nsdl-2026-10-31.html",
-      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
-    },
-    {
-      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html",
-      "file": "sources/nsdl-2026-11-15.html",
-      "sha256": "145936c49660920f1c7bd5553ebbb9601c951eebb17c4cffc2242b7cb07c7094"
+      "sha256": "2f3b2ba0fb76e3a543b3a58448c7a2b7dbfc89f995b1303e299fe3ee4be88665"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
       "file": "sources/nsdl-2026-11-30.html",
-      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+      "sha256": "77a7b8b1590df65c3fdf0a3efd842865a99707031c2bdd95d15661b5f63bd34d"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
       "file": "sources/nsdl-2026-12-15.html",
-      "sha256": "bac78546a5689949ccfbbfad801c6e82365a16ce260798cb946a95fe6d24dff7"
+      "sha256": "f2849e4df1dc4ccfa0a35f393aeaa9c9ad36619937581014dbf1cbb5b9bf6ceb"
     },
     {
       "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
@@ -359,5 +313,5 @@
       "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
     }
   ],
-  "digest": "8a1d293d154b9219c64bf1b2125fde7ca71139e246c4d030abae7a58a0c63e30"
+  "digest": "19f565ed6536ed5c4e40eddf0dee31b42d2d97c825bcd25efd3d2fe507474a0e"
 }
