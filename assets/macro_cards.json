@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T13:53:38.120778+00:00",
+  "generated_at": "2026-12-26T12:24:38.089334+00:00",
   "editions": {
-    "weekly": "assets/weekly/2026-12-19",
+    "weekly": "assets/weekly/2026-12-26",
     "macro": "assets/macro/2026-12",
     "india": "assets/india/2026-12"
   },
   "cards": {
     "risk": {
       "state": "Risk-off",
-      "evidence": "Three-month gains currently exceed 1% in 1/9 equity markets; 3/3 credit spreads have widened by over 5 bp. VIX\u2019s 20-session median is 23.3 (elevated versus its past year). One-month signals are mixed.",
+      "evidence": "Three-month gains currently exceed 1% in 2/9 equity markets; 3/3 credit spreads have widened by over 5 bp. VIX\u2019s 20-session median is 21.2 (elevated versus its past year). One-month signals are improving.",
       "metrics": [
         {
           "pillar": "equities",
@@ -26,7 +26,7 @@
       ],
       "context": "",
       "conclusion": "Equities, credit and volatility favour caution.",
-      "observation_date": "2026-12-18"
+      "observation_date": "2026-12-25"
     },
     "global_inflation": {
       "state": "Mixed",
@@ -99,8 +99,8 @@
       "observation_date": "2026-11-01"
     },
     "commodities": {
-      "state": "Mixed",
-      "evidence": "3/12 futures are currently above their 200-day averages (3/12 a month earlier). Three-month prices: Brent -13.3%, copper -18.6%, gold -16.9%. WTI near\u2013six-month spread +5.74 $/bbl (+6.83 a month earlier). Backwardation narrowed, suggesting less prompt tightness.",
+      "state": "Broad declines",
+      "evidence": "3/12 futures are currently above their 200-day averages (3/12 a month earlier). Three-month prices: Brent -13.0%, copper -18.5%, gold -15.6%. Brent moved -4.0% over one month. Oil curve unavailable; prices alone do not establish demand or CPI pass-through.",
       "metrics": [
         {
           "pillar": "breadth",
@@ -116,145 +116,145 @@
         },
         {
           "pillar": "oil_curve",
-          "state": "Backwardation"
+          "state": "Unavailable"
         }
       ],
       "context": "",
-      "conclusion": "Commodity uptrends are concentrated; oil\u2019s prompt premium has narrowed.",
-      "observation_date": "2026-12-18"
+      "conclusion": "Commodity uptrends are concentrated; Brent eases energy cost pressure.",
+      "observation_date": "2026-12-25"
     }
   },
   "methodology": "Three-month market environment; one-month momentum; sustained VIX. Commodity futures: matched 200-session trend breadth (12/13 minimum); Brent price pressure; WTI near\u2013six-month curve tightness. Two-thirds agreement within breadth pillars; 80% matched inflation coverage; \u00b10.05 pp = little changed. Unweighted counts; no GDP/GVA.",
   "market_methodology": "Calendar three-month/one-month observed closes, anchors within four days; equity/commodity price changes in percent, spread changes in basis points. VIX: 20-session median versus preceding 252 rolling medians. No interpolation or supply/demand causal attribution.",
   "market_inputs": {
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-25",
     "rows": {
       "sp500": {
-        "latest": 7301.330078125,
-        "observation": "2026-12-18",
-        "quarter": -4.564014402653427,
-        "quarter_anchor": "2026-09-18",
-        "month": -0.30449114775494834,
-        "month_anchor": "2026-11-18"
+        "latest": 7430.93017578125,
+        "observation": "2026-12-24",
+        "quarter": -4.035431084798413,
+        "quarter_anchor": "2026-09-25",
+        "month": 3.454796026711282,
+        "month_anchor": "2026-11-25"
       },
       "stoxx50": {
-        "latest": 6120.58984375,
-        "observation": "2026-12-18",
-        "quarter": -1.8538588874904893,
-        "quarter_anchor": "2026-09-18",
-        "month": -0.5492062124415553,
-        "month_anchor": "2026-11-18"
+        "latest": 6257.18994140625,
+        "observation": "2026-12-24",
+        "quarter": -0.7239598161630112,
+        "quarter_anchor": "2026-09-25",
+        "month": 6.153744072782863,
+        "month_anchor": "2026-11-25"
       },
       "ftse100": {
-        "latest": 10684.7998046875,
-        "observation": "2026-12-18",
-        "quarter": 0.24111037755849551,
-        "quarter_anchor": "2026-09-18",
-        "month": 1.2662029617668935,
-        "month_anchor": "2026-11-18"
+        "latest": 10938.0,
+        "observation": "2026-12-24",
+        "quarter": 2.2692229273099107,
+        "quarter_anchor": "2026-09-25",
+        "month": 4.901740596222992,
+        "month_anchor": "2026-11-25"
       },
       "nikkei": {
-        "latest": 60482.3515625,
-        "observation": "2026-12-18",
-        "quarter": -6.97734692848857,
-        "quarter_anchor": "2026-09-18",
-        "month": 2.470288975352841,
-        "month_anchor": "2026-11-18"
+        "latest": 60245.0390625,
+        "observation": "2026-12-25",
+        "quarter": -9.220579430411114,
+        "quarter_anchor": "2026-09-25",
+        "month": 5.671506802855086,
+        "month_anchor": "2026-11-25"
       },
       "hangseng": {
-        "latest": 22006.640625,
-        "observation": "2026-12-18",
-        "quarter": -11.087079881244266,
-        "quarter_anchor": "2026-09-18",
-        "month": -5.529612359007929,
-        "month_anchor": "2026-11-18"
+        "latest": 22697.41015625,
+        "observation": "2026-12-24",
+        "quarter": -7.3956468501572115,
+        "quarter_anchor": "2026-09-25",
+        "month": 3.3296916391687192,
+        "month_anchor": "2026-11-25"
       },
       "shanghai": {
-        "latest": 3619.739990234375,
-        "observation": "2026-12-18",
-        "quarter": -7.46781007130739,
-        "quarter_anchor": "2026-09-18",
-        "month": 0.8893381492348862,
-        "month_anchor": "2026-11-18"
+        "latest": 3557.737060546875,
+        "observation": "2026-12-25",
+        "quarter": -8.503219106435822,
+        "quarter_anchor": "2026-09-24",
+        "month": 2.33763244120051,
+        "month_anchor": "2026-11-25"
       },
       "nifty50": {
-        "latest": 25728.55078125,
-        "observation": "2026-12-18",
-        "quarter": 10.2035018279802,
-        "quarter_anchor": "2026-09-18",
-        "month": 1.9843133429487958,
-        "month_anchor": "2026-11-18"
+        "latest": 25280.400390625,
+        "observation": "2026-12-24",
+        "quarter": 9.247425036732126,
+        "quarter_anchor": "2026-09-25",
+        "month": -2.087007211189329,
+        "month_anchor": "2026-11-25"
       },
       "korea": {
-        "latest": 125.37999725341797,
-        "observation": "2026-12-18",
-        "quarter": -21.834634122907616,
-        "quarter_anchor": "2026-09-18",
-        "month": 3.650719086096954,
-        "month_anchor": "2026-11-18"
+        "latest": 126.69000244140625,
+        "observation": "2026-12-24",
+        "quarter": -23.49482729484024,
+        "quarter_anchor": "2026-09-25",
+        "month": 10.846323803736023,
+        "month_anchor": "2026-11-25"
       },
       "taiwan": {
-        "latest": 78.58000183105469,
-        "observation": "2026-12-18",
-        "quarter": -22.439377842546104,
-        "quarter_anchor": "2026-09-18",
-        "month": -2.413308942751269,
-        "month_anchor": "2026-11-18"
+        "latest": 75.44999694824219,
+        "observation": "2026-12-24",
+        "quarter": -27.566064756029608,
+        "quarter_anchor": "2026-09-25",
+        "month": -0.4076792995352241,
+        "month_anchor": "2026-11-25"
       },
       "us_ig": {
-        "latest": 0.99,
-        "observation": "2026-12-17",
-        "quarter": 21.999999999999996,
-        "quarter_anchor": "2026-09-18",
-        "month": 5.999999999999995,
-        "month_anchor": "2026-11-18"
+        "latest": 0.96,
+        "observation": "2026-12-23",
+        "quarter": 14.999999999999991,
+        "quarter_anchor": "2026-09-25",
+        "month": -3.0000000000000027,
+        "month_anchor": "2026-11-25"
       },
       "us_hy": {
-        "latest": 3.71,
-        "observation": "2026-12-17",
-        "quarter": 102.99999999999999,
-        "quarter_anchor": "2026-09-18",
-        "month": 23.99999999999998,
-        "month_anchor": "2026-11-18"
+        "latest": 3.55,
+        "observation": "2026-12-23",
+        "quarter": 61.999999999999964,
+        "quarter_anchor": "2026-09-25",
+        "month": -22.00000000000002,
+        "month_anchor": "2026-11-25"
       },
       "em_corp": {
-        "latest": 1.97,
-        "observation": "2026-12-17",
-        "quarter": 62.999999999999986,
-        "quarter_anchor": "2026-09-18",
-        "month": 15.999999999999993,
-        "month_anchor": "2026-11-18"
+        "latest": 1.93,
+        "observation": "2026-12-23",
+        "quarter": 53.0,
+        "quarter_anchor": "2026-09-25",
+        "month": -9.999999999999986,
+        "month_anchor": "2026-11-25"
       },
       "vix": {
-        "latest": 17.389999389648438,
-        "observation": "2026-12-18",
-        "median_20d": 23.255000114440918,
-        "percentile": 91.26984126984127,
-        "month_change_pct": 19.655259132222636
+        "latest": 14.819999694824219,
+        "observation": "2026-12-24",
+        "median_20d": 21.199999809265137,
+        "percentile": 88.88888888888889,
+        "month_change_pct": -3.7675893498257063
       },
       "copper": {
-        "latest": 5.382999897003174,
-        "observation": "2026-12-18",
-        "quarter": -18.624337365725108,
-        "quarter_anchor": "2026-09-18",
-        "month": -4.885594471300969,
-        "month_anchor": "2026-11-18"
+        "latest": 5.454999923706055,
+        "observation": "2026-12-24",
+        "quarter": -18.527369014707208,
+        "quarter_anchor": "2026-09-25",
+        "month": 2.2972328779691242,
+        "month_anchor": "2026-11-25"
       },
       "brent": {
-        "latest": 90.0199966430664,
-        "observation": "2026-12-18",
-        "quarter": -13.333980684785695,
-        "quarter_anchor": "2026-09-18",
-        "month": -2.0989672313552754,
-        "month_anchor": "2026-11-18"
+        "latest": 90.80000305175781,
+        "observation": "2026-12-24",
+        "quarter": -12.96011951938032,
+        "quarter_anchor": "2026-09-25",
+        "month": -4.027055844006499,
+        "month_anchor": "2026-11-25"
       },
       "gold": {
-        "latest": 3677.89990234375,
-        "observation": "2026-12-18",
-        "quarter": -16.881737812969156,
-        "quarter_anchor": "2026-09-18",
-        "month": -1.7103610911642364,
-        "month_anchor": "2026-11-18"
+        "latest": 3646.699951171875,
+        "observation": "2026-12-24",
+        "quarter": -15.609095011897423,
+        "quarter_anchor": "2026-09-25",
+        "month": 3.136486815211903,
+        "month_anchor": "2026-11-25"
       }
     },
     "missing": {},
@@ -328,133 +328,133 @@
   },
   "refresh_errors": {},
   "commodity_inputs": {
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-25",
     "rows": {
       "brent": {
-        "latest": 90.0199966430664,
-        "observation": "2026-12-18",
-        "quarter": -13.333980684785695,
-        "quarter_anchor": "2026-09-18",
-        "month": -2.0989672313552754,
-        "month_anchor": "2026-11-18"
+        "latest": 90.80000305175781,
+        "observation": "2026-12-24",
+        "quarter": -12.96011951938032,
+        "quarter_anchor": "2026-09-25",
+        "month": -4.027055844006499,
+        "month_anchor": "2026-11-25"
       },
       "copper": {
-        "latest": 5.382999897003174,
-        "observation": "2026-12-18",
-        "quarter": -18.624337365725108,
-        "quarter_anchor": "2026-09-18",
-        "month": -4.885594471300969,
-        "month_anchor": "2026-11-18"
+        "latest": 5.454999923706055,
+        "observation": "2026-12-24",
+        "quarter": -18.527369014707208,
+        "quarter_anchor": "2026-09-25",
+        "month": 2.2972328779691242,
+        "month_anchor": "2026-11-25"
       },
       "gold": {
-        "latest": 3677.89990234375,
-        "observation": "2026-12-18",
-        "quarter": -16.881737812969156,
-        "quarter_anchor": "2026-09-18",
-        "month": -1.7103610911642364,
-        "month_anchor": "2026-11-18"
+        "latest": 3646.699951171875,
+        "observation": "2026-12-24",
+        "quarter": -15.609095011897423,
+        "quarter_anchor": "2026-09-25",
+        "month": 3.136486815211903,
+        "month_anchor": "2026-11-25"
       }
     },
     "members": [
       {
         "ticker": "BZ=F",
         "label": "Brent",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": false,
         "previous_above_200d": false,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "CL=F",
         "label": "WTI",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": false,
         "previous_above_200d": false,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "NG=F",
         "label": "Natural gas",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": true,
         "previous_above_200d": true,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "GC=F",
         "label": "Gold",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": false,
         "previous_above_200d": false,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "SI=F",
         "label": "Silver",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": false,
         "previous_above_200d": false,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "PL=F",
         "label": "Platinum",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": false,
         "previous_above_200d": false,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "HG=F",
         "label": "Copper",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": false,
         "previous_above_200d": false,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "ZW=F",
         "label": "Wheat",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": false,
         "previous_above_200d": false,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "ZC=F",
         "label": "Corn",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": false,
         "previous_above_200d": false,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "ZS=F",
         "label": "Soybeans",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": true,
         "previous_above_200d": true,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "KC=F",
         "label": "Coffee",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": false,
         "previous_above_200d": false,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       },
       {
         "ticker": "SB=F",
         "label": "Sugar",
-        "observation": "2026-12-18",
+        "observation": "2026-12-24",
         "above_200d": true,
         "previous_above_200d": true,
-        "previous_observation": "2026-11-18"
+        "previous_observation": "2026-11-25"
       }
     ],
     "missing": {
-      "CC=F": "No observation within four days of 2026-12-18"
+      "CC=F": "No observation within four days of 2026-12-25"
     },
     "methodology": "13-futures research basket; matched current/prior-month members above their own 200-session average; at least 12 valid members. Observations within four calendar days; no interpolation. Three-month/one-month futures price changes; Brent price pressure; WTI near\u2013six-month curve for prompt tightness.",
     "sources": {
@@ -512,8 +512,9 @@
       }
     },
     "oil_curve": {
-      "as_of": "2026-12-18",
-      "benchmark": "WTI",
+      "as_of": "2026-12-25",
+      "state": "Unavailable",
+      "error": "Current/prior-month common-date contract coverage is unavailable",
       "contracts": [
         {
           "maturity": "2027-01",
@@ -523,17 +524,7 @@
           "maturity": "2027-07",
           "ticker": "CLN27.NYM"
         }
-      ],
-      "observation": "2026-12-18",
-      "comparison_date": "2026-11-18",
-      "near_price": 81.25,
-      "far_price": 75.51000213623047,
-      "spread": 5.739997863769531,
-      "previous_spread": 6.829994201660156,
-      "change": -1.089996337890625,
-      "state": "Backwardation",
-      "source": "Yahoo Finance / NYMEX monthly contracts",
-      "methodology": "Near-month minus six-month-deferred WTI; same contracts and common observed dates at current/prior-month cutoffs, within four calendar days; \u00b1$0.25/bbl = flat. A prompt premium is consistent with near-term tightness, not proof of its cause."
+      ]
     }
   }
 }

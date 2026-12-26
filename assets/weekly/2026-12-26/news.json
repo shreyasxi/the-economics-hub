@@ -1,0 +1,155 @@
+{
+ "generated_at": "2026-12-26 12:23 UTC",
+ "reads": {
+  "count": 24,
+  "first": "2026-12-19 14:36 UTC"
+ },
+ "headlines": {
+  "from": "2026-12-19",
+  "to": "2026-12-26",
+  "world": {
+   "items": [
+    {
+     "title": "Chip stocks fall after House passes bill tightening AI export controls",
+     "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+     "publisher": "CNBC",
+     "date": "2026-12-22",
+     "theme": "Trade & tariffs",
+     "also": [
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 4
+    },
+    {
+     "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+     "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+     "publisher": "CNBC",
+     "date": "2026-12-26",
+     "theme": "Central banks",
+     "also": [
+      "Bloomberg"
+     ],
+     "days": 3
+    },
+    {
+     "title": "Everybody’s Business: In a Year of Runaway Inflation, Oil Prices Cool",
+     "url": "https://www.bloomberg.com/news/videos/2026-12-25/in-a-year-of-runaway-inflation-oil-prices-cool-video",
+     "publisher": "Bloomberg",
+     "date": "2026-12-25",
+     "theme": "Inflation",
+     "also": [
+      "BBC News"
+     ],
+     "days": 3
+    },
+    {
+     "title": "S&P 500 Notches Best Four-Day Rally Since 2025 on Tech Gains",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-21/us-stock-futures-rise-as-megacap-tech-fuels-year-end-rally-hopes",
+     "publisher": "Bloomberg",
+     "date": "2026-12-21",
+     "theme": "Markets",
+     "also": [
+      "CNBC"
+     ],
+     "days": 3
+    },
+    {
+     "title": "Gold to recover in 2027 after savage year-end sell-off, say Wall Street banks",
+     "url": "https://www.ft.com/content/785df7b2-734c-4cba-85da-c88e57dade7d?syn-25a6b1a6=1",
+     "publisher": "Financial Times",
+     "date": "2026-12-25",
+     "theme": "Energy & commodities",
+     "also": [
+      "Bloomberg"
+     ],
+     "days": 2
+    }
+   ],
+   "publishers": [
+    "BBC News",
+    "CNBC",
+    "Financial Times",
+    "Bloomberg"
+   ],
+   "unavailable": [
+    "The Guardian"
+   ]
+  },
+  "india": {
+   "items": [
+    {
+     "title": "Oil, FII trading, US GDP, inflation data likely to drive market this week",
+     "url": "https://www.business-standard.com/markets/stock-market-news/oil-fii-trading-us-gdp-inflation-data-likely-to-drive-market-this-week-126122000320_1.html",
+     "publisher": "Business Standard",
+     "date": "2026-12-20",
+     "theme": "Inflation",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 4
+    },
+    {
+     "title": "India's trade deals with major economies could boost exports by $162 bn: CII",
+     "url": "https://www.livemint.com/economy/india-may-get-162-bn-annual-export-boost-from-us-eu-uk-and-canada-deals-cii-11797760904461.html",
+     "publisher": "Mint",
+     "date": "2026-12-20",
+     "theme": "Trade & tariffs",
+     "also": [
+      "Business Standard",
+      "BusinessLine"
+     ],
+     "days": 4
+    },
+    {
+     "title": "Sebi eases FPI disclosure norms, shifts onus to company promoters",
+     "url": "https://www.business-standard.com/markets/news/sebi-scraps-additional-fpi-disclosures-shifts-compliance-onus-to-promoters-126122201260_1.html",
+     "publisher": "Business Standard",
+     "date": "2026-12-22",
+     "theme": "Markets",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 2
+    },
+    {
+     "title": "Crude oil prices rise above $90 on supply worries stoked by Middle East attacks",
+     "url": "https://www.thehindubusinessline.com/markets/commodities/crude-oil-prices-rise-above-90-on-supply-worries-stoked-by-middle-east-attacks/article71839950.ece",
+     "publisher": "BusinessLine",
+     "date": "2026-12-21",
+     "theme": "Energy & commodities",
+     "also": [
+      "Business Standard"
+     ],
+     "days": 4
+    },
+    {
+     "title": "India's fiscal deficit seen narrowing to 4-4.1% in FY28, debt ratio to fall",
+     "url": "https://www.thehindubusinessline.com/economy/indias-fiscal-deficit-seen-narrowing-to-4-41-in-fy28-debt-ratio-to-fall/article71858399.ece",
+     "publisher": "BusinessLine",
+     "date": "2026-12-26",
+     "theme": "Public finances",
+     "also": [
+      "Business Standard"
+     ],
+     "days": 2
+    }
+   ],
+   "publishers": [
+    "Mint",
+    "Business Standard",
+    "BusinessLine"
+   ],
+   "unavailable": [
+    "The Indian Express"
+   ]
+  }
+ },
+ "problems": [
+  "Bloomberg feed (https://feeds.bloomberg.com/economics/news.rss): ValueError: feed has no items",
+  "The Guardian feed (https://www.theguardian.com/business/economics/rss): HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/economics/rss",
+  "The Indian Express feed (https://indianexpress.com/section/business/economy/feed/): HTTPError: 403 Client Error: Forbidden for url: https://indianexpress.com/section/business/economy/feed/"
+ ]
+}
