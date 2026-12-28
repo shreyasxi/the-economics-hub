@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-28",
   "start_date": "2021-12-01",
   "countries": [
     {
@@ -729,17 +729,21 @@
         {
           "date": "2026-12-18",
           "value": 3.69
+        },
+        {
+          "date": "2026-12-24",
+          "value": 3.7
         }
       ],
       "national": {
         "source": "CAN national official source",
         "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/json",
         "yield_type": "10-year benchmark",
-        "retrieved_at": "2026-12-21T21:10:05.829647+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.948763+00:00"
       },
       "latest": {
-        "date": "2026-12-18",
-        "value": 3.69
+        "date": "2026-12-24",
+        "value": 3.7
       },
       "latest_frequency": "National weekly observation",
       "stale": false,
@@ -1126,14 +1130,14 @@
         "source": "GBR national official source",
         "url": "https://www.bankofengland.co.uk/statistics/yield-curves",
         "yield_type": "10-year fitted nominal par",
-        "retrieved_at": "2026-12-21T21:10:05.829690+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.948813+00:00"
       },
       "latest": {
         "date": "2026-12-17",
         "value": 5.0
       },
       "latest_frequency": "National weekly observation",
-      "stale": false,
+      "stale": true,
       "national_issue": null,
       "monthly_note": "OECD long-term rate; monthly average, country definitions vary"
     },
@@ -1513,19 +1517,23 @@
           "value": 3.23
         },
         {
-          "date": "2026-12-21",
-          "value": 3.25
+          "date": "2026-12-23",
+          "value": 3.3
+        },
+        {
+          "date": "2026-12-28",
+          "value": 3.33
         }
       ],
       "national": {
         "source": "DEU national official source",
         "url": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZAR.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A",
         "yield_type": "10-year fitted par",
-        "retrieved_at": "2026-12-21T21:10:05.829715+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.948850+00:00"
       },
       "latest": {
-        "date": "2026-12-21",
-        "value": 3.25
+        "date": "2026-12-28",
+        "value": 3.33
       },
       "latest_frequency": "National weekly observation",
       "stale": false,
@@ -2535,19 +2543,23 @@
           "value": 3.69
         },
         {
-          "date": "2026-12-17",
-          "value": 3.66
+          "date": "2026-12-18",
+          "value": 3.7
+        },
+        {
+          "date": "2026-12-23",
+          "value": 3.8
         }
       ],
       "national": {
         "source": "ESP national official source",
         "url": "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/uoi_sindi.csv",
         "yield_type": "10-year secondary-market government yield",
-        "retrieved_at": "2026-12-21T21:10:05.829808+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.948978+00:00"
       },
       "latest": {
-        "date": "2026-12-17",
-        "value": 3.66
+        "date": "2026-12-23",
+        "value": 3.8
       },
       "latest_frequency": "National weekly observation",
       "stale": false,
@@ -2928,17 +2940,21 @@
         {
           "date": "2026-12-18",
           "value": 2.943
+        },
+        {
+          "date": "2026-12-23",
+          "value": 3.002
         }
       ],
       "national": {
         "source": "SWE national official source",
-        "url": "https://api.riksbank.se/swea/v1/Observations/SEGVB10YC/2026-11-06",
+        "url": "https://api.riksbank.se/swea/v1/Observations/SEGVB10YC/2026-11-13",
         "yield_type": "10-year government benchmark",
-        "retrieved_at": "2026-12-21T21:10:05.829762+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.948916+00:00"
       },
       "latest": {
-        "date": "2026-12-18",
-        "value": 2.943
+        "date": "2026-12-23",
+        "value": 3.002
       },
       "latest_frequency": "National weekly observation",
       "stale": false,
@@ -3299,17 +3315,21 @@
         {
           "date": "2026-12-21",
           "value": 0.57
+        },
+        {
+          "date": "2026-12-28",
+          "value": 0.613
         }
       ],
       "national": {
         "source": "CHE national official source",
         "url": "https://www.snb.ch/en/the-snb/mandates-goals/statistics/statistics-pub/current_interest_exchange_rates",
         "yield_type": "10-year fitted spot",
-        "retrieved_at": "2026-12-21T21:10:05.829839+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.949026+00:00"
       },
       "latest": {
-        "date": "2026-12-21",
-        "value": 0.57
+        "date": "2026-12-28",
+        "value": 0.613
       },
       "latest_frequency": "National weekly observation",
       "stale": false,
@@ -3690,17 +3710,21 @@
         {
           "date": "2026-12-18",
           "value": 4.229
+        },
+        {
+          "date": "2026-12-23",
+          "value": 4.298
         }
       ],
       "national": {
         "source": "NOR national official source",
         "url": "https://data.norges-bank.no/api/data/GOVT_GENERIC_RATES/all",
         "yield_type": "10-year generic government bond mid-yield",
-        "retrieved_at": "2026-12-21T21:10:05.829830+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.949012+00:00"
       },
       "latest": {
-        "date": "2026-12-18",
-        "value": 4.229
+        "date": "2026-12-23",
+        "value": 4.298
       },
       "latest_frequency": "National weekly observation",
       "stale": false,
@@ -5380,7 +5404,7 @@
         "collection_mode": "Manually refreshed DBIE workbook",
         "workbook": "50 Macroeconomic Indicators.xlsx",
         "sha256": "f619580652e5d951211508d7554327434f23883a3ba4bd6cedb57cb581831ce3",
-        "retrieved_at": "2026-12-21T21:10:05.829979+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.949301+00:00"
       },
       "latest": {
         "date": "2026-11-20",
@@ -5765,17 +5789,21 @@
         {
           "date": "2026-12-18",
           "value": 2.733
+        },
+        {
+          "date": "2026-12-25",
+          "value": 2.765
         }
       ],
       "national": {
         "source": "JPN national official source",
         "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
         "yield_type": "10-year JGB",
-        "retrieved_at": "2026-12-21T21:10:05.829740+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.948885+00:00"
       },
       "latest": {
-        "date": "2026-12-18",
-        "value": 2.733
+        "date": "2026-12-25",
+        "value": 2.765
       },
       "latest_frequency": "National weekly observation",
       "stale": false,
@@ -6138,19 +6166,23 @@
           "value": 3.677
         },
         {
-          "date": "2026-12-21",
-          "value": 3.671
+          "date": "2026-12-24",
+          "value": 3.642
+        },
+        {
+          "date": "2026-12-28",
+          "value": 3.627
         }
       ],
       "national": {
         "source": "KOR national official source",
         "url": "https://ecos.bok.or.kr/api/",
         "yield_type": "10-year Treasury benchmark",
-        "retrieved_at": "2026-12-21T21:10:05.829778+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.948937+00:00"
       },
       "latest": {
-        "date": "2026-12-21",
-        "value": 3.671
+        "date": "2026-12-28",
+        "value": 3.627
       },
       "latest_frequency": "National weekly observation",
       "stale": false,
@@ -7436,14 +7468,14 @@
         "source": "AUS national official source",
         "url": "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv",
         "yield_type": "10-year nominal government yield, interpolated maturity",
-        "retrieved_at": "2026-12-21T21:10:05.829857+00:00"
+        "retrieved_at": "2026-12-28T22:39:01.949051+00:00"
       },
       "latest": {
         "date": "2026-12-16",
         "value": 4.668
       },
       "latest_frequency": "National weekly observation",
-      "stale": false,
+      "stale": true,
       "national_issue": null,
       "monthly_note": "OECD long-term rate; monthly average, country definitions vary"
     },
@@ -8089,46 +8121,46 @@
     {
       "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,/USA+CAN+GBR+DEU+FRA+ITA+ESP+SWE+CHE+NOR+POL+IND+JPN+KOR+COL+CHL+MEX+AUS+NZL+ZAF.M.IRLT.PA.....?startPeriod=2021-12&format=csvfile",
       "sha256": "627686de391c83e72fe509418ddc241c461531c2811d34614acf4ff50fb1a149",
-      "retrieved_at": "2026-12-21T21:09:30.658655+00:00"
+      "retrieved_at": "2026-12-28T22:38:26.839697+00:00"
     },
     {
-      "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/json?start_date=2026-11-06",
-      "sha256": "dbf7169a4db5b564200b0a0753262004f8b2321cd501a859a8f6ef8b6f3f8cde",
-      "retrieved_at": "2026-12-21T21:09:31.252635+00:00"
+      "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/json?start_date=2026-11-13",
+      "sha256": "b9da8368eed08155b19660e15d24add65242afbcacc309ee35af17db22cf8a56",
+      "retrieved_at": "2026-12-28T22:38:27.041234+00:00"
     },
     {
-      "url": "https://api.riksbank.se/swea/v1/Observations/SEGVB10YC/2026-11-06",
-      "sha256": "8775f4ca8b9c6dbc2b014e8842bf80e31c52780d48d6e3300319292728b32fc6",
-      "retrieved_at": "2026-12-21T21:09:31.561304+00:00"
+      "url": "https://api.riksbank.se/swea/v1/Observations/SEGVB10YC/2026-11-13",
+      "sha256": "e5d721ccae43d691d02b434fcd81bfe8783f7a380d00860be5ca5afeca3592c7",
+      "retrieved_at": "2026-12-28T22:38:27.536139+00:00"
     },
     {
       "url": "https://ecos.bok.or.kr/api/",
-      "sha256": "f5da7fe071ced8748bdb07e67fa10e3263d635f323dd82a7682077f86c5cb614",
-      "retrieved_at": "2026-12-21T21:09:31.878730+00:00"
+      "sha256": "db889972ac92c336c92cdd35673a695d3e8fd69f332e87a72d30283f82ffe07f",
+      "retrieved_at": "2026-12-28T22:38:27.657384+00:00"
     },
     {
-      "url": "https://data.norges-bank.no/api/data/GOVT_GENERIC_RATES/all?format=csv&startPeriod=2026-11-06",
-      "sha256": "3edfb69de29dc937f83941911069d988538d61fbd0d9fbf120b78f1139b7f6c0",
-      "retrieved_at": "2026-12-21T21:09:32.164782+00:00"
+      "url": "https://data.norges-bank.no/api/data/GOVT_GENERIC_RATES/all?format=csv&startPeriod=2026-11-13",
+      "sha256": "698521238ed3e37f9d8174bcf379c54aeaaab86033269fa8a7330856685eb083",
+      "retrieved_at": "2026-12-28T22:38:28.163226+00:00"
     },
     {
       "url": "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv",
       "sha256": "e1a5df6b6a0d7ae3568aad96fd74fc42afb9e8134e058ce20b929d885470b499",
-      "retrieved_at": "2026-12-21T21:09:32.640037+00:00"
+      "retrieved_at": "2026-12-28T22:38:28.409772+00:00"
     },
     {
       "url": "https://www.snb.ch/en/srv/current_interest_exchange_rates",
-      "sha256": "db165bc71994a7b15bd97507b1070f9ad97626a1371af14d57ddb4abe7e73d4e",
-      "retrieved_at": "2026-12-21T21:09:32.798200+00:00"
+      "sha256": "ed0ee89a72f4962d1c23de8077257e085e3db3084b97b21df83b9d7604944166",
+      "retrieved_at": "2026-12-28T22:38:28.507563+00:00"
     },
     {
       "url": "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/uoi_sindi.csv",
-      "sha256": "afe807891c2cc0eed51db83857ca84d2af962b209da8feb06efaaa0b12aec2af",
-      "retrieved_at": "2026-12-21T21:09:36.893358+00:00"
+      "sha256": "b081398b1d147388646a01434ac67d966fe04850c831bb61c18e593df08559ea",
+      "retrieved_at": "2026-12-28T22:38:30.129892+00:00"
     }
   ],
   "issues": [
     "USA: National refresh failed: ReadTimeout"
   ],
-  "monthly_retrieved_at": "2026-12-21T21:09:30.684043+00:00"
+  "monthly_retrieved_at": "2026-12-28T22:38:26.868275+00:00"
 }
