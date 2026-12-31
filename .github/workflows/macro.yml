@@ -53,7 +53,13 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           PYTHONPATH: "."
-        run: python generate_macro.py --mode dashboard
+        # About 60 downloads, and one failure publishes nothing until the next
+        # Saturday, so a source that was briefly down gets a second try.
+        run: |
+          python generate_macro.py --mode dashboard && exit 0
+          echo "First attempt failed. Trying again in 10 minutes."
+          sleep 600
+          python generate_macro.py --mode dashboard
 
       - name: Copy charts and snapshot to assets/
         run: |

@@ -1118,6 +1118,8 @@ it should be reflected"), even when it takes effect later:
   Not yet seen in action: whether the ECB adds the new row on decision day (expected) — check after the 29 Oct 2026 meeting.
 - BoE: IADB IUDBEDR (~2 days behind) + the latest row of the Bank Rate history page (`fetch_boe_decision`).
 - BoJ: BIS WS_CBPOL daily (~1 week behind) + the latest statement PDF on the year's decisions page
+- BIS WS_CBPOL is read from the API (stats.bis.org), or from the BIS's own bulk file of the same dataset
+  (data.bis.org/static/bulk/WS_CBPOL_csv_col.zip) when the API fails; both failing is still a problem that stops the run
   (`fetch_boj_decision`, PyMuPDF): "The Bank will encourage the uncollateralized overnight call rate to remain at around
   X percent" (a dissent says "would", never read) and "…will be effective from <date>". Missed the 18 Sep 2026 hike
   (1.00 → 1.25% from 24 Sep) for a week before this.
@@ -1324,8 +1326,8 @@ smoothing, winsorisation or suppression of genuine observations.
   sit strictly inside the plotting range, clear of the top rule. Signed tick labels carry `bps`, with Unicode
   minus; there is no generic vertical unit label, clipped scale or boundary triangle.
 - Blue observed line, subtle ±10 bp alignment band, prominent zero line and horizontal house-colour grid
-  at alpha 1.0. Fill from the line to zero uses categorical coral (`CATEGORICAL_COLORS[7]`) above zero and
-  teal (`[1]`) below, alpha 0.25. Positive means tighter overnight funding relative to repo; negative means easier.
+  at alpha 1.0. Fill from the line to zero uses `EconStyle.LOSS` (red) above zero and
+  `LINE_TEAL` below, alpha 0.25. Positive means tighter overnight funding relative to repo; negative means easier.
 - Only the latest observation has a direct value/date label. Muted 90° side-guide labels sit outside the
   far right edge, separately within the positive/negative regions: “Overnight funding tighter than policy”
   and “Overnight funding easier than policy”. They wrap for fit and remain clear of the latest annotation.
@@ -1399,23 +1401,35 @@ Title "Connecting the Dots" (`config/analysis.py` `TITLE`, `DEK`), no date in it
 
 ## 7. Styling (EconStyle)
 
-All styling lives in `charts/style.py`. Never hard-code colours, sizes or DPI elsewhere.
+All styling lives in `charts/style.py`, which reads its values from **`design/tokens.json`** (house style v6,
+13 Dec 2026, branch `redesign/house-style-v6`). The same tokens file will feed the static website's CSS.
+Change a colour, size or font there, never in a generator. New hex literals in generators are not allowed;
+use the `EconStyle` names below.
 
-**Every chart has:** `add_top_rule(ax)` · `set_title(ax, title, subtitle)` (18pt bold / 10pt) ·
-`add_source(fig, "Source")` (also draws the wordmark credit — script "The" + letter-spaced "ECONOMICS HUB"
-with an underline, `draw_credit`; the underline is part of the owner's logo) · saved with
-`save_chart(fig, path)` — never `plt.savefig()`.
+**Every chart has:** `add_top_rule(ax)` (0.9pt ink hairline) · `set_title(ax, title, subtitle)` (16pt Inter
+Display SemiBold / 10pt Inter) · `add_source(fig, "Source")` ("Source: … · date" left, and the wordmark
+credit right: script "The" + letter-spaced "ECONOMICS HUB" with an underline, `draw_credit`; the underline
+is part of the owner's logo) · saved with `save_chart(fig, path)`, never `plt.savefig()`. No figure frame
+(v5's 2px black border was removed).
 
 | Constant | Value |
 |---|---|
+| Type | Inter (bundled static cuts in `assets/fonts`, OFL), titles in Inter Display; DejaVu Sans fallback per glyph (has ₹) |
 | Background | `#FFFFFF` |
-| Text / rules | `#000000`; muted `#404040` |
-| Grid | `#D6D6D6` |
-| Positive / negative | `#008000` / `#CC0000` |
-| Region colours | US `#003366`, Europe `#008080`, India `#FF9933`, Asia `#800080` (`REGION_COLORS`) |
-| Line palette (World line charts) | `LINE_BLUE #1F5596`, `LINE_TEAL #0B8F82`, `LINE_ORANGE #C8620A`, `LINE_RUPEE #EA8412`; validated for colour-blind separation |
+| Ink / secondary / muted | `INK #0E1116` · `TEXT_SECONDARY #3A414B` · `INK_MUTED`/`TEXT_MUTED #5A6371` |
+| Grid / axis | `#E3E6EA` / `#3A414B` |
+| Gain / loss (also `POSITIVE` / `NEGATIVE`) | `#2A78D6` / `#E34948`: blue/red, never green/red |
+| Categorical (`CATEGORICAL_COLORS`, fixed order) | cobalt `#1F4FD1`, orange `#C8620A`, teal `#0B8F82`, maroon `#9B1C31`, ochre `#B8860B`, violet `#6A4CE2`, then 6 unvalidated overflow slots |
+| Line names | `LINE_BLUE` = cobalt, `LINE_ORANGE` = `LINE_RUPEE` = orange, `LINE_TEAL`, `LINE_MAROON` |
+| Context greys | `CONTEXT_COLORS` `#7D8592`, `#B3B9C2` |
+| Region colours | US cobalt, Europe teal, India orange, Asia violet (`REGION_COLORS`) |
 | Sizes | wide 9.5×4.8, standard 8.5×4.5, compact 8.5×3.5 |
 | DPI | 250 (120 with `--preview`) |
+
+The six categorical slots and the gain/loss pair were checked with the dataviz palette validator (lightness,
+chroma, colour-blind separation, contrast on white; dark-mode steps in tokens.json checked on `#0E1116`).
+Keep the order: it is what keeps neighbours apart for colour-blind readers. A vector copy of the wordmark,
+drawn by the same code, is at `assets/brand/wordmark.svg` (and `wordmark-dark.svg`) for web charts.
 
 Charts drawn outside a generator (e.g. `rbi_sentinel/research/`) copy the same title block, rule, source line and watermark.
 
@@ -1801,6 +1815,55 @@ Six charts at fixed names in `assets/readme_showcase/`, refreshed by the workflo
 ---
 
 ## 13. History — what changed and why
+
+**Central bank rates outage (30 Dec 2026).** Every `rates.yml` run failed from 23 Dec because the BIS API
+answered 503, and one failed source stops the whole write. The published rate cycle stayed at 7 hikes for December
+when the count was 13, and the web edition lost the BoJ path and the real policy rates table. `fetch_bis_policy` now
+falls back to the BIS bulk file (same 41 series since Dec 1999, checked against the flat file; hike and cut counts for
+all 323 completed months match the API's). `macro.yml` had not published since 5 Dec (a test on 13 Dec, an unread cause on
+19 Dec, the BIS on 26 Dec): its generate step now tries twice, ten minutes apart. Failed sources are printed as public
+error annotations on the run page (`report_problems`). The UK 10-year limit is 21 days, because the Bank of England
+stops its yield curves from 18 Dec to 4 Jan. The RBI now posts each Bulletin as PDFs first and the web tables days
+later; its document server asks for a human check, so REER (Table 37) waits for the web tables.
+
+**Web prototype: India and RBI Sentinel tabs (13 Dec 2026, same branch, uncommitted).** The owner asked
+for India and RBI Sentinel as separate tabs beside the Weekly page. `web/` now builds three pages that share
+one template (`src/page.html`) and kit (`src/js/charts.js`, `src/js/page.js`):
+- `index.html` is the Weekly page.
+- `india.html` has 33 figures in seven sections. `web/export_india.py` reads them through the India
+  dashboard's own loaders and stores.
+- `rbi.html` covers the latest meeting, the tone since 2016, the sub-dimensions, an archive of all 63
+  meetings and the live test log. `web/export_rbi.py` reads the Sentinel database read-only.
+- The chart kit gained column charts (stacked or grouped, with overlays and legends).
+The Streamlit app, generators and workflows are untouched.
+
+**Web prototype: Global tab, paired charts, RBI signals (13 Dec 2026, same branch, uncommitted).** The owner asked for the World charts on the weekly page, compact side-by-side charts instead of full-width ones, bolder trend lines in the categorical colours with a thin border, and a better-organised RBI Sentinel with analysis a veteran would use. The Weekly tab is now Global: `web/export_world.py` writes `world.json` and `web/src/js/world.js` adds its figures to the Global sections and as three new ones (world economy, US economy, equity and country risk premiums), 38 figures in all. Every chart on the three pages now sits in a pair; only tables, card grids and the archive run full width. Data lines are drawn bold with a darker edge and a paper halo, in the categorical colours. RBI Sentinel has a new section, 'What the language foretells': the next decision by the tone of the meeting before (against the tone once in 62 meetings), lead time before policy pivots (four of five, median two meetings), the real repo rate on the MPC's own CPI projection, and split votes (no signal: 38% against 34%). Preview republished as version 1797172020-082c.
+
+**Web prototype: byline, footer and About tab (13 Dec 2026, same branch, uncommitted).** The owner asked for their name on the site (for job applications), a footer like the Streamlit one and an About section. Every page now has "Researched and maintained by Shreyas Urgunde" under the nameplate (linked to the academic site), a Subscribe link in the top bar, author metadata, and an inverted footer with tagline, Subscribe button, Sections / The project / Connect columns, © line, licence and legal text, all read from config/resources.py. The email link ("Email me", from FOOTER_COLUMNS) is shown at the owner's request; SHOW_EMAIL in web/build.py turns it off. A fourth tab, About (web/export_about.py, web/src/js/about.js), shows the INTRO in the owner's words with an author card, the Substack essays from config/analysis.py PINNED, the METHODS (Weekly Markets and World renamed to the Global page's names) plus the web edition's chart rules, and the SOURCES with used-here tags. Preview republished as version 1797173675-7a7b.
+
+**Web edition pushed and on GitHub Pages (13 Dec 2026).** At the owner's request, web/, design/tokens.json and a new workflow, .github/workflows/web_edition.yml, were committed (8900e006) and pushed as branch redesign/monetaria-site; main is unchanged, and the branch merges only when the owner is happy. Hosting is GitHub Pages for now (https://shreyasxi.github.io/the-economics-hub/, replacing the old site/ landing page still served from September); Cloudflare with a domain may follow. The workflow runs on each push to the branch: it copies assets/ and data/stores/ from main, runs the five web exports and build.py, and deploys web/dist/. A failed export stops the run and leaves the last good site up. The first run built cleanly, but the deploy was refused because the github-pages environment allowed only main; the owner must add the branch under Settings -> Environments -> github-pages. Workflows on a non-default branch cannot be scheduled or started by hand, so refreshes come from a push or a re-run. The owner added the branch and re-ran it, and the site went live (attempt 2 succeeded; all four pages are served, 38 figures on Global, no console errors). Substack answers 403 to GitHub Actions for both its archive and its RSS feed, so the CI-built About page shows the newsletter links but no essay cards. Repository Checks also ran and failed. The same 12 tests fail on main at dd75401e, and the workflow has failed on main since at least 30 Nov; the push added no failures.
+
+**Web edition: chart notes, central banks, sectors (13 Dec 2026, local, not pushed).** The pill-shaped chart subtitles were a class clash: the new footer's Subscribe button and the figure description both used `.fsub`. The button is now `.subbtn`. At the owner's request, every figure description now sits behind an (i) button beside the title: hover on a desktop, click or tap to pin, Escape to close. Axis labels in line charts are drawn above the lines with a paper halo. Central banks was rebuilt as two pairs: a sans-serif policy table (rate, 12-month change, last move, next decision, three-year sparkline in each bank's colour; it answers to its own width through a container query) with real policy rates (policy rate less latest CPI, the six scoreboard economies); then policy-rate paths since 2015 (world_snapshot._policy_rates via export_weekly, weekly) with the BIS rate cycle. China's 12-month change is left blank because its policy-rate tenor changed on 2 Nov 2026. Equities gained S&P 500 sectors (11 SPDR ETFs, total return, week, 3 months, YTD and past year, with an SPY mark) beside Europe's. CAPE now pairs with the S&P 500 implied ERP in Equities, and Country risk is three c4 charts. India's NIFTY sector chart gained a Week horizon from the stored NSE snapshot, used only when its closing levels match the 12-month chart's.
+
+**Web edition goes daily (13 Dec 2026, local, not pushed).** At the owner's request the web edition refreshes every weekday: web_edition_daily.yml (for main; GitHub runs schedules only from the default branch) calls web_edition.yml on the redesign branch at 22:30 UTC Mon–Fri and 13:00 UTC Saturday; it commits nothing, so Streamlit is untouched. The build refreshes the NSE stores (India VIX, flows, gross TRI, sector snapshot, valuations) in the runner before exporting. Market series run to the latest completed session (export_weekly.last_session, WEB_AS_OF override), not the edition's Friday; the lead, headline and weekly unusual moves stay with the week to Friday. A 1D horizon was added to every ranked chart (indices, commodities, currencies, S&P 500, Europe and NIFTY sectors), both scoreboards (market matrix rebuilt each day; India matrix rebuilt from the TRI store) and the key figures; unusual moves gained a Day view (latest session over the RMS of the previous 756 daily moves). RSP/SPY and SPHB/SPLV are daily. "This week" reads "over the past week" when the latest close is not a Friday.
+
+**Interactive web prototype (13 Dec 2026, branch `redesign/monetaria-site`, uncommitted).** The owner
+confirmed that Streamlit stays the main, live project; the static site is an experiment on its own branch.
+They also asked that the web site carry no PNG charts. `web/` now holds an interactive Weekly page drawn
+from data:
+- `web/export_weekly.py` reuses the fetchers and the JSON in `assets/`.
+- `web/build.py` writes a single page and takes its colours from `design/tokens.json`.
+- The page uses broadsheet type (Newsreader) on a research-note structure.
+
+No change to `app.py`, the generators or the workflows. See `web/README.md`.
+
+**House style v6 (13 Dec 2026, branch `redesign/house-style-v6`, not yet merged).** First step of the
+redesign toward a static site called Monetaria in a research-note look (owner's decisions, 13 Dec). Added
+`design/tokens.json` as the one source of colour, type and chart sizes; `EconStyle` reads it. Bundled Inter
+(static cuts from Google Fonts' variable font). Removed figure frames, lightened grid and top rule, unified the
+palette and moved up/down colours to blue/red. Positional palette picks (`CATEGORICAL_COLORS[i]`) were remapped
+to keep each chart's meaning, and the colour constants in `generate_india.py` / `generate_macro.py` now point at
+`EconStyle`. The Economics Hub wordmark is unchanged and stays bottom right on every chart.
 
 **Month-end data update (30 Oct 2026).** Owner supplied China September unemployment 5.2%, India
 September core CPI 4.3%, and China October month-end 10-year yield 1.66%. Imported the replaced DBIE

@@ -30,6 +30,7 @@ in the published edition (assets/macro/<latest month>/); rates.yml runs it
 twice every weekday so a decision shows the day it is announced.
 """
 
+import os
 import sys
 import json
 import re
@@ -1737,6 +1738,19 @@ def chart_em_dollar(engine, output_dir, mode="dashboard"):
 # PIPELINE
 # ═══════════════════════════════════════════════
 
+def report_problems(problems):
+    """
+    Print what failed. On GitHub each problem is also an error annotation, shown
+    on the run's summary page and readable without signing in, which the job log
+    is not. Keys in a failed request's address are left out.
+    """
+    for p in problems:
+        p = re.sub(r"(api_key=)[^&\s]+", r"\1***", " ".join(str(p).split()))
+        print(f"   - {p}")
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::error title=Source problem::{p.replace('%', '%25')}")
+
+
 def generate_macro_dashboard(mode="dashboard"):
     """Build every World tab output. Returns the process exit code (1 if anything automatic failed)."""
     month_str = datetime.now().strftime("%Y-%m")
@@ -1859,8 +1873,7 @@ def generate_macro_dashboard(mode="dashboard"):
     print(f"\n{len(list(output_dir.glob('*.png')))} charts in {output_dir}")
     if problems:
         print("\nFINISHED WITH PROBLEMS (nothing should be published until these are fixed):")
-        for p in problems:
-            print(f"   - {p}")
+        report_problems(problems)
         return 1
     print("Finished: all sources current.")
     return 0
@@ -1899,8 +1912,7 @@ def refresh_rates(mode="dashboard"):
     update, problems = build_rate_update(FRED_API_KEY, RBI_SENTINEL_DB)
     if problems:
         print("\nFINISHED WITH PROBLEMS (nothing written):")
-        for p in problems:
-            print(f"   - {p}")
+        report_problems(problems)
         return 1
 
     fresh = apply_rate_update(snapshot, update, datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"))

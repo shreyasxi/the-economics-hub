@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T14:45:09.278263+00:00",
+  "generated_at": "2026-12-31T11:57:23.604122+00:00",
   "editions": {
     "weekly": "assets/weekly/2026-12-26",
     "macro": "assets/macro/2026-12",
@@ -30,57 +30,57 @@
     },
     "global_inflation": {
       "state": "Mixed",
-      "evidence": "Oct 2026 vs Jul 2026: headline inflation eased in 5/45 countries and rose in 39. Core rose in 17/37 and eased in 17. Major-economy headline rose in euro area / China / Japan / UK / India.",
+      "evidence": "Nov 2026 vs Aug 2026: headline inflation eased in 15/44 countries and rose in 28. Core rose in 15/36 and eased in 20. Major-economy headline rose in US / euro area / Japan / UK; eased in China.",
       "metrics": [
+        {
+          "country": "USA",
+          "label": "US",
+          "measure": "headline",
+          "period": "2026-11",
+          "comparison_month": "2026-08",
+          "value": 3.677011,
+          "change": 0.2804629999999997
+        },
         {
           "country": "EA",
           "label": "euro area",
           "measure": "headline",
-          "period": "2026-10",
-          "comparison_month": "2026-07",
-          "value": 4.0,
-          "change": 1.0
+          "period": "2026-11",
+          "comparison_month": "2026-08",
+          "value": 3.7,
+          "change": 0.5
         },
         {
           "country": "CHN",
           "label": "China",
           "measure": "headline",
-          "period": "2026-10",
-          "comparison_month": "2026-07",
-          "value": 0.7,
-          "change": 0.19999999999999996
+          "period": "2026-11",
+          "comparison_month": "2026-08",
+          "value": 0.6,
+          "change": -0.20000000000000007
         },
         {
           "country": "JPN",
           "label": "Japan",
           "measure": "headline",
-          "period": "2026-10",
-          "comparison_month": "2026-07",
-          "value": 2.3,
-          "change": 0.3999999999999999
+          "period": "2026-11",
+          "comparison_month": "2026-08",
+          "value": 2.5,
+          "change": 0.6000000000000001
         },
         {
           "country": "GBR",
           "label": "UK",
           "measure": "headline",
-          "period": "2026-10",
-          "comparison_month": "2026-07",
-          "value": 3.7,
-          "change": 0.6000000000000001
-        },
-        {
-          "country": "IND",
-          "label": "India",
-          "measure": "headline",
-          "period": "2026-10",
-          "comparison_month": "2026-07",
-          "value": 6.093432,
-          "change": 1.5200529999999999
+          "period": "2026-11",
+          "comparison_month": "2026-08",
+          "value": 3.6,
+          "change": 0.30000000000000027
         }
       ],
       "context": "",
       "conclusion": "Broad country inflation and major-economy trends are uneven.",
-      "observation_date": "2026-10-01"
+      "observation_date": "2026-11-01"
     },
     "india_activity": {
       "state": "Expanding",

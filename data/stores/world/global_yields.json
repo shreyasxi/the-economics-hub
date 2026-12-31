@@ -6113,7 +6113,7 @@
         }
       ],
       "retrieved_at": "2026-10-10T17:48:19.650548+00:00",
-      "error": "National refresh failed: ReadTimeout"
+      "error": "National refresh failed: ConnectionError"
     },
     "CAN": {
       "source": "CAN national official source",
@@ -6451,9 +6451,13 @@
         {
           "date": "2026-12-24",
           "value": 3.7
+        },
+        {
+          "date": "2026-12-29",
+          "value": 3.74
         }
       ],
-      "retrieved_at": "2026-12-28T22:39:01.948763+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694071+00:00"
     },
     "GBR": {
       "source": "GBR national official source",
@@ -6785,7 +6789,7 @@
           "value": 5.0
         }
       ],
-      "retrieved_at": "2026-12-28T22:39:01.948813+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694128+00:00"
     },
     "DEU": {
       "source": "DEU national official source",
@@ -7139,9 +7143,17 @@
         {
           "date": "2026-12-28",
           "value": 3.33
+        },
+        {
+          "date": "2026-12-29",
+          "value": 3.37
+        },
+        {
+          "date": "2026-12-30",
+          "value": 3.35
         }
       ],
-      "retrieved_at": "2026-12-28T22:39:01.948850+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694181+00:00"
     },
     "JPN": {
       "source": "JPN national official source",
@@ -7477,11 +7489,11 @@
           "value": 2.765
         }
       ],
-      "retrieved_at": "2026-12-28T22:39:01.948885+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694235+00:00"
     },
     "SWE": {
       "source": "SWE national official source",
-      "url": "https://api.riksbank.se/swea/v1/Observations/SEGVB10YC/2026-11-13",
+      "url": "https://api.riksbank.se/swea/v1/Observations/SEGVB10YC/2026-11-16",
       "yield_type": "10-year government benchmark",
       "observations": [
         {
@@ -7827,9 +7839,21 @@
         {
           "date": "2026-12-23",
           "value": 3.002
+        },
+        {
+          "date": "2026-12-28",
+          "value": 3.021
+        },
+        {
+          "date": "2026-12-29",
+          "value": 3.033
+        },
+        {
+          "date": "2026-12-30",
+          "value": 3.045
         }
       ],
-      "retrieved_at": "2026-12-28T22:39:01.948916+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694273+00:00"
     },
     "KOR": {
       "source": "KOR national official source",
@@ -8075,9 +8099,21 @@
         {
           "date": "2026-12-28",
           "value": 3.627
+        },
+        {
+          "date": "2026-12-29",
+          "value": 3.688
+        },
+        {
+          "date": "2026-12-30",
+          "value": 3.681
+        },
+        {
+          "date": "2026-12-31",
+          "value": 3.681
         }
       ],
-      "retrieved_at": "2026-12-28T22:39:01.948937+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694299+00:00"
     },
     "ESP": {
       "source": "ESP national official source",
@@ -8427,9 +8463,17 @@
         {
           "date": "2026-12-23",
           "value": 3.8
+        },
+        {
+          "date": "2026-12-24",
+          "value": 3.8
+        },
+        {
+          "date": "2026-12-28",
+          "value": 3.86
         }
       ],
-      "retrieved_at": "2026-12-28T22:39:01.948978+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694349+00:00"
     },
     "CHE": {
       "source": "CHE national official source",
@@ -8511,9 +8555,13 @@
         {
           "date": "2026-12-28",
           "value": 0.613
+        },
+        {
+          "date": "2026-12-30",
+          "value": 0.622
         }
       ],
-      "retrieved_at": "2026-12-28T22:39:01.949026+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694417+00:00"
     },
     "AUS": {
       "source": "AUS national official source",
@@ -8839,9 +8887,29 @@
         {
           "date": "2026-12-16",
           "value": 4.668
+        },
+        {
+          "date": "2026-12-17",
+          "value": 4.731
+        },
+        {
+          "date": "2026-12-18",
+          "value": 4.768
+        },
+        {
+          "date": "2026-12-21",
+          "value": 4.769
+        },
+        {
+          "date": "2026-12-22",
+          "value": 4.793
+        },
+        {
+          "date": "2026-12-23",
+          "value": 4.823
         }
       ],
-      "retrieved_at": "2026-12-28T22:39:01.949051+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694461+00:00"
     },
     "IND": {
       "source": "RBI DBIE workbook / FBIL",
@@ -9892,7 +9960,7 @@
       "collection_mode": "Manually refreshed DBIE workbook",
       "workbook": "50 Macroeconomic Indicators.xlsx",
       "sha256": "f619580652e5d951211508d7554327434f23883a3ba4bd6cedb57cb581831ce3",
-      "retrieved_at": "2026-12-28T22:39:01.949301+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694791+00:00"
     },
     "NOR": {
       "source": "NOR national official source",
@@ -10242,10 +10310,22 @@
         {
           "date": "2026-12-23",
           "value": 4.298
+        },
+        {
+          "date": "2026-12-28",
+          "value": 4.309
+        },
+        {
+          "date": "2026-12-29",
+          "value": 4.347
+        },
+        {
+          "date": "2026-12-30",
+          "value": 4.36
         }
       ],
-      "retrieved_at": "2026-12-28T22:39:01.949012+00:00"
+      "retrieved_at": "2026-12-31T11:56:31.694393+00:00"
     }
   },
-  "monthly_retrieved_at": "2026-12-28T22:38:26.868275+00:00"
+  "monthly_retrieved_at": "2026-12-31T11:56:07.536615+00:00"
 }

@@ -103,7 +103,9 @@ CELL_SOURCES = {
 
 # Cells whose period is coarser than the column default: China's 10-year is a
 # month-end figure; India's comes from the weekly DBIE sheet, refreshed monthly.
-MAX_AGE_OVERRIDES = {("CN", "ten_year"): 75, ("IN", "ten_year"): 45}
+# The UK's is daily, but the Bank of England stops publishing its yield curves
+# over Christmas (18 Dec 2026 to 4 Jan 2027: 18 days between observations).
+MAX_AGE_OVERRIDES = {("CN", "ten_year"): 75, ("IN", "ten_year"): 45, ("UK", "ten_year"): 21}
 
 # Cells fed by a file the owner refreshes by hand (India database, DBIE
 # workbook). Old values here are flagged on the page, not treated as a

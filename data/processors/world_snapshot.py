@@ -34,6 +34,7 @@ import re
 import sqlite3
 import time
 import xml.etree.ElementTree as ET
+import zipfile
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -491,22 +492,67 @@ def fetch_oecd_cpi(start: str = "2023-01") -> dict[str, pd.Series]:
     return out
 
 
+BIS_POLICY_API = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D."
+BIS_POLICY_BULK = "https://data.bis.org/static/bulk/WS_CBPOL_csv_col.zip"
+
+
+def parse_bis_bulk(raw: bytes, start: str) -> dict[str, pd.Series]:
+    """
+    The BIS bulk download of the same dataset: a zipped CSV with one row per
+    central bank and frequency and one column per date (monthly columns are
+    'YYYY-MM', daily ones 'YYYY-MM-DD'). Returns the daily rows from `start`
+    on; banks with nothing since then are left out, as the API leaves them out.
+    """
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        names = [n for n in archive.namelist() if n.endswith(".csv")]
+        if len(names) != 1:
+            raise ValueError(f"BIS bulk file: expected one CSV, found {names}")
+        rows = csv.reader(io.TextIOWrapper(archive.open(names[0]), encoding="utf-8-sig", newline=""))
+        header = next(rows)
+        freq, area = header.index("FREQ"), header.index("REF_AREA")
+        days = [i for i, h in enumerate(header) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", h) and h >= start]
+        index = pd.to_datetime([header[i] for i in days])
+        out = {}
+        for row in rows:
+            if row[freq] != "D":
+                continue
+            s = pd.Series([float(row[i]) if row[i] else np.nan for i in days], index=index).dropna().sort_index()
+            if not s.empty:
+                out[row[area]] = s
+    return out
+
+
 def fetch_bis_policy(start: str) -> dict[str, pd.Series]:
     """
     BIS central bank policy rates for every central bank it covers, daily,
     as {area: Series}. detail=dataonly drops the notes the BIS otherwise
     repeats on every row (7 MB instead of well over 70 MB since 2000).
+
+    The API went down on 23 Dec 2026 for at least a week and took every rate
+    refresh with it, so when it fails the BIS's own bulk download of the same
+    dataset is read instead. Both failing is still an error.
     """
-    r = _get("https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.",
-             {"startPeriod": start, "format": "csv", "detail": "dataonly"})
-    df = pd.read_csv(io.StringIO(r.text))
-    out = {
-        area: pd.Series(g["OBS_VALUE"].values, index=pd.to_datetime(g["TIME_PERIOD"])).dropna().sort_index()
-        for area, g in df.groupby("REF_AREA")
-    }
-    if len(out) < 30:
-        raise ValueError(f"BIS policy rates: only {len(out)} central banks returned")
-    return out
+    def from_api() -> dict[str, pd.Series]:
+        r = _get(BIS_POLICY_API, {"startPeriod": start, "format": "csv", "detail": "dataonly"})
+        df = pd.read_csv(io.StringIO(r.text))
+        return {
+            area: pd.Series(g["OBS_VALUE"].values, index=pd.to_datetime(g["TIME_PERIOD"])).dropna().sort_index()
+            for area, g in df.groupby("REF_AREA")
+        }
+
+    failures = []
+    for source, fetch in (("API", from_api), ("bulk file", lambda: parse_bis_bulk(_get(BIS_POLICY_BULK).content, start))):
+        try:
+            out = fetch()
+            if len(out) < 30:
+                raise ValueError(f"only {len(out)} central banks returned")
+        except Exception as exc:  # noqa: BLE001 — the other source is tried, and both failing is raised
+            failures.append(f"{source}: {type(exc).__name__}: {str(exc)[:80]}")
+            continue
+        if failures:
+            print(f"   BIS policy rates read from the {source} ({'; '.join(failures)})")
+        return out
+    raise ValueError("BIS policy rates: " + "; ".join(failures))
 
 
 WORLD_BANK_GDP_PPP = "https://api.worldbank.org/v2/country/{codes}/indicator/NY.GDP.MKTP.PP.CD"

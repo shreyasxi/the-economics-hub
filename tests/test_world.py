@@ -15,13 +15,18 @@ from __future__ import annotations
 
 import csv
 import ast
+import io
 import sys
 import tempfile
 import warnings
+import zipfile
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 
 import pandas as pd
+import pytest
+import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -29,7 +34,7 @@ import data.processors.world_snapshot as ws
 from config.macro_settings import CPI_RELATIVE_IMPORTANCE
 from config.world_settings import CENTRAL_BANKS, MANUAL_FIELDS
 from data.processors.world_manual_entry import HEADER, ManualDataError, load_rows, validate_row
-from generate_macro import _spread_labels_centred, cpi_contributions, monotone_curve, weekly_average, write_snapshot
+from generate_macro import _spread_labels_centred, cpi_contributions, monotone_curve, report_problems, weekly_average, write_snapshot
 
 
 def _monthly(values: dict) -> pd.Series:
@@ -614,6 +619,52 @@ def test_committed_manual_file_is_valid():
 
 def test_india_cells_are_not_manual():
     assert not any(country == "IN" for country, _ in MANUAL_FIELDS)
+
+
+# ── BIS policy rates: API, then bulk file ───────────────────────────────────
+
+def _bis_bulk(areas) -> bytes:
+    """A bulk file as the BIS ships it: monthly and daily columns side by side, a row per frequency."""
+    days = ["2026-11-30", "2026-12-01", "2026-12-02"]
+    lines = ["FREQ,Frequency,REF_AREA,Reference area,2026-11," + ",".join(days)]
+    for area in areas:
+        lines += [f"D,Daily,{area},x,,2.5,2.5,2.75", f"M,Monthly,{area},x,2.5,,,"]
+    lines += ["D,Daily,AT,Austria,,3,,", "D,Daily,IL,Israel,,1,NaN,"]
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("WS_CBPOL_csv_col.csv", "\n".join(lines))
+    return buffer.getvalue()
+
+
+def test_bis_bulk_file_reads_daily_rows_from_the_start_date():
+    out = ws.parse_bis_bulk(_bis_bulk(["JP"]), "2026-12-01")
+    assert set(out) == {"JP"}, "a bank with nothing since the start date is left out"
+    assert out["JP"].to_dict() == {pd.Timestamp("2026-12-01"): 2.5, pd.Timestamp("2026-12-02"): 2.75}
+
+
+def test_bis_outage_falls_back_to_the_bulk_file(monkeypatch):
+    """The API answered 503 from 23 Dec 2026 and stopped every rate refresh for a week."""
+    areas = [f"A{i}" for i in range(30)]
+
+    def get(url, params=None, attempts=3):
+        if url == ws.BIS_POLICY_API:
+            raise requests.HTTPError("503 Server Error")
+        return SimpleNamespace(content=_bis_bulk(areas))
+
+    monkeypatch.setattr(ws, "_get", get)
+    assert set(ws.fetch_bis_policy("2026-12-01")) == set(areas)
+
+    monkeypatch.setattr(ws, "_get", lambda *a, **k: (_ for _ in ()).throw(requests.HTTPError("503")))
+    with pytest.raises(ValueError, match="API: HTTPError.*bulk file: HTTPError"):
+        ws.fetch_bis_policy("2026-12-01")
+
+
+def test_failures_are_public_annotations_without_keys(monkeypatch, capsys):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    report_problems(["FRED release calendar: 500 for url: https://x.org/dates?release_id=10&api_key=secret&limit=6"])
+    printed = capsys.readouterr().out
+    assert "::error title=Source problem::FRED release calendar" in printed
+    assert "secret" not in printed and "limit=6" in printed
 
 
 # ── Meeting calendars ───────────────────────────────────────────────────────

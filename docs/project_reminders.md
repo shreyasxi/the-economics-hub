@@ -179,7 +179,8 @@ typed in by hand. Until the new year is added, the World run fails with
    add up to 100. The run itself also fails with `categories miss the headline rate` on a wrong figure.
 5. Commit, push, then Actions → *World Generator* → Run workflow.
 
-**If the World run is red:** Actions → World Generator → step *Generate World charts and snapshot*. The log ends with
+**If the World run is red:** Actions → World Generator → the run. The failed sources are listed under *Annotations*
+on its summary page. In the step *Generate World charts and snapshot*, the log ends with
 `FINISHED WITH PROBLEMS` and one line per source, e.g. `... is 130 days old (limit 110) — the source may have stopped
 updating` (the series was discontinued or renamed: find the replacement) or `OECD CPI: HTTPError` (usually temporary:
 re-run). Nothing is published until it's fixed, by design. The CAPE, equity risk premium and country risk spreadsheets are
