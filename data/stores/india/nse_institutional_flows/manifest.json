@@ -35,6 +35,14 @@
       "path": "raw/7a93be6a08385a292d7a80c5eeb99450311798eec8df9f8456c062a01ea761c4.json",
       "sha256": "7a93be6a08385a292d7a80c5eeb99450311798eec8df9f8456c062a01ea761c4",
       "bytes": 217
+    },
+    {
+      "date": "2026-12-31",
+      "url": "https://www.nseindia.in/api/fiidiiTradeReact",
+      "retrieved_at": "2026-12-31T20:38:27.239657+00:00",
+      "path": "raw/329213844eefbc7fa371f02a69c9af9ca6a05d56d93bf21a89c004f1a615b616.json",
+      "sha256": "329213844eefbc7fa371f02a69c9af9ca6a05d56d93bf21a89c004f1a615b616",
+      "bytes": 214
     }
   ],
   "row_sources": {
@@ -164,11 +172,12 @@
     "2026-12-24": "third_party_historical_archive",
     "2026-12-28": "archive_cross_checked_against_nse",
     "2026-12-29": "nse_official_daily_provisional",
-    "2026-12-30": "nse_official_daily_provisional"
+    "2026-12-30": "nse_official_daily_provisional",
+    "2026-12-31": "nse_official_daily_provisional"
   },
-  "refreshed_at": "2026-12-30T20:20:54.636615+00:00",
+  "refreshed_at": "2026-12-31T20:38:27.240188+00:00",
   "first_date": "2026-06-30",
-  "last_date": "2026-12-30",
+  "last_date": "2026-12-31",
   "observations": [
     {
       "date": "2026-06-30",
@@ -1312,8 +1321,17 @@
       "dii_buy_cr": 43576.54,
       "dii_sell_cr": 41097.16,
       "dii_net_cr": 2479.38
+    },
+    {
+      "date": "2026-12-31",
+      "fpi_buy_cr": 8812.41,
+      "fpi_sell_cr": 7319.79,
+      "fpi_net_cr": 1492.62,
+      "dii_buy_cr": 14878.33,
+      "dii_sell_cr": 13595.83,
+      "dii_net_cr": 1282.5
     }
   ],
-  "observations_path": "derived/9d236dfa9907a507b75436aa40ddf0a37a341eb7718c11b5cc07261b1f117bb0.csv",
-  "observations_sha256": "9d236dfa9907a507b75436aa40ddf0a37a341eb7718c11b5cc07261b1f117bb0"
+  "observations_path": "derived/f6bf321ceecce3910178a8addc4fedc735ea397d49c1c5c2ae1751130f37d219.csv",
+  "observations_sha256": "f6bf321ceecce3910178a8addc4fedc735ea397d49c1c5c2ae1751130f37d219"
 }
