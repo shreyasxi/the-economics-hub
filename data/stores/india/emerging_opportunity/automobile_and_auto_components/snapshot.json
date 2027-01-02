@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "sector": "Automobile and Auto Components",
-  "as_of": "2026-09-30",
-  "collected_at": "2026-12-26T15:11:33.165440+00:00",
+  "as_of": "2026-12-31",
+  "collected_at": "2027-01-02T15:43:12.354507+00:00",
   "window_start": "2026-06-15",
-  "ownership_as_of": "2026-09-30",
+  "ownership_as_of": "2026-12-31",
   "flows_as_of": "2026-12-15",
-  "flows_checked_through": "2026-12-15",
+  "flows_checked_through": "2026-12-31",
   "universe_scope": "Automobile and Auto Components members of NIFTY Total Market and NIFTY Microcap 250; verified subset of NSE listings. BSE-only and other non-members are excluded.",
   "universe_complete": false,
   "kind": "sector",
   "quarters": [
-    "2025-09-30",
     "2025-12-31",
     "2026-03-31",
     "2026-06-30",
-    "2026-09-30"
+    "2026-09-30",
+    "2026-12-31"
   ],
   "flows": [
     {
@@ -124,7 +124,7 @@
       "equity_flow_cr": 6223.0,
       "equity_flow_usd_m": 672.0,
       "end_equity_auc_cr": 552785.0,
-      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
+      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
       "opening_equity_auc_cr": 529709.0,
       "flow_pct_opening_auc": 1.1747959728832245
     },
@@ -150,21 +150,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "APOLLOTYRE",
-          "quarter": "2025-09-30",
-          "fpi_shares": 75045522,
-          "total_shares": 635100946,
-          "fpi_pct": 11.816314000577792,
-          "dii_shares": 177358873,
-          "dii_pct": 27.926091768095084,
-          "mf_shares": 112204296,
-          "mf_pct": 17.667159324306848,
-          "insurance_shares": 60588051,
-          "insurance_pct": 9.539908794278508,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1714267_14082026123028_WEB.xml",
-          "filed_at": "20-AUG-2026 15:50:44"
-        },
         {
           "symbol": "APOLLOTYRE",
           "quarter": "2025-12-31",
@@ -226,7 +211,7 @@
           "filed_at": "19-OCT-2026 16:00:17"
         }
       ],
-      "reference_price": 404.7
+      "reference_price": 429.85
     },
     {
       "symbol": "ARE&M",
@@ -238,21 +223,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "ARE&M",
-          "quarter": "2025-09-30",
-          "fpi_shares": 32895659,
-          "total_shares": 183025364,
-          "fpi_pct": 17.973278829266526,
-          "dii_shares": 29708121,
-          "dii_pct": 16.231696170810512,
-          "mf_shares": 12970150,
-          "mf_pct": 7.08653146019696,
-          "insurance_shares": 16256262,
-          "insurance_pct": 8.881972227630701,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554948_21102025053806_WEB.xml",
-          "filed_at": "21-OCT-2025 17:38:13"
-        },
         {
           "symbol": "ARE&M",
           "quarter": "2025-12-31",
@@ -314,7 +284,7 @@
           "filed_at": "15-OCT-2026 17:34:44"
         }
       ],
-      "reference_price": 754.55
+      "reference_price": 697.65
     },
     {
       "symbol": "ASAHIINDIA",
@@ -326,21 +296,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "ASAHIINDIA",
-          "quarter": "2025-09-30",
-          "fpi_shares": 12417040,
-          "total_shares": 254927192,
-          "fpi_pct": 4.870818174626111,
-          "dii_shares": 13177307,
-          "dii_pct": 5.1690472470273,
-          "mf_shares": 12463926,
-          "mf_pct": 4.889210092582042,
-          "insurance_shares": 37759,
-          "insurance_pct": 0.014811680034509618,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1546877_14102025094730_WEB.xml",
-          "filed_at": "14-OCT-2025 09:47:38"
-        },
         {
           "symbol": "ASAHIINDIA",
           "quarter": "2025-12-31",
@@ -402,7 +357,7 @@
           "filed_at": "16-OCT-2026 15:08:44"
         }
       ],
-      "reference_price": 958.85
+      "reference_price": 1150.0
     },
     {
       "symbol": "ATHERENERG",
@@ -414,21 +369,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "ATHERENERG",
-          "quarter": "2025-09-30",
-          "fpi_shares": 27042945,
-          "total_shares": 380324241,
-          "fpi_pct": 7.110497329566747,
-          "dii_shares": 89778575,
-          "dii_pct": 23.605798768950937,
-          "mf_shares": 47171119,
-          "mf_pct": 12.402869424250031,
-          "insurance_shares": 1332612,
-          "insurance_pct": 0.3503883939914311,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552333_17102025054913_WEB.xml",
-          "filed_at": "17-OCT-2025 17:49:20"
-        },
         {
           "symbol": "ATHERENERG",
           "quarter": "2025-12-31",
@@ -490,7 +430,7 @@
           "filed_at": "15-OCT-2026 16:57:50"
         }
       ],
-      "reference_price": 1425.0
+      "reference_price": 2097.7
     },
     {
       "symbol": "BAJAJ-AUTO",
@@ -502,21 +442,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "BAJAJ-AUTO",
-          "quarter": "2025-09-30",
-          "fpi_shares": 26958159,
-          "total_shares": 279257608,
-          "fpi_pct": 9.653509242978261,
-          "dii_shares": 35694035,
-          "dii_pct": 12.781759199197896,
-          "mf_shares": 19553792,
-          "mf_pct": 7.002062411134023,
-          "insurance_shares": 13812141,
-          "insurance_pct": 4.946021381089822,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1607317_21012026053142_WEB.xml",
-          "filed_at": "04-JUN-2026 15:50:22"
-        },
         {
           "symbol": "BAJAJ-AUTO",
           "quarter": "2025-12-31",
@@ -578,7 +503,7 @@
           "filed_at": "15-OCT-2026 15:38:22"
         }
       ],
-      "reference_price": 10874.0
+      "reference_price": 10840.0
     },
     {
       "symbol": "BALKRISIND",
@@ -590,21 +515,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "BALKRISIND",
-          "quarter": "2025-09-30",
-          "fpi_shares": 20691701,
-          "total_shares": 193317190,
-          "fpi_pct": 10.703497707575824,
-          "dii_shares": 47737397,
-          "dii_pct": 24.693819002852255,
-          "mf_shares": 35248867,
-          "mf_pct": 18.233695099747724,
-          "insurance_shares": 11900739,
-          "insurance_pct": 6.156068686907771,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548469_15102025121625_WEB.xml",
-          "filed_at": "15-OCT-2025 12:16:29"
-        },
         {
           "symbol": "BALKRISIND",
           "quarter": "2025-12-31",
@@ -666,7 +576,7 @@
           "filed_at": "16-OCT-2026 18:25:51"
         }
       ],
-      "reference_price": 2117.0
+      "reference_price": 2224.0
     },
     {
       "symbol": "BANCOINDIA",
@@ -679,21 +589,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "BANCOINDIA",
-          "quarter": "2025-09-30",
-          "fpi_shares": 6295376,
-          "total_shares": 143037300,
-          "fpi_pct": 4.401212830499457,
-          "dii_shares": 422731,
-          "dii_pct": 0.29553899577243137,
-          "mf_shares": 177487,
-          "mf_pct": 0.1240844171415428,
-          "insurance_shares": null,
-          "insurance_pct": null,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549258_15102025055938_WEB.xml",
-          "filed_at": "15-OCT-2025 17:59:46"
-        },
         {
           "symbol": "BANCOINDIA",
           "quarter": "2025-12-31",
@@ -755,7 +650,7 @@
           "filed_at": "10-OCT-2026 16:06:45"
         }
       ],
-      "reference_price": 606.3
+      "reference_price": 673.7
     },
     {
       "symbol": "BELRISE",
@@ -767,21 +662,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "BELRISE",
-          "quarter": "2025-09-30",
-          "fpi_shares": 68232269,
-          "total_shares": 889879192,
-          "fpi_pct": 7.667587871860252,
-          "dii_shares": 35546549,
-          "dii_pct": 3.994536485352497,
-          "mf_shares": 30311442,
-          "mf_pct": 3.4062423610417447,
-          "insurance_shares": 588015,
-          "insurance_pct": 0.06607807051634038,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553272_18102025011246_WEB.xml",
-          "filed_at": "18-OCT-2025 13:12:52"
-        },
         {
           "symbol": "BELRISE",
           "quarter": "2025-12-31",
@@ -843,7 +723,7 @@
           "filed_at": "21-OCT-2026 14:32:37"
         }
       ],
-      "reference_price": 240.36
+      "reference_price": 280.18
     },
     {
       "symbol": "BHARATFORG",
@@ -855,21 +735,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "BHARATFORG",
-          "quarter": "2025-09-30",
-          "fpi_shares": 65131735,
-          "total_shares": 478088632,
-          "fpi_pct": 13.623359904529167,
-          "dii_shares": 154208594,
-          "dii_pct": 32.255231285231645,
-          "mf_shares": 102813669,
-          "mf_pct": 21.505148233685674,
-          "insurance_shares": 42349912,
-          "insurance_pct": 8.858171720761602,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1547159_14102025123939_WEB.xml",
-          "filed_at": "14-OCT-2025 12:39:45"
-        },
         {
           "symbol": "BHARATFORG",
           "quarter": "2025-12-31",
@@ -931,7 +796,7 @@
           "filed_at": "16-OCT-2026 14:17:53"
         }
       ],
-      "reference_price": 1926.0
+      "reference_price": 1829.4
     },
     {
       "symbol": "BOSCHLTD",
@@ -943,21 +808,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "BOSCHLTD",
-          "quarter": "2025-09-30",
-          "fpi_shares": 2103917,
-          "total_shares": 29493640,
-          "fpi_pct": 7.133459959503133,
-          "dii_shares": 4448820,
-          "dii_pct": 15.083997770366764,
-          "mf_shares": 1997212,
-          "mf_pct": 6.771670095654521,
-          "insurance_shares": 2220862,
-          "insurance_pct": 7.529969173014928,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549430_15102025072048_WEB.xml",
-          "filed_at": "15-OCT-2025 19:20:53"
-        },
         {
           "symbol": "BOSCHLTD",
           "quarter": "2025-12-31",
@@ -1019,7 +869,7 @@
           "filed_at": "14-OCT-2026 15:45:20"
         }
       ],
-      "reference_price": 47100.0
+      "reference_price": 2855.0
     },
     {
       "symbol": "CEATLTD",
@@ -1031,21 +881,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "CEATLTD",
-          "quarter": "2025-09-30",
-          "fpi_shares": 6553470,
-          "total_shares": 40450092,
-          "fpi_pct": 16.201372298485747,
-          "dii_shares": 8514904,
-          "dii_pct": 21.050394644343456,
-          "mf_shares": 7177162,
-          "mf_pct": 17.743252598782718,
-          "insurance_shares": 1175772,
-          "insurance_pct": 2.906722684339012,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1633341_06032026062007_WEB.xml",
-          "filed_at": "13-MAR-2026 18:31:59"
-        },
         {
           "symbol": "CEATLTD",
           "quarter": "2025-12-31",
@@ -1107,7 +942,7 @@
           "filed_at": "14-OCT-2026 17:17:30"
         }
       ],
-      "reference_price": 3264.4
+      "reference_price": 3430.6
     },
     {
       "symbol": "CIEINDIA",
@@ -1119,21 +954,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "CIEINDIA",
-          "quarter": "2025-09-30",
-          "fpi_shares": 16072149,
-          "total_shares": 379362377,
-          "fpi_pct": 4.236621756511189,
-          "dii_shares": 81624133,
-          "dii_pct": 21.516138117196583,
-          "mf_shares": 78332891,
-          "mf_pct": 20.648566054297998,
-          "insurance_shares": 337355,
-          "insurance_pct": 0.08892684684965478,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1542159_07102025074423_WEB.xml",
-          "filed_at": "07-OCT-2025 19:46:12"
-        },
         {
           "symbol": "CIEINDIA",
           "quarter": "2025-12-31",
@@ -1195,7 +1015,7 @@
           "filed_at": "12-OCT-2026 17:19:15"
         }
       ],
-      "reference_price": 386.3
+      "reference_price": 377.15
     },
     {
       "symbol": "CRAFTSMAN",
@@ -1207,21 +1027,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "CRAFTSMAN",
-          "quarter": "2025-09-30",
-          "fpi_shares": 3683519,
-          "total_shares": 23855583,
-          "fpi_pct": 15.440909576596807,
-          "dii_shares": 5814354,
-          "dii_pct": 24.37313730710333,
-          "mf_shares": 4226418,
-          "mf_pct": 17.71668292491531,
-          "insurance_shares": 463151,
-          "insurance_pct": 1.941478437144043,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548304_15102025092517_WEB.xml",
-          "filed_at": "15-OCT-2025 09:25:20"
-        },
         {
           "symbol": "CRAFTSMAN",
           "quarter": "2025-12-31",
@@ -1283,7 +1088,35 @@
           "filed_at": "15-OCT-2026 09:05:17"
         }
       ],
-      "reference_price": 10417.0
+      "reference_price": 14001.0
+    },
+    {
+      "symbol": "DHOOTTRANS",
+      "name": "Dhoot Transmission Ltd.",
+      "sector": "Automobile and Auto Components",
+      "industry": "Automobile and Auto Components",
+      "classification_url": "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
+      "baskets": [
+        "niftytotalmarket"
+      ],
+      "holdings": [
+        {
+          "symbol": "DHOOTTRANS",
+          "quarter": "2026-09-30",
+          "fpi_shares": 4437075,
+          "total_shares": 204548057,
+          "fpi_pct": 2.169209067578677,
+          "dii_shares": 26461416,
+          "dii_pct": 12.936527673787682,
+          "mf_shares": 23679177,
+          "mf_pct": 11.576339246282844,
+          "insurance_shares": 2345380,
+          "insurance_pct": 1.146615633704113,
+          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740804_17102026041328_WEB.xml",
+          "filed_at": "17-OCT-2026 16:13:34"
+        }
+      ],
+      "reference_price": 1859.5
     },
     {
       "symbol": "EICHERMOT",
@@ -1295,21 +1128,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "EICHERMOT",
-          "quarter": "2025-09-30",
-          "fpi_shares": 74006193,
-          "total_shares": 274277990,
-          "fpi_pct": 26.98218438891141,
-          "dii_shares": 40361225,
-          "dii_pct": 14.715444356289764,
-          "mf_shares": 29811899,
-          "mf_pct": 10.869227603716944,
-          "insurance_shares": 6912630,
-          "insurance_pct": 2.520300662842104,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551806_17102025034303_WEB.xml",
-          "filed_at": "17-OCT-2025 15:43:09"
-        },
         {
           "symbol": "EICHERMOT",
           "quarter": "2025-12-31",
@@ -1371,7 +1189,7 @@
           "filed_at": "16-OCT-2026 12:08:54"
         }
       ],
-      "reference_price": 7150.0
+      "reference_price": 8485.5
     },
     {
       "symbol": "ENDURANCE",
@@ -1383,21 +1201,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "ENDURANCE",
-          "quarter": "2025-09-30",
-          "fpi_shares": 19474375,
-          "total_shares": 140662848,
-          "fpi_pct": 13.844718258512724,
-          "dii_shares": 12741818,
-          "dii_pct": 9.058410362912602,
-          "mf_shares": 7526269,
-          "mf_pct": 5.3505734506385085,
-          "insurance_shares": 4519646,
-          "insurance_pct": 3.2131057093341377,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549935_16102025012920_WEB.xml",
-          "filed_at": "16-OCT-2025 13:29:24"
-        },
         {
           "symbol": "ENDURANCE",
           "quarter": "2025-12-31",
@@ -1459,7 +1262,7 @@
           "filed_at": "15-OCT-2026 16:36:09"
         }
       ],
-      "reference_price": 2656.5
+      "reference_price": 3148.6
     },
     {
       "symbol": "EXIDEIND",
@@ -1471,21 +1274,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "EXIDEIND",
-          "quarter": "2025-09-30",
-          "fpi_shares": 92486033,
-          "total_shares": 850000000,
-          "fpi_pct": 10.880709764705882,
-          "dii_shares": 156915850,
-          "dii_pct": 18.460688235294118,
-          "mf_shares": 83003581,
-          "mf_pct": 9.765127176470589,
-          "insurance_shares": 70811683,
-          "insurance_pct": 8.330786235294118,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1547431_14102025031847_WEB.xml",
-          "filed_at": "14-OCT-2025 15:18:52"
-        },
         {
           "symbol": "EXIDEIND",
           "quarter": "2025-12-31",
@@ -1547,7 +1335,7 @@
           "filed_at": "13-OCT-2026 16:17:34"
         }
       ],
-      "reference_price": 412.6
+      "reference_price": 408.55
     },
     {
       "symbol": "FIEMIND",
@@ -1560,21 +1348,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "FIEMIND",
-          "quarter": "2025-09-30",
-          "fpi_shares": 1893360,
-          "total_shares": 26319660,
-          "fpi_pct": 7.19370994914068,
-          "dii_shares": 2645597,
-          "dii_pct": 10.051790182699929,
-          "mf_shares": 2133845,
-          "mf_pct": 8.107418560878067,
-          "insurance_shares": 95702,
-          "insurance_pct": 0.36361411963528406,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551058_17102025093200_WEB.xml",
-          "filed_at": "17-OCT-2025 09:32:07"
-        },
         {
           "symbol": "FIEMIND",
           "quarter": "2025-12-31",
@@ -1636,7 +1409,7 @@
           "filed_at": "09-OCT-2026 16:52:48"
         }
       ],
-      "reference_price": 1877.6
+      "reference_price": 2149.7
     },
     {
       "symbol": "FORCEMOT",
@@ -1648,21 +1421,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "FORCEMOT",
-          "quarter": "2025-09-30",
-          "fpi_shares": 1353295,
-          "total_shares": 13176262,
-          "fpi_pct": 10.27070499964254,
-          "dii_shares": 195090,
-          "dii_pct": 1.480617188698889,
-          "mf_shares": 94648,
-          "mf_pct": 0.7183220855808726,
-          "insurance_shares": 2466,
-          "insurance_pct": 0.01871547484407945,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552770_17102025072526_WEB.xml",
-          "filed_at": "17-OCT-2025 19:25:31"
-        },
         {
           "symbol": "FORCEMOT",
           "quarter": "2025-12-31",
@@ -1724,7 +1482,7 @@
           "filed_at": "15-OCT-2026 17:07:48"
         }
       ],
-      "reference_price": 17054.0
+      "reference_price": 27200.0
     },
     {
       "symbol": "GABRIEL",
@@ -1736,21 +1494,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "GABRIEL",
-          "quarter": "2025-09-30",
-          "fpi_shares": 9326154,
-          "total_shares": 143643940,
-          "fpi_pct": 6.492549563873005,
-          "dii_shares": 22607596,
-          "dii_pct": 15.738635406408374,
-          "mf_shares": 21615026,
-          "mf_pct": 15.04764210728277,
-          "insurance_shares": 528294,
-          "insurance_pct": 0.3677802210103677,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1550405_16102025044519_WEB.xml",
-          "filed_at": "16-OCT-2025 16:45:23"
-        },
         {
           "symbol": "GABRIEL",
           "quarter": "2025-12-31",
@@ -1812,7 +1555,7 @@
           "filed_at": "20-OCT-2026 16:12:54"
         }
       ],
-      "reference_price": 1341.8
+      "reference_price": 1545.4
     },
     {
       "symbol": "HEROMOTOCO",
@@ -1824,21 +1567,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "HEROMOTOCO",
-          "quarter": "2025-09-30",
-          "fpi_shares": 57517745,
-          "total_shares": 200067860,
-          "fpi_pct": 28.74911792428829,
-          "dii_shares": 52806579,
-          "dii_pct": 26.39433390250688,
-          "mf_shares": 28707191,
-          "mf_pct": 14.348726976936724,
-          "insurance_shares": 3193134,
-          "insurance_pct": 1.596025468558518,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548174_14102025075517_WEB.xml",
-          "filed_at": "14-OCT-2025 19:55:23"
-        },
         {
           "symbol": "HEROMOTOCO",
           "quarter": "2025-12-31",
@@ -1900,7 +1628,7 @@
           "filed_at": "19-OCT-2026 16:34:46"
         }
       ],
-      "reference_price": 5241.0
+      "reference_price": 5330.0
     },
     {
       "symbol": "HYUNDAI",
@@ -1912,21 +1640,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "HYUNDAI",
-          "quarter": "2025-09-30",
-          "fpi_shares": 59664032,
-          "total_shares": 812541100,
-          "fpi_pct": 7.342894039452281,
-          "dii_shares": 62886634,
-          "dii_pct": 7.739501915656944,
-          "mf_shares": 48775976,
-          "mf_pct": 6.002893392100412,
-          "insurance_shares": 12672509,
-          "insurance_pct": 1.559614522883827,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553843_18102025065124_WEB.xml",
-          "filed_at": "18-OCT-2025 18:51:28"
-        },
         {
           "symbol": "HYUNDAI",
           "quarter": "2025-12-31",
@@ -1988,7 +1701,7 @@
           "filed_at": "16-OCT-2026 16:16:00"
         }
       ],
-      "reference_price": 2031.0
+      "reference_price": 1818.0
     },
     {
       "symbol": "JAMNAAUTO",
@@ -2001,21 +1714,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "JAMNAAUTO",
-          "quarter": "2025-09-30",
-          "fpi_shares": 9432736,
-          "total_shares": 398979885,
-          "fpi_pct": 2.3642134239424126,
-          "dii_shares": 28065074,
-          "dii_pct": 7.03420775210259,
-          "mf_shares": 27717480,
-          "mf_pct": 6.947087069314284,
-          "insurance_shares": null,
-          "insurance_pct": null,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1628289_20022026032213_WEB.xml",
-          "filed_at": "20-FEB-2026 15:55:33"
-        },
         {
           "symbol": "JAMNAAUTO",
           "quarter": "2025-12-31",
@@ -2077,7 +1775,7 @@
           "filed_at": "14-OCT-2026 14:19:38"
         }
       ],
-      "reference_price": 136.35
+      "reference_price": 116.96
     },
     {
       "symbol": "JBMA",
@@ -2089,21 +1787,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "JBMA",
-          "quarter": "2025-09-30",
-          "fpi_shares": 4502749,
-          "total_shares": 236494264,
-          "fpi_pct": 1.903956960241539,
-          "dii_shares": 210238,
-          "dii_pct": 0.08889771635222408,
-          "mf_shares": 197434,
-          "mf_pct": 0.08348363155226463,
-          "insurance_shares": 10767,
-          "insurance_pct": 0.004552753127238638,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549673_16102025110327_WEB.xml",
-          "filed_at": "16-OCT-2025 11:03:31"
-        },
         {
           "symbol": "JBMA",
           "quarter": "2025-12-31",
@@ -2165,7 +1848,7 @@
           "filed_at": "08-OCT-2026 19:04:31"
         }
       ],
-      "reference_price": 556.5
+      "reference_price": 432.4
     },
     {
       "symbol": "JKTYRE",
@@ -2177,21 +1860,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "JKTYRE",
-          "quarter": "2025-09-30",
-          "fpi_shares": 30820592,
-          "total_shares": 274020027,
-          "fpi_pct": 11.24756914209048,
-          "dii_shares": 19713851,
-          "dii_pct": 7.194310290320495,
-          "mf_shares": 17554724,
-          "mf_pct": 6.406365327451048,
-          "insurance_shares": 2018306,
-          "insurance_pct": 0.7365541935371023,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551339_17102025125204_WEB.xml",
-          "filed_at": "17-OCT-2025 12:52:11"
-        },
         {
           "symbol": "JKTYRE",
           "quarter": "2025-12-31",
@@ -2253,7 +1921,7 @@
           "filed_at": "19-OCT-2026 17:26:56"
         }
       ],
-      "reference_price": 347.0
+      "reference_price": 334.7
     },
     {
       "symbol": "LUMAXIND",
@@ -2266,21 +1934,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "LUMAXIND",
-          "quarter": "2025-09-30",
-          "fpi_shares": 106165,
-          "total_shares": 9347732,
-          "fpi_pct": 1.1357300359060358,
-          "dii_shares": 559349,
-          "dii_pct": 5.983793715951634,
-          "mf_shares": 531524,
-          "mf_pct": 5.686127929213204,
-          "insurance_shares": null,
-          "insurance_pct": null,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549551_15102025095053_WEB.xml",
-          "filed_at": "15-OCT-2025 21:50:57"
-        },
         {
           "symbol": "LUMAXIND",
           "quarter": "2025-12-31",
@@ -2342,7 +1995,7 @@
           "filed_at": "13-OCT-2026 19:20:38"
         }
       ],
-      "reference_price": 5568.5
+      "reference_price": 6080.5
     },
     {
       "symbol": "LUMAXTECH",
@@ -2355,21 +2008,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "LUMAXTECH",
-          "quarter": "2025-09-30",
-          "fpi_shares": 5000292,
-          "total_shares": 68157705,
-          "fpi_pct": 7.336356175725107,
-          "dii_shares": 11306934,
-          "dii_pct": 16.58937019666375,
-          "mf_shares": 9449426,
-          "mf_pct": 13.86406129725172,
-          "insurance_shares": 26000,
-          "insurance_pct": 0.03814682433922915,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549566_15102025095951_WEB.xml",
-          "filed_at": "15-OCT-2025 21:59:55"
-        },
         {
           "symbol": "LUMAXTECH",
           "quarter": "2025-12-31",
@@ -2431,7 +2069,7 @@
           "filed_at": "15-OCT-2026 16:04:51"
         }
       ],
-      "reference_price": 2076.7
+      "reference_price": 2879.9
     },
     {
       "symbol": "M&M",
@@ -2443,21 +2081,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "M&M",
-          "quarter": "2025-09-30",
-          "fpi_shares": 465406461,
-          "total_shares": 1223580475,
-          "fpi_pct": 38.036440635422856,
-          "dii_shares": 366631589,
-          "dii_pct": 29.96383127149851,
-          "mf_shares": 200051912,
-          "mf_pct": 16.34971430873805,
-          "insurance_shares": 129370686,
-          "insurance_pct": 10.573124419952844,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554546_20102025085104_WEB.xml",
-          "filed_at": "20-OCT-2025 20:51:13"
-        },
         {
           "symbol": "M&M",
           "quarter": "2025-12-31",
@@ -2519,7 +2142,7 @@
           "filed_at": "16-OCT-2026 19:35:21"
         }
       ],
-      "reference_price": 2950.0
+      "reference_price": 3480.3
     },
     {
       "symbol": "MARUTI",
@@ -2531,21 +2154,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "MARUTI",
-          "quarter": "2025-09-30",
-          "fpi_shares": 49607553,
-          "total_shares": 314402574,
-          "fpi_pct": 15.7783546008755,
-          "dii_shares": 71163771,
-          "dii_pct": 22.63460190373632,
-          "mf_shares": 45906882,
-          "mf_pct": 14.601306031292225,
-          "insurance_shares": 20701804,
-          "insurance_pct": 6.58448934963236,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553079_18102025111337_WEB.xml",
-          "filed_at": "18-OCT-2025 11:13:41"
-        },
         {
           "symbol": "MARUTI",
           "quarter": "2025-12-31",
@@ -2607,7 +2215,7 @@
           "filed_at": "21-OCT-2026 10:01:23"
         }
       ],
-      "reference_price": 11967.0
+      "reference_price": 12878.0
     },
     {
       "symbol": "MINDACORP",
@@ -2619,21 +2227,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "MINDACORP",
-          "quarter": "2025-09-30",
-          "fpi_shares": 20832471,
-          "total_shares": 239079428,
-          "fpi_pct": 8.713619224486349,
-          "dii_shares": 44268410,
-          "dii_pct": 18.516193706135184,
-          "mf_shares": 34847081,
-          "mf_pct": 14.575524666220968,
-          "insurance_shares": 9237594,
-          "insurance_pct": 3.8638180111423055,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1545664_13102025120435_WEB.xml",
-          "filed_at": "13-OCT-2025 12:04:42"
-        },
         {
           "symbol": "MINDACORP",
           "quarter": "2025-12-31",
@@ -2695,7 +2288,7 @@
           "filed_at": "21-OCT-2026 09:42:14"
         }
       ],
-      "reference_price": 692.85
+      "reference_price": 816.2
     },
     {
       "symbol": "MOTHERSON",
@@ -2707,21 +2300,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "MOTHERSON",
-          "quarter": "2025-09-30",
-          "fpi_shares": 1265492934,
-          "total_shares": 10554442601,
-          "fpi_pct": 11.99014464184114,
-          "dii_shares": 2218962656,
-          "dii_pct": 21.023968198848895,
-          "mf_shares": 1734676370,
-          "mf_pct": 16.43550906075935,
-          "insurance_shares": 337423505,
-          "insurance_pct": 3.196980814202639,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552060_17102025044631_WEB.xml",
-          "filed_at": "17-OCT-2025 16:46:38"
-        },
         {
           "symbol": "MOTHERSON",
           "quarter": "2025-12-31",
@@ -2783,7 +2361,7 @@
           "filed_at": "08-OCT-2026 11:23:33"
         }
       ],
-      "reference_price": 163.26
+      "reference_price": 164.46
     },
     {
       "symbol": "MRF",
@@ -2795,21 +2373,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "MRF",
-          "quarter": "2025-09-30",
-          "fpi_shares": 774826,
-          "total_shares": 4241143,
-          "fpi_pct": 18.269273165276434,
-          "dii_shares": 524929,
-          "dii_pct": 12.37706439042494,
-          "mf_shares": 350948,
-          "mf_pct": 8.274844776514255,
-          "insurance_shares": 154763,
-          "insurance_pct": 3.6490870503541144,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742448_21102026110001_WEB.xml",
-          "filed_at": "09-DEC-2026 16:15:49"
-        },
         {
           "symbol": "MRF",
           "quarter": "2025-12-31",
@@ -2871,7 +2434,7 @@
           "filed_at": "11-DEC-2026 16:20:23"
         }
       ],
-      "reference_price": 125280.0
+      "reference_price": 135025.0
     },
     {
       "symbol": "MSUMI",
@@ -2883,21 +2446,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "MSUMI",
-          "quarter": "2025-09-30",
-          "fpi_shares": 681081980,
-          "total_shares": 6631661898,
-          "fpi_pct": 10.270155361892064,
-          "dii_shares": 1099688324,
-          "dii_pct": 16.582394291416573,
-          "mf_shares": 973883096,
-          "mf_pct": 14.685355058491554,
-          "insurance_shares": 104632755,
-          "insurance_pct": 1.577775776409161,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1550060_16102025025349_WEB.xml",
-          "filed_at": "16-OCT-2025 14:53:55"
-        },
         {
           "symbol": "MSUMI",
           "quarter": "2025-12-31",
@@ -2959,7 +2507,7 @@
           "filed_at": "16-OCT-2026 12:22:36"
         }
       ],
-      "reference_price": 34.07
+      "reference_price": 38.03
     },
     {
       "symbol": "OLAELEC",
@@ -2971,21 +2519,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "OLAELEC",
-          "quarter": "2025-09-30",
-          "fpi_shares": 143115657,
-          "total_shares": 4410829885,
-          "fpi_pct": 3.2446424081485516,
-          "dii_shares": 299216023,
-          "dii_pct": 6.783667264465358,
-          "mf_shares": 243223691,
-          "mf_pct": 5.514238756455692,
-          "insurance_shares": 12637821,
-          "insurance_pct": 0.28651798707943144,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1555122_21102025105426_WEB.xml",
-          "filed_at": "21-OCT-2025 22:54:41"
-        },
         {
           "symbol": "OLAELEC",
           "quarter": "2025-12-31",
@@ -3047,7 +2580,7 @@
           "filed_at": "21-OCT-2026 15:33:00"
         }
       ],
-      "reference_price": 36.92
+      "reference_price": 27.14
     },
     {
       "symbol": "OLECTRA",
@@ -3059,21 +2592,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "OLECTRA",
-          "quarter": "2025-09-30",
-          "fpi_shares": 5782761,
-          "total_shares": 82080737,
-          "fpi_pct": 7.045210863542807,
-          "dii_shares": 561723,
-          "dii_pct": 0.684354235269598,
-          "mf_shares": 214642,
-          "mf_pct": 0.2615010632762715,
-          "insurance_shares": 60643,
-          "insurance_pct": 0.0738821338799626,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553137_18102025115428_WEB.xml",
-          "filed_at": "18-OCT-2025 11:54:31"
-        },
         {
           "symbol": "OLECTRA",
           "quarter": "2025-12-31",
@@ -3135,7 +2653,7 @@
           "filed_at": "15-OCT-2026 17:08:56"
         }
       ],
-      "reference_price": 1134.2
+      "reference_price": 955.1
     },
     {
       "symbol": "PRICOLLTD",
@@ -3148,21 +2666,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "PRICOLLTD",
-          "quarter": "2025-09-30",
-          "fpi_shares": 20139614,
-          "total_shares": 121881498,
-          "fpi_pct": 16.523930482049046,
-          "dii_shares": 17740295,
-          "dii_pct": 14.5553634399866,
-          "mf_shares": 14081373,
-          "mf_pct": 11.55333108885813,
-          "insurance_shares": 1284919,
-          "insurance_pct": 1.0542363041845777,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548721_15102025025515_WEB.xml",
-          "filed_at": "15-OCT-2025 14:55:25"
-        },
         {
           "symbol": "PRICOLLTD",
           "quarter": "2025-12-31",
@@ -3224,7 +2727,7 @@
           "filed_at": "09-OCT-2026 12:01:07"
         }
       ],
-      "reference_price": 747.6
+      "reference_price": 570.0
     },
     {
       "symbol": "RKFORGE",
@@ -3236,21 +2739,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "RKFORGE",
-          "quarter": "2025-09-30",
-          "fpi_shares": 41107040,
-          "total_shares": 181030604,
-          "fpi_pct": 22.70723241911075,
-          "dii_shares": 6333745,
-          "dii_pct": 3.4987150570408527,
-          "mf_shares": 1973344,
-          "mf_pct": 1.0900609932230023,
-          "insurance_shares": 2974176,
-          "insurance_pct": 1.642913371708134,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553073_18102025111045_WEB.xml",
-          "filed_at": "18-OCT-2025 11:10:49"
-        },
         {
           "symbol": "RKFORGE",
           "quarter": "2025-12-31",
@@ -3312,7 +2800,7 @@
           "filed_at": "15-OCT-2026 10:41:22"
         }
       ],
-      "reference_price": 702.3
+      "reference_price": 915.15
     },
     {
       "symbol": "SANSERA",
@@ -3324,21 +2812,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "SANSERA",
-          "quarter": "2025-09-30",
-          "fpi_shares": 12156260,
-          "total_shares": 62095749,
-          "fpi_pct": 19.576638007861053,
-          "dii_shares": 22971050,
-          "dii_pct": 36.992950998948416,
-          "mf_shares": 16903864,
-          "mf_pct": 27.222256389885885,
-          "insurance_shares": 3281747,
-          "insurance_pct": 5.284978525663649,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549790_16102025121925_WEB.xml",
-          "filed_at": "16-OCT-2025 12:19:29"
-        },
         {
           "symbol": "SANSERA",
           "quarter": "2025-12-31",
@@ -3400,7 +2873,7 @@
           "filed_at": "15-OCT-2026 16:57:58"
         }
       ],
-      "reference_price": 4537.5
+      "reference_price": 5486.9
     },
     {
       "symbol": "SCHAEFFLER",
@@ -3412,21 +2885,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "SCHAEFFLER",
-          "quarter": "2025-09-30",
-          "fpi_shares": 6974114,
-          "total_shares": 156303670,
-          "fpi_pct": 4.461900350772314,
-          "dii_shares": 25263325,
-          "dii_pct": 16.162976211627022,
-          "mf_shares": 23224185,
-          "mf_pct": 14.858374726581916,
-          "insurance_shares": 1677398,
-          "insurance_pct": 1.0731661003225323,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1550456_16102025050130_WEB.xml",
-          "filed_at": "16-OCT-2025 17:01:35"
-        },
         {
           "symbol": "SCHAEFFLER",
           "quarter": "2025-12-31",
@@ -3488,7 +2946,7 @@
           "filed_at": "21-OCT-2026 17:01:54"
         }
       ],
-      "reference_price": 3897.1
+      "reference_price": 3656.8
     },
     {
       "symbol": "SEDEMAC",
@@ -3547,7 +3005,7 @@
           "filed_at": "15-OCT-2026 17:53:14"
         }
       ],
-      "reference_price": 3494.5
+      "reference_price": 3754.7
     },
     {
       "symbol": "SHRIPISTON",
@@ -3559,21 +3017,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "SHRIPISTON",
-          "quarter": "2025-09-30",
-          "fpi_shares": 2641188,
-          "total_shares": 44049824,
-          "fpi_pct": 5.995910449040614,
-          "dii_shares": 5831217,
-          "dii_pct": 13.237775932998053,
-          "mf_shares": 1881224,
-          "mf_pct": 4.270673135947149,
-          "insurance_shares": 2203411,
-          "insurance_pct": 5.002088090068192,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554591_21102025125048_WEB.xml",
-          "filed_at": "21-OCT-2025 00:50:55"
-        },
         {
           "symbol": "SHRIPISTON",
           "quarter": "2025-12-31",
@@ -3635,7 +3078,7 @@
           "filed_at": "21-OCT-2026 17:37:51"
         }
       ],
-      "reference_price": 4653.7
+      "reference_price": 4750.5
     },
     {
       "symbol": "SJS",
@@ -3648,21 +3091,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "SJS",
-          "quarter": "2025-09-30",
-          "fpi_shares": 5040300,
-          "total_shares": 31387404,
-          "fpi_pct": 16.05835257990753,
-          "dii_shares": 9455911,
-          "dii_pct": 30.126451362463744,
-          "mf_shares": 7546724,
-          "mf_pct": 24.043797951560443,
-          "insurance_shares": 541701,
-          "insurance_pct": 1.725854740965516,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551422_17102025011919_WEB.xml",
-          "filed_at": "17-OCT-2025 13:19:22"
-        },
         {
           "symbol": "SJS",
           "quarter": "2025-12-31",
@@ -3724,7 +3152,7 @@
           "filed_at": "15-OCT-2026 11:42:33"
         }
       ],
-      "reference_price": 2258.0
+      "reference_price": 2229.3
     },
     {
       "symbol": "SONACOMS",
@@ -3736,21 +3164,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "SONACOMS",
-          "quarter": "2025-09-30",
-          "fpi_shares": 145876661,
-          "total_shares": 621720975,
-          "fpi_pct": 23.46336489612563,
-          "dii_shares": 249509191,
-          "dii_pct": 40.13202079920176,
-          "mf_shares": 205290513,
-          "mf_pct": 33.019718049563956,
-          "insurance_shares": 39911827,
-          "insurance_pct": 6.4195722204804175,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548447_15102025120259_WEB.xml",
-          "filed_at": "15-OCT-2025 12:03:04"
-        },
         {
           "symbol": "SONACOMS",
           "quarter": "2025-12-31",
@@ -3812,7 +3225,7 @@
           "filed_at": "21-OCT-2026 21:21:31"
         }
       ],
-      "reference_price": 830.0
+      "reference_price": 1034.0
     },
     {
       "symbol": "SUNDRMFAST",
@@ -3825,21 +3238,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "SUNDRMFAST",
-          "quarter": "2025-09-30",
-          "fpi_shares": 22177633,
-          "total_shares": 210128370,
-          "fpi_pct": 10.55432591039468,
-          "dii_shares": 48937070,
-          "dii_pct": 23.28913035398314,
-          "mf_shares": 44322987,
-          "mf_pct": 21.093290258711853,
-          "insurance_shares": 3701920,
-          "insurance_pct": 1.7617421198289407,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1546981_14102025111255_WEB.xml",
-          "filed_at": "14-OCT-2025 11:13:05"
-        },
         {
           "symbol": "SUNDRMFAST",
           "quarter": "2025-12-31",
@@ -3901,7 +3299,7 @@
           "filed_at": "14-OCT-2026 15:39:25"
         }
       ],
-      "reference_price": 1139.3
+      "reference_price": 992.6
     },
     {
       "symbol": "TENNIND",
@@ -3974,7 +3372,7 @@
           "filed_at": "19-OCT-2026 18:24:49"
         }
       ],
-      "reference_price": 508.25
+      "reference_price": 522.6
     },
     {
       "symbol": "TIINDIA",
@@ -3986,21 +3384,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "TIINDIA",
-          "quarter": "2025-09-30",
-          "fpi_shares": 48989807,
-          "total_shares": 193497890,
-          "fpi_pct": 25.318005793241465,
-          "dii_shares": 34275656,
-          "dii_pct": 17.713710469917785,
-          "mf_shares": 21970307,
-          "mf_pct": 11.354287635901352,
-          "insurance_shares": 9755498,
-          "insurance_pct": 5.0416560097890475,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554673_21102025121550_WEB.xml",
-          "filed_at": "21-OCT-2025 12:15:57"
-        },
         {
           "symbol": "TIINDIA",
           "quarter": "2025-12-31",
@@ -4047,7 +3430,7 @@
           "filed_at": "20-OCT-2026 15:17:53"
         }
       ],
-      "reference_price": 2375.0
+      "reference_price": 1961.3
     },
     {
       "symbol": "TMPV",
@@ -4120,7 +3503,7 @@
           "filed_at": "21-OCT-2026 11:20:38"
         }
       ],
-      "reference_price": 283.5
+      "reference_price": 246.4
     },
     {
       "symbol": "TVSMOTOR",
@@ -4132,21 +3515,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "TVSMOTOR",
-          "quarter": "2025-09-30",
-          "fpi_shares": 108750770,
-          "total_shares": 475087114,
-          "fpi_pct": 22.890700841025126,
-          "dii_shares": 87159634,
-          "dii_pct": 18.346032007931917,
-          "mf_shares": 68660580,
-          "mf_pct": 14.45220844276572,
-          "insurance_shares": 10443821,
-          "insurance_pct": 2.1982959950372387,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554822_21102025033208_WEB.xml",
-          "filed_at": "21-OCT-2025 15:32:14"
-        },
         {
           "symbol": "TVSMOTOR",
           "quarter": "2025-12-31",
@@ -4208,7 +3576,7 @@
           "filed_at": "16-OCT-2026 16:10:58"
         }
       ],
-      "reference_price": 4106.0
+      "reference_price": 4328.1
     },
     {
       "symbol": "UNOMINDA",
@@ -4220,21 +3588,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "UNOMINDA",
-          "quarter": "2025-09-30",
-          "fpi_shares": 57516991,
-          "total_shares": 576708983,
-          "fpi_pct": 9.9733128311615,
-          "dii_shares": 91121811,
-          "dii_pct": 15.800310674196659,
-          "mf_shares": 73924947,
-          "mf_pct": 12.818414343998523,
-          "insurance_shares": 13004639,
-          "insurance_pct": 2.2549742388874843,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552086_17102025045337_WEB.xml",
-          "filed_at": "17-OCT-2025 16:53:43"
-        },
         {
           "symbol": "UNOMINDA",
           "quarter": "2025-12-31",
@@ -4296,7 +3649,7 @@
           "filed_at": "10-DEC-2026 19:34:22"
         }
       ],
-      "reference_price": 1170.0
+      "reference_price": 1420.0
     },
     {
       "symbol": "ZFCVINDIA",
@@ -4308,21 +3661,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "ZFCVINDIA",
-          "quarter": "2025-09-30",
-          "fpi_shares": 1098838,
-          "total_shares": 18967584,
-          "fpi_pct": 5.79324177501995,
-          "dii_shares": 4979808,
-          "dii_pct": 26.25430840322099,
-          "mf_shares": 4681515,
-          "mf_pct": 24.681662145268476,
-          "insurance_shares": 237004,
-          "insurance_pct": 1.2495212885310012,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551921_17102025041204_WEB.xml",
-          "filed_at": "17-OCT-2025 16:12:10"
-        },
         {
           "symbol": "ZFCVINDIA",
           "quarter": "2025-12-31",
@@ -4384,15 +3722,15 @@
           "filed_at": "20-OCT-2026 16:24:11"
         }
       ],
-      "reference_price": 2341.0
+      "reference_price": 1961.6
     }
   ],
-  "price_date": "2026-09-30",
+  "price_date": "2026-12-31",
   "failures": [
     {
-      "stage": "holding",
-      "identity": "TMPV:2025-09-30",
-      "error": "Filing symbol mismatch"
+      "stage": "sector_flows",
+      "identity": "2026-12-31",
+      "error": "NSDL report date mismatch"
     },
     {
       "stage": "holding",
@@ -4401,11 +3739,6 @@
     }
   ],
   "sources": [
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1714267_14082026123028_WEB.xml",
-      "file": "sources/APOLLOTYRE-2025-09-30.xml.gz",
-      "sha256": "4bee5ac669aeafc7832d571309ad61c7d68dd206a6880749c869748310aa658b"
-    },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1712714_12082026054050_WEB.xml",
       "file": "sources/APOLLOTYRE-2025-12-31.xml.gz",
@@ -4425,11 +3758,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741514_19102026040010_WEB.xml",
       "file": "sources/APOLLOTYRE-2026-09-30.xml.gz",
       "sha256": "a2824012c75068ab76aeef93adc0110638fcf31421ac0b2461687162916bc10d"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554948_21102025053806_WEB.xml",
-      "file": "sources/ARE&M-2025-09-30.xml.gz",
-      "sha256": "e417e28408c914908e9bf49365aefbacbbb2c3122827fa08f49a2d3484dc8a4d"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1602253_16012026033852_WEB.xml",
@@ -4452,11 +3780,6 @@
       "sha256": "d1cf7d4db4aa08ccbc6604e030d2ee0d19dea0fef2bad5aa64888335de2730de"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1546877_14102025094730_WEB.xml",
-      "file": "sources/ASAHIINDIA-2025-09-30.xml.gz",
-      "sha256": "d9b6d1b8eb8ce443519de54a960251a2d86d01fd658d296e8587a3db9c328e02"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1605458_20012026031316_WEB.xml",
       "file": "sources/ASAHIINDIA-2025-12-31.xml.gz",
       "sha256": "b4aeae4902bd354b7a8c4392ef96c453d0886597fcfb46d98a710165e3e8f2a8"
@@ -4475,11 +3798,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739818_16102026030835_WEB.xml",
       "file": "sources/ASAHIINDIA-2026-09-30.xml.gz",
       "sha256": "76cc3ddf0723447f47e7e1607512a62fd0f3bf6cd8d44c740f28d6365e4c68ca"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552333_17102025054913_WEB.xml",
-      "file": "sources/ATHERENERG-2025-09-30.xml.gz",
-      "sha256": "4d85cb76cf2b49072f18043810716d5b41361e6c56e508bfcf2c415363e96ebf"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1603556_17012026083810_WEB.xml",
@@ -4502,11 +3820,6 @@
       "sha256": "801ff113519d11fae2568dc933677e0d855b9181378d46afb29cf529f9f980b2"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1607317_21012026053142_WEB.xml",
-      "file": "sources/BAJAJ-AUTO-2025-09-30.xml.gz",
-      "sha256": "c4b347ed76eeaac1af13a2cf281325beb69af38ad8beb9815a7641571c54c1c9"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1607322_21012026053346_WEB.xml",
       "file": "sources/BAJAJ-AUTO-2025-12-31.xml.gz",
       "sha256": "1fb5c70a8c334bbd21e2da04fbbf90128a3ecf7d6cd85051a4d45230bab39c8f"
@@ -4525,11 +3838,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738840_15102026033814_WEB.xml",
       "file": "sources/BAJAJ-AUTO-2026-09-30.xml.gz",
       "sha256": "5b4fb6361e6fc3f9baac9ec6f3f2a9821efe6dd9e9b041c1f825b87fe578a481"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548469_15102025121625_WEB.xml",
-      "file": "sources/BALKRISIND-2025-09-30.xml.gz",
-      "sha256": "e4330f13fe445695654bb7279a5f4b4517c6623e49f97de1a0c22667ed8a7391"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1605725_20012026044825_WEB.xml",
@@ -4552,11 +3860,6 @@
       "sha256": "a0d5b4bc2892aaab9a68b9f931cf8b96be2c4e6b57d4ba10b3eb8deb09f50392"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549258_15102025055938_WEB.xml",
-      "file": "sources/BANCOINDIA-2025-09-30.xml.gz",
-      "sha256": "499a58e1b3ca5d76c3a2410e21f36a104f44058d207724fb5bdc3e3dc37d30e8"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1603975_19012026020053_WEB.xml",
       "file": "sources/BANCOINDIA-2025-12-31.xml.gz",
       "sha256": "cff5ef957152acbf4bb32e1658e4722dd16d32c7d95f00432733f5abb911d313"
@@ -4575,11 +3878,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1735416_10102026040636_WEB.xml",
       "file": "sources/BANCOINDIA-2026-09-30.xml.gz",
       "sha256": "5ddcd6a42326b34f5f7f1548dc566d88478b79869120794d22bc282cd746290f"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553272_18102025011246_WEB.xml",
-      "file": "sources/BELRISE-2025-09-30.xml.gz",
-      "sha256": "a0a72fbf107a5ec92609fc958e02e97433702b276aeb5295bcb95fce7b742f09"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742728_21102026023136_WEB.xml",
@@ -4602,11 +3900,6 @@
       "sha256": "8f2cc69b3eec38908f13d16d6ab67dd0be732e5d514eef55c9eaff1f9d35ba68"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1547159_14102025123939_WEB.xml",
-      "file": "sources/BHARATFORG-2025-09-30.xml.gz",
-      "sha256": "75dfb681a9af154c31470d7feaf737a98d4b358cc23cbac3f565d8f45da24945"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1599492_13012026125832_WEB.xml",
       "file": "sources/BHARATFORG-2025-12-31.xml.gz",
       "sha256": "6c32c6b8cea1d605feefa3f8f902c2a79bde81488c32bc4b35570d5009945a9e"
@@ -4625,11 +3918,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739723_16102026021746_WEB.xml",
       "file": "sources/BHARATFORG-2026-09-30.xml.gz",
       "sha256": "b2e270a22d1a52fe4494204e932487b92e51812f38335c27753ee8a592627993"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549430_15102025072048_WEB.xml",
-      "file": "sources/BOSCHLTD-2025-09-30.xml.gz",
-      "sha256": "d4850193ffa706f32bc0096e7638774b4593c56368f8e7ec6cb0d9a7aabaacca"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1604184_19012026034741_WEB.xml",
@@ -4652,11 +3940,6 @@
       "sha256": "1a58bfed071de202334fec59c55354e773a2dfcf5cc79c8c473b989451e9f0c7"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1633341_06032026062007_WEB.xml",
-      "file": "sources/CEATLTD-2025-09-30.xml.gz",
-      "sha256": "3c66292b3f60baba7c5876acacebe123d87ff178e236531b61b2aa1473713fb6"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606210_20012026070752_WEB.xml",
       "file": "sources/CEATLTD-2025-12-31.xml.gz",
       "sha256": "2cdced5f6194d1bafbc215c0a6f32c74be9f9c51289e8c6bc9db0a6a10650cf0"
@@ -4675,11 +3958,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737895_14102026051722_WEB.xml",
       "file": "sources/CEATLTD-2026-09-30.xml.gz",
       "sha256": "6744c346d0479f9b86d696c9aaf995c33a8317598ed96ce41e0944b71c1f4491"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1542159_07102025074423_WEB.xml",
-      "file": "sources/CIEINDIA-2025-09-30.xml.gz",
-      "sha256": "bbe9249c56d2f61774705f3deca1adcd596eda8ceeb00ac92ba33d67bedb717e"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1599056_12012026062954_WEB.xml",
@@ -4702,11 +3980,6 @@
       "sha256": "d9e083cd44877ec0600a855b1cb852d1cb497da447858153c2dcae3a143bf5e6"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548304_15102025092517_WEB.xml",
-      "file": "sources/CRAFTSMAN-2025-09-30.xml.gz",
-      "sha256": "e32b8871af508e3b43c3861dba30e564fd6f81e454504be2e5c8c17d00861090"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1600860_14012026050127_WEB.xml",
       "file": "sources/CRAFTSMAN-2025-12-31.xml.gz",
       "sha256": "b28c63cfede3d373b950e8d178aabb4b7f6d1810fcba696639bbed6e2fe2e56c"
@@ -4727,9 +4000,9 @@
       "sha256": "d40ae757bde2f030e2b020ddcbb62a3e97b2c26fbc71afcd0ad7b936dd8e194e"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551806_17102025034303_WEB.xml",
-      "file": "sources/EICHERMOT-2025-09-30.xml.gz",
-      "sha256": "a08d803ca434a68496b21db88178a8052b3fa3fabd253df623e9c5a8c29db35b"
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740804_17102026041328_WEB.xml",
+      "file": "sources/DHOOTTRANS-2026-09-30.xml.gz",
+      "sha256": "e14f3dd48443a0e6c81bd10782a1816cfafa62b021e3fe2e365e26f4385e932d"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1605377_20012026023931_WEB.xml",
@@ -4752,11 +4025,6 @@
       "sha256": "a56f5a138d09a7534396a169c0d04fff7c9528f1b192f2c2da9c5e6136859584"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549935_16102025012920_WEB.xml",
-      "file": "sources/ENDURANCE-2025-09-30.xml.gz",
-      "sha256": "dbd4a0190751741bb4aef08578e88a7116ada4f34f1b9026d0e5d998de227b54"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1596069_07012026034559_WEB.xml",
       "file": "sources/ENDURANCE-2025-12-31.xml.gz",
       "sha256": "b86a7715d72be4d0645985a624c27b59c4e1ff2f42d167addf7d7ecdf070edfa"
@@ -4775,11 +4043,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738971_15102026043604_WEB.xml",
       "file": "sources/ENDURANCE-2026-09-30.xml.gz",
       "sha256": "ed9edad2fdbb05f24cfad58cf25254499766dae179ea9f199a6b5b6c5edd451f"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1547431_14102025031847_WEB.xml",
-      "file": "sources/EXIDEIND-2025-09-30.xml.gz",
-      "sha256": "299728e19ee14a04af1aeb49efeb3823fb9c47a1dbca9170fa3a437fe4261a27"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1599898_13012026044752_WEB.xml",
@@ -4802,11 +4065,6 @@
       "sha256": "d6390ae16eacaed8957552bb8cfb054158bfae2dfff52c6efa861561384a9d4f"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551058_17102025093200_WEB.xml",
-      "file": "sources/FIEMIND-2025-09-30.xml.gz",
-      "sha256": "402440f25492a2013cec8a9387366f95bad1c6143cb12578b9d7a425f75454cb"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1599784_13012026040646_WEB.xml",
       "file": "sources/FIEMIND-2025-12-31.xml.gz",
       "sha256": "c72aa64a5a06b30b76cf4da15ce4b7220b5febf0bd46c0f3f1536c1e5869cf8b"
@@ -4825,11 +4083,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734986_09102026045243_WEB.xml",
       "file": "sources/FIEMIND-2026-09-30.xml.gz",
       "sha256": "169a1b6046f58bb7a656f2d6ecb1ecfb0de9f42939ed7c43b3260e1e2dd89564"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552770_17102025072526_WEB.xml",
-      "file": "sources/FORCEMOT-2025-09-30.xml.gz",
-      "sha256": "551842b9a5c2e6e59e1e6a3dc70608411d7b258493ad17354d5f5e2b6510a065"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1600794_14012026043702_WEB.xml",
@@ -4852,11 +4105,6 @@
       "sha256": "b77ff32406c0d849e07cb88aa4dee5ee6aa5a3db8c9543204d0cdfa0c1ca8dc5"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1550405_16102025044519_WEB.xml",
-      "file": "sources/GABRIEL-2025-09-30.xml.gz",
-      "sha256": "e6dbf4a99cd9616dc5d6664788135f81b569df3a03592ae5878bcb6b3db21b9d"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1605835_20012026051952_WEB.xml",
       "file": "sources/GABRIEL-2025-12-31.xml.gz",
       "sha256": "7507289110231d180e4ff873ab38daa735f74681b06adf78e35691a965a70495"
@@ -4875,11 +4123,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742302_20102026041246_WEB.xml",
       "file": "sources/GABRIEL-2026-09-30.xml.gz",
       "sha256": "4e0e7f97479ec54115c0b229e00fa9f3beb89377eee6253aec3697ee758f711c"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548174_14102025075517_WEB.xml",
-      "file": "sources/HEROMOTOCO-2025-09-30.xml.gz",
-      "sha256": "607f761df981abfc9d4035727b3cda9bb6b7445fe989466b1298a4d270e7e9ad"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606098_20012026062645_WEB.xml",
@@ -4902,11 +4145,6 @@
       "sha256": "de8ce9df18fa5c90d0dc8998d6d3a895c447a44b5cc5bfea76941d1637529db1"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553843_18102025065124_WEB.xml",
-      "file": "sources/HYUNDAI-2025-09-30.xml.gz",
-      "sha256": "7282a8a12aaf982133dd62f3a8f72da43031abd158e4e34c17f46e57741e4dfb"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1605535_20012026035131_WEB.xml",
       "file": "sources/HYUNDAI-2025-12-31.xml.gz",
       "sha256": "d790eb0ed9e724f3c8f6c6acecd5a403fdc8075cafd2a8397b997fcb588c5441"
@@ -4925,11 +4163,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739965_16102026041555_WEB.xml",
       "file": "sources/HYUNDAI-2026-09-30.xml.gz",
       "sha256": "0eb5122c10f88c1e52acaa7350bebd0142333438c03f8ba1a60df44c40a2fe3e"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1628289_20022026032213_WEB.xml",
-      "file": "sources/JAMNAAUTO-2025-09-30.xml.gz",
-      "sha256": "3d37db71bef7ffe48e0e254d0c08c018be77c6e6f02d5a5f3ed2240a6c258652"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1603250_17012026040353_WEB.xml",
@@ -4952,11 +4185,6 @@
       "sha256": "d5bc8f815cc08cbeca554798e5304ac7df446dd33d1a9511cc6e18169012a09d"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549673_16102025110327_WEB.xml",
-      "file": "sources/JBMA-2025-09-30.xml.gz",
-      "sha256": "cbdb14b176a6e23a8bf80e448c0b611f94eccbd0632000c99a737a9f39388a4c"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1596349_07012026064331_WEB.xml",
       "file": "sources/JBMA-2025-12-31.xml.gz",
       "sha256": "5bbaf1b419144555b3edf2f078a629f6cd9f5be138089648459a0c8189a306d7"
@@ -4975,11 +4203,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734556_08102026070426_WEB.xml",
       "file": "sources/JBMA-2026-09-30.xml.gz",
       "sha256": "5dc2eb114a195a00b6b324eed072300e901ba6a55cbf1e602070ff26326a596e"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551339_17102025125204_WEB.xml",
-      "file": "sources/JKTYRE-2025-09-30.xml.gz",
-      "sha256": "3703b30f62b2ff79f12b66546af32b9b8dd9af9d59d4fc917a728dea1bdd9984"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1605368_20012026023345_WEB.xml",
@@ -5002,11 +4225,6 @@
       "sha256": "16a8c409fea6d63ee45f1f5f19f1641980978b340ba9f64ff29a6f53b3b6bd61"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549551_15102025095053_WEB.xml",
-      "file": "sources/LUMAXIND-2025-09-30.xml.gz",
-      "sha256": "a10bff996f197fe8bc38f40086b7b7dabc75dfdf89c47c7698affdaafa8e76ee"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1596733_08012026034506_WEB.xml",
       "file": "sources/LUMAXIND-2025-12-31.xml.gz",
       "sha256": "ee9b27a42b3affccadb1db783fbd031f6b4c0631fa83b10e07d85a978e1d9aa1"
@@ -5025,11 +4243,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737271_13102026072033_WEB.xml",
       "file": "sources/LUMAXIND-2026-09-30.xml.gz",
       "sha256": "ac6e3f4b04ead84bb280430f7362323a11f964091a1429aa77fac819dda59cfa"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549566_15102025095951_WEB.xml",
-      "file": "sources/LUMAXTECH-2025-09-30.xml.gz",
-      "sha256": "08cfa9e1f1683d3fccb8884447c3ec4c897ad9b61648849a88018a2a71e5571c"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1597302_09012026010021_WEB.xml",
@@ -5052,11 +4265,6 @@
       "sha256": "7c754da86f1e18d2f1cd7b61ab7ed1965894fa0c14c1c4c2bd9e19003aee79d8"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554546_20102025085104_WEB.xml",
-      "file": "sources/M&M-2025-09-30.xml.gz",
-      "sha256": "98f25c84795ca32b9ced9b6276ff7d58deea88d553f2432669d6b78f1d54aedd"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1607644_21012026072018_WEB.xml",
       "file": "sources/M&M-2025-12-31.xml.gz",
       "sha256": "a5afff4e5871726fbb08c72c3b3089152cbc0489c7b901e02a9d98a146fd631a"
@@ -5075,11 +4283,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740431_16102026073511_WEB.xml",
       "file": "sources/M&M-2026-09-30.xml.gz",
       "sha256": "beadd72940b95de4b327c9896c66172d0e5d7bd5a96bd990728f27c11cc2512f"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553079_18102025111337_WEB.xml",
-      "file": "sources/MARUTI-2025-09-30.xml.gz",
-      "sha256": "5ff1796e42f0fc20278b923357518066ec251fd45e2c9404fd846bfc4f0be8e1"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606718_21012026125734_WEB.xml",
@@ -5102,11 +4305,6 @@
       "sha256": "c214c6c82949fc31f4f02e1c81fd199ba8dd07ba5827980a9d16e3df2a2aee64"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1545664_13102025120435_WEB.xml",
-      "file": "sources/MINDACORP-2025-09-30.xml.gz",
-      "sha256": "41e1eca815e2e5dfd8c77031277a8ead3441c864d20f0c53005374f54f5e5875"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1599772_13012026040252_WEB.xml",
       "file": "sources/MINDACORP-2025-12-31.xml.gz",
       "sha256": "9f971ad62d15a096d1e7a19d3acee94dad31964b9e60d80e5170bdb55d7adee1"
@@ -5125,11 +4323,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742411_21102026094206_WEB.xml",
       "file": "sources/MINDACORP-2026-09-30.xml.gz",
       "sha256": "e992bee0783b0f4242e87af85759ebeff701b87b6f90ab635401215c9277c771"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552060_17102025044631_WEB.xml",
-      "file": "sources/MOTHERSON-2025-09-30.xml.gz",
-      "sha256": "bc6fb52e2d3cbb7134a79a6318709883f89eb84f37bf99fe2e96e2b8d17cd01d"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606143_20012026064430_WEB.xml",
@@ -5152,11 +4345,6 @@
       "sha256": "1b6235525e645e19637dc9ee4c8e50315a955ec31d93c8bf29a009fee6a9eaeb"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742448_21102026110001_WEB.xml",
-      "file": "sources/MRF-2025-09-30.xml.gz",
-      "sha256": "1c0ea9f9b4560b6f3a840f1755ef110dc99488505dc73c8d7c21acef92faf62e"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1603652_19012026102803_WEB.xml",
       "file": "sources/MRF-2025-12-31.xml.gz",
       "sha256": "507723f47161349c1bc380554ba1b0ba97797b036305402f16f441c37f6cf366"
@@ -5175,11 +4363,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1764841_11122026023451_WEB.xml",
       "file": "sources/MRF-2026-09-30.xml.gz",
       "sha256": "c554e6ecbd5779d7d5f68607e49abc168937b137f9645a85133f30eb357433c7"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1550060_16102025025349_WEB.xml",
-      "file": "sources/MSUMI-2025-09-30.xml.gz",
-      "sha256": "17ee4925574f7708e892f7d258ff0c3f1dd90f2dc16fd5fc1245fb36837d07b3"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1601602_15012026043802_WEB.xml",
@@ -5202,11 +4385,6 @@
       "sha256": "1e08a3d0a04b5c0b983d8ded5de155fecf202d61f956f43aea377f0071ec2b61"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1555122_21102025105426_WEB.xml",
-      "file": "sources/OLAELEC-2025-09-30.xml.gz",
-      "sha256": "a4fc43578baf890dec3ad4d0142b7c0d41bba383122fb76b77939432e3f58070"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1607769_21012026085431_WEB.xml",
       "file": "sources/OLAELEC-2025-12-31.xml.gz",
       "sha256": "d29c7efb70c0107677f1c9fc9ec91e91ac1f7c43ab2f5c12eb5629d52446eb35"
@@ -5225,11 +4403,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742867_21102026033254_WEB.xml",
       "file": "sources/OLAELEC-2026-09-30.xml.gz",
       "sha256": "00478bad08284a7525eeab72431abe9266d9d558eaa6b637d3a7bbf67af88a49"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553137_18102025115428_WEB.xml",
-      "file": "sources/OLECTRA-2025-09-30.xml.gz",
-      "sha256": "96094223e9d0a55006d256b6e2a5e2c027d5f363c0db38660e0738c41350f4ba"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1602546_16012026052530_WEB.xml",
@@ -5252,11 +4425,6 @@
       "sha256": "eb62a2a9ccfba399e5f7ee9cfcbf3201ad6d91d8ddefe6ae9d54e6bb7e40c5af"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548721_15102025025515_WEB.xml",
-      "file": "sources/PRICOLLTD-2025-09-30.xml.gz",
-      "sha256": "589dc1c1c932e1378baab6f35984393fa1593c5d1c45c9f12e4955db5ead3a35"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1598052_10012026120756_WEB.xml",
       "file": "sources/PRICOLLTD-2025-12-31.xml.gz",
       "sha256": "f1f6ce2751786de33433f08804ceacf7c7c89e0400d2c5c3bff1c7d09215c85e"
@@ -5275,11 +4443,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734677_09102026120055_WEB.xml",
       "file": "sources/PRICOLLTD-2026-09-30.xml.gz",
       "sha256": "c7d2daf5e38796d199f8396998c935f30b0412338bfbf6569b3a80c6e2b78dee"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1553073_18102025111045_WEB.xml",
-      "file": "sources/RKFORGE-2025-09-30.xml.gz",
-      "sha256": "68a965f19cd2b84dc369f708b49421bb5c958e4c1df29bee7e24f74a58193034"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606809_21012026020100_WEB.xml",
@@ -5302,11 +4465,6 @@
       "sha256": "25eed9f5d07bf0d29848287b9fa9348ecc58560737882ae19bf62f7dc9944996"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1549790_16102025121925_WEB.xml",
-      "file": "sources/SANSERA-2025-09-30.xml.gz",
-      "sha256": "b922e39014fbb8b0bb09a71fe394d6341d2e3f66dad71d6a6ad0d70c113a0ad8"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1599821_13012026041808_WEB.xml",
       "file": "sources/SANSERA-2025-12-31.xml.gz",
       "sha256": "6148eba575a2e955ee44ff05154983bba322f26b130287463496a6f6d68afc64"
@@ -5325,11 +4483,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739030_15102026045753_WEB.xml",
       "file": "sources/SANSERA-2026-09-30.xml.gz",
       "sha256": "d806a0ed5ed9810d18abaf58ba118c225e669b643c1f13279664911e6b87c13f"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1550456_16102025050130_WEB.xml",
-      "file": "sources/SCHAEFFLER-2025-09-30.xml.gz",
-      "sha256": "3a4e49f81222af221d5d3228cb3021a87d5f2a86af69b2b612f2eb24dd00ed34"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1601874_16012026102832_WEB.xml",
@@ -5367,11 +4520,6 @@
       "sha256": "65c673893a4a53b9f66ab7f66e701a5222f1fa1401650f37bca11f62bebcf312"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554591_21102025125048_WEB.xml",
-      "file": "sources/SHRIPISTON-2025-09-30.xml.gz",
-      "sha256": "1b7a736df0429d30a4e1a1d60ab3d54d66cd8a33b8b22d20a65b917d2cac539f"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1607195_21012026045116_WEB.xml",
       "file": "sources/SHRIPISTON-2025-12-31.xml.gz",
       "sha256": "f201d27cebdf4bc6d3ef4fada2e56602bd149f617ff8d3fda33c4a33bda39dd5"
@@ -5390,11 +4538,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743176_21102026053744_WEB.xml",
       "file": "sources/SHRIPISTON-2026-09-30.xml.gz",
       "sha256": "d1a494ac4c5a1bfec44ff3d70d033e16403df64065bfdc4473a01b4f04f70a11"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551422_17102025011919_WEB.xml",
-      "file": "sources/SJS-2025-09-30.xml.gz",
-      "sha256": "105806c3f7b85733a20dd52fb3ed9754d59c5a826846301690516be43d92d26e"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1600165_13012026061242_WEB.xml",
@@ -5417,11 +4560,6 @@
       "sha256": "b7b44c77266a0ca8f77b140451d7aae79856830d313684131e986db3430f8efc"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548447_15102025120259_WEB.xml",
-      "file": "sources/SONACOMS-2025-09-30.xml.gz",
-      "sha256": "5942b3295a2618dde7054d597859a24457a0fd1357396b4307a195ca7b88840a"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1605147_20012026122515_WEB.xml",
       "file": "sources/SONACOMS-2025-12-31.xml.gz",
       "sha256": "530a6a7ddb5551acdbe4b99c31e14584c9d2dac7f5c8e44e1e385d12d57ff3a0"
@@ -5440,11 +4578,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743608_21102026092126_WEB.xml",
       "file": "sources/SONACOMS-2026-09-30.xml.gz",
       "sha256": "9f491e2aeb18392df719318c923a250d86b4b590110209fbc87aaa64ec992a2b"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1546981_14102025111255_WEB.xml",
-      "file": "sources/SUNDRMFAST-2025-09-30.xml.gz",
-      "sha256": "2504fd4f3ea7989b1f4b4f433e9505f143f0e5ac919031feb4b8b8fbc92e8114"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1603298_17012026042029_WEB.xml",
@@ -5487,11 +4620,6 @@
       "sha256": "fde1b77a0155ffc6423b51fc1084b8af341eb08f9e8c1fac6f5adb9372b1332a"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554673_21102025121550_WEB.xml",
-      "file": "sources/TIINDIA-2025-09-30.xml.gz",
-      "sha256": "295bf183fb2de3a61ecf23cef3d9a6d1bad6025c4685729cc8017023dd5fc281"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606200_20012026070417_WEB.xml",
       "file": "sources/TIINDIA-2025-12-31.xml.gz",
       "sha256": "9cb00cd6b13af9f31b1fda5418b12ef27bc8f8be36db5d1e9b301f15bca57871"
@@ -5505,11 +4633,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742269_20102026031745_WEB.xml",
       "file": "sources/TIINDIA-2026-09-30.xml.gz",
       "sha256": "c23591b6e092a40f021854e926e9a2c9eb7c81951d75124da575d4e3d783ff17"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554754_21102025020822_WEB.xml",
-      "file": "sources/TMPV-2025-09-30.xml.gz",
-      "sha256": "a525e0e38bc956df9921dd1c33240932429bd9a41015a0b620634a380b80edc1"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1607551_21012026064228_WEB.xml",
@@ -5532,11 +4655,6 @@
       "sha256": "ebdb1cb4fe9248e11e813b6c165f8f78fc287f2c16b87170b3170fd4dd018740"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1554822_21102025033208_WEB.xml",
-      "file": "sources/TVSMOTOR-2025-09-30.xml.gz",
-      "sha256": "b5b84e6654b427320b65e5d6376c2035fb5f0df6d20a3530e7976c285ff2a185"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606515_21012026105129_WEB.xml",
       "file": "sources/TVSMOTOR-2025-12-31.xml.gz",
       "sha256": "179cb72599454f03ccebee012fa6432cea2915be3aaa75763f61ff428daa274f"
@@ -5557,11 +4675,6 @@
       "sha256": "f77d3593cd308bff1cba5c17d16743343c4f66b2bfbe87d8ad974464be25d14f"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552086_17102025045337_WEB.xml",
-      "file": "sources/UNOMINDA-2025-09-30.xml.gz",
-      "sha256": "ed3f80f6f502709957e4b6b97687e047833af6a1467364cd76251baa0d5c3823"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1603473_17012026055950_WEB.xml",
       "file": "sources/UNOMINDA-2025-12-31.xml.gz",
       "sha256": "d3511f6427b9e631601f8ec1ba5a7c0cd53bb420c016dc74c97d3eea63c3f86d"
@@ -5580,11 +4693,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1764267_09122026095732_WEB.xml",
       "file": "sources/UNOMINDA-2026-09-30.xml.gz",
       "sha256": "3e369378b735f9adbcc2cc07fc5f0716f86770625d28946d7ac9fe0b3132f350"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1551921_17102025041204_WEB.xml",
-      "file": "sources/ZFCVINDIA-2025-09-30.xml.gz",
-      "sha256": "54442c69d4086ad200c4c18094e29aa8e7f6d0fd8bb1524db38d4a7a4777f21b"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1598967_12012026054306_WEB.xml",
@@ -5654,7 +4762,7 @@
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=BOSCHLTD",
       "file": "sources/filings-BOSCHLTD.json",
-      "sha256": "cfb2da6bdf2867df7fce437f031089fe6e98a04e2dbcaee070c68c2bdffd58d6"
+      "sha256": "a7569f5a39e90a8fa75fe928ae8cf69e13c72b4b55b6aa91836740461c9bd08e"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CEATLTD",
@@ -5670,6 +4778,11 @@
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=CRAFTSMAN",
       "file": "sources/filings-CRAFTSMAN.json",
       "sha256": "99c11ccf2d90809ffb90f8d263ffebb855f98ce97ed943b1eb78fb4ab1a6051f"
+    },
+    {
+      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=DHOOTTRANS",
+      "file": "sources/filings-DHOOTTRANS.json",
+      "sha256": "4f980a3aeca3c37ce59aca937d650be8f39732a3b414a8194cc58471560f22c9"
     },
     {
       "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol=EICHERMOT",
@@ -5854,12 +4967,12 @@
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftymicrocap250_list.csv",
       "file": "sources/niftymicrocap250.csv",
-      "sha256": "ad062c848e55c453490b0d51d6b96dab525c5984924980acd552c9b85fcadd78"
+      "sha256": "f9a416001a66b9d2ed8804d901d40d6c07182d45eb05bf8d2ddc3df7d8f12d6b"
     },
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
       "file": "sources/niftytotalmarket.csv",
-      "sha256": "72b162a580c2abbfc07be2515c5a1a510ffe7ec39b4fd509fd85e65763fd2fbd"
+      "sha256": "ddb4f1c77b8b01358ce93ba043d669d45a5a776921d2d5908d7d927c49c2180e"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_June302026.html",
@@ -5897,10 +5010,15 @@
       "sha256": "f2849e4df1dc4ccfa0a35f393aeaa9c9ad36619937581014dbf1cbb5b9bf6ceb"
     },
     {
-      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
-      "file": "sources/prices-2026-09-30.zip",
-      "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec312026.html",
+      "file": "sources/nsdl-2026-12-31.html",
+      "sha256": "c0233337ebd8e5cb5548dd033f4870e7fb8ff2d0464c0a3d2aeac43a8d20f204"
+    },
+    {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261231_F_0000.csv.zip",
+      "file": "sources/prices-2026-12-31.zip",
+      "sha256": "e6aceb9b96b06898ed14283e6e714383c8afdef76abef76d6ccbc6e78bd66a25"
     }
   ],
-  "digest": "fa48231bf030402bb4a579cc070f2012464059bf0015719ba88b65aa2ce39fc6"
+  "digest": "99c005f131ded1694cd88732826a3e844803d855431394ccf1a3242ae36a09f6"
 }

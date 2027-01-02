@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "sector": "Diversified",
-  "as_of": "2026-09-30",
-  "collected_at": "2026-12-26T15:15:29.984107+00:00",
+  "as_of": "2026-12-31",
+  "collected_at": "2027-01-02T15:46:55.107060+00:00",
   "window_start": "2026-06-15",
-  "ownership_as_of": "2026-09-30",
+  "ownership_as_of": "2026-12-31",
   "flows_as_of": "2026-12-15",
-  "flows_checked_through": "2026-12-15",
+  "flows_checked_through": "2026-12-31",
   "universe_scope": "Diversified members of NIFTY Total Market and NIFTY Microcap 250; verified subset of NSE listings. BSE-only and other non-members are excluded.",
   "universe_complete": false,
   "kind": "sector",
   "quarters": [
-    "2025-09-30",
     "2025-12-31",
     "2026-03-31",
     "2026-06-30",
-    "2026-09-30"
+    "2026-09-30",
+    "2026-12-31"
   ],
   "flows": [
     {
@@ -124,7 +124,7 @@
       "equity_flow_cr": -25.0,
       "equity_flow_usd_m": -3.0,
       "end_equity_auc_cr": 3452.0,
-      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
+      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
       "opening_equity_auc_cr": 3574.0,
       "flow_pct_opening_auc": -0.6994963626189143
     },
@@ -150,21 +150,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "GODREJIND",
-          "quarter": "2025-09-30",
-          "fpi_shares": 17235174,
-          "total_shares": 336803137,
-          "fpi_pct": 5.117284284676956,
-          "dii_shares": 9318013,
-          "dii_pct": 2.766605169713725,
-          "mf_shares": 7028855,
-          "mf_pct": 2.086932759180328,
-          "insurance_shares": null,
-          "insurance_pct": null,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552831_17102025074500_WEB.xml",
-          "filed_at": "17-OCT-2025 19:45:08"
-        },
         {
           "symbol": "GODREJIND",
           "quarter": "2025-12-31",
@@ -226,17 +211,18 @@
           "filed_at": "19-OCT-2026 15:47:30"
         }
       ],
-      "reference_price": 1039.4
+      "reference_price": 1031.6
     }
   ],
-  "price_date": "2026-09-30",
-  "failures": [],
-  "sources": [
+  "price_date": "2026-12-31",
+  "failures": [
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552831_17102025074500_WEB.xml",
-      "file": "sources/GODREJIND-2025-09-30.xml.gz",
-      "sha256": "2cc0bd5103c6b0883ce66ffb9ca997d53c6fa001b6b6a53457d169877436047d"
-    },
+      "stage": "sector_flows",
+      "identity": "2026-12-31",
+      "error": "NSDL report date mismatch"
+    }
+  ],
+  "sources": [
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606220_20012026070943_WEB.xml",
       "file": "sources/GODREJIND-2025-12-31.xml.gz",
@@ -265,12 +251,12 @@
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftymicrocap250_list.csv",
       "file": "sources/niftymicrocap250.csv",
-      "sha256": "ad062c848e55c453490b0d51d6b96dab525c5984924980acd552c9b85fcadd78"
+      "sha256": "f9a416001a66b9d2ed8804d901d40d6c07182d45eb05bf8d2ddc3df7d8f12d6b"
     },
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
       "file": "sources/niftytotalmarket.csv",
-      "sha256": "72b162a580c2abbfc07be2515c5a1a510ffe7ec39b4fd509fd85e65763fd2fbd"
+      "sha256": "ddb4f1c77b8b01358ce93ba043d669d45a5a776921d2d5908d7d927c49c2180e"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_June302026.html",
@@ -308,10 +294,15 @@
       "sha256": "f2849e4df1dc4ccfa0a35f393aeaa9c9ad36619937581014dbf1cbb5b9bf6ceb"
     },
     {
-      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
-      "file": "sources/prices-2026-09-30.zip",
-      "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec312026.html",
+      "file": "sources/nsdl-2026-12-31.html",
+      "sha256": "c0233337ebd8e5cb5548dd033f4870e7fb8ff2d0464c0a3d2aeac43a8d20f204"
+    },
+    {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261231_F_0000.csv.zip",
+      "file": "sources/prices-2026-12-31.zip",
+      "sha256": "e6aceb9b96b06898ed14283e6e714383c8afdef76abef76d6ccbc6e78bd66a25"
     }
   ],
-  "digest": "19f565ed6536ed5c4e40eddf0dee31b42d2d97c825bcd25efd3d2fe507474a0e"
+  "digest": "a269a8e323d559c2e53ff9215f15a64b03724c61cfd7368119e4ec40d2dff519"
 }

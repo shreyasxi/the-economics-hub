@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "sector": "Utilities",
-  "as_of": "2026-09-30",
-  "collected_at": "2026-12-26T15:20:42.247171+00:00",
+  "as_of": "2026-12-31",
+  "collected_at": "2027-01-02T15:51:19.971740+00:00",
   "window_start": "2026-06-15",
-  "ownership_as_of": "2026-09-30",
+  "ownership_as_of": "2026-12-31",
   "flows_as_of": "2026-12-15",
-  "flows_checked_through": "2026-12-15",
+  "flows_checked_through": "2026-12-31",
   "universe_scope": "Utilities members of NIFTY Total Market and NIFTY Microcap 250; verified subset of NSE listings. BSE-only and other non-members are excluded.",
   "universe_complete": false,
   "kind": "sector",
   "quarters": [
-    "2025-09-30",
     "2025-12-31",
     "2026-03-31",
     "2026-06-30",
-    "2026-09-30"
+    "2026-09-30",
+    "2026-12-31"
   ],
   "flows": [
     {
@@ -124,7 +124,7 @@
       "equity_flow_cr": -52.0,
       "equity_flow_usd_m": -6.0,
       "end_equity_auc_cr": 2443.0,
-      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
+      "source_url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
       "opening_equity_auc_cr": 2823.0,
       "flow_pct_opening_auc": -1.8420120439249026
     },
@@ -151,21 +151,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "EIEL",
-          "quarter": "2025-09-30",
-          "fpi_shares": 731416,
-          "total_shares": 175530000,
-          "fpi_pct": 0.41669002449723697,
-          "dii_shares": 2226931,
-          "dii_pct": 1.2686896826753262,
-          "mf_shares": 183088,
-          "mf_pct": 0.10430581666951519,
-          "insurance_shares": null,
-          "insurance_pct": null,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1546232_13102025043009_WEB.xml",
-          "filed_at": "13-OCT-2025 16:30:14"
-        },
         {
           "symbol": "EIEL",
           "quarter": "2025-12-31",
@@ -227,7 +212,7 @@
           "filed_at": "13-OCT-2026 17:30:46"
         }
       ],
-      "reference_price": 189.62
+      "reference_price": 148.05
     },
     {
       "symbol": "IONEXCHANG",
@@ -240,21 +225,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "IONEXCHANG",
-          "quarter": "2025-09-30",
-          "fpi_shares": 7110121,
-          "total_shares": 146666590,
-          "fpi_pct": 4.847812306810979,
-          "dii_shares": 20962936,
-          "dii_pct": 14.292918380389153,
-          "mf_shares": 17113772,
-          "mf_pct": 11.6684870085273,
-          "insurance_shares": 151212,
-          "insurance_pct": 0.10309914480182569,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1550588_16102025053949_WEB.xml",
-          "filed_at": "16-OCT-2025 17:39:55"
-        },
         {
           "symbol": "IONEXCHANG",
           "quarter": "2025-12-31",
@@ -316,7 +286,7 @@
           "filed_at": "21-OCT-2026 13:00:51"
         }
       ],
-      "reference_price": 411.15
+      "reference_price": 248.1
     },
     {
       "symbol": "REFEX",
@@ -329,21 +299,6 @@
         "niftytotalmarket"
       ],
       "holdings": [
-        {
-          "symbol": "REFEX",
-          "quarter": "2025-09-30",
-          "fpi_shares": 2210446,
-          "total_shares": 129280607,
-          "fpi_pct": 1.7098047814704336,
-          "dii_shares": 190170,
-          "dii_pct": 0.1470986286442792,
-          "mf_shares": 179640,
-          "mf_pct": 0.13895355550117428,
-          "insurance_shares": null,
-          "insurance_pct": null,
-          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1545180_11102025031142_WEB.xml",
-          "filed_at": "11-OCT-2025 15:11:46"
-        },
         {
           "symbol": "REFEX",
           "quarter": "2025-12-31",
@@ -405,7 +360,7 @@
           "filed_at": "21-OCT-2026 15:10:38"
         }
       ],
-      "reference_price": 265.25
+      "reference_price": 178.92
     },
     {
       "symbol": "WABAG",
@@ -418,15 +373,15 @@
         "niftytotalmarket"
       ],
       "holdings": [],
-      "reference_price": 2061.4
+      "reference_price": 1810.2
     }
   ],
-  "price_date": "2026-09-30",
+  "price_date": "2026-12-31",
   "failures": [
     {
-      "stage": "holding",
-      "identity": "WABAG:2025-09-30",
-      "error": "Missing share count"
+      "stage": "sector_flows",
+      "identity": "2026-12-31",
+      "error": "NSDL report date mismatch"
     },
     {
       "stage": "holding",
@@ -451,11 +406,6 @@
   ],
   "sources": [
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1546232_13102025043009_WEB.xml",
-      "file": "sources/EIEL-2025-09-30.xml.gz",
-      "sha256": "5e2acc27e988e3d7b1b5c64340283f9ae449a1cc8a74ebca767431444de8d90a"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1596427_08012026100855_WEB.xml",
       "file": "sources/EIEL-2025-12-31.xml.gz",
       "sha256": "4db5389a7e3edb63bd6ce0bdd227223a630c1dd726f758cb1ad738701f65a6f2"
@@ -474,11 +424,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737120_13102026053040_WEB.xml",
       "file": "sources/EIEL-2026-09-30.xml.gz",
       "sha256": "8fc8c92dfb9e0a1fbd888b4c7d2508e0e9e0867d5629fb1e82457441a1d186e4"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1550588_16102025053949_WEB.xml",
-      "file": "sources/IONEXCHANG-2025-09-30.xml.gz",
-      "sha256": "551bd4cccf2d47a72d67ea4aa6b02051e11e6e97db31aeeeca5a665fa448baa6"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1602609_16012026054626_WEB.xml",
@@ -501,11 +446,6 @@
       "sha256": "ba5f728e22c862539e0dafdfbebf5b1b9d9b7e82756a6a81128107c370102357"
     },
     {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1545180_11102025031142_WEB.xml",
-      "file": "sources/REFEX-2025-09-30.xml.gz",
-      "sha256": "f38b79ef501afe58d0f1bbb25f73c92af399e623483a18e1b65337434e510016"
-    },
-    {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1600748_14012026040711_WEB.xml",
       "file": "sources/REFEX-2025-12-31.xml.gz",
       "sha256": "37e5322e79f96c5649e1adf3f2c301aa8053946c23a550b42b946ea47ca6c365"
@@ -524,11 +464,6 @@
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742816_21102026031032_WEB.xml",
       "file": "sources/REFEX-2026-09-30.xml.gz",
       "sha256": "f9b51de4c8eb50e7839c53fb401ca609d7318b1a390979ce565b17e3909f8104"
-    },
-    {
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1555110_21102025102729_WEB.xml",
-      "file": "sources/WABAG-2025-09-30.xml.gz",
-      "sha256": "70cdb352942bc096174d099402cd1901c1dd339d821317ea96f4a7a21c7b76a6"
     },
     {
       "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1607723_21012026075952_WEB.xml",
@@ -573,12 +508,12 @@
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftymicrocap250_list.csv",
       "file": "sources/niftymicrocap250.csv",
-      "sha256": "ad062c848e55c453490b0d51d6b96dab525c5984924980acd552c9b85fcadd78"
+      "sha256": "f9a416001a66b9d2ed8804d901d40d6c07182d45eb05bf8d2ddc3df7d8f12d6b"
     },
     {
       "url": "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
       "file": "sources/niftytotalmarket.csv",
-      "sha256": "72b162a580c2abbfc07be2515c5a1a510ffe7ec39b4fd509fd85e65763fd2fbd"
+      "sha256": "ddb4f1c77b8b01358ce93ba043d669d45a5a776921d2d5908d7d927c49c2180e"
     },
     {
       "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_June302026.html",
@@ -616,10 +551,15 @@
       "sha256": "f2849e4df1dc4ccfa0a35f393aeaa9c9ad36619937581014dbf1cbb5b9bf6ceb"
     },
     {
-      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
-      "file": "sources/prices-2026-09-30.zip",
-      "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
+      "url": "https://pilot.fpi.nsdl.co.in/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec312026.html",
+      "file": "sources/nsdl-2026-12-31.html",
+      "sha256": "c0233337ebd8e5cb5548dd033f4870e7fb8ff2d0464c0a3d2aeac43a8d20f204"
+    },
+    {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261231_F_0000.csv.zip",
+      "file": "sources/prices-2026-12-31.zip",
+      "sha256": "e6aceb9b96b06898ed14283e6e714383c8afdef76abef76d6ccbc6e78bd66a25"
     }
   ],
-  "digest": "5628598c6608061201fa092ac83aabeb105f3d9b9cbb5170bc71f4acdb4c1bcb"
+  "digest": "ceca2485638f10f2ca861af1d913ee5dc13dd7af46b1757deab2590ca1bbf93d"
 }
