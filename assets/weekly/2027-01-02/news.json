@@ -1,0 +1,159 @@
+{
+ "generated_at": "2027-01-02 12:59 UTC",
+ "reads": {
+  "count": 21,
+  "first": "2026-12-26 15:15 UTC"
+ },
+ "headlines": {
+  "from": "2026-12-26",
+  "to": "2027-01-02",
+  "world": {
+   "items": [
+    {
+     "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+     "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+     "publisher": "BBC News",
+     "date": "2027-01-01",
+     "theme": "Trade & tariffs",
+     "also": [
+      "CNBC",
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 4
+    },
+    {
+     "title": "Fed Minutes Show All Officials Supported December Rate Hike",
+     "url": "https://www.bloomberg.com/news/videos/2026-12-30/fed-minutes-show-all-officials-supported-dec-rate-hike-video",
+     "publisher": "Bloomberg",
+     "date": "2026-12-30",
+     "theme": "Central banks",
+     "also": [
+      "CNBC",
+      "Financial Times"
+     ],
+     "days": 4
+    },
+    {
+     "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+     "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+     "publisher": "CNBC",
+     "date": "2026-12-31",
+     "theme": "Energy & commodities",
+     "also": [
+      "Financial Times",
+      "Bloomberg"
+     ],
+     "days": 3
+    },
+    {
+     "title": "US Stocks Fall For Third Day as Tech Drops on Mounting AI Worry",
+     "url": "https://www.bloomberg.com/news/videos/2026-12-30/us-stocks-fall-for-third-day-as-tech-drops-video",
+     "publisher": "Bloomberg",
+     "date": "2026-12-30",
+     "theme": "Markets",
+     "also": [
+      "CNBC"
+     ],
+     "days": 3
+    },
+    {
+     "title": "Peru Inflation Exceeds All Forecasts After Surprise Rate Hold",
+     "url": "https://www.bloomberg.com/news/articles/2027-01-01/peru-inflation-exceeds-all-forecasts-after-surprise-rate-hold",
+     "publisher": "Bloomberg",
+     "date": "2027-01-01",
+     "theme": "Inflation",
+     "also": [],
+     "days": 1
+    }
+   ],
+   "publishers": [
+    "BBC News",
+    "CNBC",
+    "Financial Times",
+    "Bloomberg"
+   ],
+   "unavailable": [
+    "The Guardian"
+   ]
+  },
+  "india": {
+   "items": [
+    {
+     "title": "Gold heads for worst annual loss since 2013 as rate hike fears weigh",
+     "url": "https://www.business-standard.com/markets/commodities/gold-heads-for-worst-annual-loss-since-2013-as-rate-hike-fears-weigh-126123100952_1.html",
+     "publisher": "Business Standard",
+     "date": "2027-01-01",
+     "theme": "Central banks",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 5
+    },
+    {
+     "title": "From crisis management to energy security: India's oil sector outlook 2027",
+     "url": "https://www.business-standard.com/economy/news/from-crisis-management-to-energy-security-india-s-oil-sector-outlook-2027-126122700176_1.html",
+     "publisher": "Business Standard",
+     "date": "2026-12-27",
+     "theme": "Energy & commodities",
+     "also": [
+      "Mint",
+      "BusinessLine"
+     ],
+     "days": 3
+    },
+    {
+     "title": "Budget Expectation 2027: CII seeks faster tax dispute resolution and simpler TDS rates",
+     "url": "https://www.livemint.com/economy/budget-expectation-2027-cii-seeks-faster-tax-dispute-resolution-and-simpler-tds-rates-11798385238307.html",
+     "publisher": "Mint",
+     "date": "2026-12-27",
+     "theme": "Public finances",
+     "also": [
+      "Business Standard",
+      "BusinessLine"
+     ],
+     "days": 3
+    },
+    {
+     "title": "Trump imposes additional tariffs on refined copper imports; India impact negligible",
+     "url": "https://www.thehindubusinessline.com/economy/trump-imposes-additional-tariffs-on-refined-copper-imports-india-impact-negligible/article71877191.ece",
+     "publisher": "BusinessLine",
+     "date": "2026-12-31",
+     "theme": "Trade & tariffs",
+     "also": [
+      "Mint",
+      "Business Standard"
+     ],
+     "days": 2
+    },
+    {
+     "title": "India's industrial output growth slows in November as manufacturing, mining lose steam",
+     "url": "https://www.livemint.com/economy/indias-industrial-output-growth-slows-to-2-8-in-november-11798438781181.html",
+     "publisher": "Mint",
+     "date": "2026-12-28",
+     "theme": "Growth & jobs",
+     "also": [
+      "Business Standard",
+      "BusinessLine"
+     ],
+     "days": 2
+    }
+   ],
+   "publishers": [
+    "Mint",
+    "Business Standard",
+    "BusinessLine"
+   ],
+   "unavailable": [
+    "The Indian Express"
+   ]
+  }
+ },
+ "problems": [
+  "The Guardian feed (https://www.theguardian.com/business/economics/rss): HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/economics/rss",
+  "The Indian Express feed (https://indianexpress.com/section/business/economy/feed/): HTTPError: 403 Client Error: Forbidden for url: https://indianexpress.com/section/business/economy/feed/",
+  "Business Standard feed (https://www.business-standard.com/rss/markets-106.rss): HTTPError: 403 Client Error: Forbidden for url: https://www.business-standard.com/rss/markets-106.rss",
+  "Business Standard feed (https://www.business-standard.com/rss/economy-102.rss): HTTPError: 403 Client Error: Forbidden for url: https://www.business-standard.com/rss/economy-102.rss"
+ ]
+}
