@@ -1,28 +1,32 @@
 {
-  "run_id": "20b490d75692f3204f69b7acc61f70587cca9aa35d68d530adf532cc387fd482",
+  "run_id": "0f957bea2ac9dde395f0548393b7c711a64ab227e1b5fc30bce7fe38261b55f5",
   "schema_version": 1,
-  "checked_on": "2026-12-26",
-  "retrieved_at": "2026-12-26T20:13:43.840772+05:30",
+  "checked_on": "2027-01-02",
+  "retrieved_at": "2027-01-02T20:35:55.533877+05:30",
   "units": "INR crore",
   "scope": "all segments",
   "completed": {
-    "2026-09": "-58443",
     "2026-10": "-24475",
-    "2026-11": "165555"
+    "2026-11": "165555",
+    "2026-12": "37589"
   },
   "mtd": {
-    "month": "2026-12",
-    "asof": "2026-12-24",
-    "value": "29620.52"
+    "month": "2027-01",
+    "asof": "2027-01-01",
+    "value": "720.03"
   },
   "sources": [
     {
       "url": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6",
-      "sha256": "ba6617e0a086ff53f175be1f08076a8ac31b3944d99c8113d9a6a9dca2297193"
+      "sha256": "afd4b27ab1b76e4da05f2cc9a73bba0a7be2856b3482b86d5d4c1461759951ea"
+    },
+    {
+      "url": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6",
+      "sha256": "1fff8c1342cc81c4c20de239d592ae905c0cb7d77209257304b2c193a435b039"
     },
     {
       "url": "https://www.fpi.nsdl.co.in/web/Reports/Monthly.aspx",
-      "sha256": "c4d92bfa4a8f68936b23b938f5a651ff4ebb07095fb2a6425b8e07228f203a3a"
+      "sha256": "2b63d456b4cad5c4ae4425a66f5a24a3bc6314d311ff53dbf3ecf510d1e33c72"
     }
   ]
 }

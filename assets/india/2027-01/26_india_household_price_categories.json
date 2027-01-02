@@ -1,0 +1,60 @@
+{
+  "survey_date": "2026-11-01",
+  "round": "85B",
+  "sheets": {
+    "three_month": "T1A Product-wise 3M",
+    "one_year": "T1B Product-wise 1Y"
+  },
+  "measure": "Prices will increase",
+  "units": "Percentage of respondents",
+  "ordering": "Descending unrounded 1Y minus 3M percentage-point change",
+  "categories": [
+    {
+      "category": "Services",
+      "source_category": "Options: Cost of Services",
+      "three_month": 69.9074248924045,
+      "three_month_cell": "T1A Product-wise 3M!EO42",
+      "one_year": 82.2000959109003,
+      "one_year_cell": "T1B Product-wise 1Y!EO42",
+      "change_pp": 12.292671018495795
+    },
+    {
+      "category": "Housing",
+      "source_category": "Options: Housing Prices",
+      "three_month": 79.1844477816844,
+      "three_month_cell": "T1A Product-wise 3M!EO35",
+      "one_year": 88.4551617307418,
+      "one_year_cell": "T1B Product-wise 1Y!EO35",
+      "change_pp": 9.27071394905741
+    },
+    {
+      "category": "Household durables",
+      "source_category": "Options: Household Durables",
+      "three_month": 70.6981614991296,
+      "three_month_cell": "T1A Product-wise 3M!EO28",
+      "one_year": 78.3219419265897,
+      "one_year_cell": "T1B Product-wise 1Y!EO28",
+      "change_pp": 7.623780427460105
+    },
+    {
+      "category": "Non-food",
+      "source_category": "Options: Non- Food Product",
+      "three_month": 79.505350160174,
+      "three_month_cell": "T1A Product-wise 3M!EO21",
+      "one_year": 82.740437631266,
+      "one_year_cell": "T1B Product-wise 1Y!EO21",
+      "change_pp": 3.235087471092001
+    },
+    {
+      "category": "Food",
+      "source_category": "Options: Food Product",
+      "three_month": 86.2624749418517,
+      "three_month_cell": "T1A Product-wise 3M!EO14",
+      "one_year": 87.3132959922967,
+      "one_year_cell": "T1B Product-wise 1Y!EO14",
+      "change_pp": 1.0508210504449949
+    }
+  ],
+  "workbook": "/home/runner/work/the-economics-hub/the-economics-hub/data/inputs/rbi/rbi_bimonthly_manual/inflation_survey/IESH04122026_F.xlsx",
+  "workbook_sha256": "7a0fb82e7528c7b17e3cf7f43f5eb551b6f125b05da2e9260243a60601820987"
+}

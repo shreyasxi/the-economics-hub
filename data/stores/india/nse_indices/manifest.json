@@ -3,12 +3,12 @@
   "source_url": "https://www.niftyindices.com/reports/historical-data",
   "index_variant": "price return; excludes dividends",
   "requested_start": "2016-10-04",
-  "requested_end": "2026-12-25",
+  "requested_end": "2027-01-01",
   "base_date": "2016-10-04",
-  "last_date": "2026-12-24",
-  "matched_dates": 2535,
+  "last_date": "2027-01-01",
+  "matched_dates": 2540,
   "unmatched_dates": [],
-  "imported_at": "2026-12-26T14:38:42.969307+00:00",
+  "imported_at": "2027-01-02T15:01:35.155168+00:00",
   "sources": [
     {
       "role": "smallcap",
@@ -1765,17 +1765,123 @@
       "date": "2026-12-24",
       "rows": 1,
       "retrieved_at": "2026-12-26T14:38:42.013068+00:00"
+    },
+    {
+      "role": "smallcap",
+      "index": "NIFTY SMALLCAP 250",
+      "path": "raw/3a0a63d6d855f4f78574c21ae1b2870928af6e5e8e0d4c0302ef9e5d99d730ec.csv",
+      "sha256": "3a0a63d6d855f4f78574c21ae1b2870928af6e5e8e0d4c0302ef9e5d99d730ec",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_28122026.csv",
+      "format": "daily",
+      "date": "2026-12-28",
+      "rows": 1,
+      "retrieved_at": "2027-01-02T15:01:33.294065+00:00"
+    },
+    {
+      "role": "largecap",
+      "index": "NIFTY 50",
+      "path": "raw/3a0a63d6d855f4f78574c21ae1b2870928af6e5e8e0d4c0302ef9e5d99d730ec.csv",
+      "sha256": "3a0a63d6d855f4f78574c21ae1b2870928af6e5e8e0d4c0302ef9e5d99d730ec",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_28122026.csv",
+      "format": "daily",
+      "date": "2026-12-28",
+      "rows": 1,
+      "retrieved_at": "2027-01-02T15:01:33.294079+00:00"
+    },
+    {
+      "role": "smallcap",
+      "index": "NIFTY SMALLCAP 250",
+      "path": "raw/a22040fc155071405524c20bb4ee76f743d9113716d2f267bf763c7d77c1c696.csv",
+      "sha256": "a22040fc155071405524c20bb4ee76f743d9113716d2f267bf763c7d77c1c696",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_29122026.csv",
+      "format": "daily",
+      "date": "2026-12-29",
+      "rows": 1,
+      "retrieved_at": "2027-01-02T15:01:33.580055+00:00"
+    },
+    {
+      "role": "largecap",
+      "index": "NIFTY 50",
+      "path": "raw/a22040fc155071405524c20bb4ee76f743d9113716d2f267bf763c7d77c1c696.csv",
+      "sha256": "a22040fc155071405524c20bb4ee76f743d9113716d2f267bf763c7d77c1c696",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_29122026.csv",
+      "format": "daily",
+      "date": "2026-12-29",
+      "rows": 1,
+      "retrieved_at": "2027-01-02T15:01:33.580068+00:00"
+    },
+    {
+      "role": "smallcap",
+      "index": "NIFTY SMALLCAP 250",
+      "path": "raw/c1ad11ff73e074ea975957772cc19134f1cc875c91409ad437da64420e39de18.csv",
+      "sha256": "c1ad11ff73e074ea975957772cc19134f1cc875c91409ad437da64420e39de18",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_30122026.csv",
+      "format": "daily",
+      "date": "2026-12-30",
+      "rows": 1,
+      "retrieved_at": "2027-01-02T15:01:33.865372+00:00"
+    },
+    {
+      "role": "largecap",
+      "index": "NIFTY 50",
+      "path": "raw/c1ad11ff73e074ea975957772cc19134f1cc875c91409ad437da64420e39de18.csv",
+      "sha256": "c1ad11ff73e074ea975957772cc19134f1cc875c91409ad437da64420e39de18",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_30122026.csv",
+      "format": "daily",
+      "date": "2026-12-30",
+      "rows": 1,
+      "retrieved_at": "2027-01-02T15:01:33.865385+00:00"
+    },
+    {
+      "role": "smallcap",
+      "index": "NIFTY SMALLCAP 250",
+      "path": "raw/5e7a9587a4383b001d54f94b4ed479419c1ce1efc62f03216bf4b2fdb39b3ecc.csv",
+      "sha256": "5e7a9587a4383b001d54f94b4ed479419c1ce1efc62f03216bf4b2fdb39b3ecc",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_31122026.csv",
+      "format": "daily",
+      "date": "2026-12-31",
+      "rows": 1,
+      "retrieved_at": "2027-01-02T15:01:34.158313+00:00"
+    },
+    {
+      "role": "largecap",
+      "index": "NIFTY 50",
+      "path": "raw/5e7a9587a4383b001d54f94b4ed479419c1ce1efc62f03216bf4b2fdb39b3ecc.csv",
+      "sha256": "5e7a9587a4383b001d54f94b4ed479419c1ce1efc62f03216bf4b2fdb39b3ecc",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_31122026.csv",
+      "format": "daily",
+      "date": "2026-12-31",
+      "rows": 1,
+      "retrieved_at": "2027-01-02T15:01:34.158325+00:00"
+    },
+    {
+      "role": "smallcap",
+      "index": "NIFTY SMALLCAP 250",
+      "path": "raw/1b2363d31867dd366e6605dfe15b5facdbe691290ca66c83b569e7484bf3a1d9.csv",
+      "sha256": "1b2363d31867dd366e6605dfe15b5facdbe691290ca66c83b569e7484bf3a1d9",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_01012027.csv",
+      "format": "daily",
+      "date": "2027-01-01",
+      "rows": 1,
+      "retrieved_at": "2027-01-02T15:01:34.461007+00:00"
+    },
+    {
+      "role": "largecap",
+      "index": "NIFTY 50",
+      "path": "raw/1b2363d31867dd366e6605dfe15b5facdbe691290ca66c83b569e7484bf3a1d9.csv",
+      "sha256": "1b2363d31867dd366e6605dfe15b5facdbe691290ca66c83b569e7484bf3a1d9",
+      "source_url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_01012027.csv",
+      "format": "daily",
+      "date": "2027-01-01",
+      "rows": 1,
+      "retrieved_at": "2027-01-02T15:01:34.461019+00:00"
     }
   ],
   "refresh": {
-    "started_at": "2026-12-26T14:38:35.607635+00:00",
-    "requested_start": "2026-12-04",
-    "requested_end": "2026-12-25",
+    "started_at": "2027-01-02T15:01:26.136374+00:00",
+    "requested_start": "2026-12-10",
+    "requested_end": "2027-01-01",
     "received_dates": [
-      "2026-12-04",
-      "2026-12-07",
-      "2026-12-08",
-      "2026-12-09",
       "2026-12-10",
       "2026-12-11",
       "2026-12-14",
@@ -1786,16 +1892,21 @@
       "2026-12-21",
       "2026-12-22",
       "2026-12-23",
-      "2026-12-24"
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31",
+      "2027-01-01"
     ],
     "unavailable_dates": [
-      "2026-12-05",
-      "2026-12-06",
       "2026-12-12",
       "2026-12-13",
       "2026-12-19",
       "2026-12-20",
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
     ],
     "status": "validated_with_unavailable_reports",
     "unresolved_report_dates": [
@@ -1830,10 +1941,12 @@
       "2026-12-13",
       "2026-12-19",
       "2026-12-20",
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
     ]
   },
-  "signal_path": "signals/a70eea75f7a8d72d876e96a2f2c7e22584090a9af1604af4b82f14ac07136c12.csv",
-  "signal_sha256": "a70eea75f7a8d72d876e96a2f2c7e22584090a9af1604af4b82f14ac07136c12",
+  "signal_path": "signals/5808a3665af4faa92acca4b452c90539fa94a264635e5992741358bf500125ec.csv",
+  "signal_sha256": "5808a3665af4faa92acca4b452c90539fa94a264635e5992741358bf500125ec",
   "calendar_note": "Matched source dates; missing dates in both exports cannot be detected without a separate exchange calendar."
 }

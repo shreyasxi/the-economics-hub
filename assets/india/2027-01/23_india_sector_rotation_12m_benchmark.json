@@ -1,0 +1,110 @@
+{
+  "source_url": "https://www.nseindia.com/api/allIndices",
+  "timestamp": "01-Jan-2027 15:40",
+  "observation_date": "2027-01-01",
+  "previous_close_date": "2027-01-01",
+  "year_ago_date": "2026-01-01",
+  "methodology": "round((last / oneYearAgoVal - 1) * 100, 2)",
+  "return_type": "price; dividends excluded",
+  "rows": [
+    {
+      "index": "NIFTY 50",
+      "label": "NIFTY 50",
+      "return_pct": -3.33,
+      "last": 25275.5,
+      "year_ago": 26146.55,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    },
+    {
+      "index": "NIFTY PHARMA",
+      "label": "Pharma",
+      "return_pct": 37.91,
+      "last": 31212.9,
+      "year_ago": 22632.75,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    },
+    {
+      "index": "NIFTY PSU BANK",
+      "label": "PSU Bank",
+      "return_pct": 5.42,
+      "last": 9036.3,
+      "year_ago": 8571.45,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    },
+    {
+      "index": "NIFTY BANK",
+      "label": "Bank Nifty",
+      "return_pct": 5.24,
+      "last": 62838.0,
+      "year_ago": 59711.55,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    },
+    {
+      "index": "NIFTY REALTY",
+      "label": "Realty",
+      "return_pct": 4.54,
+      "last": 925.5,
+      "year_ago": 885.3,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    },
+    {
+      "index": "NIFTY ENERGY",
+      "label": "Energy",
+      "return_pct": 1.05,
+      "last": 35879.95,
+      "year_ago": 35507.65,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    },
+    {
+      "index": "NIFTY METAL",
+      "label": "Metal",
+      "return_pct": -0.43,
+      "last": 11207.75,
+      "year_ago": 11256.0,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    },
+    {
+      "index": "NIFTY AUTO",
+      "label": "Auto",
+      "return_pct": -0.73,
+      "last": 28273.25,
+      "year_ago": 28480.55,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    },
+    {
+      "index": "NIFTY INFRASTRUCTURE",
+      "label": "Infra",
+      "return_pct": -5.65,
+      "last": 9132.45,
+      "year_ago": 9679.2,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    },
+    {
+      "index": "NIFTY FMCG",
+      "label": "FMCG",
+      "return_pct": -11.77,
+      "last": 47397.25,
+      "year_ago": 53718.5,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    },
+    {
+      "index": "NIFTY IT",
+      "label": "IT",
+      "return_pct": -16.46,
+      "last": 31888.05,
+      "year_ago": 38171.5,
+      "observation_date": "2027-01-01",
+      "year_ago_date": "2026-01-01"
+    }
+  ]
+}
